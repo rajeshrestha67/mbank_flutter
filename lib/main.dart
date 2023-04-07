@@ -1,0 +1,32 @@
+import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/support/RouteContants.dart';
+import 'package:mbank_app_flutter/support/RouteGenerator.dart';
+
+void main() {
+  runApp(MaterialApp(
+    theme: ThemeData(
+      primaryColor: Palette.primaryColor,
+      accentColor: Palette.accentColor,
+    ),
+    debugShowCheckedModeBanner: false,
+    initialRoute: RouteConstants.home,
+    onGenerateRoute: RouteGenerator.generateRoute,
+  ));
+}
+
+/*
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+        title: 'Skeleton Watcher',
+        theme: ThemeData(
+          // Use the old theme but apply the following three changes
+            textTheme: Theme.of(context).textTheme.apply(
+                fontFamily: 'Open Sans',
+                bodyColor: Colors.white,
+                displayColor: Colors.white)),
+        home: HomeView());
+  }
+}*/
