@@ -1,18 +1,14 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ApiFactory.dart';
-import 'package:mbank_app_flutter/network/ConnectivityService.dart';
-import 'package:mbank_app_flutter/support/RouteContants.dart';
-import 'package:mbank_app_flutter/support/RouteGenerator.dart';
-import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/network/apiServices/BankBannerApiService.dart';
+import 'package:mbank_app_flutter/network/repository/BankBannerRepository.dart';
 import 'package:mbank_app_flutter/support/utils/Validation.dart';
-import 'package:mbank_app_flutter/ui/authentication/LoginView/bloc/banner/banner_bloc.dart';
-
-import '../../../configs/Strings.dart';
-import 'bloc/banner/banner_bloc.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/Login_page.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/bloc/bankBannerBloc/BankBannerBloc.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/bloc/bankBannerBloc/BankBannerEvent.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/bloc/bankBannerBloc/BankBannerState.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({Key? key}) : super(key: key);
@@ -31,30 +27,8 @@ class _LoginViewState extends State<LoginView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      lazy: false,
-      create: (context) => BannerBloc(
-        RepositoryProvider.of<ApiFactory>(context),
-        RepositoryProvider.of<ConnectivityService>(context),
-      )..add(LoadBannerEvent()),
-      child: Scaffold(
-        resizeToAvoidBottomInset: false,
-        backgroundColor: Palette.primaryColor,
-        body: BlocBuilder<BannerBloc, BannerState>(
-          builder: (context, state) {
-            if (state is BannerLoading) {
-              return CircularProgressIndicator();
-            }
-            if (state is BannerLoaded) {
-              return Center(
-                child: Text("Login view"),
-              );
-            }
-            return Container();
-          },
-        ),
-      ),
-    );
+    return loadLoginView();
+    //return getView();
   }
 
   Validation validateMobileNumber(String? value) {
@@ -75,5 +49,41 @@ class _LoginViewState extends State<LoginView> {
     } else {
       return Validation(true, 'success');
     }
+  }
+
+  Widget loadLoginView() {
+    return Scaffold(
+        backgroundColor: Palette.accentColor,
+        body: RepositoryProvider(
+          create: (context) => BankBannerRepository(
+              bankBannerApiService: BankBannerApiService()),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<BankBannerBloc>(
+                create: (context) => BankBannerBloc(
+                  bankBannerRepository: context.read<BankBannerRepository>(),
+                )..add(BankBannerFetchEvent()),
+              )
+            ],
+            child: LoginPage(),
+          ),
+        ));
+  }
+
+  Widget getView() {
+    return Scaffold(
+      body: BlocConsumer<BankBannerBloc, BankBannerState>(
+        listener: (context, state) {},
+        builder: (context, state) {
+          if (state is BankBannerLoadingState) {
+            return const CircularProgressIndicator();
+          }
+          if (state is BankBannerFetchedState) {
+            return const Text('data feteched');
+          }
+          return const Text("some flag");
+        },
+      ),
+    );
   }
 }

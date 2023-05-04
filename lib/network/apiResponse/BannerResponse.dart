@@ -20,7 +20,7 @@ class BannerResponse {
   String status;
   String code;
   String message;
-  List<String> details;
+  List<String?> details;
   List<Detail> detail;
 
   factory BannerResponse.fromJson(Map<String, dynamic> json) => BannerResponse(
@@ -44,18 +44,20 @@ class Detail {
   Detail({
     required this.id,
     required this.image,
-    required this.bankId,
+    this.bankId,
     required this.status,
     required this.placement,
     required this.screenImageType,
+    this.imageUrl,
   });
 
   int id;
   String image;
-  int bankId;
+  int? bankId;
   String status;
   int placement;
   String screenImageType;
+  String? imageUrl;
 
   factory Detail.fromJson(Map<String, dynamic> json) => Detail(
     id: json["id"],
@@ -64,6 +66,7 @@ class Detail {
     status: json["status"],
     placement: json["placement"],
     screenImageType: json["screenImageType"],
+    imageUrl: json["imageUrl"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -73,5 +76,6 @@ class Detail {
     "status": status,
     "placement": placement,
     "screenImageType": screenImageType,
+    "imageUrl": imageUrl,
   };
 }
