@@ -40,10 +40,14 @@ dependencies:
   flutter_bloc: ^8.1.1
   equatable: ^2.0.5
   connectivity_plus: ^2.3.9
+  carousel_slider: ^4.2.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+  flutter_launcher_icons: "^0.9.2"
+
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -103,6 +107,7 @@ flutter:
         - asset: fonts/louis_george_cafe_light.ttf
         - asset: fonts/louis_george_cafe_light_italic.ttf
         - asset: fonts/louis_george_cafe_regular.ttf
+          weight: 400
         - asset: fonts/louis_george_cafe_bold.ttf
         - asset: fonts/louis_george_cafe_italic.ttf
           style: italic

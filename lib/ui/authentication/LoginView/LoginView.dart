@@ -18,17 +18,25 @@ class LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<LoginView> {
-  final mobileNumberController = TextEditingController();
-  final passwordController = TextEditingController();
-
-  FocusNode mobileNumberFocusNode = FocusNode();
-
-  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    return loadLoginView();
-    //return getView();
+    return Scaffold(
+        backgroundColor: Palette.loginBgColor,
+        body: RepositoryProvider(
+          create: (context) => BankBannerRepository(
+              bankBannerApiService: BankBannerApiService()),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<BankBannerBloc>(
+                create: (context) => BankBannerBloc(
+                  bankBannerRepository: context.read<BankBannerRepository>(),
+                )..add(BankBannerFetchEvent()),
+              )
+            ],
+            child: const LoginPage(),
+          ),
+        ));
   }
 
   Validation validateMobileNumber(String? value) {
@@ -49,25 +57,6 @@ class _LoginViewState extends State<LoginView> {
     } else {
       return Validation(true, 'success');
     }
-  }
-
-  Widget loadLoginView() {
-    return Scaffold(
-        backgroundColor: Palette.accentColor,
-        body: RepositoryProvider(
-          create: (context) => BankBannerRepository(
-              bankBannerApiService: BankBannerApiService()),
-          child: MultiBlocProvider(
-            providers: [
-              BlocProvider<BankBannerBloc>(
-                create: (context) => BankBannerBloc(
-                  bankBannerRepository: context.read<BankBannerRepository>(),
-                )..add(BankBannerFetchEvent()),
-              )
-            ],
-            child: LoginPage(),
-          ),
-        ));
   }
 
   Widget getView() {
