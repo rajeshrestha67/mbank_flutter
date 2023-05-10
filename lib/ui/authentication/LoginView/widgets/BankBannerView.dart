@@ -33,15 +33,14 @@ class BankBannerView extends StatelessWidget {
               child: CarouselSlider(
                   options: CarouselOptions(
                     autoPlay: true,
-                    autoPlayInterval: Duration(seconds: 3),
-                    autoPlayAnimationDuration: Duration(milliseconds: 2000),
+                    autoPlayInterval: const Duration(seconds: 3),
+                    autoPlayAnimationDuration:
+                        const Duration(milliseconds: 2000),
                     enlargeCenterPage: true,
                     viewportFraction: 1,
                     aspectRatio: 2.0,
                   ),
-                  carouselController: CarouselController(
-
-                  ),
+                  carouselController: CarouselController(),
                   items: state.bannerResponse.detail
                       .map((item) => BankBannerItemView(detail: item))
                       .toList()),

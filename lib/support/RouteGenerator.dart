@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
 import 'package:mbank_app_flutter/ui/splash/SplashScreen.dart';
 
-import '../ui/authentication/LoginView/LoginView.dart';
+import '../ui/authentication/LoginView/LoginScreen.dart';
 import '../ui/authentication/signUpView/SignUpView.dart';
 import '../ui/dashboard/Dashboard.dart';
 import 'RouteContants.dart';
@@ -38,7 +38,7 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_) => SignUpView());
 
       case RouteConstants.loginView:
-        return MaterialPageRoute(builder: (_) => LoginView());
+        return MaterialPageRoute(builder: (_) => LoginScreen());
 
  case RouteConstants.dashboard:
         return MaterialPageRoute(builder: (_) => Dashboard());

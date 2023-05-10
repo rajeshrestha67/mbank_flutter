@@ -9,10 +9,10 @@ class BankBannerBloc extends Bloc<BankBannerEvent, BankBannerState> {
 
   BankBannerBloc({required this.bankBannerRepository})
       : super(const BankBannerInitialState()) {
-    on<BankBannerFetchEvent>(onBankBannerFetched);
+    on<BankBannerFetchEvent>(fetchBankBanner);
   }
 
-  void onBankBannerFetched(
+  void fetchBankBanner(
     BankBannerFetchEvent bankBannerFetchEvent,
     Emitter<BankBannerState> emitter,
   ) async {

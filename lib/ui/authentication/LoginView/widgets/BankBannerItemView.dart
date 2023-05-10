@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BannerResponse.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 
 import '../../../../network/ApiConstants.dart';
 
@@ -26,8 +27,11 @@ class BankBannerItemView extends StatelessWidget {
   }
 
   Widget loadBankBanner(String url) {
-    return Card(
+    return GestureDetector(
       child: Image.network(url),
+      onTap: () {
+        Toastutils().showToast("show banner details");
+      },
     );
   }
 
