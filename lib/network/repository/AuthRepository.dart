@@ -1,5 +1,4 @@
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
-import 'package:mbank_app_flutter/network/apiServices/AuthApiService.dart';
 
 import '../../support/exceptions/ExceptionManager.dart';
 import '../apiResponse/OAuthResponse.dart';
@@ -11,7 +10,7 @@ class AuthRepository with ExceptionManager {
   AuthRepository();
 
   Future<OAuthResponse?> oAuth(dynamic paramsArgs) async {
-    final response = apiBaseHelper
+    final response = await apiBaseHelper
         .post(ApiConstants.oAuthUrl, paramsArgs)
         .catchError(handleError);
     if(response == null){

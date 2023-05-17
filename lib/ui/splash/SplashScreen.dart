@@ -4,7 +4,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
+import 'package:mbank_app_flutter/ui/authentication/signUpView/SignUpView.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -47,9 +50,14 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
+
     Timer(
-        Duration(seconds: 3),
-        () => Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (BuildContext context) => OnBoardingView())));
+      const Duration(seconds: 3),
+      () => {
+        Navigator.of(context).pushReplacement(MaterialPageRoute(
+            builder: (BuildContext context) =>
+                const OnBoardingView()))
+      },
+    );
   }
 }

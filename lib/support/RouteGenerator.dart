@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/coop/ContactCoopScreen.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
 import 'package:mbank_app_flutter/ui/splash/SplashScreen.dart';
@@ -15,7 +16,7 @@ class RouteGenerator {
 
     switch (settings.name) {
       case RouteConstants.home:
-        return MaterialPageRoute(builder: (_) => SplashScreen());
+        return MaterialPageRoute(builder: (_) => const SplashScreen());
 
       /*case '/messageDetailScreen':
         if (args is Message) {
@@ -33,19 +34,22 @@ class RouteGenerator {
         */
 
       case RouteConstants.walkThrough:
-        return MaterialPageRoute(builder: (_) => OnBoardingView());
+        return MaterialPageRoute(builder: (_) => const OnBoardingView());
 
       case RouteConstants.signUpView:
-        return MaterialPageRoute(builder: (_) => SignUpView());
+        return MaterialPageRoute(builder: (_) => const SignUpView());
 
       case RouteConstants.loginView:
-        return MaterialPageRoute(builder: (_) => LoginScreen());
+        return MaterialPageRoute(builder: (_) => const LoginScreen());
 
       case RouteConstants.dashboard:
-        return MaterialPageRoute(builder: (_) => Dashboard());
+        return MaterialPageRoute(builder: (_) => const Dashboard());
 
       case RouteConstants.contactCoop:
-        return MaterialPageRoute(builder: (_) => CoopContactScreen());
+        return MaterialPageRoute(builder: (_) => const CoopContactScreen());
+
+      case RouteConstants.otpVerification:
+        return MaterialPageRoute(builder: (_) => const OtpVerificationView());
 
       default:
         return _errorRoute();

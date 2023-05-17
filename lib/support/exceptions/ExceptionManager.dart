@@ -8,8 +8,12 @@ class ExceptionManager {
       DialogManager.showErrorDialog(
           description: error.message); //change with your suitable dialog
     } else if (error is UnauthorisedException) {
-      DialogManager.showErrorDialog(
-          description: error.message); //change with your suitable dialog
+      String msg = error.message;
+      msg.replaceAll("unauthorized device. ", "");
+      DialogManager.showVerificationWarningDialog(
+        title: "Verify your device",
+        description: msg,
+      ); //change with your suitable dialog
     } else if (error is AccessTokenExpiredException) {
       DialogManager.showErrorDialog(
           description: error.message); //change with your suitable dialog

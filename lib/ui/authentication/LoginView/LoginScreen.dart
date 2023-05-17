@@ -18,6 +18,7 @@ import '../../../configs/Strings.dart';
 import '../../../support/RouteContants.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
+import '../../../support/utils/dialogs/DialogManager.dart';
 import 'bloc/authBloc/login_bloc.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -82,7 +83,6 @@ class LoginPage extends StatelessWidget {
             const CircularProgressIndicator();
             break;
           case Status.completed:
-            Toastutils.showToast1("Login success");
             print("coop detail: " + jsonEncode(state.data));
             break;
 
@@ -311,4 +311,8 @@ class LoginPage extends StatelessWidget {
       return Validation(true, 'success');
     }
   }
+}
+
+showToast() {
+  Toastutils.showToast1("login success");
 }

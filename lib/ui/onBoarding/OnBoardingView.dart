@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingInstance.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/pojo/OnBoardingData.dart';
@@ -87,6 +88,7 @@ class _OnBoardingView extends State<OnBoardingView> {
                         fontWeight: FontWeight.bold),
                   ),
                   onTap: () {
+                    SharedPreferenceManager.setWalkthroughShown(true);
                     Navigator.pushNamed(context, RouteConstants.signUpView);
                   })
             ],
