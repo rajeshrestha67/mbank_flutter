@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/ui/coop/ContactCoopScreen.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
 import 'package:mbank_app_flutter/ui/splash/SplashScreen.dart';
 
@@ -40,9 +41,11 @@ class RouteGenerator {
       case RouteConstants.loginView:
         return MaterialPageRoute(builder: (_) => LoginScreen());
 
- case RouteConstants.dashboard:
+      case RouteConstants.dashboard:
         return MaterialPageRoute(builder: (_) => Dashboard());
 
+      case RouteConstants.contactCoop:
+        return MaterialPageRoute(builder: (_) => CoopContactScreen());
 
       default:
         return _errorRoute();

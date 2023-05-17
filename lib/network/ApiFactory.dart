@@ -16,7 +16,7 @@ class ApiFactory {
       queryParams.addAll(params);
     }
 
-    return Uri.parse('${ApiConstants.baseUrl}/$url')
+    return Uri.parse(url)
         .replace(queryParameters: queryParams);
   }
 

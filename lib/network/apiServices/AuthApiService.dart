@@ -1,19 +1,13 @@
 import 'dart:convert';
 import 'package:http/http.dart';
 import 'package:http/http.dart' as http;
-import 'package:mbank_app_flutter/network/errorResponse/ErrorResponse.dart';
+import 'package:mbank_app_flutter/network/ApiConstants.dart';
+import 'package:mbank_app_flutter/network/errorResponse/ResponseError.dart';
 import 'package:mbank_app_flutter/network/errorResponse/OAuthError.dart';
 
 import '../apiResponse/OAuthResponse.dart';
 
 class AuthApiService {
-  final String clientId = "VBMRDWEVFV";
-  final String clientSecret = "199204";
-
-  final String baseUrl = "http://172.16.55.3:9091/";
-
-  final String oAuth = "oauth/token";
-
   final Client _httpClient;
 
   AuthApiService({
@@ -23,11 +17,13 @@ class AuthApiService {
   Future<OAuthResponse> getOAuth({
     required Map<String, String> postParams,
   }) async {
-    final response =
-        await _httpClient.post(Uri.parse(baseUrl + oAuth), body: postParams);
+    print("url: " + ApiConstants.oAuthUrl);
+    print("params: " + jsonEncode(postParams));
+    final response = await _httpClient.post(Uri.parse(ApiConstants.oAuthUrl),
+        body: postParams);
     print("status: " +
         response.statusCode.toString() +
-        "\nresponse : " +
+        "\t-->\tresponse : " +
         response.body);
     if (response.statusCode == 200) {
       if (response.body.isNotEmpty) {
@@ -38,11 +34,12 @@ class AuthApiService {
     } else {
       OAuthError? oAuthError;
       try {
-        oAuthError = OAuthError.fromJson(response.body);
+        oAuthError = OAuthError.fromJson(jsonDecode(response.body));
         print("parsed as oauth");
       } on Exception catch (e) {
-        print(e);
+        print("unable to parse OAuthError");
       }
+
       throw Exception(["Error On oAuth"]);
     }
   }

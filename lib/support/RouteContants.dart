@@ -4,4 +4,5 @@ class RouteConstants {
   static const String signUpView = '/signUpView';
   static const String loginView = '/loginView';
   static const String dashboard = '/dashboard';
+  static const String contactCoop = '/contactCoop';
 }

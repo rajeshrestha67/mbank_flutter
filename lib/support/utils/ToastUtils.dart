@@ -9,4 +9,10 @@ class Toastutils {
     backgroundColor: Palette.toastColor,
     textColor: Palette.toastTextColor);
   }
+ static showToast1(String message) {
+    Fluttertoast.showToast(msg: message, toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: Palette.toastColor,
+        textColor: Palette.toastTextColor);
+  }
 }

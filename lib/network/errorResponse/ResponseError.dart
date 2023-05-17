@@ -1,21 +1,21 @@
-import 'Details.dart';
+import 'ErrorDetails.dart';
 
-class ErrorResponse {
-  ErrorResponse({
+class ResponseError {
+  ResponseError({
     required this.status,
     required this.code,
     required this.message,
     required this.details,
   });
 
-  ErrorResponse.fromJson(dynamic json) {
+  ResponseError.fromJson(dynamic json) {
     status = json['status'];
     code = json['code'];
     message = json['message'];
     if (json['details'] != null) {
       details = [];
       json['details'].forEach((v) {
-        details?.add(Details.fromJson(v));
+        details?.add(ErrorDetails.fromJson(v));
       });
     }
   }
@@ -23,7 +23,7 @@ class ErrorResponse {
   String? status = "";
   String? code = "";
   String? message = "";
-  List<Details>? details =  [];
+  List<ErrorDetails>? details =  [];
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

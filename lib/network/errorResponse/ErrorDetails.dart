@@ -1,14 +1,16 @@
-class Details {
-  Details({
-      required this.status,
-    required this.message,});
+class ErrorDetails {
+  ErrorDetails({
+    required this.status,
+    required this.message,
+  });
 
-  Details.fromJson(dynamic json) {
+  ErrorDetails.fromJson(dynamic json) {
     status = json['status'];
     message = json['message'];
   }
-  String status="";
-  String message="";
+
+  String status = "";
+  String message = "";
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -16,5 +18,4 @@ class Details {
     map['message'] = message;
     return map;
   }
-
 }
