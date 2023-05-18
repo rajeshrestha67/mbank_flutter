@@ -1,10 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginView.dart';
 
 class SignUpView extends StatefulWidget {
   const SignUpView({Key? key}) : super(key: key);
@@ -35,7 +35,7 @@ class _SignUpViewState extends State<SignUpView> {
           child: Padding(
             padding: const EdgeInsets.only(left: 16),
             child: Container(
-                padding: EdgeInsets.all(10),
+                padding: const EdgeInsets.all(10),
                 margin: const EdgeInsets.symmetric(vertical: 30),
                 height: 80,
                 width: 80,
@@ -53,7 +53,7 @@ class _SignUpViewState extends State<SignUpView> {
         Align(
           alignment: Alignment.topRight,
           child: Container(
-              padding: EdgeInsets.fromLTRB(15, 0, 15, 0),
+              padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
               margin: const EdgeInsets.symmetric(vertical: 30),
               decoration: const BoxDecoration(
                 color: Palette.white,
@@ -137,7 +137,11 @@ class _SignUpViewState extends State<SignUpView> {
                                       borderRadius: BorderRadius.all(
                                           Radius.circular(10)))),
                               onPressed: () {
-                                Navigator.pushNamed(context, RouteConstants.loginView);
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => const LoginView()),
+                                );
+                                // Navigator.pushNamed(context, RouteConstants.loginView);
                               },
                             ),
                           )

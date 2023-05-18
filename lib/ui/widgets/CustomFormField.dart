@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -8,12 +7,7 @@ class CustomFormField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final String? Function(String?)? validator;
 
-  CustomFormField({
-    Key? key,
-    required this.hintText,
-    this.inputFormatters,
-    this.validator,
-  }) : super(key: key);
+  const CustomFormField({Key? key, required this.hintText, this.inputFormatters, this.validator,}) : super(key: key);
 
 
   @override

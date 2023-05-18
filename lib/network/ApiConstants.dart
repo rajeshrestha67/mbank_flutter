@@ -1,4 +1,3 @@
-import 'dart:ffi';
 
 class ApiConstants {
   final bool isDeveloperMode = true;
