@@ -18,7 +18,7 @@ class LoginLoadingState extends LoginState {
 }
 
 class LoginSuccessState extends LoginState {
-  final OAuthResponse oAuthResponse;
+  final OAuth oAuthResponse;
 
   LoginSuccessState({required this.oAuthResponse});
 

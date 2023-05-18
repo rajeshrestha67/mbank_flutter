@@ -5,12 +5,12 @@ import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 
 import '../../../../network/ApiConstants.dart';
 
-class BankBannerItemView extends StatelessWidget {
+class BannerItemView extends StatelessWidget {
   final Detail detail;
 
   final String baseUrl = "http://172.16.55.3:9091/";
 
-  const BankBannerItemView({
+  const BannerItemView({
     Key? key,
     required this.detail,
   }) : super(key: key);
@@ -22,15 +22,15 @@ class BankBannerItemView extends StatelessWidget {
         width: width,
         height: 160,
         child: detail.image != null
-            ? loadBankBanner(baseUrl + detail.image!)
+            ? loadBanner(baseUrl + detail.image!)
             : showEmptyBanner());
   }
 
-  Widget loadBankBanner(String url) {
+  Widget loadBanner(String url) {
     return GestureDetector(
       child: Image.network(url),
       onTap: () {
-        Toastutils().showToast("show banner details");
+        Toastutils.showToast("show banner details");
       },
     );
   }

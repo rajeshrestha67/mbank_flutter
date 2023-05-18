@@ -4,27 +4,27 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BannerResponse.dart';
-import 'package:mbank_app_flutter/ui/authentication/LoginView/widgets/BankBannerItemView.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/widgets/BannerItemView.dart';
 
 import '../../../../configs/Dimens.dart';
-import '../bloc/bankBannerBloc/BankBannerBloc.dart';
-import '../bloc/bankBannerBloc/BankBannerState.dart';
+import '../bloc/bannerBloc/BannerBloc.dart';
+import '../bloc/bannerBloc/BannerState.dart';
 
-class BankBannerView extends StatelessWidget {
-  const BankBannerView({Key? key}) : super(key: key);
+class BannerView extends StatelessWidget {
+  const BannerView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return loadBankBanner();
+    return loadBanner();
   }
 
-  Widget loadBankBanner() {
-    return BlocBuilder<BankBannerBloc, BankBannerState>(
+  Widget loadBanner() {
+    return BlocBuilder<BannerBloc, BannerState>(
       builder: (context, state) {
-        if (state is BankBannerLoadingState) {
+        if (state is BannerLoadingState) {
           return const CircularProgressIndicator();
         }
-        if (state is BankBannerFetchedState) {
+        if (state is BannerFetchedState) {
           List<Detail> bankBannerItemList = state.bannerResponse.detail;
           return Padding(
             padding: const EdgeInsets.all(Dimens.padding),
@@ -42,7 +42,7 @@ class BankBannerView extends StatelessWidget {
                   ),
                   carouselController: CarouselController(),
                   items: state.bannerResponse.detail
-                      .map((item) => BankBannerItemView(detail: item))
+                      .map((item) => BannerItemView(detail: item))
                       .toList()),
             ),
           );

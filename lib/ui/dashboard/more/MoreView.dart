@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 
+import '../widget/BankBannerView.dart';
+
 class More extends StatefulWidget {
   const More({Key? key}) : super(key: key);
 
@@ -10,8 +12,11 @@ class More extends StatefulWidget {
 class _MoreState extends State<More> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Text('More View'),
+    return Column(
+      children: const [
+        BankBannerView(),
+        Text('More View'),
+      ],
     );
   }
 }
