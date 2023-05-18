@@ -1,23 +1,25 @@
-class OAuthResponse {
-  OAuthResponse({
-      required this.accessToken,
-      required this.tokenType,
-      required this.refreshToken,
-      required this.expiresIn,
-      required this.scope,});
+class OAuth {
+  OAuth({
+    required this.accessToken,
+    required this.tokenType,
+    required this.refreshToken,
+    required this.expiresIn,
+    required this.scope,
+  });
 
-  OAuthResponse.fromJson(dynamic json) {
+  OAuth.fromJson(dynamic json) {
     accessToken = json['access_token'];
     tokenType = json['token_type'];
     refreshToken = json['refresh_token'];
     expiresIn = json['expires_in'];
     scope = json['scope'];
   }
-  String? accessToken;
-  String? tokenType;
-  String? refreshToken;
-  int? expiresIn;
-  String? scope;
+
+  String accessToken = "";
+  String tokenType = "";
+  String refreshToken = "";
+  int expiresIn = 0;
+  String? scope = "";
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -28,5 +30,4 @@ class OAuthResponse {
     map['scope'] = scope;
     return map;
   }
-
 }

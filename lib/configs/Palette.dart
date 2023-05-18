@@ -27,6 +27,7 @@ class Palette {
   static const Color loginBgColor = Color(0xFF07b66c);
   static const Color errorColor = Color(0xFFFE6E75);
   static const Color infoColor = Color(0xFF49BFE9);
-
+  static const Color verifiedColor = Color(0xFF07b66c);
+  static const Color green = Color(0xFF008000);
 
 }

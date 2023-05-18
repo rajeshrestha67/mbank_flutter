@@ -5,7 +5,7 @@ import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/errorResponse/ResponseError.dart';
 import 'package:mbank_app_flutter/network/errorResponse/OAuthError.dart';
 
-import '../apiResponse/OAuthResponse.dart';
+import '../apiResponse/OAuth.dart';
 
 class AuthApiService {
   final Client _httpClient;
@@ -14,7 +14,7 @@ class AuthApiService {
     http.Client? httpClient,
   }) : _httpClient = httpClient ?? http.Client();
 
-  Future<OAuthResponse> getOAuth({
+  Future<OAuth> getOAuth({
     required Map<String, String> postParams,
   }) async {
     print("url: " + ApiConstants.oAuthUrl);
@@ -27,7 +27,7 @@ class AuthApiService {
         response.body);
     if (response.statusCode == 200) {
       if (response.body.isNotEmpty) {
-        return OAuthResponse.fromJson(jsonDecode(response.body));
+        return OAuth.fromJson(jsonDecode(response.body));
       } else {
         throw Exception(["Empty body"]);
       }

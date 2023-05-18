@@ -122,8 +122,7 @@ class _SignUpViewState extends State<SignUpView> {
                                       borderRadius: BorderRadius.all(
                                           Radius.circular(10)))),
                               onPressed: () {
-                                Toastutils()
-                                    .showToast('Register button clicked');
+                                Toastutils.showToast('Register button clicked');
                               },
                             ),
                           ),

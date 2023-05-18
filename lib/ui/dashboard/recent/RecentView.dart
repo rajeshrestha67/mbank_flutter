@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 
+import '../widget/BankBannerView.dart';
+
 class RecentView extends StatefulWidget {
   const RecentView({Key? key}) : super(key: key);
 
@@ -10,9 +12,11 @@ class RecentView extends StatefulWidget {
 class _RecentViewState extends State<RecentView> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Text('Recent View'),
-
+    return Column(
+      children: const [
+        BankBannerView(),
+        Text('Recent View'),
+      ],
     );
   }
 }

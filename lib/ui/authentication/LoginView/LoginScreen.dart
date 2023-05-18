@@ -3,23 +3,21 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/network/apiServices/AuthApiService.dart';
+import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
 import 'package:mbank_app_flutter/network/apiServices/BankBannerApiService.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponse.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/network/repository/BankBannerRepository.dart';
-import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
-import 'package:mbank_app_flutter/ui/authentication/LoginView/Login_page.dart';
-import 'package:mbank_app_flutter/ui/authentication/LoginView/bloc/bankBannerBloc/BankBannerBloc.dart';
-import 'package:mbank_app_flutter/ui/authentication/LoginView/bloc/bankBannerBloc/BankBannerEvent.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/widgets/BannerView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
 import '../../../support/RouteContants.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
-import '../../../support/utils/dialogs/DialogManager.dart';
 import 'bloc/authBloc/login_bloc.dart';
+import 'bloc/bannerBloc/BannerBloc.dart';
+import 'bloc/bannerBloc/BannerEvent.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -43,10 +41,10 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
           child: MultiBlocProvider(
             providers: [
-              BlocProvider<BankBannerBloc>(
-                create: (context) => BankBannerBloc(
+              BlocProvider<BannerBloc>(
+                create: (context) => BannerBloc(
                   bankBannerRepository: context.read<BankBannerRepository>(),
-                )..add(BankBannerFetchEvent()),
+                )..add(BannerFetchEvent()),
               ),
               BlocProvider<LoginBloc>(
                 create: (context) => LoginBloc(
@@ -83,11 +81,11 @@ class LoginPage extends StatelessWidget {
             const CircularProgressIndicator();
             break;
           case Status.completed:
-            print("coop detail: " + jsonEncode(state.data));
+            Navigator.pushNamed(context, RouteConstants.dashboard);
             break;
 
           case Status.error:
-            Toastutils.showToast1(state.message);
+            Toastutils.showToast(state.message);
             break;
 
           default:
@@ -100,14 +98,7 @@ class LoginPage extends StatelessWidget {
           child: Column(
             children: [
               loginForm(),
-              // const BankBannerView(),
-              TextButton(
-                child: const Text('contact us'),
-                onPressed: () {
-                  Toastutils().showToast("contact us button clicked");
-                  Navigator.pushNamed(context, RouteConstants.contactCoop);
-                },
-              ),
+              const BannerView(),
             ],
           ),
         ),
@@ -311,8 +302,4 @@ class LoginPage extends StatelessWidget {
       return Validation(true, 'success');
     }
   }
-}
-
-showToast() {
-  Toastutils.showToast1("login success");
 }

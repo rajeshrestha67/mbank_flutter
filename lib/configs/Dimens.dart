@@ -14,5 +14,10 @@ class Dimens {
   static const double padding = 16;
   static const double doublePadding = 32;
 
-  static const double buttonHeight = 40;
+  static const double buttonHeight = 50;
+  static const double buttonCornerRadius = 15;
+
+  static const double tfCornerRadius=30;
+
+  static const double bankBannerHeight=100;
 }

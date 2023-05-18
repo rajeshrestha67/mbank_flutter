@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
 
-class BankBannerEvent extends Equatable {
+class BannerEvent extends Equatable {
   @override
   List<Object?> get props => [];
 }
 
-class BankBannerFetchEvent extends BankBannerEvent {
+class BannerFetchEvent extends BannerEvent {
   @override
   List<Object?> get props => [];
 }
