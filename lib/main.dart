@@ -4,8 +4,9 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/RouteGenerator.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 
-void main() {
+void main(){
   runApp(GetMaterialApp(
     theme: ThemeData(
       primaryColor: Palette.primaryColor,

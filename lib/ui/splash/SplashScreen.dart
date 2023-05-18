@@ -50,14 +50,33 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
+    super.initState();
 
     Timer(
       const Duration(seconds: 3),
       () => {
-        Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (BuildContext context) =>
-                const OnBoardingView()))
+        navigate(),
       },
     );
+  }
+
+/*navigate() async {
+    bool isWalkThroughShown =
+        await SharedPreferenceManager.getWalkthroughShown();
+    Navigator.of(context).pushReplacement(MaterialPageRoute(
+        builder: (BuildContext context) =>
+            isWalkThroughShown ? const SignUpView() : const OnBoardingView()));
+    if (isWalkThroughShown) {
+    } else {}
+  }*/
+
+  navigate() async {
+    bool isWalkThroughShown =
+        await SharedPreferenceManager.getWalkthroughShown();
+    Navigator.of(context).pushReplacement(MaterialPageRoute(
+        builder: (BuildContext context) =>
+            isWalkThroughShown ? const SignUpView() : const OnBoardingView()));
+    if (isWalkThroughShown) {
+    } else {}
   }
 }

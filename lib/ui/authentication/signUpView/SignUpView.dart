@@ -6,6 +6,8 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 
+import '../../../support/utils/SharedPreferenceManager.dart';
+
 class SignUpView extends StatefulWidget {
   const SignUpView({Key? key}) : super(key: key);
 
@@ -137,7 +139,8 @@ class _SignUpViewState extends State<SignUpView> {
                                       borderRadius: BorderRadius.all(
                                           Radius.circular(10)))),
                               onPressed: () {
-                                Navigator.pushNamed(context, RouteConstants.loginView);
+                                Navigator.pushNamed(
+                                    context, RouteConstants.loginView);
                               },
                             ),
                           )
