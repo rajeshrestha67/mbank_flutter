@@ -50,6 +50,24 @@ android {
         versionName flutterVersionName
     }
 
+    flavorDimensions "app"
+
+    productFlavors {
+        aarati {
+            dimension "app"
+            applicationId "com.dev.aarati"
+            versionCode 1
+            versionName "1.0"
+        }
+
+        pokharaRoyal {
+            dimension "app"
+            applicationId "com.dev.pokharaRoyal"
+            versionCode 1
+            versionName "1.0"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
