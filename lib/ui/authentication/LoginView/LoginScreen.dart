@@ -8,6 +8,7 @@ import 'package:mbank_app_flutter/network/apiServices/BankBannerApiService.dart'
 import 'package:mbank_app_flutter/network/base/ApiResponse.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/network/repository/BankBannerRepository.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/ConfigConstants.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/widgets/BannerView.dart';
 
 import '../../../configs/Dimens.dart';
@@ -25,6 +26,7 @@ class LoginScreen extends StatefulWidget {
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
+
 
 class _LoginScreenState extends State<LoginScreen> {
   @override
@@ -70,9 +72,14 @@ class LoginPage extends StatelessWidget {
 
   LoginPage({Key? key}) : super(key: key);
 
+
+
   @override
   Widget build(BuildContext context) {
     width = MediaQuery.of(context).size.width;
+    print("printing client id and secret" );
+    print(ConfigConstants.clientId );
+    print(ConfigConstants.clientSecret );
     return BlocListener<LoginBloc, ApiResponse>(
       listener: (context, state) {
         switch (state.status) {

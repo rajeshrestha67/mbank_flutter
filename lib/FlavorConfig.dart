@@ -4,14 +4,14 @@ enum EndPoints { items, details }
 
 class FlavorConfig {
   String appTitle;
-  //Map<EndPoints, String> apiEndPoints;
- // String imageLocation;
+String clientId;
+String clientSecret;
   ThemeData theme;
 
   FlavorConfig({
     required this.appTitle,
-    //required this.apiEndPoints,
-    //required this.imageLocation,
+    required this.clientId,
+    required this.clientSecret,
     required this.theme,
   }){
     this.theme = ThemeData.light();

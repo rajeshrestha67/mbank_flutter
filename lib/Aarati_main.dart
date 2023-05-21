@@ -11,7 +11,9 @@ void main() {
       )*/
 
   final aaratiConfig = FlavorConfig(
-    appTitle: "Aarati Smart App",
+    appTitle: "Aarati Flutter",
+    clientId: "c1",
+    clientSecret: "s1",
     theme: ThemeData.light().copyWith(
         primaryColor: const Color(0xff00A499),
         appBarTheme: ThemeData.light()
