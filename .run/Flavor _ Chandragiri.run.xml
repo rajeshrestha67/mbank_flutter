@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Flavor : Chandragiri" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <option name="additionalArgs" value="--flavor chandragiri" />
+    <option name="filePath" value="$PROJECT_DIR$/lib/Chandragiri_main.dart" />
+    <method v="2" />
+  </configuration>
+</component>
