@@ -8,11 +8,9 @@ class BankBannerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
-    return Container(
-      child: Image.asset(
-        'assets/images/img_bank_banner.png',
-        height: Dimens.bankBannerHeight,
-    width: width,  ),
-    );
+    return Image.asset(
+      'assets/images/img_bank_banner.png',
+      height: Dimens.bankBannerHeight,
+    width: width,  );
   }
 }

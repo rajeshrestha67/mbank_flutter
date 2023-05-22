@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/CustomEditTextField.dart';
 
-void main() {
-  runApp(const RegisterScreen());
-}
+
 
 class RegisterScreen extends StatelessWidget {
   const RegisterScreen({Key? key}) : super(key: key);
