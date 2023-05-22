@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 
 import '../../../configs/Palette.dart';
+import '../../../support/utils/AssetsManager.dart';
 
 class OtpVerificationView extends StatelessWidget {
   const OtpVerificationView({Key? key}) : super(key: key);
@@ -18,7 +19,7 @@ class OtpVerificationView extends StatelessWidget {
           color: Palette.backgroundColor,
           child: Column(
             children: [
-              Image.asset('assets/images/img_bank_banner.png',
+              Image.asset('${AssetsManager.getAssetFilePath()}img_bank_banner.png',
                   height: 56, width: width),
               const SizedBox(height: 50),
               codeInputView(context),
@@ -96,12 +97,12 @@ class OtpVerificationView extends StatelessWidget {
           enabledBorder: OutlineInputBorder(
             borderSide: const BorderSide(
                 color: Palette.editTextStrokeColor, width: 0.6),
-            borderRadius: BorderRadius.circular(Dimens.tfCornerRadius),
+            borderRadius: BorderRadius.circular(Dimens.txtFieldCornerRadius),
           ),
           focusedBorder: OutlineInputBorder(
               borderSide: const BorderSide(
                   color: Palette.editTextStrokeColor, width: 0.6),
-              borderRadius: BorderRadius.circular(Dimens.tfCornerRadius))),
+              borderRadius: BorderRadius.circular(Dimens.txtFieldCornerRadius))),
       keyboardType: TextInputType.number,
       textInputAction: TextInputAction.done,
     );

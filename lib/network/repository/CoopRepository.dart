@@ -1,5 +1,6 @@
 import 'package:mbank_app_flutter/network/apiResponse/CoopActivitiesDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiBaseHelper.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 
 import '../ApiConstants.dart';
 
@@ -10,7 +11,7 @@ class CoopRepository {
 
   Future<CoopActivitiesDetails> fetchCoopActivityDetails() async {
     final params = <String, String>{
-      'clientId': ApiConstants.clientId,
+      'clientId': AppConstants.clientId,
       'pageNo': "1"
     };
     final response = await apiBaseHelper.get(coopActivityDetailUrl,params);

@@ -1,0 +1,22 @@
+import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/main_common.dart';
+
+import 'FlavorConfig.dart';
+import 'network/ApiConstants.dart';
+
+void main() {
+  String clientId = "K6GMX43MEN";
+  String clientSecret = "172747";
+  String baseUrl = "https://www.mbank.com.np/";
+
+  final aaratiConfig = FlavorConfig(
+    clientId: ApiConstants.isProductionMode ? clientId : UatCreds.clientId,
+    clientSecret:
+        ApiConstants.isProductionMode ? clientSecret : UatCreds.clientSecret,
+    baseUrl: ApiConstants.isProductionMode ? baseUrl : UatCreds.baseUrl,
+    assetDir: 'aarati',
+    primaryColor: const Color(0xFF07b66c),
+  );
+
+  mainCommon(aaratiConfig);
+}

@@ -4,6 +4,7 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponse.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/exceptions/ExceptionManager.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/model/LoginData.dart';
@@ -27,9 +28,9 @@ class LoginBloc extends Bloc<LoginEvent, ApiResponse> {
       emitter(ApiResponse.loading("logging in"));
       var paramsArgs = {
         'grant_type': 'password',
-        'client_id': ApiConstants.clientId,
-        'client_secret': ApiConstants.clientSecret,
-        'username': ApiConstants.clientId + event.username,
+        'client_id': AppConstants.clientId,
+        'client_secret': AppConstants.clientSecret,
+        'username': AppConstants.clientId + event.username,
         'password': event.password,
         //"otp": "",
         'deviceUniqueIdentifier': "dfdffdfdfd"

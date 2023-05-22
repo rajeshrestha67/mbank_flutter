@@ -1,5 +1,8 @@
 import 'package:flutter/cupertino.dart';
 
+import '../../../configs/Dimens.dart';
+import '../../../configs/Palette.dart';
+import '../../decoration/Styles.dart';
 import '../widget/BankBannerView.dart';
 
 class RecentView extends StatefulWidget {
@@ -12,11 +15,35 @@ class RecentView extends StatefulWidget {
 class _RecentViewState extends State<RecentView> {
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: const [
-        BankBannerView(),
-        Text('Recent View'),
-      ],
+    return Container(
+      color: Palette.backgroundColor,
+      height: double.infinity,
+      child: Column(
+        children: [
+          const BankBannerView(),
+          Expanded(
+              child: Stack(
+                children: [
+                  Container(
+                    height: 80,
+                    decoration: getRoundEdgesBottom(),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      left: Dimens.padding,
+                      top: Dimens.padding,
+                      right: Dimens.padding,
+                      bottom: 65,
+                    ),
+                    child: Container(
+                      height: double.infinity,
+                      decoration: getCircularEdgeWhiteBg(),
+                    ),
+                  )
+                ],
+              )),
+        ],
+      ),
     );
   }
 }
