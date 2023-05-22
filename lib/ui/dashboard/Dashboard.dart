@@ -73,7 +73,6 @@ class _DashboardState extends State<Dashboard> {
         ),
         bottomNavigationBar: BottomAppBar(
           shape: CircularNotchedRectangle(),
-          // color: Theme.of(context).primaryColor.withAlpha(255),
           color: Palette.white.withAlpha(255),
           elevation: 0,
           child: BottomNavigationBar(
@@ -89,24 +88,33 @@ class _DashboardState extends State<Dashboard> {
             onTap: onItemTapped,
             items: const [
               BottomNavigationBarItem(
-                icon: Icon(Icons.login),
+                // icon: Icon(Icons.login),
+                icon: ImageIcon(AssetImage('assets/icons/ic_nav_home.png')),
                 label: Strings.home,
               ),
               BottomNavigationBarItem(
-                  icon: Icon(Icons.login), label: Strings.bank),
+                icon: ImageIcon(AssetImage('assets/icons/ic_nav_banking.png')),
+                label: Strings.bank,
+              ),
               BottomNavigationBarItem(
-                  icon: Icon(Icons.login), label: Strings.scanAndPay),
+                icon: ImageIcon(AssetImage('assets/icons/ic_nav_recent.png')),
+                label: Strings.scanAndPay,
+              ),
               BottomNavigationBarItem(
-                  icon: Icon(Icons.login), label: Strings.recent),
+                icon: ImageIcon(AssetImage('assets/icons/ic_nav_recent.png')),
+                label: Strings.recent,
+              ),
               BottomNavigationBarItem(
-                  icon: Icon(Icons.login), label: Strings.more),
+                icon:
+                    ImageIcon(AssetImage('assets/icons/ic_nav_favourite.png')),
+                label: Strings.more,
+              ),
             ],
           ),
         ),
       ),
     );
   }
-
 
   void onItemTapped(int index) {
     setState(() {

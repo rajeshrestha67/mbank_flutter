@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginScreen.dart';
 import 'package:mbank_app_flutter/ui/authentication/signUpView/SignUpView.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -65,7 +66,7 @@ class _SplashScreenState extends State<SplashScreen> {
         await SharedPreferenceManager.getWalkthroughShown();
     Navigator.of(context).pushReplacement(MaterialPageRoute(
         builder: (BuildContext context) =>
-            isWalkThroughShown ? const SignUpView() : const OnBoardingView()));
+            isWalkThroughShown ? const LoginScreen() : const OnBoardingView()));
     if (isWalkThroughShown) {
     } else {}
   }

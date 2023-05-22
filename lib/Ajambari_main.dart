@@ -2,23 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/main_common.dart';
 
 import 'FlavorConfig.dart';
+import 'network/ApiConstants.dart';
 
 void main() {
-  /* final aaratiConfig = FlavorConfig()
-      ..appTitle ="Aarati Smart Banking"
-      ..theme = ThemeData.light().appBarTheme.copyWith(
-        backgroundColor: Color(0xff654321),
-      )*/
+  String clientId = "N1SO5683W5";
+  String clientSecret = "118160";
+  String baseUrl = "https://www.mbank.com.np/";
 
   final ajambariConfig = FlavorConfig(
-    appTitle: "Ajambari Flutter",
-    clientId: "c2",
-    clientSecret: "s2",
-    theme: ThemeData.light().copyWith(
-        primaryColor: const Color(0xff00A499),
-        appBarTheme: ThemeData.light()
-            .appBarTheme
-            .copyWith(backgroundColor: const Color(0xFF006747))),
+    clientId: ApiConstants.isProductionMode ? clientId : UatCreds.clientId,
+    clientSecret: ApiConstants.isProductionMode ? clientSecret : UatCreds.clientSecret,
+    baseUrl: ApiConstants.isProductionMode ? baseUrl : UatCreds.baseUrl,
+    assetDir: 'ajambari',
+    primaryColor: const Color(0xFF07b66c),
   );
 
   mainCommon(ajambariConfig);

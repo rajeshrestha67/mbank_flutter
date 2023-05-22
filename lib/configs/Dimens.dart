@@ -17,7 +17,7 @@ class Dimens {
   static const double buttonHeight = 50;
   static const double buttonCornerRadius = 15;
 
-  static const double tfCornerRadius=30;
+  static const double txtFieldCornerRadius = 30; //textfield
 
-  static const double bankBannerHeight=100;
+  static const double bankBannerHeight = 56;
 }

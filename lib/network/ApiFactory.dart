@@ -4,13 +4,14 @@ import 'package:http/http.dart' as http;
 
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BannerResponse.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 
 class ApiFactory {
   Uri getUrl({
     required String url,
     Map<String, String>? params,
   }) {
-    final queryParams = <String, String>{'client': ApiConstants.clientId};
+    final queryParams = <String, String>{'client': AppConstants.clientId};
 
     if (params != null) {
       queryParams.addAll(params);

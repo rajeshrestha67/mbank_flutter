@@ -8,12 +8,13 @@ import 'package:mbank_app_flutter/network/apiServices/BankBannerApiService.dart'
 import 'package:mbank_app_flutter/network/base/ApiResponse.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/network/repository/BankBannerRepository.dart';
-import 'package:mbank_app_flutter/support/ConfigConstants/ConfigConstants.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/widgets/BannerView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
 import '../../../support/RouteContants.dart';
+import '../../../support/utils/AssetsManager.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
 import 'bloc/authBloc/login_bloc.dart';
@@ -78,8 +79,8 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     width = MediaQuery.of(context).size.width;
     print("printing client id and secret" );
-    print(ConfigConstants.clientId );
-    print(ConfigConstants.clientSecret );
+    print(AppConstants.clientId );
+    print(AppConstants.clientSecret );
     return BlocListener<LoginBloc, ApiResponse>(
       listener: (context, state) {
         switch (state.status) {
@@ -119,7 +120,7 @@ class LoginPage extends StatelessWidget {
         Image(
           height: 120,
           width: width,
-          image: const AssetImage('assets/images/img_bank_banner.png'),
+          image: AssetImage('${AssetsManager.getAssetFilePath()}img_bank_banner.png'),
         ),
         const Text(
           Strings.enterYourCredentialsBelowToLogin,

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/errorResponse/ResponseError.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'dart:io';
 
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
@@ -11,7 +12,6 @@ import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import '../errorResponse/OAuthError.dart';
 
 class ApiBaseHelper {
-  final String _baseUrl = "http://172.16.55.3:9091/";
 
   static const int timeoutDuration = 120;
 
@@ -20,11 +20,11 @@ class ApiBaseHelper {
     Map<String, String>? queryParameters,
   }) {
     if (queryParameters != null) {
-      return Uri.parse('$_baseUrl$endPointUrl').replace(
+      return Uri.parse('${AppConstants.baseUrl}$endPointUrl').replace(
         queryParameters: queryParameters,
       );
     } else {
-      return Uri.parse('$_baseUrl$endPointUrl');
+      return Uri.parse('${AppConstants.baseUrl}$endPointUrl');
     }
   }
 
@@ -33,7 +33,7 @@ class ApiBaseHelper {
     try {
       var requestUrl =
           getRequestUrl(endPointUrl: endpointUrl, queryParameters: params);
-      //final response = await http.get(Uri.parse(_baseUrl + endpointUrl));
+      //final response = await http.get(Uri.parse({ApiConstants.baseUrl} + endpointUrl));
       final response = await http
           .get(requestUrl)
           .timeout(const Duration(seconds: timeoutDuration));
@@ -50,7 +50,7 @@ class ApiBaseHelper {
   Future<dynamic> post(
       String endpointUrl, Map<String, String> payloadObject) async {
     try {
-      var uri = Uri.parse(ApiConstants.baseUrl + endpointUrl);
+      var uri = Uri.parse(AppConstants.baseUrl + endpointUrl);
       print("baseUrl: " + uri.toString());
       print("bddy: " + payloadObject.toString());
       var payload = json.encode(payloadObject);
