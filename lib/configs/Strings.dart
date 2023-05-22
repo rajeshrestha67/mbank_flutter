@@ -35,4 +35,12 @@ class Strings {
 
   static const String pleaseTryAgain="Error! Please try again";
 
+  static const String accountInfo="Account Info...";
+  static const String statement="Statement";
+  static const String loan="Loan";
+  static const String fundTransfer="Fund Transfer";
+  static const String chequeRequest="Cheque Request";
+  static const String balanceInquiry="Balance Inquiry";
+  static const String requestRemit="Request Remit";
+
 }

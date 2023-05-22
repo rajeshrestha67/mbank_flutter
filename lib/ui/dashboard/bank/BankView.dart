@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
+import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/accountInfo/AccountInfo.dart';
 import 'package:mbank_app_flutter/ui/balanceInfo/BalanceInquiry.dart';
 import 'package:mbank_app_flutter/ui/chequeRequest/ChequeRequestView.dart';
@@ -15,15 +17,15 @@ import '../widget/BankBannerView.dart';
 
 List<BankingDetails> details = [
   BankingDetails(
-      image: 'assets/icons/ic_account_info.png', name: 'Account Info...'),
-  BankingDetails(image: 'assets/icons/ic_statement.png', name: 'Statement'),
-  BankingDetails(image: 'assets/icons/ic_loan.png', name: 'Loan'),
-  BankingDetails(image: 'assets/icons/ic_cheque.png', name: 'Cheque Request'),
+      image: 'assets/icons/ic_account_info.png', name:Strings.accountInfo),
+  BankingDetails(image: 'assets/icons/ic_statement.png', name: Strings.statement),
+  BankingDetails(image: 'assets/icons/ic_loan.png', name: Strings.loan),
+  BankingDetails(image: 'assets/icons/ic_cheque.png', name: Strings.chequeRequest),
   BankingDetails(
-      image: 'assets/icons/ic_balance_inquiry.png', name: 'Balance Inquiry'),
+      image: 'assets/icons/ic_balance_inquiry.png', name: Strings.balanceInquiry),
   BankingDetails(
-      image: 'assets/icons/ic_fund_transfer.png', name: 'Fund Transfer'),
-  BankingDetails(image: 'assets/icons/ic_remit.png', name: 'Request Remit'),
+      image: 'assets/icons/ic_fund_transfer.png', name: Strings.fundTransfer),
+  BankingDetails(image: 'assets/icons/ic_remit.png', name: Strings.requestRemit),
 ];
 
 class BankView extends StatefulWidget {
@@ -69,7 +71,7 @@ class _BankViewState extends State<BankView> {
 Widget bankingContainer(BuildContext context) {
   return Card(
     elevation: 10,
-    margin: const EdgeInsets.only(left: 10.0, right: 10.0),
+    margin: const EdgeInsets.only(left: Dimens.halfMargin,right: Dimens.halfMargin),
     child: Container(
       height: MediaQuery.of(context).size.height / 1.4,
       width: MediaQuery.of(context).size.width / 1,
@@ -79,7 +81,7 @@ Widget bankingContainer(BuildContext context) {
       ),
       child: Padding(
         padding: const EdgeInsets.only(
-            left: 15.0, right: 15.0, top: 10.0, bottom: 5.0),
+            left: Dimens.padding, right: Dimens.padding, top:Dimens.halfPadding, bottom: Dimens.halfPadding),
         child: bankingDetailGridView(context),
       ),
     ),
@@ -125,7 +127,7 @@ Widget bankingDetailGridView(BuildContext context) {
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: Palette.textColor,
-                fontSize: 12,
+                fontSize: Dimens.smallTextSize,
                 fontWeight: FontWeight.normal,
               ),
             ),

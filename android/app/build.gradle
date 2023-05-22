@@ -73,6 +73,12 @@ android {
             versionCode 1
             versionName "1.0"
         }
+        chandragiri {
+            dimension "app"
+            applicationId "com.dev.chandragiri"
+            versionCode 1
+            versionName "1.0"
+        }
     }
 
     buildTypes {
