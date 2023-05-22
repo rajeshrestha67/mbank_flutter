@@ -8,7 +8,9 @@ import 'package:mbank_app_flutter/ui/loanInfo/LoanInfoView.dart';
 import 'package:mbank_app_flutter/ui/requestRemit/RquestRemitView.dart';
 import 'package:mbank_app_flutter/ui/statementInfo/StatementView.dart';
 
+import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
+import '../../decoration/Styles.dart';
 import '../widget/BankBannerView.dart';
 
 List<BankingDetails> details = [
@@ -37,7 +39,28 @@ class _BankViewState extends State<BankView> {
     return Column(
       children: [
         const BankBannerView(),
-        bankingContainer(context),
+        Expanded(
+            child: Stack(
+          children: [
+            Container(
+              height: 80,
+              decoration: getRoundEdgesBottom(),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(
+                left: Dimens.padding,
+                top: Dimens.padding,
+                right: Dimens.padding,
+                bottom: 65,
+              ),
+              child: Container(
+                height: double.infinity,
+                decoration: getCircularEdgeWhiteBg(),
+                child: bankingDetailGridView(context),
+              ),
+            )
+          ],
+        )),
       ],
     );
   }
@@ -46,7 +69,7 @@ class _BankViewState extends State<BankView> {
 Widget bankingContainer(BuildContext context) {
   return Card(
     elevation: 10,
-    margin: const EdgeInsets.only(left: 10.0,right: 10.0),
+    margin: const EdgeInsets.only(left: 10.0, right: 10.0),
     child: Container(
       height: MediaQuery.of(context).size.height / 1.4,
       width: MediaQuery.of(context).size.width / 1,
