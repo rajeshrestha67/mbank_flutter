@@ -9,6 +9,7 @@ import 'package:mbank_app_flutter/ui/fundTransfer/FundTransferView.dart';
 import 'package:mbank_app_flutter/ui/loanInfo/LoanInfoView.dart';
 import 'package:mbank_app_flutter/ui/requestRemit/RquestRemitView.dart';
 import 'package:mbank_app_flutter/ui/statementInfo/StatementView.dart';
+import 'package:mbank_app_flutter/ui/topUp/MobileTopUpView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
@@ -162,7 +163,7 @@ void _goToPage(int length, BuildContext context) {
       page = const FundTransferView();
       break;
     case 6:
-      page = const RequestRemitView();
+      page = const TopUpView();
       break;
     default:
       page = const BankView(); // default item when no matching category found

@@ -42,5 +42,10 @@ class Strings {
   static const String chequeRequest="Cheque Request";
   static const String balanceInquiry="Balance Inquiry";
   static const String requestRemit="Request Remit";
+  static const String npr="NPR.";
+  static const String topUp="TopUp";
+  static const String primary="Primary";
+  static const String accountNumberInvisible="XXXX XXXX XXXX XXXX";
+  static const String balanceInvisible="XXXX.XX";
 
 }
