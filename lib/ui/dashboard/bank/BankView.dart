@@ -11,7 +11,6 @@ import 'package:mbank_app_flutter/ui/requestRemit/RquestRemitView.dart';
 import 'package:mbank_app_flutter/ui/statementInfo/StatementView.dart';
 import 'package:mbank_app_flutter/ui/topUp/MobileTopUpView.dart';
 
-import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../decoration/Styles.dart';
 import '../widget/BankBannerView.dart';

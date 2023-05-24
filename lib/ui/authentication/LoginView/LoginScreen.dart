@@ -9,6 +9,7 @@ import 'package:mbank_app_flutter/network/base/ApiResponse.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/network/repository/BankBannerRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/widgets/BannerView.dart';
 
 import '../../../configs/Dimens.dart';
@@ -27,7 +28,6 @@ class LoginScreen extends StatefulWidget {
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
-
 
 class _LoginScreenState extends State<LoginScreen> {
   @override
@@ -73,30 +73,31 @@ class LoginPage extends StatelessWidget {
 
   LoginPage({Key? key}) : super(key: key);
 
-
-
   @override
   Widget build(BuildContext context) {
     width = MediaQuery.of(context).size.width;
-    print("printing client id and secret" );
-    print(AppConstants.clientId );
-    print(AppConstants.clientSecret );
     return BlocListener<LoginBloc, ApiResponse>(
       listener: (context, state) {
+        print("state");
+        print(state.status);
         switch (state.status) {
           case Status.loading:
             //show loading screen
-            const CircularProgressIndicator();
+            // const CircularProgressIndicator();
+            LoadingDialog.show(context, key: ObjectKey("Logging in"));
             break;
           case Status.completed:
+            LoadingDialog.hide(context);
             Navigator.pushNamed(context, RouteConstants.dashboard);
             break;
 
           case Status.error:
+            LoadingDialog.hide(context);
             Toastutils.showToast(state.message);
             break;
 
           default:
+            LoadingDialog.hide(context);
         }
       },
       child: Padding(
@@ -120,7 +121,8 @@ class LoginPage extends StatelessWidget {
         Image(
           height: 120,
           width: width,
-          image: AssetImage('${AssetsManager.getAssetFilePath()}img_bank_banner.png'),
+          image: AssetImage(
+              '${AssetsManager.getAssetFilePath()}img_bank_banner.png'),
         ),
         const Text(
           Strings.enterYourCredentialsBelowToLogin,

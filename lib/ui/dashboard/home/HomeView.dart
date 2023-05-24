@@ -1,6 +1,19 @@
-
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/apiResponse/UserApiResponse.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponse.dart';
+import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserAccountItem.dart';
 import 'package:mbank_app_flutter/ui/dashboard/widget/BankBannerView.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
+import '../../../configs/Dimens.dart';
+import '../../../configs/Palette.dart';
+import '../../../configs/Strings.dart';
+import '../../../support/utils/managers/ImageManager.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({Key? key}) : super(key: key);
@@ -12,10 +25,170 @@ class HomeView extends StatefulWidget {
 class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
+    return Scaffold(
+        body: MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<HomeRepository>(
+          create: (context) => HomeRepository(),
+        )
+      ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<HomeBloc>(
+              create: (context) => HomeBloc(
+                    homeRepository: context.read<HomeRepository>(),
+                  )..add(FetchUserDetail()))
+        ],
+        child: HomePage(),
+      ),
+    ));
+  }
+}
+
+class HomePage extends StatefulWidget {
+  const HomePage({Key? key}) : super(key: key);
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  PageController controller = PageController(initialPage: 0, keepPage: true);
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Column(
-      children: const [
-        BankBannerView(),
-        Text('Home View'),
+      children: [
+        const BankBannerView(),
+        /*profileView(),*/
+        BlocBuilder<HomeBloc, ApiResponse>(builder: (context, state) {
+          if (state.status == Status.loading) {
+            return const CircularProgressIndicator();
+          } else if (state.status == Status.completed) {
+            return profileView(state.data);
+          } else {
+            return Container();
+          }
+        })
+      ],
+    );
+  }
+
+  Widget profileView(Details userDetails) {
+    return Container(
+      width: double.infinity,
+      color: Palette.primaryColor,
+      child: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Column(
+          children: [
+            profileImageView(userDetails),
+            userAccountPageView(userDetails),
+          ],
+        ),
+      ),
+    );
+  }
+
+  userAccountPageView(Details userDetails) {
+    if (userDetails.accountDetail != null) {
+      final pages = List.generate(
+          userDetails.accountDetail!.length,
+          (index) => UserAccountItem(
+                accountDetail: userDetails.accountDetail![index],
+              ));
+      return Padding(
+        padding: const EdgeInsets.only(left: Dimens.halfMargin, right: Dimens.halfMargin),
+        child: Column(children: [
+          SizedBox(
+            height: 100,
+            child: PageView.builder(
+                controller: controller,
+                itemBuilder: (_, index) {
+                  return pages[index];
+                  // return pages[index % pages.length];
+                }),
+          ),
+          SmoothPageIndicator(
+            controller: controller,
+            count: pages.length,
+            effect: const ExpandingDotsEffect(
+                dotHeight: 7, dotWidth: 7, activeDotColor: Palette.accentColor
+                ),
+          ),
+          const SizedBox(
+            height: Dimens.margin,
+          )
+        ]),
+      );
+    } else {
+      return Container();
+    }
+  }
+
+  userAccountListView(Details userDetails) {
+    if (userDetails.accountDetail != null) {
+      return SizedBox(
+        height: 200,
+        child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: 10,
+            itemBuilder: (context, index) {
+              return UserAccountItem(
+                accountDetail: userDetails.accountDetail![index],
+              );
+            }),
+      );
+    } else {
+      return Container();
+    }
+  }
+
+  Widget profileImageView(Details userDetail) {
+    return Row(
+      children: [
+        ImageManager().loadUserImage(
+            'https://imagesvc.meredithcorp.io/123v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F47%2F2021%2F06%2F14%2Fsiberian-husky-puppy-grass-146571433-2000.jpg'),
+        const SizedBox(
+          width: Dimens.padding,
+        ),
+        Column(
+          children: [
+            const Text(
+              Strings.welcome,
+              style: TextStyle(
+                  color: Palette.white,
+                  fontFamily: Strings.fontFamily,
+                  fontWeight: FontWeight.w600),
+            ),
+            userDetail.fullName != null
+                ? Text(
+                    userDetail.fullName ?? '',
+                    style: const TextStyle(
+                        color: Palette.white,
+                        fontFamily: Strings.fontFamily,
+                        fontWeight: FontWeight.w600),
+                  )
+                : const Text(''),
+          ],
+        ),
+        const Spacer(),
+        GestureDetector(
+          child: Image.asset(
+            'assets/icons/ic_ibank_white.png',
+            height: 60,
+            width: 80,
+          ),
+          onTap: () {
+            Toastutils.showToast("ibank clicked");
+          },
+        ),
       ],
     );
   }

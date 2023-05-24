@@ -26,7 +26,7 @@ class _DashboardState extends State<Dashboard> {
   @override
   void initState() {
     super.initState();
-    loadUser();
+    //loadUser();
   }
 
   @override
@@ -68,8 +68,9 @@ class _DashboardState extends State<Dashboard> {
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: FloatingActionButton(
+          backgroundColor: Palette.primaryColor,
           onPressed: () {},
-          child: Icon(Icons.camera),
+          child: Icon(Icons.qr_code_scanner),
         ),
         bottomNavigationBar: BottomAppBar(
           shape: CircularNotchedRectangle(),
@@ -124,7 +125,7 @@ class _DashboardState extends State<Dashboard> {
 }
 
 void loadUser() async {
-  OAuth oAuth = await SharedPreferenceManager.getOAuth();
+  OAuth? oAuth = await SharedPreferenceManager.getOAuth();
   print("oauth Obj");
   print(jsonEncode(oAuth));
 }

@@ -4,6 +4,7 @@ class ApiConstants {
 
   static String bannerImage = "get/bannerimage";
   static String oAuthUrl = "oauth/token";
+  static String userProfile = "api/customerdetails";
 
 }
 

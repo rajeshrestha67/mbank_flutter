@@ -28,12 +28,14 @@ class SharedPreferenceManager {
     (await prefs).setString(oauth, jsonEncode(oAuth));
   }
 
-  static getOAuth() async {
+  static Future<OAuth?> getOAuth() async {
     String oAuthData = (await prefs).getString(oauth) ?? '';
     if (oAuthData.isNotEmpty) {
       Map json = jsonDecode(oAuthData);
       var oAuth = OAuth.fromJson(json);
       return oAuth;
+    } else {
+      return null;
     }
   }
 }

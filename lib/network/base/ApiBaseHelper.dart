@@ -8,16 +8,17 @@ import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'dart:io';
 
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 
+import '../apiResponse/OAuth.dart';
 import '../errorResponse/OAuthError.dart';
 
 class ApiBaseHelper {
-
   static const int timeoutDuration = 120;
 
   Uri getRequestUrl({
     required String endPointUrl,
-    Map<String, String>? queryParameters,
+    Map<String, dynamic>? queryParameters,
   }) {
     if (queryParameters != null) {
       return Uri.parse('${AppConstants.baseUrl}$endPointUrl').replace(
@@ -29,15 +30,29 @@ class ApiBaseHelper {
   }
 
   //GET
-  Future<dynamic> get(String endpointUrl, Map<String, String>? params) async {
+  Future<dynamic> get(String endpointUrl, Map<String, dynamic>? params) async {
     try {
+      //final response = await http.get(Uri.parse({ApiConstants.baseUrl} + endpointUrl));
       var requestUrl =
           getRequestUrl(endPointUrl: endpointUrl, queryParameters: params);
-      //final response = await http.get(Uri.parse({ApiConstants.baseUrl} + endpointUrl));
+      var headerMap = {
+        "Content-type": "application/json",
+        "Accept": "application/json",
+      };
+      OAuth? oAuth = await SharedPreferenceManager.getOAuth();
+      if (oAuth != null) {
+        var auth = {
+          'Authorization': 'bearer ' + oAuth.accessToken,
+        };
+        headerMap.addAll(auth);
+      }
+      print("url: " + requestUrl.toString());
+
       final response = await http
-          .get(requestUrl)
+          .get(requestUrl, headers: headerMap)
           .timeout(const Duration(seconds: timeoutDuration));
-      print(response);
+
+      logResponse(response);
       return handleResponse(response);
     } on SocketException {
       throw FetchDataException("No internet connection");
@@ -51,16 +66,13 @@ class ApiBaseHelper {
       String endpointUrl, Map<String, String> payloadObject) async {
     try {
       var uri = Uri.parse(AppConstants.baseUrl + endpointUrl);
-      print("baseUrl: " + uri.toString());
-      print("bddy: " + payloadObject.toString());
+      print("url: " + uri.toString());
+      print("body: " + payloadObject.toString());
       var payload = json.encode(payloadObject);
       final response = await http
           .post(uri, body: payloadObject)
           .timeout(const Duration(seconds: timeoutDuration));
-      print("code: " +
-          response.statusCode.toString() +
-          "\tresponse body: " +
-          response.body);
+      logResponse(response);
       return handleResponse(response);
     } on SocketException {
       throw FetchDataException("No internet connection");
@@ -93,6 +105,13 @@ class ApiBaseHelper {
             'Error occured while Communication with Server with StatusCode : ${response.statusCode}');
     }
   }
+}
+
+void logResponse(http.Response response) {
+  print("code: " +
+      response.statusCode.toString() +
+      "\tresponse body: " +
+      response.body);
 }
 
 String handleErrorResponse(String errorBody) {

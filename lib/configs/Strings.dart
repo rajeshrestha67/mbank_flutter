@@ -48,4 +48,10 @@ class Strings {
   static const String accountNumberInvisible="XXXX XXXX XXXX XXXX";
   static const String balanceInvisible="XXXX.XX";
 
+  static const String welcome="Welcome";
+  static const String currency="NPR.";
+
+  static const String interest="Interest";
+
+
 }

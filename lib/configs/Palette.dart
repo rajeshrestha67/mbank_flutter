@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 
 class Palette {
   // static const Color primaryColor = Color(0xFF00863E);
-  static  const Color primaryColor =  Color(0xFF07b66c);
+  static const Color primaryColor = Color(0xFF07b66c);
   static const Color secondaryColor = Color(0xFF07b66c);
   static const Color accentColor = Color(0xFFe44c14);
   static const Color backgroundColor = Color(0xFFefefed);
@@ -29,5 +29,4 @@ class Palette {
   static const Color infoColor = Color(0xFF49BFE9);
   static const Color verifiedColor = Color(0xFF07b66c);
   static const Color green = Color(0xFF008000);
-
 }

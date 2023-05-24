@@ -1,0 +1,58 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+import '../../../configs/Palette.dart';
+
+class ImageManager {
+  Widget loadUserImage1(String url) {
+    return SizedBox(
+        height: 40,
+        width: 40,
+        child: ClipRRect(
+          child: url == ''
+              ? Image.asset(
+                  'assets/icons/ic_user_placeholder_colored.png',
+                )
+              : CachedNetworkImage(
+                  fit: BoxFit.cover,
+                  imageUrl: url,
+                  placeholder: (context, url) => const Center(
+                    child: CupertinoActivityIndicator(),
+                  ),
+                  errorWidget: (context, url, error) => Container(
+                    color: Colors.grey[300],
+                    child: Image.asset(
+                      'assets/icons/ic_user_placeholder_colored.png',
+                    ),
+                  ),
+                ),
+          borderRadius: BorderRadius.circular(20),
+        ));
+  }
+
+  Widget loadUserImage(String url) {
+    return CircleAvatar(
+      backgroundColor: Palette.white,
+      radius: 25,
+      child: CircleAvatar(
+        radius: 23,
+        child: CachedNetworkImage(
+          imageUrl: url,
+          placeholder: (context, url) => CupertinoActivityIndicator(),
+          imageBuilder: (context, image) => CircleAvatar(
+            backgroundImage: image,
+            radius: 40,
+          ),
+          errorWidget: (context, url, error) => CircleAvatar(
+            backgroundColor: Colors.grey,
+            child: Image.asset(
+              'assets/icons/ic_user_placeholder_colored.png',
+            ),
+            radius: 40,
+          ),
+        ),
+      ),
+    );
+  }
+}

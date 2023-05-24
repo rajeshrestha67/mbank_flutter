@@ -1,9 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BannerResponse.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
-
-import '../../../../network/ApiConstants.dart';
 
 class BannerItemView extends StatelessWidget {
   final Detail detail;

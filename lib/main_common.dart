@@ -6,6 +6,8 @@ import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/RouteGenerator.dart';
 
+import 'configs/Strings.dart';
+
 void mainCommon(FlavorConfig flavorConfig) {
   configureFlavorData(flavorConfig);
 
@@ -14,6 +16,9 @@ void mainCommon(FlavorConfig flavorConfig) {
     initialRoute: RouteConstants.home,
     onGenerateRoute: RouteGenerator.generateRoute,
     navigatorKey: NavigationService.navigatorKey,
+    /*theme: ThemeData(
+      fontFamily: Strings.fontFamily
+    ),*/
   ));
 }
 
