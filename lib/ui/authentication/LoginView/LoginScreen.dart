@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
 import 'package:mbank_app_flutter/network/apiServices/BankBannerApiService.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponse.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/network/repository/BankBannerRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
@@ -39,8 +39,8 @@ class _LoginScreenState extends State<LoginScreen> {
             RepositoryProvider<BankBannerRepository>(
                 create: (context) => BankBannerRepository(
                     bankBannerApiService: BankBannerApiService())),
-            RepositoryProvider<AuthRepository>(
-                create: (context) => AuthRepository()),
+
+            RepositoryProvider<AuthRepository>(create: (context) => AuthRepository()),
           ],
           child: MultiBlocProvider(
             providers: [
@@ -76,10 +76,8 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     width = MediaQuery.of(context).size.width;
-    return BlocListener<LoginBloc, ApiResponse>(
+    return BlocListener<LoginBloc, ApiResponseState>(
       listener: (context, state) {
-        print("state");
-        print(state.status);
         switch (state.status) {
           case Status.loading:
             //show loading screen
@@ -273,7 +271,7 @@ class LoginPage extends StatelessWidget {
   }
 
   Widget loginButton() {
-    return BlocBuilder<LoginBloc, ApiResponse>(
+    return BlocBuilder<LoginBloc, ApiResponseState>(
       builder: (context, state) {
         return TextButton(
           child: const Text(Strings.login),

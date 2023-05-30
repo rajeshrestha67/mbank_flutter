@@ -32,9 +32,7 @@ class ApiBaseHelper {
   //GET
   Future<dynamic> get(String endpointUrl, Map<String, dynamic>? params) async {
     try {
-      //final response = await http.get(Uri.parse({ApiConstants.baseUrl} + endpointUrl));
-      var requestUrl =
-          getRequestUrl(endPointUrl: endpointUrl, queryParameters: params);
+      var requestUrl = getRequestUrl(endPointUrl: endpointUrl, queryParameters: params);
       var headerMap = {
         "Content-type": "application/json",
         "Accept": "application/json",
@@ -46,6 +44,7 @@ class ApiBaseHelper {
         };
         headerMap.addAll(auth);
       }
+
       print("url: " + requestUrl.toString());
 
       final response = await http
@@ -58,6 +57,8 @@ class ApiBaseHelper {
       throw FetchDataException("No internet connection");
     } on TimeoutException {
       throw ApiTimeoutException("Time out");
+    } on Exception catch(e){
+      print("Got exception on Api get Method");
     }
   }
 

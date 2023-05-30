@@ -8,3 +8,13 @@ class FetchUserDetail extends HomeEvent {
   @override
   List<Object?> get props => [];
 }
+
+class FetchBankingService extends HomeEvent{
+  @override
+  List<Object?> get props => [];
+}
+
+class FetchCategoryWiseService extends HomeEvent{
+  @override
+  List<Object?> get props => [];
+}

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponse.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/coop/bloc/CoopContactBloc.dart';
 
@@ -16,7 +16,7 @@ class ContactCoopView extends StatelessWidget {
       body: Center(
         child: Container(
           color: Colors.indigo,
-          child: BlocBuilder<CoopContactBloc, ApiResponse>(
+          child: BlocBuilder<CoopContactBloc, ApiResponseState>(
             builder: (context, state) {
               switch (state.status) {
                 case Status.loading:

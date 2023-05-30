@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbank_app_flutter/network/apiResponse/UserApiResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CustomerDetailResponse.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceItemView.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserAccountItem.dart';
 import 'package:mbank_app_flutter/ui/dashboard/widget/BankBannerView.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -34,10 +38,18 @@ class _HomeViewState extends State<HomeView> {
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider<HomeBloc>(
+          BlocProvider<CustomerDetailBloc>(
               create: (context) => HomeBloc(
                     homeRepository: context.read<HomeRepository>(),
-                  )..add(FetchUserDetail()))
+                  )..add(FetchUserDetail())),
+          BlocProvider<BankingServiceBloc>(
+              create: (context) => HomeBloc(
+                    homeRepository: context.read<HomeRepository>(),
+                  )..add(FetchBankingService())),
+          BlocProvider<CategoryBloc>(
+              create: (context) => HomeBloc(
+                    homeRepository: context.read<HomeRepository>(),
+                  )..add(FetchCategoryWiseService())),
         ],
         child: HomePage(),
       ),
@@ -66,16 +78,37 @@ class _HomePageState extends State<HomePage> {
     return Column(
       children: [
         const BankBannerView(),
-        /*profileView(),*/
-        BlocBuilder<HomeBloc, ApiResponse>(builder: (context, state) {
+        BlocBuilder<CustomerDetailBloc, ApiResponseState>(
+            builder: (context, state) {
           if (state.status == Status.loading) {
             return const CircularProgressIndicator();
           } else if (state.status == Status.completed) {
             return profileView(state.data);
+          } else if (state.status == Status.error) {
+            return const Text("There is an error");
           } else {
             return Container();
           }
-        })
+        }),
+        BlocBuilder<BankingServiceBloc, ApiResponseState>(
+            builder: (context, state) {
+          if (state.status == Status.completed) {
+            return loadBankingService(state.data);
+          } else {
+            return Container();
+          }
+        }),
+
+        //category bloc builder
+        BlocBuilder<CategoryBloc, ApiResponseState>(builder: (context, state) {
+          if (state.status == Status.completed) {
+            return loadCategories(state.data);
+          } else {
+            return Container();
+          }
+        }),
+
+        //banking service bloc builder
       ],
     );
   }
@@ -104,7 +137,8 @@ class _HomePageState extends State<HomePage> {
                 accountDetail: userDetails.accountDetail![index],
               ));
       return Padding(
-        padding: const EdgeInsets.only(left: Dimens.halfMargin, right: Dimens.halfMargin),
+        padding: const EdgeInsets.only(
+            left: Dimens.halfMargin, right: Dimens.halfMargin),
         child: Column(children: [
           SizedBox(
             height: 100,
@@ -119,8 +153,7 @@ class _HomePageState extends State<HomePage> {
             controller: controller,
             count: pages.length,
             effect: const ExpandingDotsEffect(
-                dotHeight: 7, dotWidth: 7, activeDotColor: Palette.accentColor
-                ),
+                dotHeight: 7, dotWidth: 7, activeDotColor: Palette.accentColor),
           ),
           const SizedBox(
             height: Dimens.margin,
@@ -192,4 +225,28 @@ class _HomePageState extends State<HomePage> {
       ],
     );
   }
+}
+
+Widget loadBankingService(List<BankingServiceDetails> data) {
+  return Container(
+    color: Palette.primaryColor,
+    height: 100,
+    child: ListView.builder(
+      scrollDirection: Axis.horizontal,
+      itemCount: data.length,
+      itemBuilder: (BuildContext context, int index) =>
+          BankingServiceItemView(bankingServiceDetail: data[index]),
+    ),
+  );
+}
+
+Widget loadCategories(List<CategoryDetails> data) {
+  return SizedBox(
+    height: 300,
+    child: GridView.count(
+      crossAxisCount: 4,
+      children: List.generate(data.length,
+          (index) => CategoryItemView(categoryDetails: data[index])),
+    ),
+  );
 }

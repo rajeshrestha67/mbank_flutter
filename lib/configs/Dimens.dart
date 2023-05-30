@@ -20,4 +20,5 @@ class Dimens {
   static const double txtFieldCornerRadius = 30; //textfield
 
   static const double bankBannerHeight = 56;
+  static const double categoryItemHeight = 76;
 }
