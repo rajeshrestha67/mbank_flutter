@@ -177,6 +177,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.3"
+  dropdownfield:
+    dependency: "direct main"
+    description:
+      name: dropdownfield
+      sha256: "9e7c1b99878dc474afb55f166fd1128df2a5b1e332ad7b66489426b6071717cb"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   equatable:
     dependency: "direct main"
     description:
