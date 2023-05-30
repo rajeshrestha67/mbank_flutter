@@ -225,28 +225,39 @@ class _HomePageState extends State<HomePage> {
       ],
     );
   }
-}
 
-Widget loadBankingService(List<BankingServiceDetails> data) {
-  return Container(
-    color: Palette.primaryColor,
-    height: 100,
-    child: ListView.builder(
-      scrollDirection: Axis.horizontal,
-      itemCount: data.length,
-      itemBuilder: (BuildContext context, int index) =>
-          BankingServiceItemView(bankingServiceDetail: data[index]),
-    ),
-  );
-}
+  Widget loadBankingService(List<BankingServiceDetails> data) {
+    List<BankingServiceDetails> activeService = data;
+    print("all data size: ${data.length}");
+    print("active list size: ${activeService.length}");
+    return Container(
+      color: Palette.primaryColor,
+      height: 100,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: activeService.length,
+        itemBuilder: (BuildContext context, int index) =>
+            BankingServiceItemView(bankingServiceDetail: activeService[index]),
+      ),
+    );
+  }
 
-Widget loadCategories(List<CategoryDetails> data) {
-  return SizedBox(
-    height: 300,
-    child: GridView.count(
-      crossAxisCount: 4,
-      children: List.generate(data.length,
-          (index) => CategoryItemView(categoryDetails: data[index])),
-    ),
-  );
+  Widget loadCategories(List<CategoryDetails> data) {
+    return Expanded(
+      child: GridView.count(
+        crossAxisCount: 4,
+        children: List.generate(data.length,
+            (index) => CategoryItemView(categoryDetails: data[index])),
+      ),
+    );
+  }
+
+  List<BankingServiceDetails> getActiveServices(
+      List<BankingServiceDetails> serviceList) {
+    List<BankingServiceDetails> activeService = List.empty();
+    for (var service in serviceList) {
+      activeService.add(service);
+    }
+    return activeService;
+  }
 }
