@@ -1,25 +1,27 @@
-
-class UserApiResponse {
-  UserApiResponse({
-      String? status, 
-      String? code, 
-      String? message, 
-      Details? details, 
-      dynamic detail,}){
+class CustomerDetailResponse {
+  CustomerDetailResponse({
+    String? status,
+    String? code,
+    String? message,
+    Details? details,
+    dynamic detail,
+  }) {
     _status = status;
     _code = code;
     _message = message;
     _details = details;
     _detail = detail;
-}
+  }
 
-  UserApiResponse.fromJson(dynamic json) {
+  CustomerDetailResponse.fromJson(dynamic json) {
     _status = json['status'];
     _code = json['code'];
     _message = json['message'];
-    _details = json['details'] != null ? Details.fromJson(json['details']) : null;
+    _details =
+        json['details'] != null ? Details.fromJson(json['details']) : null;
     _detail = json['detail'];
   }
+
   String? _status;
   String? _code;
   String? _message;
@@ -27,9 +29,13 @@ class UserApiResponse {
   dynamic _detail;
 
   String? get status => _status;
+
   String? get code => _code;
+
   String? get message => _message;
+
   Details? get details => _details;
+
   dynamic get detail => _detail;
 
   Map<String, dynamic> toJson() {
@@ -43,40 +49,40 @@ class UserApiResponse {
     map['detail'] = _detail;
     return map;
   }
-
 }
 
 class Details {
   Details({
-      String? fullName, 
-      String? addressOne, 
-      String? mobileNumber, 
-      String? firstName, 
-      String? addressTwo, 
-      String? middleName, 
-      String? lastName, 
-      String? city, 
-      String? state, 
-      String? email, 
-      String? bank, 
-      String? bankBranch, 
-      bool? alertType, 
-      bool? mobileBanking, 
-      bool? smsService, 
-      String? bankBranchCode, 
-      bool? appVerification, 
-      bool? beneficiaryFlag, 
-      String? deviceToken, 
-      String? bankCode, 
-      List<AccountDetail>? accountDetail, 
-      num? oauthTokenCount, 
-      bool? firebaseToken, 
-      String? gender, 
-      String? dateOfBirth, 
-      String? otpString, 
-      bool? bankTransferOtp, 
-      num? unseenNotificationCount, 
-      bool? registered,}){
+    String? fullName,
+    String? addressOne,
+    String? mobileNumber,
+    String? firstName,
+    String? addressTwo,
+    String? middleName,
+    String? lastName,
+    String? city,
+    String? state,
+    String? email,
+    String? bank,
+    String? bankBranch,
+    bool? alertType,
+    bool? mobileBanking,
+    bool? smsService,
+    String? bankBranchCode,
+    bool? appVerification,
+    bool? beneficiaryFlag,
+    String? deviceToken,
+    String? bankCode,
+    List<AccountDetail>? accountDetail,
+    num? oauthTokenCount,
+    bool? firebaseToken,
+    String? gender,
+    String? dateOfBirth,
+    String? otpString,
+    bool? bankTransferOtp,
+    num? unseenNotificationCount,
+    bool? registered,
+  }) {
     _fullName = fullName;
     _addressOne = addressOne;
     _mobileNumber = mobileNumber;
@@ -106,7 +112,7 @@ class Details {
     _bankTransferOtp = bankTransferOtp;
     _unseenNotificationCount = unseenNotificationCount;
     _registered = registered;
-}
+  }
 
   Details.fromJson(dynamic json) {
     _fullName = json['fullName'];
@@ -144,6 +150,7 @@ class Details {
     _unseenNotificationCount = json['unseenNotificationCount'];
     _registered = json['registered'];
   }
+
   String? _fullName;
   String? _addressOne;
   String? _mobileNumber;
@@ -175,33 +182,61 @@ class Details {
   bool? _registered;
 
   String? get fullName => _fullName;
+
   String? get addressOne => _addressOne;
+
   String? get mobileNumber => _mobileNumber;
+
   String? get firstName => _firstName;
+
   String? get addressTwo => _addressTwo;
+
   String? get middleName => _middleName;
+
   String? get lastName => _lastName;
+
   String? get city => _city;
+
   String? get state => _state;
+
   String? get email => _email;
+
   String? get bank => _bank;
+
   String? get bankBranch => _bankBranch;
+
   bool? get alertType => _alertType;
+
   bool? get mobileBanking => _mobileBanking;
+
   bool? get smsService => _smsService;
+
   String? get bankBranchCode => _bankBranchCode;
+
   bool? get appVerification => _appVerification;
+
   bool? get beneficiaryFlag => _beneficiaryFlag;
+
   String? get deviceToken => _deviceToken;
+
   String? get bankCode => _bankCode;
+
   List<AccountDetail>? get accountDetail => _accountDetail;
+
   num? get oauthTokenCount => _oauthTokenCount;
+
   bool? get firebaseToken => _firebaseToken;
+
   String? get gender => _gender;
+
   String? get dateOfBirth => _dateOfBirth;
+
   String? get otpString => _otpString;
+
   bool? get bankTransferOtp => _bankTransferOtp;
+
   num? get unseenNotificationCount => _unseenNotificationCount;
+
   bool? get registered => _registered;
 
   Map<String, dynamic> toJson() {
@@ -239,20 +274,27 @@ class Details {
     map['registered'] = _registered;
     return map;
   }
-
 }
 
 class AccountDetail {
   AccountDetail({
-      String? branchCode, 
-      String? mainCode, 
-      String? accountType, 
-      String? mobileBanking, 
-      String? sms, 
-      String? branchName, 
-      String? id, 
-      String? accountNumber, 
-      String? primary,}){
+    String? interestRate,
+    String? accountType,
+    String? branchName,
+    String? accruedInterest,
+    String? accountNumber,
+    String? accountHolderName,
+    String? availableBalance,
+    String? branchCode,
+    String? mainCode,
+    String? minimumBalance,
+    String? clientCode,
+    String? actualBalance,
+    String? mobileBanking,
+    String? sms,
+    String? id,
+    String? primary,
+  }) {
     _branchCode = branchCode;
     _mainCode = mainCode;
     _accountType = accountType;
@@ -262,7 +304,14 @@ class AccountDetail {
     _id = id;
     _accountNumber = accountNumber;
     _primary = primary;
-}
+    _interestRete = interestRete;
+    _accruedInterest = accruedInterest;
+    _accountHolderName = accountHolderName;
+    _availableBalance = availableBalance;
+    _minimumBalance = minimumBalance;
+    _clientCode = clientCode;
+    _actualBalance = actualBalance;
+  }
 
   AccountDetail.fromJson(dynamic json) {
     _branchCode = json['branchCode'];
@@ -274,7 +323,15 @@ class AccountDetail {
     _id = json['id'];
     _accountNumber = json['accountNumber'];
     _primary = json['primary'];
+    _interestRete = json['interestRete'];
+    _accruedInterest = json['accruedInterest'];
+    _accountHolderName = json['accountHolderName'];
+    _availableBalance = json['availableBalance'];
+    _minimumBalance = json['minimumBalance'];
+    _clientCode = json['clientCode'];
+    _actualBalance = json['actualBalance'];
   }
+
   String? _branchCode;
   String? _mainCode;
   String? _accountType;
@@ -284,16 +341,45 @@ class AccountDetail {
   String? _id;
   String? _accountNumber;
   String? _primary;
+  String? _interestRete;
+  String? _accruedInterest;
+  String? _accountHolderName;
+  String? _availableBalance;
+  String? _minimumBalance;
+  String? _clientCode;
+  String? _actualBalance;
 
   String? get branchCode => _branchCode;
+
   String? get mainCode => _mainCode;
+
   String? get accountType => _accountType;
+
   String? get mobileBanking => _mobileBanking;
+
   String? get sms => _sms;
+
   String? get branchName => _branchName;
+
   String? get id => _id;
+
   String? get accountNumber => _accountNumber;
+
   String? get primary => _primary;
+
+  String? get interestRete => _interestRete;
+
+  String? get accruedInterest => _accruedInterest;
+
+  String? get accountHolderName => _accountHolderName;
+
+  String? get availableBalance => _availableBalance;
+
+  String? get minimumBalance => _minimumBalance;
+
+  String? get clientCode => _clientCode;
+
+  String? get actualBalance => _actualBalance;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -306,7 +392,13 @@ class AccountDetail {
     map['id'] = _id;
     map['accountNumber'] = _accountNumber;
     map['primary'] = _primary;
+    map['interestRete'] = _interestRete;
+    map['accruedInterest'] = _accruedInterest;
+    map['accountHolderName'] = _accountHolderName;
+    map['availableBalance'] = _availableBalance;
+    map['minimumBalance'] = _minimumBalance;
+    map['clientCode'] = _clientCode;
+    map['actualBalance'] = _actualBalance;
     return map;
   }
-
 }

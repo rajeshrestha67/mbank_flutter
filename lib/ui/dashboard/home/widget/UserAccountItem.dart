@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/network/apiResponse/UserApiResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CustomerDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 
 import '../../../../configs/Strings.dart';
@@ -30,12 +30,12 @@ class UserAccountItem extends StatelessWidget {
               accountDetail.accountNumber ?? '',
               style: TextStyleManager.getRegularTextStyleColorWhite(),
             ),
-            SizedBox(height: Dimens.halfMargin),
+            const SizedBox(height: Dimens.halfMargin),
             Row(
               children: [
-                const Text(
-                  Strings.currency + "123,456,789",
-                  style: TextStyle(
+                Text(
+                  Strings.currency + (accountDetail.availableBalance ?? ""),
+                  style: const TextStyle(
                       color: Palette.white,
                       fontSize: Dimens.largeTextSize,
                       fontWeight: FontWeight.w900,
@@ -48,8 +48,8 @@ class UserAccountItem extends StatelessWidget {
                 )*/
                 const Spacer(),
                 Column(
-                  children: const [
-                    Text(
+                  children: [
+                    const Text(
                       Strings.interest,
                       style: TextStyle(
                           color: Palette.white,
@@ -58,8 +58,8 @@ class UserAccountItem extends StatelessWidget {
                           fontFamily: Strings.fontFamily),
                     ),
                     Text(
-                      Strings.currency + "56,789",
-                      style: TextStyle(
+                      Strings.currency + (accountDetail.accruedInterest ?? ""),
+                      style: const TextStyle(
                           color: Palette.white,
                           fontSize: Dimens.regularTextSize,
                           fontWeight: FontWeight.w600,
