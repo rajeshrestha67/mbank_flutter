@@ -44,6 +44,7 @@ class Strings {
   static const String requestRemit="Request Remit";
   static const String npr="NPR.";
   static const String topUp="TopUp";
+  static const String next="Next";
   static const String primary="Primary";
   static const String accountNumberInvisible="XXXX XXXX XXXX XXXX";
   static const String balanceInvisible="XXXX.XX";
@@ -52,6 +53,9 @@ class Strings {
   static const String currency="NPR.";
 
   static const String interest="Interest";
+
+
+  static const String disclaimerContactList="Disclaimer: We are accessing your contact list to make searching for numbers easier";
 
 
 }

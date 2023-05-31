@@ -4,7 +4,6 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomToolBar/CustomToolbar.dart';
 
-import 'model/AccountNumberList.dart';
 
 class TopUpView extends StatefulWidget {
   const TopUpView({Key? key}) : super(key: key);
@@ -16,7 +15,7 @@ class TopUpView extends StatefulWidget {
 bool _isObscure = false;
 String balance = Strings.npr + ' 99900';
 IconData iconData = _isObscure ? Icons.visibility_off : Icons.visibility;
-String selectAccountValue='';
+String selectAccountValue = '';
 
 var accountLists = [
   'appdemoaccount',
@@ -24,19 +23,18 @@ var accountLists = [
   'Loan Account',
 ];
 
-
-
 class _TopUpViewState extends State<TopUpView> {
   void toggleObscure() {
     setState(() {
       _isObscure = !_isObscure;
     });
   }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    selectAccountValue=accountLists[0];
+    selectAccountValue = accountLists[0];
   }
 
   String getText() {
@@ -47,7 +45,7 @@ class _TopUpViewState extends State<TopUpView> {
     return balance;
   }
 
-  String getAccountText(String item){
+  String getAccountText(String item) {
     if (_isObscure) {
       return Strings.accountNumberInvisible;
     }
@@ -93,7 +91,32 @@ class _TopUpViewState extends State<TopUpView> {
             borderRadius: BorderRadius.all(Radius.circular(15)),
             color: Palette.white),
         child: Column(
-          children: [selectAccount()],
+          children: [
+            selectAccount(),
+            const SizedBox(
+              height: 10,
+            ),
+            mobileNumberField(),
+            
+            const Padding(
+              padding: EdgeInsets.all(10.0),
+              child: Text(Strings.disclaimerContactList,style: TextStyle(color: Palette.disclaimerColor,fontSize: 10,fontWeight: FontWeight.normal)),
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            Container(
+              margin: const EdgeInsets.all(10.0),
+              height: 50,
+              decoration: const BoxDecoration(
+                color: Palette.primaryColor,
+                borderRadius: BorderRadius.all(Radius.circular(15)),
+              ),
+              child: const Center(
+                child: Text(Strings.next,style: TextStyle(color: Palette.white,fontSize: 18,fontWeight: FontWeight.normal),),
+              ),
+            )
+          ],
         ),
       ),
     );
@@ -101,7 +124,7 @@ class _TopUpViewState extends State<TopUpView> {
 
   Widget selectAccount() {
     return Padding(
-      padding: const EdgeInsets.all(10.0),
+      padding: const EdgeInsets.all(5.0),
       child: Container(
         height: 90,
         margin: const EdgeInsets.all(10.0),
@@ -125,8 +148,7 @@ class _TopUpViewState extends State<TopUpView> {
   Widget accountFirstColumn() {
     return Expanded(
       child: Container(
-        margin: const EdgeInsets.only(
-            left: 10.0, right: 10.0,top: 10.0 ),
+        margin: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0),
         child: Row(
           children: [
             Expanded(
@@ -180,25 +202,102 @@ class _TopUpViewState extends State<TopUpView> {
   Widget accountSecondColum() {
     return Expanded(
       child: Padding(
-          padding:  const EdgeInsets.only(left: 10.0,right: 10.0,bottom: 10.0),
+          padding: const EdgeInsets.only(left: 10.0, right: 10.0, bottom: 10.0),
           child: DropdownButtonHideUnderline(
             child: DropdownButton(
-              items: accountLists.map((String item){
+              items: accountLists.map((String item) {
                 return DropdownMenuItem(
-                  value: item,
-                    child: Text(getAccountText(item),style: const TextStyle(color: Palette.black,fontSize: Dimens.mediumTextSize,fontWeight: FontWeight.normal),)
-                );
+                    value: item,
+                    child: Text(
+                      getAccountText(item),
+                      style: const TextStyle(
+                          color: Palette.black,
+                          fontSize: Dimens.mediumTextSize,
+                          fontWeight: FontWeight.normal),
+                    ));
               }).toList(),
-              onChanged: (String? newValue){
+              onChanged: (String? newValue) {
                 setState(() {
-                  selectAccountValue=newValue!;
+                  selectAccountValue = newValue!;
                 });
               },
               value: selectAccountValue,
               icon: const Icon(Icons.keyboard_arrow_down),
               isExpanded: true,
             ),
-          )
+          )),
+    );
+  }
+
+  Widget mobileNumberField() {
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(Strings.mobileNumber),
+          const SizedBox(
+            height: 5,
+          ),
+          //Textfield and contact access icon
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Expanded(
+                child: Container(
+                  height: 50.0,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Colors.black,
+                      width: 0.1,
+                    ),
+                    borderRadius: BorderRadius.circular(10.0),
+                  ),
+                  child: Row(
+                    children: [
+                      const Expanded(
+                        child: TextField(
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            contentPadding: EdgeInsets.symmetric(
+                              vertical: 10.0,
+                              horizontal: 10.0,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Image.asset('assets/icons/ic_phonebook.png',
+                            fit: BoxFit.contain,
+                            width: 40,
+                            height: 40,
+                            color: Palette.primaryColor),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(
+                width: 5,
+              ),
+              Container(
+                height: 40,
+                width: 40,
+                decoration: const BoxDecoration(
+                    color: Palette.primaryColor,
+                    borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(8),
+                        bottomRight: Radius.circular(8))),
+                child: Image.asset('assets/icons/ic_phonebook.png',
+                    fit: BoxFit.contain,
+                    width: 25,
+                    height: 25,
+                    color: Palette.white),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

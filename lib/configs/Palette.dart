@@ -29,4 +29,5 @@ class Palette {
   static const Color infoColor = Color(0xFF49BFE9);
   static const Color verifiedColor = Color(0xFF07b66c);
   static const Color green = Color(0xFF008000);
+  static const Color disclaimerColor = Color(0xFF008000);
 }
