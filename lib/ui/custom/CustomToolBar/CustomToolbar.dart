@@ -25,13 +25,18 @@ class _CustomToolbarViewState extends State<CustomToolbarView> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          const Flexible(
+          Flexible(
             flex: 1,
             fit: FlexFit.tight,
-            child: Icon(
-              Icons.arrow_back_ios_new,
-              color: Palette.primaryColor,
-              size: 18,
+            child: GestureDetector(
+              onTap: () {
+                Navigator.pop(context, true);
+              },
+              child: const Icon(
+                Icons.arrow_back_ios_new,
+                color: Palette.primaryColor,
+                size: 18,
+              ),
             ),
           ),
           const SizedBox(

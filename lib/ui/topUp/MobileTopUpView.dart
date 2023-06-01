@@ -4,7 +4,6 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomToolBar/CustomToolbar.dart';
 
-
 class TopUpView extends StatefulWidget {
   const TopUpView({Key? key}) : super(key: key);
 
@@ -71,11 +70,14 @@ class _TopUpViewState extends State<TopUpView> {
   }
 
   Widget mobileTopUpMainView() {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          firstCardView(),
-        ],
+    return Expanded(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            firstCardView(),
+            recentTransactionView(),
+          ],
+        ),
       ),
     );
   }
@@ -84,7 +86,6 @@ class _TopUpViewState extends State<TopUpView> {
     return Padding(
       padding: const EdgeInsets.all(10.0),
       child: Container(
-        height: 400,
         margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
         width: double.infinity,
         decoration: const BoxDecoration(
@@ -97,23 +98,33 @@ class _TopUpViewState extends State<TopUpView> {
               height: 10,
             ),
             mobileNumberField(),
-            
             const Padding(
               padding: EdgeInsets.all(10.0),
-              child: Text(Strings.disclaimerContactList,style: TextStyle(color: Palette.disclaimerColor,fontSize: 10,fontWeight: FontWeight.normal)),
+              child: Text(Strings.disclaimerContactList,
+                  style: TextStyle(
+                      color: Palette.disclaimerColor,
+                      fontSize: 10,
+                      fontWeight: FontWeight.normal)),
             ),
             const SizedBox(
               height: 20,
             ),
             Container(
-              margin: const EdgeInsets.all(10.0),
-              height: 50,
+              margin: const EdgeInsets.only(
+                  top: 10.0, right: 10.0, left: 10.0, bottom: 30.0),
+              height: 45,
               decoration: const BoxDecoration(
                 color: Palette.primaryColor,
                 borderRadius: BorderRadius.all(Radius.circular(15)),
               ),
               child: const Center(
-                child: Text(Strings.next,style: TextStyle(color: Palette.white,fontSize: 18,fontWeight: FontWeight.normal),),
+                child: Text(
+                  Strings.next,
+                  style: TextStyle(
+                      color: Palette.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.normal),
+                ),
               ),
             )
           ],
@@ -298,6 +309,28 @@ class _TopUpViewState extends State<TopUpView> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget recentTransactionView() {
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Container(
+        height: 500,
+        margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            Text(
+              Strings.recentTransactions,
+              style: TextStyle(color: Palette.primaryColor),
+            ),
+            Divider(
+              color: Colors.black,
+            )
+          ],
+        ),
       ),
     );
   }

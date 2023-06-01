@@ -56,6 +56,8 @@ class Strings {
 
 
   static const String disclaimerContactList="Disclaimer: We are accessing your contact list to make searching for numbers easier";
+  static const String recentTransactions="Recent Transactions";
+  static const String availableBalance="Available Balance";
 
 
 }
