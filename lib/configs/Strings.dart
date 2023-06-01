@@ -58,6 +58,15 @@ class Strings {
   static const String disclaimerContactList="Disclaimer: We are accessing your contact list to make searching for numbers easier";
   static const String recentTransactions="Recent Transactions";
   static const String availableBalance="Available Balance";
+  static const String logout="Logout";
+  static const String download="Download";
+  static const String setting="Setting";
+  static const String contactUs="Contact Us";
+  static const String contactmBank="Contact mBank";
+  static const String appVersion="App Version:";
+  static const String addBeneficiary="Add Beneficiary";
+  static const String transactionHistory="transaction History";
+  static const String enableDisableFingerPrint="Enable/Disable Fingerprint";
 
 
 }
