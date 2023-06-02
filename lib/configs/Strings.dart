@@ -1,5 +1,7 @@
 class Strings {
   static const String appName = "mBank Smart App";
+  static const String customerNameTest = "Barkha Budhathoki";
+  static const String customerNumberTest = "9861155515";
   static const String organizationName =
       "mBank Saving and Credit Cooperative Ltd.";
 
@@ -25,6 +27,7 @@ class Strings {
       "I hereby declare to accept the given policies";
 
   static const String fontFamily = "Louis";
+  static const String showQr = "Show QR";
 
   static const String verifyYourNumber = "Verify Your Number";
   static const String enterVerificationCodeMsg = "Please enter the verification code (OTP) that you received via SMS";
@@ -44,6 +47,7 @@ class Strings {
   static const String requestRemit="Request Remit";
   static const String npr="NPR.";
   static const String topUp="TopUp";
+  static const String profile="Profile";
   static const String next="Next";
   static const String primary="Primary";
   static const String accountNumberInvisible="XXXX XXXX XXXX XXXX";

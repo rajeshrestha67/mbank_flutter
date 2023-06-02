@@ -13,20 +13,13 @@ class AccountInfoView extends StatefulWidget {
 class _AccountInfoViewState extends State<AccountInfoView> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        color: Palette.primaryColor.withOpacity(0.1),
-        child: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(
-                height: 30,
-              ),
-              accountDetailView(),
-            ],
-          ),
-        ),
-      ),
+    return  Column(
+          children: [
+            const SizedBox(
+              height: 30,
+            ),
+            accountDetailView(),
+          ],
     );
   }
 
