@@ -57,6 +57,11 @@ class Strings {
   static const String currency="NPR.";
 
   static const String interest="Interest";
+  static const String accountList="Account List";
+  static const String generalInfo="General Info";
+  static const String personalDetails="Personal Details";
+
+
 
 
   static const String disclaimerContactList="Disclaimer: We are accessing your contact list to make searching for numbers easier";
