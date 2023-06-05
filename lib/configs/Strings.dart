@@ -2,6 +2,8 @@ class Strings {
   static const String appName = "mBank Smart App";
   static const String customerNameTest = "Barkha Budhathoki";
   static const String customerNumberTest = "9861155515";
+  static const String demoAccountNo = "001appdemoaccount";
+  static const String demoBranch = "mBank HO-001";
   static const String organizationName =
       "mBank Saving and Credit Cooperative Ltd.";
 
@@ -12,6 +14,11 @@ class Strings {
       "Enter your credentials below to login";
   static const String mobileNumber = "Mobile Number";
   static const String password = "Password";
+
+  static const String name = "Name: ";
+  static const String address = "Address: ";
+  static const String addressTest = "Kathmandu";
+  static const String phoneNo = "Phone No: ";
 
   static const String home = "Home";
   static const String bank = "Bank";
@@ -50,6 +57,7 @@ class Strings {
   static const String profile="Profile";
   static const String next="Next";
   static const String primary="Primary";
+  static const String primaryAccount="Primary Account";
   static const String accountNumberInvisible="XXXX XXXX XXXX XXXX";
   static const String balanceInvisible="XXXX.XX";
 
@@ -60,6 +68,13 @@ class Strings {
   static const String accountList="Account List";
   static const String generalInfo="General Info";
   static const String personalDetails="Personal Details";
+  static const String accountNo="Account No: ";
+  static const String branch="Branch: ";
+  static const String accountType="Account Type: ";
+  static const String clientCode="Client Code: ";
+  static const String accruedInterest="Accrued Interest: ";
+  static const String interestRate="Interest Rate: ";
+  static const String actualBalance="Actual Balance: ";
 
 
 

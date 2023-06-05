@@ -11,6 +11,7 @@ import 'package:mbank_app_flutter/ui/dashboard/more/MoreView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/scanAndPay/ScanAndpayView.dart';
 
+import '../accountInfo/AccountInfo.dart';
 import '../profileDetails/ProfileDetailsView.dart';
 import 'bank/model/BankingDetails.dart';
 
