@@ -201,7 +201,7 @@ class _DashboardState extends State<Dashboard> {
                               GestureDetector(
                                 onTap: () {
                                   Navigator.push(context,
-                                      MaterialPageRoute(builder: (context) => const ProfileDetailsView()));
+                                      MaterialPageRoute(builder: (context) =>  const ProfileDetailsView(titleName: Strings.profile,)));
                                 },
                                 child: Container(
                                   height: 30,

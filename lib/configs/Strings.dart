@@ -47,6 +47,9 @@ class Strings {
 
   static const String accountInfo="Account Info...";
   static const String statement="Statement";
+  static const String favorites="Favorites";
+  static const String discountCalculator="Discount Calculator";
+  static const String emiCalculator="EMI Calculator";
   static const String loan="Loan";
   static const String fundTransfer="Fund Transfer";
   static const String chequeRequest="Cheque Request";
@@ -75,6 +78,8 @@ class Strings {
   static const String accruedInterest="Accrued Interest: ";
   static const String interestRate="Interest Rate: ";
   static const String actualBalance="Actual Balance: ";
+  static const String smartCell="SmartCell";
+  static const String dateTest="2023-05-30 11:11:16";
 
 
 

@@ -7,6 +7,7 @@ import 'package:mbank_app_flutter/ui/chequeRequest/ChequeRequestView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/bank/model/BankingDetails.dart';
 import 'package:mbank_app_flutter/ui/fundTransfer/FundTransferView.dart';
 import 'package:mbank_app_flutter/ui/loanInfo/LoanInfoView.dart';
+import 'package:mbank_app_flutter/ui/profileDetails/ProfileDetailsView.dart';
 import 'package:mbank_app_flutter/ui/requestRemit/RquestRemitView.dart';
 import 'package:mbank_app_flutter/ui/statementInfo/StatementView.dart';
 import 'package:mbank_app_flutter/ui/topUp/MobileTopUpView.dart';
@@ -144,7 +145,7 @@ void _goToPage(int length, BuildContext context) {
   // You can also use if else here.
   switch (length) {
     case 0:
-      page = const AccountInfoView();
+      page = const ProfileDetailsView(titleName: Strings.accountInfo,);
       break;
     case 1:
       page = const StatementInfoView();

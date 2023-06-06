@@ -5,7 +5,8 @@ import '../../configs/Strings.dart';
 import '../custom/CustomToolBar/CustomToolbar.dart';
 
 class ProfileDetailsView extends StatefulWidget {
-  const ProfileDetailsView({Key? key}) : super(key: key);
+  final String titleName;
+  const ProfileDetailsView({Key? key, required this.titleName}) : super(key: key);
 
   @override
   State<ProfileDetailsView> createState() => _ProfileDetailsViewState();
@@ -22,7 +23,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
           color: Palette.primaryColor.withOpacity(0.1),
           child: Column(
             children: [
-              const CustomToolbarView(titleName: Strings.profile),
+               CustomToolbarView(titleName: widget.titleName),
               mainProfileView(),
             ],
           ),
@@ -219,7 +220,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                 children: [
                   generalInfo(),
                   accountList(),
-                  contactUs(),
+                  contactUsView(),
                 ],
               ),
             ),
@@ -730,24 +731,216 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
         });
   }
 
-  Widget contactUs(){
-    return Padding(
-        padding: EdgeInsets.all(10.0),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Palette.white,
-          borderRadius: BorderRadius.all(Radius.circular(12))
-        ),
-        child: Column(
-          children: [
-            Container(
-              child: Center(
-
+  Widget contactUsView() {
+    return Column(
+      children: [
+        Container(
+          margin: const EdgeInsets.only(top: 20, bottom: 10),
+          width: double.infinity,
+          decoration: const BoxDecoration(
+              color: Palette.white,
+              borderRadius: BorderRadius.all(Radius.circular(12))),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              const SizedBox(
+                height: 30,
               ),
-            )
-          ],
+              Center(
+                child: Image.asset(
+                  'assets/images/img_coop_logo.png',
+                  height: 40,
+                  width: 40,
+                ),
+              ),
+              const SizedBox(
+                height: 30,
+              ),
+              const Divider(
+                color: Palette.grey,
+                height: 4,
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Container(
+                decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.only(
+                        bottomRight: Radius.circular(12),
+                        bottomLeft: Radius.circular(12))),
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      left: 8.0, right: 8.0, top: 8.0, bottom: 20),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                  top: 10.0, left: 5, right: 5),
+                              child: Row(
+                                children: [
+                                  Container(
+                                      height: 20,
+                                      width: 20,
+                                      decoration: BoxDecoration(
+                                          color: Palette.white,
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(6)),
+                                          border: Border.all(
+                                              color: Palette.primaryColor,
+                                              width: 1)),
+                                      child: const Icon(
+                                        Icons.call,
+                                        color: Palette.primaryColor,
+                                        size: 10,
+                                      )),
+                                  const SizedBox(
+                                    width: 8,
+                                  ),
+                                  const Flexible(
+                                    child: Text(
+                                      Strings.customerNumberTest + '/01453679',
+                                      style: TextStyle(
+                                          color: Palette.grey,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.normal),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                  top: 10.0, left: 5, right: 5),
+                              child: Row(
+                                children: [
+                                  Center(
+                                      child: Container(
+                                          height: 20,
+                                          width: 20,
+                                          decoration: BoxDecoration(
+                                              color: Palette.white,
+                                              borderRadius: const BorderRadius.all(
+                                                  Radius.circular(6)),
+                                              border: Border.all(
+                                                  color: Palette.primaryColor,
+                                                  width: 1)),
+                                          child: const Icon(
+                                            Icons.location_on,
+                                            color: Palette.primaryColor,
+                                            size: 10,
+                                          ))),
+                                  const SizedBox(
+                                    width: 8,
+                                  ),
+                                  const Flexible(
+                                    child: Text(
+                                      'Ranjana marg, newroad',
+                                      style: TextStyle(
+                                          color: Palette.grey,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.normal),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                  top: 10.0, left: 5, right: 5),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Center(
+                                      child: Container(
+                                          height: 20,
+                                          width: 20,
+                                          decoration: BoxDecoration(
+                                              color: Palette.white,
+                                              borderRadius: const BorderRadius.all(
+                                                  Radius.circular(6)),
+                                              border: Border.all(
+                                                  color: Palette.primaryColor,
+                                                  width: 1)),
+                                          child: const Icon(
+                                            Icons.web,
+                                            color: Palette.primaryColor,
+                                            size: 10,
+                                          ))),
+                                  const SizedBox(
+                                    width: 8,
+                                  ),
+                                  const Flexible(
+                                    child: Text(
+                                      Strings.customerNumberTest + '/01453679',
+                                      maxLines: 3,
+                                      style: TextStyle(
+                                          color: Palette.grey,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.normal),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                  top: 10.0, left: 5, right: 5),
+                              child: Row(
+                                children: [
+                                  Center(
+                                      child: Container(
+                                          height: 20,
+                                          width: 20,
+                                          decoration: BoxDecoration(
+                                              color: Palette.white,
+                                              borderRadius: const BorderRadius.all(
+                                                  Radius.circular(6)),
+                                              border: Border.all(
+                                                  color: Palette.primaryColor,
+                                                  width: 1)),
+                                          child: const Icon(
+                                            Icons.web,
+                                            color: Palette.primaryColor,
+                                            size: 10,
+                                          ))),
+                                  const SizedBox(
+                                    width: 8,
+                                  ),
+                                  Flexible(
+                                    child: const Text(
+                                      Strings.customerNumberTest + '/01453679',
+                                      style: TextStyle(
+                                          color: Palette.grey,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.normal),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
+      ],
     );
   }
+
 }

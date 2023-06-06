@@ -9,7 +9,8 @@ class BankBannerApiService {
   final String clientId = "VBMRDWEVFV";
   final String clientSecret = "199204";
 
-  final String baseUrl="http://172.16.55.3:9091/";
+  final String baseUrl="https://www.mbank.com.np/";
+  // final String baseUrl="http://172.16.55.3:9091/";
   final String banner="get/bannerimage";
 
   final Client _httpClient;

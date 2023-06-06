@@ -12,6 +12,7 @@ class ApiConstants {
 
 class UatCreds{
   static String baseUrl = "http://172.16.55.3:9091/";
+  // static String baseUrl = "https://www.mbank.com.np/";
   static String clientId = "VBMRDWEVFV";
   static String clientSecret = "199204";
 }

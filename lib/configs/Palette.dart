@@ -23,6 +23,8 @@ class Palette {
   static const Color editTextBgColor = Color(0xFFf3f3f3);
   static const Color editTextStrokeColor = Color(0xFF9d9d9d);
 
+  static const Color success = Color(0xFF008000);
+  static const Color failed = Color(0xFFFF0000);
   static const Color red = Color(0xFFFF0000);
   static const Color loginBgColor = Color(0xFF07b66c);
   static const Color errorColor = Color(0xFFFE6E75);
