@@ -145,8 +145,7 @@ class _SignUpViewState extends State<SignUpView> {
                                           borderRadius: BorderRadius.all(
                                               Radius.circular(10)))),
                                   onPressed: () {
-                                    Navigator.pushNamed(
-                                        context, RouteConstants.loginView);
+                                    Navigator.pushNamed(context, RouteConstants.loginView);
                                   },
                                 ),
                               )

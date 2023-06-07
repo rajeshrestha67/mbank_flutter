@@ -6,4 +6,5 @@ class RouteConstants {
   static const String dashboard = '/dashboard';
   static const String contactCoop = '/contactCoop';
   static const String otpVerification = '/otpVerification';
+  static const String serviceListScreen = '/serviceListScreen';
 }

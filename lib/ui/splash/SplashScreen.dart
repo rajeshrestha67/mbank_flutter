@@ -8,6 +8,7 @@ import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginScreen.dart';
 import 'package:mbank_app_flutter/ui/authentication/signUpView/SignUpView.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
+import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountRepository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -15,9 +16,12 @@ class SplashScreen extends StatefulWidget {
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
+
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -52,7 +56,6 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-
     Timer(
       const Duration(seconds: 2),
       () => {

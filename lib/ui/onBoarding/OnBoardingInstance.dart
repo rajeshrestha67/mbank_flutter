@@ -23,9 +23,11 @@ class OnBoardingInstance extends StatelessWidget {
                 color: Palette.primaryColor,
               ),
             ),
-            Image.asset(
-              onBoardingData.image,
-              height: height * 0.5,
+            Center(
+              child: Image.asset(
+                onBoardingData.image,
+                height: height * 0.5,
+              ),
             ),
           ],
         ),

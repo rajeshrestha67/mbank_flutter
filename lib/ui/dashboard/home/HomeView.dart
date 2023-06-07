@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
-import 'package:mbank_app_flutter/network/apiResponse/CustomerDetailResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
+import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
@@ -17,7 +17,9 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
+import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../support/utils/managers/ImageManager.dart';
+import '../../topUp/MobileTopUpView.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({Key? key}) : super(key: key);
@@ -113,7 +115,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget profileView(Details userDetails) {
+  Widget profileView(CustomerDetails userDetails) {
     return Container(
       width: double.infinity,
       color: Palette.primaryColor,
@@ -129,7 +131,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  userAccountPageView(Details userDetails) {
+  userAccountPageView(CustomerDetails userDetails) {
     if (userDetails.accountDetail != null) {
       final pages = List.generate(
           userDetails.accountDetail!.length,
@@ -165,7 +167,7 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  userAccountListView(Details userDetails) {
+  userAccountListView(CustomerDetails userDetails) {
     if (userDetails.accountDetail != null) {
       return SizedBox(
         height: 200,
@@ -183,7 +185,7 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  Widget profileImageView(Details userDetail) {
+  Widget profileImageView(CustomerDetails userDetail) {
     return Row(
       children: [
         ImageManager().loadUserImage(
@@ -242,7 +244,39 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget loadCategories(List<CategoryDetails> data) {
+  Widget loadCategories(List<CategoryDetails> categoryDetailsList) {
+    return Expanded(
+      child: GridView.count(
+        crossAxisCount: 4,
+        children: List.generate(categoryDetailsList.length, (index) {
+          CategoryDetails categoryDetails = categoryDetailsList[index];
+          return GestureDetector(
+            child: CategoryItemView(categoryDetails: categoryDetails),
+            onTap: () {
+              switch (categoryDetails.name!.toLowerCase()) {
+                case "category":
+                case "mobile top-up":
+                case "mobile -top up":
+                case "top up":
+                  Navigator.push(context, MaterialPageRoute(builder: (context) {
+                    return MobileTopupView(categoryDetails: categoryDetails);
+                  }));
+                  break;
+                default:
+                  Navigator.pushNamed(
+                    context,
+                    RouteConstants.serviceListScreen,
+                    arguments: categoryDetails,
+                  );
+              }
+            },
+          );
+        }),
+      ),
+    );
+  }
+
+  /*Widget loadCategories(List<CategoryDetails> data) {
     return Expanded(
       child: GridView.count(
         crossAxisCount: 4,
@@ -250,7 +284,7 @@ class _HomePageState extends State<HomePage> {
             (index) => CategoryItemView(categoryDetails: data[index])),
       ),
     );
-  }
+  }*/
 
   List<BankingServiceDetails> getActiveServices(
       List<BankingServiceDetails> serviceList) {

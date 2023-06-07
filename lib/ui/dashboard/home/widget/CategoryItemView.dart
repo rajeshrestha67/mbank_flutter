@@ -16,8 +16,7 @@ class CategoryItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      child: Container(
+    return Container(
         height: 76,
         width: 76,
         child: Column(
@@ -44,10 +43,6 @@ class CategoryItemView extends StatelessWidget {
             )
           ],
         ),
-      ),
-      onTap: () {
-        Toastutils.showToast("${categoryDetails.name} clicked");
-      },
-    );
+      );
   }
 }

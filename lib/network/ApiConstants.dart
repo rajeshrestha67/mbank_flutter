@@ -1,12 +1,13 @@
 
 class ApiConstants {
-  static const bool isProductionMode = false;
+  static const bool isProductionMode = true;
 
   static String bannerImage = "get/bannerimage";
   static String oAuthUrl = "oauth/token";
   static String customerdetails = "api/customerdetails";
   static String category = "api/category";
   static String bankingServices ="/appServiceManagement/appServices/bank/app";
+  static String accounts ="api/accounts";
 
 }
 

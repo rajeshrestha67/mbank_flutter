@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/network/apiResponse/CustomerDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 
 import '../../../../configs/Strings.dart';
+import '../../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 
 class UserAccountItem extends StatelessWidget {
   final AccountDetail accountDetail;

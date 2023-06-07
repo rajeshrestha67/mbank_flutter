@@ -1,20 +1,23 @@
-import 'dart:ffi';
+import 'dart:convert';
 
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
-import 'package:mbank_app_flutter/network/apiResponse/CustomerDetailResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiBaseHelper.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 
+import '../../support/database/database.dart';
+import 'package:mbank_app_flutter/support/database/AppDatabaseHelper.dart';
 import '../../support/exceptions/ExceptionManager.dart';
 import '../apiResponse/CategoryResponse.dart';
+import '../apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
+import '../apiResponse/customerDetailResponse/CustomerDetails.dart';
 
 class HomeRepository with ExceptionManager {
   ApiBaseHelper apiBaseHelper = ApiBaseHelper();
 
   HomeRepository();
 
-  Future<CustomerDetailResponse?> getCustomerDetail(
+  Future<CustomerDetails?> getCustomerDetail(
       Map<String, dynamic> params) async {
     final response = await apiBaseHelper
         .get(ApiConstants.customerdetails, params)
@@ -22,7 +25,9 @@ class HomeRepository with ExceptionManager {
     if (response == null) {
       return null;
     }
-    return CustomerDetailResponse.fromJson(response);
+    CustomerDetails? customerDetails = CustomerDetailResponse.fromJson(response).details;
+    saveCustomerDetailToDB(customerDetails);
+    return customerDetails;
   }
 
   Future<BankingServiceResponse?> getBankingService() async {
@@ -44,5 +49,25 @@ class HomeRepository with ExceptionManager {
       return null;
     }
     return CategoryResponse.fromJson(response);
+  }
+
+  /// handle
+  /// database event here
+
+  void saveCustomerDetailToDB(CustomerDetails? customerDetails) async {
+    AppDatabase database = await AppDatabaseHelper().getDatabaseInstance();
+    if (customerDetails != null) {
+      await database.customerDetailsDao.deleteAllCustomerDetails();
+      await database.customerDetailsDao.insertCustomerDetails(customerDetails);
+    }
+  }
+
+  Future<CustomerDetails?> getCustomerDetailsFromDB() async {
+    AppDatabase database = await AppDatabaseHelper().getDatabaseInstance();
+    List<CustomerDetails>? customerDetailsList = await database.customerDetailsDao.getAllCustomerDetails();
+    if(customerDetailsList.isEmpty){
+      return null;
+    }
+    return customerDetailsList[0];
   }
 }

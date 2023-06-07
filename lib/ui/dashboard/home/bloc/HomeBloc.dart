@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 
 import '../../../../configs/Strings.dart';
+import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../../network/repository/HomeRepository.dart';
 import 'HomeEvent.dart';
 
@@ -30,14 +33,30 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
         'additionalDetails': 'true',
         'getBalanceOfPrimaryOnly': 'true'
       };
-      final response = await homeRepository.getCustomerDetail(params);
-      if (response != null) {
-        emitter(ApiResponseState.completed(response.details));
+
+      ///Load from database
+      print("Loading userdetails from db");
+      CustomerDetails? customerDetails = await homeRepository.getCustomerDetailsFromDB();
+      if (customerDetails != null) {
+        print("user detail from db: ${jsonEncode(customerDetails)}");
+        emitter(ApiResponseState.completed(customerDetails));
+      }else{
+        print("no user details at db");
+      }
+
+      /// Load from Api
+      print("Loading userdetails from network");
+
+      final customerDetailsList =
+          await homeRepository.getCustomerDetail(params);
+      if (customerDetailsList != null) {
+        emitter(ApiResponseState.completed(customerDetailsList));
       } else {
         emitter(ApiResponseState.error(Strings.pleaseTryAgain));
       }
     } catch (e) {
-      emitter(ApiResponseState.error("exception 1"));
+      print("HomeBloc error: $e");
+      emitter(ApiResponseState.error("exception"));
     }
   }
 
