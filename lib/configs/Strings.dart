@@ -19,6 +19,7 @@ class Strings {
   static const String address = "Address: ";
   static const String addressTest = "Kathmandu";
   static const String phoneNo = "Phone No: ";
+  static const String amount = "Amount";
 
   static const String home = "Home";
   static const String bank = "Bank";

@@ -3,17 +3,18 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomToolBar/CustomToolbar.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
-import '../../network/apiResponse/AccountResponse.dart';
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 
 class MobileTopupView extends StatefulWidget {
   final CategoryDetails categoryDetails;
 
-  const MobileTopupView({Key? key, required this.categoryDetails}) : super(key: key);
+  const MobileTopupView({Key? key, required this.categoryDetails})
+      : super(key: key);
 
   @override
-  State<MobileTopupView> createState() => _MobileTopupViewState(this.categoryDetails);
+  State<MobileTopupView> createState() =>
+      _MobileTopupViewState(this.categoryDetails);
 }
 
 class _MobileTopupViewState extends State<MobileTopupView> {
@@ -24,10 +25,9 @@ class _MobileTopupViewState extends State<MobileTopupView> {
   @override
   void initState() {
     super.initState();
-
   }
 
-  getData() async{
+  getData() async {
     //AccountRepository().getAllPersons();
   }
 
@@ -72,12 +72,12 @@ class _MobileTopupViewState extends State<MobileTopupView> {
             color: Palette.white),
         child: Column(
           children: [
-          /*  Container(
+            /*  Container(
               color: Colors.indigoAccent,
               height: 100,
               child: const AccountView(),
             ),*/
-            Container(
+            SizedBox(
               height: 100,
               child: AccountSpinnerView(
                 onAccountSelected: (AccountDetail accountDetails) {
@@ -89,35 +89,13 @@ class _MobileTopupViewState extends State<MobileTopupView> {
               height: 10,
             ),
             mobileNumberField(),
-            const Padding(
-              padding: EdgeInsets.all(10.0),
-              child: Text(Strings.disclaimerContactList,
-                  style: TextStyle(
-                      color: Palette.disclaimerColor,
-                      fontSize: 10,
-                      fontWeight: FontWeight.normal)),
-            ),
+            servicesTypes(),
+            disclaimerContactText(),
             const SizedBox(
               height: 20,
             ),
-            Container(
-              margin: const EdgeInsets.only(
-                  top: 10.0, right: 10.0, left: 10.0, bottom: 30.0),
-              height: 45,
-              decoration: const BoxDecoration(
-                color: Palette.primaryColor,
-                borderRadius: BorderRadius.all(Radius.circular(15)),
-              ),
-              child: const Center(
-                child: Text(
-                  Strings.next,
-                  style: TextStyle(
-                      color: Palette.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal),
-                ),
-              ),
-            )
+            amountRangeField(),
+            buttonProceed(),
           ],
         ),
       ),
@@ -193,6 +171,154 @@ class _MobileTopupViewState extends State<MobileTopupView> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget servicesTypes() {
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Row(
+        children: [
+          Container(
+            margin: const EdgeInsets.only(left: 10, right: 10),
+            height: 30,
+            width: 35,
+            decoration: BoxDecoration(
+                color: Palette.white,
+                borderRadius: const BorderRadius.all(Radius.circular(6)),
+                boxShadow: [
+                  BoxShadow(
+                      spreadRadius: 1,
+                      color: Palette.boxShadowColor.withOpacity(0.2))
+                ]),
+            child: Image.asset(
+              'assets/images/img_coop_logo.png',
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.all(8.0),
+            child: Text(
+              Strings.smartCell,
+              style: TextStyle(
+                  color: Palette.primaryColor,
+                  fontSize: 12,
+                  fontWeight: FontWeight.normal),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget disclaimerContactText() {
+    return const Padding(
+      padding: EdgeInsets.all(10.0),
+      child: Text(Strings.disclaimerContactList,
+          style: TextStyle(
+              color: Palette.disclaimerColor,
+              fontSize: 10,
+              fontWeight: FontWeight.normal)),
+    );
+  }
+
+  Widget amountRangeField() {
+    int selectedItem=-1;
+    final List<int> rangeData=[20,50,100,200,500,100];
+    return Padding(
+      padding: const EdgeInsets.only(left: 10.0,right: 10,top: 10,bottom: 20),
+      child: Column(
+        children: [
+          //amountField
+          Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(Strings.amount),
+            const SizedBox(
+              height: 5,
+            ),
+            Container(
+                  height: 50.0,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Colors.black,
+                      width: 0.1,
+                    ),
+                    borderRadius: BorderRadius.circular(10.0),
+                  ),
+                  child:  TextField(
+                    // controller: TextEditingController(text: ),
+                    decoration: const InputDecoration(
+                      border: InputBorder.none,
+                      contentPadding: EdgeInsets.symmetric(
+                        vertical: 10.0,
+                        horizontal: 10.0,
+                      ),
+                    ),
+                  ),
+                ),
+          ],
+        ),
+          const SizedBox(
+            height: 5,
+          ),
+
+          //amount range
+        Container(
+          height: 50,
+          margin: const EdgeInsets.all(10.0),
+          child: ListView.builder(
+            itemCount: rangeData.length,
+            scrollDirection: Axis.horizontal,
+            itemBuilder: (BuildContext context, int index) {
+              return Padding(
+                  padding: const EdgeInsets.all(8.0),
+                child:GestureDetector(
+                  onTap: (){
+                    setState(() {
+                      selectedItem = index; // Update the selected index
+                    });
+                  },
+                  child: Container(
+                    height: 25,
+                    width: 100,
+                    decoration: BoxDecoration(
+                        color: selectedItem==index? Palette.primaryColor:Palette.white,
+                        borderRadius: const BorderRadius.all(Radius.circular(6)),
+                        border: Border.all(color: Palette.primaryColor,width: 1.0)
+                    ),
+                    child:  Center(
+                      child: Text(rangeData[index].toString(),style: TextStyle(color:selectedItem==index? Palette.white:Palette.textColor,fontSize: 14,fontWeight: FontWeight.normal),),
+                    ),
+                  ),
+
+                ),
+              );
+
+            },),
+        ),
+        ],
+      ),
+    );
+  }
+
+  Widget buttonProceed() {
+    return Container(
+      margin: const EdgeInsets.only(
+          top: 10.0, right: 10.0, left: 10.0, bottom: 30.0),
+      height: 45,
+      decoration: const BoxDecoration(
+        color: Palette.primaryColor,
+        borderRadius: BorderRadius.all(Radius.circular(15)),
+      ),
+      child: const Center(
+        child: Text(
+          Strings.next,
+          style: TextStyle(
+              color: Palette.white,
+              fontSize: 18,
+              fontWeight: FontWeight.normal),
+        ),
       ),
     );
   }

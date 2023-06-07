@@ -82,7 +82,6 @@ class _MoreState extends State<More> {
                             ),
                           ),
                         ),
-
                         Expanded(
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),

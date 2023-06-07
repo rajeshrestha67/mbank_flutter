@@ -10,6 +10,7 @@ class Palette {
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
   static const Color grey = Color(0xFFaeaeae);
+  static const Color boxShadowColor = Color(0xFFaeaeae);
 
   static const Color textColor = Color(0xFF555555);
   static const Color secondaryTextColor = Color(0xFF9d9d9d);
