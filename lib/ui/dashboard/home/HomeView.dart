@@ -246,32 +246,35 @@ class _HomePageState extends State<HomePage> {
 
   Widget loadCategories(List<CategoryDetails> categoryDetailsList) {
     return Expanded(
-      child: GridView.count(
-        crossAxisCount: 4,
-        children: List.generate(categoryDetailsList.length, (index) {
-          CategoryDetails categoryDetails = categoryDetailsList[index];
-          return GestureDetector(
-            child: CategoryItemView(categoryDetails: categoryDetails),
-            onTap: () {
-              switch (categoryDetails.name!.toLowerCase()) {
-                case "category":
-                case "mobile top-up":
-                case "mobile -top up":
-                case "top up":
-                  Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    return MobileTopupView(categoryDetails: categoryDetails);
-                  }));
-                  break;
-                default:
-                  Navigator.pushNamed(
-                    context,
-                    RouteConstants.serviceListScreen,
-                    arguments: categoryDetails,
-                  );
-              }
-            },
-          );
-        }),
+      child: Container(
+
+        child: GridView.count(
+          crossAxisCount: 4,
+          children: List.generate(categoryDetailsList.length, (index) {
+            CategoryDetails categoryDetails = categoryDetailsList[index];
+            return GestureDetector(
+              child: CategoryItemView(categoryDetails: categoryDetails),
+              onTap: () {
+                switch (categoryDetails.name!.toLowerCase()) {
+                  case "category":
+                  case "mobile top-up":
+                  case "mobile -top up":
+                  case "top up":
+                    Navigator.push(context, MaterialPageRoute(builder: (context) {
+                      return MobileTopupView(categoryDetails: categoryDetails);
+                    }));
+                    break;
+                  default:
+                    Navigator.pushNamed(
+                      context,
+                      RouteConstants.serviceListScreen,
+                      arguments: categoryDetails,
+                    );
+                }
+              },
+            );
+          }),
+        ),
       ),
     );
   }
