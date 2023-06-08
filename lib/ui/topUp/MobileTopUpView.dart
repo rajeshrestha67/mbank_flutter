@@ -19,6 +19,11 @@ class MobileTopupView extends StatefulWidget {
 
 class _MobileTopupViewState extends State<MobileTopupView> {
   CategoryDetails categoryDetails;
+  final List<int> rangeData=[20,50,100,200,500,100];
+  String selectedValue='';
+  int selectedIndex = -1;
+
+
 
   _MobileTopupViewState(this.categoryDetails);
 
@@ -223,10 +228,9 @@ class _MobileTopupViewState extends State<MobileTopupView> {
   }
 
   Widget amountRangeField() {
-    int selectedItem=-1;
-    final List<int> rangeData=[20,50,100,200,500,100];
+
     return Padding(
-      padding: const EdgeInsets.only(left: 10.0,right: 10,top: 10,bottom: 20),
+      padding: const EdgeInsets.only(left: 10.0,right: 10,top: 5,bottom: 20),
       child: Column(
         children: [
           //amountField
@@ -247,7 +251,14 @@ class _MobileTopupViewState extends State<MobileTopupView> {
                     borderRadius: BorderRadius.circular(10.0),
                   ),
                   child:  TextField(
-                    // controller: TextEditingController(text: ),
+                    controller: TextEditingController(text: selectedValue),
+                    enabled: false,
+                    onChanged: (value) {
+                      setState(() {
+                        selectedValue = value;
+
+                      });
+                    },
                     decoration: const InputDecoration(
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(
@@ -267,30 +278,35 @@ class _MobileTopupViewState extends State<MobileTopupView> {
         Container(
           height: 50,
           margin: const EdgeInsets.all(10.0),
+
+
           child: ListView.builder(
             itemCount: rangeData.length,
             scrollDirection: Axis.horizontal,
             itemBuilder: (BuildContext context, int index) {
-              return Padding(
-                  padding: const EdgeInsets.all(8.0),
-                child:GestureDetector(
-                  onTap: (){
-                    setState(() {
-                      selectedItem = index; // Update the selected index
-                    });
-                  },
-                  child: Container(
-                    height: 25,
-                    width: 100,
-                    decoration: BoxDecoration(
-                        color: selectedItem==index? Palette.primaryColor:Palette.white,
-                        borderRadius: const BorderRadius.all(Radius.circular(6)),
-                        border: Border.all(color: Palette.primaryColor,width: 1.0)
+              return  GestureDetector(
+                onTap: (){
+                  setState(() {
+                    selectedValue=rangeData[index].toString();
+                    selectedIndex = index;
+
+                  });
+                },
+                child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Container(
+                      height: 25,
+                      width: 100,
+                      decoration: BoxDecoration(
+                          color: selectedIndex==index?Palette.primaryColor:Palette.white,
+                          borderRadius: const BorderRadius.all(Radius.circular(6)),
+                          border: Border.all(color: Palette.primaryColor,width: 1.0)
+                      ),
+                      child:  Center(
+                        child: Text(rangeData[index].toString(),style:  TextStyle(color:selectedIndex==index?Palette.white: Palette.textColor,fontSize: 14,fontWeight: FontWeight.normal),),
+                      ),
                     ),
-                    child:  Center(
-                      child: Text(rangeData[index].toString(),style: TextStyle(color:selectedItem==index? Palette.white:Palette.textColor,fontSize: 14,fontWeight: FontWeight.normal),),
-                    ),
-                  ),
+
 
                 ),
               );
