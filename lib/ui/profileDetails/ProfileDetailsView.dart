@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
-import '../custom/CustomToolBar/CustomToolbar.dart';
+import '../custom/appToolbar/AppToolbar.dart';
 
 class ProfileDetailsView extends StatefulWidget {
   final String titleName;
@@ -23,7 +23,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
           color: Palette.primaryColor.withOpacity(0.1),
           child: Column(
             children: [
-               CustomToolbarView(titleName: widget.titleName),
+               AppToolbarView(titleName: widget.titleName),
               mainProfileView(),
             ],
           ),

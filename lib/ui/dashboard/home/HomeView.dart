@@ -4,8 +4,8 @@ import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dar
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
-import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/categoryServices/CategoryServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceItemView.dart';
@@ -19,6 +19,8 @@ import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../support/utils/managers/ImageManager.dart';
+import '../../categoryServices/serviceList/CategoryServiceListView.dart';
+import '../../decoration/Styles.dart';
 import '../../topUp/MobileTopUpView.dart';
 
 class HomeView extends StatefulWidget {
@@ -246,34 +248,57 @@ class _HomePageState extends State<HomePage> {
 
   Widget loadCategories(List<CategoryDetails> categoryDetailsList) {
     return Expanded(
-      child: Container(
+      child: Padding(
+        padding: const EdgeInsets.only(
+          top: Dimens.padding,
+        ),
+        child: Container(
+          decoration: getRoundEdgesTopLeftRightOnly(),
+          child: GridView.count(
+            crossAxisCount: 4,
+            children: List.generate(categoryDetailsList.length, (index) {
+              CategoryDetails categoryDetails = categoryDetailsList[index];
+              return GestureDetector(
+                child: CategoryItemView(categoryDetails: categoryDetails),
+                onTap: () {
+                  switch (categoryDetails.name!.toLowerCase()) {
+                    case "category":
+                    case "mobile top-up":
+                    case "mobile -top up":
+                    case "top up":
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (context) {
+                        return MobileTopupView(
+                            categoryDetails: categoryDetails);
+                      }));
+                      break;
+                    default:
+                      if (categoryDetails.services != null &&
+                          categoryDetails.services!.length > 1) {
+                        List<Services> serviceList = categoryDetails.services!;
+                        Navigator.push(context,
+                            MaterialPageRoute(builder: (context) {
+                          return CategoryServiceListView(
+                              title: categoryDetails.name ?? '',
+                              serviceList: serviceList);
+                        }));
+                      } else {
+                        if (categoryDetails.services != null &&
+                            categoryDetails.services!.isNotEmpty) {
+                          Services services = categoryDetails.services![0];
+                          Navigator.push(context,
+                              MaterialPageRoute(builder: (context) {
+                            return CategoryServiceView(services: services);
+                          }));
+                        }
+                      }
 
-        child: GridView.count(
-          crossAxisCount: 4,
-          children: List.generate(categoryDetailsList.length, (index) {
-            CategoryDetails categoryDetails = categoryDetailsList[index];
-            return GestureDetector(
-              child: CategoryItemView(categoryDetails: categoryDetails),
-              onTap: () {
-                switch (categoryDetails.name!.toLowerCase()) {
-                  case "category":
-                  case "mobile top-up":
-                  case "mobile -top up":
-                  case "top up":
-                    Navigator.push(context, MaterialPageRoute(builder: (context) {
-                      return MobileTopupView(categoryDetails: categoryDetails);
-                    }));
-                    break;
-                  default:
-                    Navigator.pushNamed(
-                      context,
-                      RouteConstants.serviceListScreen,
-                      arguments: categoryDetails,
-                    );
-                }
-              },
-            );
-          }),
+                      break;
+                  }
+                },
+              );
+            }),
+          ),
         ),
       ),
     );

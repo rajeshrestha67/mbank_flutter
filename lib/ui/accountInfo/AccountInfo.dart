@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
-import '../custom/CustomToolBar/CustomToolbar.dart';
 
 class AccountInfoView extends StatefulWidget {
   const AccountInfoView({Key? key}) : super(key: key);
@@ -33,11 +33,11 @@ class _AccountInfoViewState extends State<AccountInfoView>
       body: SafeArea(
         child: Container(
           decoration: BoxDecoration(
-            color: Palette.primaryColor.withOpacity(0.2),
+            color: Palette.getBackgroundColorWithOpacity(),
           ),
           child: Column(
             children: [
-              const CustomToolbarView(titleName: Strings.profile),
+              const AppToolbarView(titleName: Strings.profile),
               mainProfileView(),
             ],
           ),

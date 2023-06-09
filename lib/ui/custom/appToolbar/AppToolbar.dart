@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 
-class CustomToolbarView extends StatefulWidget {
-  final String titleName;
+class AppToolbarView extends StatefulWidget {
+  final String? titleName;
 
-  const CustomToolbarView({
+  const AppToolbarView({
     Key? key,
-    required this.titleName,
+     this.titleName,
   }) : super(key: key);
 
   @override
-  State<CustomToolbarView> createState() => _CustomToolbarViewState();
+  State<AppToolbarView> createState() => _AppToolbarViewState();
 }
 
-class _CustomToolbarViewState extends State<CustomToolbarView> {
+class _AppToolbarViewState extends State<AppToolbarView> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -32,10 +32,13 @@ class _CustomToolbarViewState extends State<CustomToolbarView> {
               onTap: () {
                 Navigator.pop(context, true);
               },
-              child: const Icon(
-                Icons.arrow_back_ios_new,
-                color: Palette.primaryColor,
-                size: 18,
+              child: const Padding(
+                padding: EdgeInsets.all(4),
+                child: Icon(
+                  Icons.arrow_back_ios_new,
+                  color: Palette.primaryColor,
+                  size: 18,
+                ),
               ),
             ),
           ),
@@ -46,7 +49,7 @@ class _CustomToolbarViewState extends State<CustomToolbarView> {
             flex: 3,
             fit: FlexFit.tight,
             child: Text(
-              widget.titleName,
+              widget.titleName ?? '',
               style: const TextStyle(
                   color: Palette.black,
                   fontSize: Dimens.mediumTextSize,

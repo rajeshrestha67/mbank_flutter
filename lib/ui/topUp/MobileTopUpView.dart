@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
-import 'package:mbank_app_flutter/ui/custom/CustomToolBar/CustomToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
@@ -41,10 +41,10 @@ class _MobileTopupViewState extends State<MobileTopupView> {
     return Scaffold(
       body: SafeArea(
         child: Container(
-          color: Palette.primaryColor.withOpacity(0.1),
+          color: Palette.getBackgroundColorWithOpacity(),
           child: Column(
             children: [
-              const CustomToolbarView(titleName: Strings.topUp),
+              const AppToolbarView(titleName: Strings.topUp),
               mobileTopUpMainView(),
             ],
           ),

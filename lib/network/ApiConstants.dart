@@ -1,6 +1,6 @@
 
 class ApiConstants {
-  static const bool isProductionMode = true;
+  static const bool isProductionMode = false;
 
   static String bannerImage = "get/bannerimage";
   static String oAuthUrl = "oauth/token";

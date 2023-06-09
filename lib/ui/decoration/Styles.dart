@@ -13,6 +13,17 @@ BoxDecoration getRoundEdgesBottom() {
   );
 }
 
+BoxDecoration getRoundEdgesTopLeftRightOnly() {
+  double bottomCornerRadius = 20;
+  return BoxDecoration(
+    borderRadius: BorderRadius.only(
+      topRight: Radius.circular(bottomCornerRadius),
+      topLeft: Radius.circular(bottomCornerRadius),
+    ),
+    color: Palette.white,
+  );
+}
+
 BoxDecoration getCircularEdgeWhiteBg() {
   double bottomCornerRadius = 12;
   return BoxDecoration(
