@@ -41,7 +41,8 @@ class ServiceItemView extends StatelessWidget {
                 )),
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 4, right:4, top: 2,bottom: 5),
+            padding:
+                const EdgeInsets.only(left: 4, right: 4, top: 2, bottom: 5),
             child: Text(
               service.service ?? '',
               maxLines: 2,

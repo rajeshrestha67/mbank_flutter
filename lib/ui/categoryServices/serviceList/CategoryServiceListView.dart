@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
 import '../../../configs/Palette.dart';
 import '../../../network/apiResponse/CategoryResponse.dart';
+import '../CategoryServiceView.dart';
 
 class CategoryServiceListView extends StatelessWidget {
   final List<Services> serviceList;
@@ -38,7 +39,7 @@ class CategoryServiceListView extends StatelessWidget {
                   child: Card(
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(Dimens.cardRadius)),
-                    child: loadServiceList(),
+                    child: loadServiceList(context),
                   ),
                 ),
               ),
@@ -49,12 +50,19 @@ class CategoryServiceListView extends StatelessWidget {
     );
   }
 
-  Widget loadServiceList() {
+  Widget loadServiceList(BuildContext context) {
     return GridView.count(
         crossAxisCount: 3,
         children: List.generate(serviceList.length, (index) {
           Services service = serviceList[index];
-          return ServiceItemView(service: service);
+          return GestureDetector(
+            child: ServiceItemView(service: service),
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) {
+                return CategoryServiceView(services: service);
+              }));
+            },
+          );
         }));
   }
 

@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dar
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
 import '../../network/apiResponse/CategoryResponse.dart';
+import '../services/internetPayment/InternetPaymentView.dart';
 
 class CategoryServiceView extends StatelessWidget {
   final Services services;
@@ -31,6 +32,7 @@ class CategoryServiceView extends StatelessWidget {
   }
 
   Widget loadServiceWidget() {
+    debugPrint("CategoryServiceView : ${services.uniqueIdentifier}");
     CategoryServiceConstants serviceConstants =
         CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
 
@@ -47,9 +49,7 @@ class CategoryServiceView extends StatelessWidget {
       case CategoryServiceConstants.firstlink_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), InternetPaymentFragment.newInstance(serviceDetail)).commit();
 
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return InternetPaymentView(services: services);
       case CategoryServiceConstants.websurfer_topup:
       case CategoryServiceConstants.skyinternet_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), InternetPaymentFragment1.newInstance(serviceDetail)).commit();
