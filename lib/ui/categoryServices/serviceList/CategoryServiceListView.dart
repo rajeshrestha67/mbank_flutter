@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
+import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/widget/ServiceItemView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
@@ -14,6 +15,8 @@ class CategoryServiceListView extends StatelessWidget {
       {Key? key, required this.title, required this.serviceList})
       : super(key: key);
 
+  //final searchFilterController = TextEditingController(text: "9861446290");
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -23,7 +26,22 @@ class CategoryServiceListView extends StatelessWidget {
           child: Column(
             children: [
               AppToolbarView(titleName: title),
-              loadServiceList(),
+              const SizedBox(height: Dimens.margin),
+              Padding(
+                padding: const EdgeInsets.only(left: 12, right: 12),
+                child: searchServiceField(),
+              ),
+              const SizedBox(height: Dimens.halfMargin),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Card(
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(Dimens.cardRadius)),
+                    child: loadServiceList(),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -32,17 +50,37 @@ class CategoryServiceListView extends StatelessWidget {
   }
 
   Widget loadServiceList() {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.all(Dimens.padding),
-        child: GridView.count(
-            crossAxisCount: 3,
-            padding: EdgeInsets.all(8),
-            children: List.generate(serviceList.length, (index) {
-              Services service = serviceList[index];
-              return ServiceItemView(service: service);
-            })),
+    return GridView.count(
+        crossAxisCount: 3,
+        children: List.generate(serviceList.length, (index) {
+          Services service = serviceList[index];
+          return ServiceItemView(service: service);
+        }));
+  }
+
+  Widget searchServiceField() {
+    return TextField(
+        //controller: searchFieldController,
+        decoration: InputDecoration(
+      filled: true,
+      fillColor: Palette.editTextBgColor,
+      prefixIcon: const Icon(Icons.search),
+      hintText: Strings.searchForServicesOrCategory,
+      hintStyle: TextStyle(
+        color: Palette.hintTextColor,
+        fontFamily: Strings.fontFamily,
       ),
-    );
+      enabledBorder: OutlineInputBorder(
+        borderSide:
+            const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
+        borderRadius: BorderRadius.circular(30),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderSide:
+            const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
+        borderRadius: BorderRadius.circular(30.0),
+      ),
+      contentPadding: const EdgeInsets.all(0.0),
+    ));
   }
 }

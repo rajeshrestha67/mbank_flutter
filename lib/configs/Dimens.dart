@@ -21,4 +21,6 @@ class Dimens {
 
   static const double bankBannerHeight = 56;
   static const double categoryItemHeight = 76;
+
+  static const double cardRadius = 15;
 }

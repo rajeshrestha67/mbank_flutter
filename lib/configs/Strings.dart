@@ -97,6 +97,8 @@ class Strings {
   static const String addBeneficiary="Add Beneficiary";
   static const String transactionHistory="transaction History";
   static const String enableDisableFingerPrint="Enable/Disable Fingerprint";
+  static const String search="Search";
+  static const String searchForServicesOrCategory="Search for Services or Category";
 
 
 }

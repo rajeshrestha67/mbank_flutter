@@ -29,7 +29,6 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-
 class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
@@ -40,8 +39,8 @@ class _LoginScreenState extends State<LoginScreen> {
             RepositoryProvider<BankBannerRepository>(
                 create: (context) => BankBannerRepository(
                     bankBannerApiService: BankBannerApiService())),
-
-            RepositoryProvider<AuthRepository>(create: (context) => AuthRepository()),
+            RepositoryProvider<AuthRepository>(
+                create: (context) => AuthRepository()),
           ],
           child: MultiBlocProvider(
             providers: [
@@ -217,23 +216,26 @@ class LoginPage extends StatelessWidget {
     return TextFormField(
       controller: mobileNumberController,
       decoration: InputDecoration(
-          filled: true,
-          fillColor: Palette.editTextBgColor,
-          prefixIcon: const Icon(Icons.person_2_outlined),
-          hintText: Strings.mobileNumber,
-          hintStyle: const TextStyle(
-              color: Palette.hintTextColor, fontFamily: Strings.fontFamily),
-          enabledBorder: OutlineInputBorder(
-            borderSide: const BorderSide(
-                color: Palette.editTextStrokeColor, width: 0.6),
-            borderRadius: BorderRadius.circular(30),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(
-                color: Palette.editTextStrokeColor, width: 0.6),
-            borderRadius: BorderRadius.circular(30.0),
-          ),
-          contentPadding: const EdgeInsets.all(0.0)),
+        filled: true,
+        fillColor: Palette.editTextBgColor,
+        prefixIcon: const Icon(Icons.person_2_outlined),
+        hintText: Strings.mobileNumber,
+        hintStyle: const TextStyle(
+          color: Palette.hintTextColor,
+          fontFamily: Strings.fontFamily,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderSide:
+              const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
+          borderRadius: BorderRadius.circular(30),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide:
+              const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
+          borderRadius: BorderRadius.circular(30.0),
+        ),
+        contentPadding: const EdgeInsets.all(0.0),
+      ),
       keyboardType: TextInputType.number,
       textInputAction: TextInputAction.next,
       validator: (value) => null,

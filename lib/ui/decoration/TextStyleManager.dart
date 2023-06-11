@@ -6,6 +6,10 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import '../../configs/Palette.dart';
 
 class TextStyleManager{
+  static FontWeight regularText = FontWeight.w600;
+  static FontWeight boldText = FontWeight.w900;
+
+
  static TextStyle getRegularTextStyleColorWhite() {
     return  const TextStyle(
         color: Palette.white,
