@@ -38,67 +38,70 @@ class Strings {
   static const String showQr = "Show QR";
 
   static const String verifyYourNumber = "Verify Your Number";
-  static const String enterVerificationCodeMsg = "Please enter the verification code (OTP) that you received via SMS";
+  static const String enterVerificationCodeMsg =
+      "Please enter the verification code (OTP) that you received via SMS";
   static const String verificationCode = "Verification Code (OTP)";
   static const String verify = "Verify";
-  static const String resend_sms_info = "Did not receive a SMS? Please select resend verification code (OTP) to get another one. Note : It can take couple of minutes for the SMS to arrive";
-  static const String resend_verification_pin = "Resend verification Code (OTP)";
+  static const String resend_sms_info =
+      "Did not receive a SMS? Please select resend verification code (OTP) to get another one. Note : It can take couple of minutes for the SMS to arrive";
+  static const String resend_verification_pin =
+      "Resend verification Code (OTP)";
 
-  static const String pleaseTryAgain="Error! Please try again";
+  static const String pleaseTryAgain = "Error! Please try again";
 
-  static const String accountInfo="Account Info...";
-  static const String statement="Statement";
-  static const String favorites="Favorites";
-  static const String discountCalculator="Discount Calculator";
-  static const String emiCalculator="EMI Calculator";
-  static const String loan="Loan";
-  static const String fundTransfer="Fund Transfer";
-  static const String chequeRequest="Cheque Request";
-  static const String balanceInquiry="Balance Inquiry";
-  static const String requestRemit="Request Remit";
-  static const String npr="NPR.";
-  static const String topUp="TopUp";
-  static const String profile="Profile";
-  static const String next="Next";
-  static const String primary="Primary";
-  static const String primaryAccount="Primary Account";
-  static const String accountNumberInvisible="XXXX XXXX XXXX XXXX";
-  static const String balanceInvisible="XXXX.XX";
+  static const String accountInfo = "Account Info...";
+  static const String statement = "Statement";
+  static const String favorites = "Favorites";
+  static const String discountCalculator = "Discount Calculator";
+  static const String emiCalculator = "EMI Calculator";
+  static const String loan = "Loan";
+  static const String fundTransfer = "Fund Transfer";
+  static const String chequeRequest = "Cheque Request";
+  static const String balanceInquiry = "Balance Inquiry";
+  static const String requestRemit = "Request Remit";
+  static const String npr = "NPR.";
+  static const String topUp = "TopUp";
+  static const String profile = "Profile";
+  static const String next = "Next";
+  static const String primary = "Primary";
+  static const String primaryAccount = "Primary Account";
+  static const String accountNumberInvisible = "XXXX XXXX XXXX XXXX";
+  static const String balanceInvisible = "XXXX.XX";
 
-  static const String welcome="Welcome";
-  static const String currency="NPR.";
+  static const String welcome = "Welcome";
+  static const String currency = "NPR.";
 
-  static const String interest="Interest";
-  static const String accountList="Account List";
-  static const String generalInfo="General Info";
-  static const String personalDetails="Personal Details";
-  static const String accountNo="Account No: ";
-  static const String branch="Branch: ";
-  static const String accountType="Account Type: ";
-  static const String clientCode="Client Code: ";
-  static const String accruedInterest="Accrued Interest: ";
-  static const String interestRate="Interest Rate: ";
-  static const String actualBalance="Actual Balance: ";
-  static const String smartCell="SmartCell";
-  static const String dateTest="2023-05-30 11:11:16";
+  static const String interest = "Interest";
+  static const String accountList = "Account List";
+  static const String generalInfo = "General Info";
+  static const String personalDetails = "Personal Details";
+  static const String accountNo = "Account No: ";
+  static const String branch = "Branch: ";
+  static const String accountType = "Account Type: ";
+  static const String clientCode = "Client Code: ";
+  static const String accruedInterest = "Accrued Interest: ";
+  static const String interestRate = "Interest Rate: ";
+  static const String actualBalance = "Actual Balance: ";
+  static const String smartCell = "SmartCell";
+  static const String dateTest = "2023-05-30 11:11:16";
 
+  static const String disclaimerContactList =
+      "Disclaimer: We are accessing your contact list to make searching for numbers easier";
+  static const String recentTransactions = "Recent Transactions";
+  static const String availableBalance = "Available Balance";
+  static const String logout = "Logout";
+  static const String download = "Download";
+  static const String setting = "Setting";
+  static const String contactUs = "Contact Us";
+  static const String contactmBank = "Contact mBank";
+  static const String appVersion = "App Version:";
+  static const String addBeneficiary = "Add Beneficiary";
+  static const String transactionHistory = "transaction History";
+  static const String enableDisableFingerPrint = "Enable/Disable Fingerprint";
+  static const String search = "Search";
+  static const String searchForServicesOrCategory =
+      "Search for Services or Category";
 
-
-
-  static const String disclaimerContactList="Disclaimer: We are accessing your contact list to make searching for numbers easier";
-  static const String recentTransactions="Recent Transactions";
-  static const String availableBalance="Available Balance";
-  static const String logout="Logout";
-  static const String download="Download";
-  static const String setting="Setting";
-  static const String contactUs="Contact Us";
-  static const String contactmBank="Contact mBank";
-  static const String appVersion="App Version:";
-  static const String addBeneficiary="Add Beneficiary";
-  static const String transactionHistory="transaction History";
-  static const String enableDisableFingerPrint="Enable/Disable Fingerprint";
-  static const String search="Search";
-  static const String searchForServicesOrCategory="Search for Services or Category";
-
-
+  static const String getDetails = "Get Details";
+  static const String cancel = "cancel";
 }

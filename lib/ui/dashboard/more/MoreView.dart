@@ -10,7 +10,7 @@ import '../widget/BankBannerView.dart';
 
 List<BankingDetails> details = [
   BankingDetails(
-      image: 'assets/icons/ic_favorites.png', name:Strings.favorites),
+      image: 'assets/icons/ic_favourites.png', name:Strings.favorites),
   BankingDetails(image: 'assets/icons/ic_discount_calculator.png', name: Strings.discountCalculator),
   BankingDetails(image: 'assets/icons/ic_emi_calculator.png', name: Strings.emiCalculator),
 
@@ -71,7 +71,7 @@ class _MoreState extends State<More> {
                                       shape: BoxShape.circle,
                                       color: Palette.primaryColor.withOpacity(0.1)
                                     ),
-                                    child: Center(child: Image.asset('assets/icons/ic_favorites.png',color: Palette.primaryColor,height: 30,width: 30,)),
+                                    child: Center(child: Image.asset('assets/icons/ic_favourites.png',color: Palette.primaryColor,height: 30,width: 30,)),
                                   ),
                                   const SizedBox(
                                     height: 5,

@@ -24,11 +24,11 @@ class UserAccountItem extends StatelessWidget {
           children: [
             Text(
               accountDetail.accountType ?? '',
-              style: TextStyleManager.getRegularTextStyleColorWhite(),
+              style: regularTextStyleColorWhite(),
             ),
             Text(
               accountDetail.accountNumber ?? '',
-              style: TextStyleManager.getRegularTextStyleColorWhite(),
+              style: regularTextStyleColorWhite(),
             ),
             const SizedBox(height: Dimens.halfMargin),
             Row(

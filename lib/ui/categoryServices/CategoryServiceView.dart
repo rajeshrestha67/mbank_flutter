@@ -36,6 +36,10 @@ class CategoryServiceView extends StatelessWidget {
     CategoryServiceConstants serviceConstants =
         CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
 
+    debugPrint("service constants name:: ${serviceConstants.name}");
+    debugPrint("service constants: $serviceConstants");
+    debugPrint("service enum: ${CategoryServiceConstants.arrownet_topup}");
+
     switch (serviceConstants) {
       case CategoryServiceConstants.arrownet_topup:
       case CategoryServiceConstants.broadlink_topup:

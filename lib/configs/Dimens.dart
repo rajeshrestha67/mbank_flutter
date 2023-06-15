@@ -23,4 +23,6 @@ class Dimens {
   static const double categoryItemHeight = 76;
 
   static const double cardRadius = 15;
+
+  static const double mediumHeadingSize = 18;
 }
