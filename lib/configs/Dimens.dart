@@ -1,28 +1,26 @@
-class Dimens {
-  static const double extraSmallTextSize = 10;
-  static const double smallTextSize = 12;
-  static const double regularTextSize = 14;
-  static const double mediumTextSize = 18;
-  static const double largeTextSize = 20;
-  static const double extraLargeTextSize = 30;
+const double extraSmallTextSize = 10;
+const double smallTextSize = 12;
+const double regularTextSize = 14;
+const double mediumTextSize = 18;
+const double largeTextSize = 20;
+const double extraLargeTextSize = 30;
 
-  static const double halfMargin = 8;
-  static const double margin = 16;
-  static const double doubleMargin = 32;
+const double halfMargin = 8;
+const double margin = 16;
+const double doubleMargin = 32;
 
-  static const double halfPadding = 8;
-  static const double padding = 16;
-  static const double doublePadding = 32;
+const double halfPadding = 8;
+const double padding = 16;
+const double doublePadding = 32;
 
-  static const double buttonHeight = 50;
-  static const double buttonCornerRadius = 15;
+const double buttonHeight = 50;
+const double buttonCornerRadius = 15;
 
-  static const double txtFieldCornerRadius = 30; //textfield
+const double txtFieldCornerRadius = 30; //textfield
 
-  static const double bankBannerHeight = 56;
-  static const double categoryItemHeight = 76;
+const double bankBannerHeight = 56;
+const double categoryItemHeight = 76;
 
-  static const double cardRadius = 15;
+const double cardRadius = 15;
 
-  static const double mediumHeadingSize = 18;
-}
+const double mediumHeadingSize = 18;

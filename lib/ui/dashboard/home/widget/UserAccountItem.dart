@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 
+import '../../../../configs/Dimens.dart';
 import '../../../../configs/Strings.dart';
 import '../../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 
@@ -30,14 +30,14 @@ class UserAccountItem extends StatelessWidget {
               accountDetail.accountNumber ?? '',
               style: regularTextStyleColorWhite(),
             ),
-            const SizedBox(height: Dimens.halfMargin),
+            const SizedBox(height: halfMargin),
             Row(
               children: [
                 Text(
                   Strings.currency + (accountDetail.availableBalance ?? ""),
                   style: const TextStyle(
                       color: Palette.white,
-                      fontSize: Dimens.largeTextSize,
+                      fontSize: largeTextSize,
                       fontWeight: FontWeight.w900,
                       fontFamily: Strings.fontFamily),
                 ),
@@ -53,7 +53,7 @@ class UserAccountItem extends StatelessWidget {
                       Strings.interest,
                       style: TextStyle(
                           color: Palette.white,
-                          fontSize: Dimens.regularTextSize,
+                          fontSize: regularTextSize,
                           fontWeight: FontWeight.w600,
                           fontFamily: Strings.fontFamily),
                     ),
@@ -61,7 +61,7 @@ class UserAccountItem extends StatelessWidget {
                       Strings.currency + (accountDetail.accruedInterest ?? ""),
                       style: const TextStyle(
                           color: Palette.white,
-                          fontSize: Dimens.regularTextSize,
+                          fontSize: regularTextSize,
                           fontWeight: FontWeight.w600,
                           fontFamily: Strings.fontFamily),
                     ),

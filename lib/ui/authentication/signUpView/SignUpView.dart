@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/configs/Palette.dart';
+import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
@@ -96,7 +95,7 @@ class _SignUpViewState extends State<SignUpView> {
                           const Text(
                             Strings.organizationName,
                             style: TextStyle(
-                                fontSize: Dimens.largeTextSize,
+                                fontSize: largeTextSize,
                                 fontWeight: FontWeight.bold,
                                 color: Palette.primaryColor),
                           ),
@@ -105,7 +104,7 @@ class _SignUpViewState extends State<SignUpView> {
                           ),
                           const Text(
                             'mBank Smart App is s cloud based mobile banking setup designed to enable mobility for co-operatives, microfinances, financial institutions and banks',
-                            style: TextStyle(fontSize: Dimens.regularTextSize),
+                            style: TextStyle(fontSize: regularTextSize),
                           ),
                           const SizedBox(
                             height: 32,

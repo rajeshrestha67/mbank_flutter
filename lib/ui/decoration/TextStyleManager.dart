@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
-
+import '../../../configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 
 import '../../configs/Palette.dart';
@@ -28,7 +27,7 @@ TextStyle getMediumHeadingStyle() {
       color: Palette.white,
       fontFamily: Strings.fontFamily,
       fontWeight: FontWeight.w600,
-      fontSize: Dimens.mediumHeadingSize);
+      fontSize: mediumHeadingSize);
 }
 
 /*TextStyle getMediumFontStyle(Color textColor) {

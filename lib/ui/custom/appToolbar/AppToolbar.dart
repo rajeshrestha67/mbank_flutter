@@ -52,7 +52,7 @@ class _AppToolbarViewState extends State<AppToolbarView> {
               widget.titleName ?? '',
               style: const TextStyle(
                   color: Palette.black,
-                  fontSize: Dimens.mediumTextSize,
+                  fontSize: mediumTextSize,
                   fontWeight: FontWeight.normal),
             ),
           ),

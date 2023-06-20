@@ -2,8 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/configs/Palette.dart';
+import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
@@ -25,21 +24,21 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(Dimens.padding),
+      padding: const EdgeInsets.all(padding),
       child: Container(
         width: context.mediaQuery.size.width,
         height: 400,
         child: Card(
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(Dimens.cardRadius)),
+              borderRadius: BorderRadius.circular(cardRadius)),
           child: Column(
             children: [
               Container(
                 decoration: const BoxDecoration(
                     color: Palette.primaryColor,
                     borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(Dimens.cardRadius),
-                        topRight: Radius.circular(Dimens.cardRadius))),
+                        topLeft: Radius.circular(cardRadius),
+                        topRight: Radius.circular(cardRadius))),
                 child: Row(
                   children: [
                     const SizedBox(width: 10),
@@ -54,7 +53,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
                       errorWidget: (context, url, error) =>
                           Image.asset('assets/icons/ic_image_placeholder.png'),
                     ),
-                    const SizedBox(width: Dimens.margin),
+                    const SizedBox(width: margin),
                     Text(
                       widget.services.service ?? '',
                       style: getMediumHeadingStyle(),
@@ -70,7 +69,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.all(Dimens.doublePadding),
+                padding: const EdgeInsets.all(doublePadding),
                 child: Column(
                   children: [
                     Text(
@@ -78,11 +77,11 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
                       style: regularTextStyleColorblack(),
                     ),
                     const SizedBox(
-                      height: Dimens.padding,
+                      height: padding,
                     ),
                     usernameField(),
                     SizedBox(
-                      height: Dimens.doubleMargin,
+                      height: doubleMargin,
                     ),
                     getDetailsBtn(),
                     cancelBtn()

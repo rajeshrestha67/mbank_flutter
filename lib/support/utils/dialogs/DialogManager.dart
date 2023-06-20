@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 
+import '../../../configs/Dimens.dart';
 import '../../RouteContants.dart';
 
 class DialogManager {
@@ -14,7 +14,7 @@ class DialogManager {
   }) {
     Get.dialog(Dialog(
       child: Padding(
-        padding: const EdgeInsets.all(Dimens.padding),
+        padding: const EdgeInsets.all(padding),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -25,14 +25,14 @@ class DialogManager {
               color: Palette.errorColor,
             ),
             const SizedBox(
-              height: Dimens.margin,
+              height: margin,
             ),
             Text(
               title ?? '',
               style: Get.textTheme.headlineSmall,
             ),
             const SizedBox(
-              height: Dimens.margin,
+              height: margin,
             ),
             Text(
               description ?? '',
@@ -58,7 +58,7 @@ class DialogManager {
   }) {
     Get.dialog(Dialog(
       child: Padding(
-        padding: const EdgeInsets.all(Dimens.padding),
+        padding: const EdgeInsets.all(padding),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -69,14 +69,14 @@ class DialogManager {
               color: Palette.errorColor,
             ),
             const SizedBox(
-              height: Dimens.margin,
+              height: margin,
             ),
             Text(
               title ?? '',
               style: Get.textTheme.headlineSmall,
             ),
             const SizedBox(
-              height: Dimens.margin,
+              height: margin,
             ),
             Text(
               description ?? '',
@@ -104,7 +104,7 @@ class DialogManager {
   }) {
     Get.dialog(Dialog(
       child: Padding(
-        padding: const EdgeInsets.all(Dimens.padding),
+        padding: const EdgeInsets.all(padding),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -115,14 +115,14 @@ class DialogManager {
               color: Palette.errorColor,
             ),
             const SizedBox(
-              height: Dimens.margin,
+              height: margin,
             ),
             Text(
               title ?? '',
               style: Get.textTheme.headlineSmall,
             ),
             const SizedBox(
-              height: Dimens.margin,
+              height: margin,
             ),
             Text(
               description ?? '',

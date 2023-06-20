@@ -2,10 +2,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
+import '../../../configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 
+import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
 
@@ -48,7 +49,7 @@ class ServiceItemView extends StatelessWidget {
               maxLines: 2,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: Dimens.smallTextSize,
+                fontSize: smallTextSize,
                 fontWeight: FontWeight.w600,
                 fontFamily: Strings.fontFamily,
               ),

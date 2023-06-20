@@ -10,7 +10,7 @@ import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountBloc.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountEvent.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountRepository.dart';
 
-import '../../../configs/Dimens.dart';
+import '../../../configs/dart';
 import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/AccountResponse.dart';
@@ -110,7 +110,7 @@ class _AccountSelectorView extends State<AccountSelectorView> {
                               item,
                               style: const TextStyle(
                                   color: Palette.black,
-                                  fontSize: Dimens.mediumTextSize,
+                                  fontSize: mediumTextSize,
                                   fontWeight: FontWeight.normal),
                             ));
                       }).toList(),
@@ -147,7 +147,7 @@ class _AccountSelectorView extends State<AccountSelectorView> {
                     getText(),
                     style: const TextStyle(
                         color: Palette.black,
-                        fontSize: Dimens.mediumTextSize,
+                        fontSize: mediumTextSize,
                         fontWeight: FontWeight.normal),
                   ),
                   const SizedBox(
@@ -175,7 +175,7 @@ class _AccountSelectorView extends State<AccountSelectorView> {
                       Strings.primary,
                       style: TextStyle(
                           color: Palette.white,
-                          fontSize: Dimens.regularTextSize,
+                          fontSize: regularTextSize,
                           fontWeight: FontWeight.normal),
                     ),
                   ),

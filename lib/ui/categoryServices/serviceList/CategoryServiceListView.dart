@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/configs/Strings.dart';
+import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/widget/ServiceItemView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
@@ -27,18 +26,18 @@ class CategoryServiceListView extends StatelessWidget {
           child: Column(
             children: [
               AppToolbarView(titleName: title),
-              const SizedBox(height: Dimens.margin),
+              const SizedBox(height: margin),
               Padding(
                 padding: const EdgeInsets.only(left: 12, right: 12),
                 child: searchServiceField(),
               ),
-              const SizedBox(height: Dimens.halfMargin),
+              const SizedBox(height: halfMargin),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: Card(
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(Dimens.cardRadius)),
+                        borderRadius: BorderRadius.circular(cardRadius)),
                     child: loadServiceList(context),
                   ),
                 ),
