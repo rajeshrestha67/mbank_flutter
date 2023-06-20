@@ -5,8 +5,10 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/TopUpResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
+import '../../configs/Patterns.dart';
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../network/repository/MobileTopUpRepository.dart';
@@ -93,7 +95,7 @@ class _TopupPageState extends State<TopupPage> {
 
   List<Services> serviceDetailList = [];
   late Map<String, String> topUpParams;
-  final List<int> rangeData = [20, 50, 100, 200, 500, 100];
+  final List<String> rangeData = [];
   String selectedValue = '';
   int selectedIndex = -1;
   final TextEditingController _textEditingController = TextEditingController();
@@ -556,6 +558,9 @@ class _TopupPageState extends State<TopupPage> {
       serviceIcon = AppConstants.baseUrl + (services.icon ?? '');
       serviceName = services.uniqueIdentifier!;
       serviceIcon = services.icon!;
+      // if(services.priceInput!=null){
+      //   rangeData=services.priceInput.
+      // }
       setState(() {
         showServicesTypes = true;
       });
@@ -581,5 +586,44 @@ class _TopupPageState extends State<TopupPage> {
   }
 
 
+  void mobileNumberValidation(String phone,Map<String, Services> serviceDetails){
+    RegExp mobilePattern = RegExp(Patterns.mobile);
+    RegExp ncellPattern = RegExp(Patterns.nCell);
+    RegExp smartcellPattern = RegExp(Patterns.smartCell);
+    RegExp ntcPostpaidPattern = RegExp(Patterns.ntcPostpaid);
+    RegExp ntcPrepaidPattern = RegExp(Patterns.ntcPrepaid);
+    RegExp cdmaPattern = RegExp(Patterns.cdma);
+    RegExp ntLandlinePattern = RegExp(Patterns.ntLandLine);
+    RegExp utlPattern = RegExp(Patterns.utl);
+    RegExp cdmaPostpaidPattern = RegExp(Patterns.cdmaPostpaid);
+    if (mobilePattern.hasMatch(phone)) {
+      if (ncellPattern.hasMatch(phone)) {
+        setTopUpTypes(CategoryServiceConstants.ncell_prepaid_topup, serviceDetails[CategoryServiceConstants.ncell_prepaid_topup.toString()]!);
+      } else if (smartcellPattern.hasMatch(phone) || smartcellPattern.hasMatch(phone)) {
+        setTopUpTypes(CategoryServiceConstants.smartcell_topup, serviceDetails[CategoryServiceConstants.smartcell_topup.toString()]!);
+      } else if (ntcPostpaidPattern.hasMatch(phone)) {
+        setTopUpTypes(CategoryServiceConstants.ntc_postpaid_topup, serviceDetails[CategoryServiceConstants.ntc_postpaid_topup.toString()]!);
+      } else if (ntcPrepaidPattern.hasMatch(phone)) {
+        setTopUpTypes(CategoryServiceConstants.ntc_prepaid_topup, serviceDetails[CategoryServiceConstants.ntc_prepaid_topup.toString()]!);
+      } else if (cdmaPattern.hasMatch(phone)) {
+        setTopUpTypes(CategoryServiceConstants.cdma_online_topup, serviceDetails[CategoryServiceConstants.cdma_online_topup.toString()]!);
+      } else if (ntLandlinePattern.hasMatch(phone)) {
+        setTopUpTypes(CategoryServiceConstants.adslv_online_topup, serviceDetails[CategoryServiceConstants.adslv_online_topup.toString()]!);
+      } else if (ntLandlinePattern.hasMatch(phone)) {
+        setTopUpTypes(CategoryServiceConstants.adslu_online_topup, serviceDetails[CategoryServiceConstants.adslv_online_topup.toString()]!);
+      } else if (utlPattern.hasMatch(phone)) {
+        setTopUpTypes(CategoryServiceConstants.utl_online_topup, serviceDetails[CategoryServiceConstants.utl_online_topup.toString()]!);
+      } else if (cdmaPostpaidPattern.hasMatch(phone) || cdmaPattern.hasMatch(phone)) {
+        setTopUpTypes(CategoryServiceConstants.cdma_online_topup, serviceDetails[CategoryServiceConstants.cdma_online_topup.toString()]!);
+      } else {
+      }
+    } else {
+      if (ntLandlinePattern.hasMatch(phone)) {
+        setTopUpTypes(CategoryServiceConstants.adslu_online_topup, serviceDetails[CategoryServiceConstants.adslu_online_topup.toString()]!);
+      } else {
+        // view.showValidationError();
+      }
+    }
+  }
 }
 

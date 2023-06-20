@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/errorResponse/ResponseError.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'dart:io';
@@ -26,6 +25,18 @@ class ApiBaseHelper {
       );
     } else {
       return Uri.parse('${AppConstants.baseUrl}$endPointUrl');
+    }
+  }
+  Uri postRequestUrl({
+    required String endPintUrl,Map<String, String>? payloadObject,
+}){
+    if(payloadObject!=null){
+      return Uri.parse('${AppConstants.baseUrl}$endPintUrl').replace(
+        queryParameters: payloadObject,
+      );
+    }else{
+      return Uri.parse('${AppConstants.baseUrl}$endPintUrl');
+
     }
   }
 
@@ -57,42 +68,24 @@ class ApiBaseHelper {
       throw FetchDataException("No internet connection");
     } on TimeoutException {
       throw ApiTimeoutException("Time out");
-    } on Exception catch(e){
+    } on Exception {
       print("Got exception on Api get Method");
     }
   }
 
-  // Future<dynamic>otherPost(String endPintUrl,Map<String, dynamic>? params)async{
-  //   try{
-  //     var requestUrl = getRequestUrl(endPointUrl: endPintUrl, queryParameters: params);
-  //     var headerMap = {
-  //       "Content-type": "application/json",
-  //       "Accept": "application/json",
-  //     };
-  //     OAuth? oAuth = await SharedPreferenceManager.getOAuth();
-  //     if (oAuth != null) {
-  //       var auth = {
-  //         'Authorization': 'bearer ' + oAuth.accessToken,
-  //       };
-  //       headerMap.addAll(auth);
-  //     }
-  //
-  //     print("url: " + requestUrl.toString());
-  //
-  //   }
-  // }
 
   //POST
   Future<dynamic> post(
       String endpointUrl, Map<String, String> payloadObject) async {
     try {
+      var requestUrl=postRequestUrl(endPintUrl: endpointUrl,payloadObject:payloadObject);
+      // var uri = Uri.parse(AppConstants.baseUrl + endpointUrl);
 
-      var uri = Uri.parse(AppConstants.baseUrl + endpointUrl);
+
       var headerMap = {
         "Content-type": "application/json",
         "Accept": "application/json",
       };
-
       OAuth? oAuth = await SharedPreferenceManager.getOAuth();
       if (oAuth != null) {
         var auth = {
@@ -100,17 +93,12 @@ class ApiBaseHelper {
         };
         headerMap.addAll(auth);
       }
-      print("url: " + uri.toString());
-      print("body: " + payloadObject.toString());
-      print("header: " + headerMap.toString());
-
-
-
-      var payload = json.encode(payloadObject);
+      // print("url: " + uri.toString());
+      // print("body: " + payloadObject.toString());
 
 
       final response = await http
-          .post(uri, body: payloadObject,headers: headerMap)
+          .post(requestUrl,headers: headerMap)
           .timeout(const Duration(seconds: timeoutDuration));
       logResponse(response);
       return handleResponse(response);
@@ -120,6 +108,10 @@ class ApiBaseHelper {
       throw ApiTimeoutException("Time out");
     }
   }
+
+
+
+
 
   dynamic handleResponse(http.Response response) {
     switch (response.statusCode) {

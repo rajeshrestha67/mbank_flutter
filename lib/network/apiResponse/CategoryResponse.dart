@@ -128,7 +128,7 @@ class Services {
       String? labelPrefix, 
       String? instructions, 
       bool? fixedlabelSize, 
-      bool? priceInput, 
+      String? priceInput,
       String? notificationUrl, 
       num? minValue, 
       num? maxValue, 
@@ -201,7 +201,7 @@ class Services {
   String? _labelPrefix;
   String? _instructions;
   bool? _fixedlabelSize;
-  bool? _priceInput;
+  String? _priceInput;
   String? _notificationUrl;
   num? _minValue;
   num? _maxValue;
@@ -225,7 +225,7 @@ class Services {
   String? get labelPrefix => _labelPrefix;
   String? get instructions => _instructions;
   bool? get fixedlabelSize => _fixedlabelSize;
-  bool? get priceInput => _priceInput;
+  String? get priceInput => _priceInput;
   String? get notificationUrl => _notificationUrl;
   num? get minValue => _minValue;
   num? get maxValue => _maxValue;
