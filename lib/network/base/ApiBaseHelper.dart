@@ -62,6 +62,26 @@ class ApiBaseHelper {
     }
   }
 
+  // Future<dynamic>otherPost(String endPintUrl,Map<String, dynamic>? params)async{
+  //   try{
+  //     var requestUrl = getRequestUrl(endPointUrl: endPintUrl, queryParameters: params);
+  //     var headerMap = {
+  //       "Content-type": "application/json",
+  //       "Accept": "application/json",
+  //     };
+  //     OAuth? oAuth = await SharedPreferenceManager.getOAuth();
+  //     if (oAuth != null) {
+  //       var auth = {
+  //         'Authorization': 'bearer ' + oAuth.accessToken,
+  //       };
+  //       headerMap.addAll(auth);
+  //     }
+  //
+  //     print("url: " + requestUrl.toString());
+  //
+  //   }
+  // }
+
   //POST
   Future<dynamic> post(
       String endpointUrl, Map<String, String> payloadObject) async {
