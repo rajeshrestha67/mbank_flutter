@@ -66,12 +66,31 @@ class ApiBaseHelper {
   Future<dynamic> post(
       String endpointUrl, Map<String, String> payloadObject) async {
     try {
+
       var uri = Uri.parse(AppConstants.baseUrl + endpointUrl);
+      var headerMap = {
+        "Content-type": "application/json",
+        "Accept": "application/json",
+      };
+
+      OAuth? oAuth = await SharedPreferenceManager.getOAuth();
+      if (oAuth != null) {
+        var auth = {
+          'Authorization': 'bearer ' + oAuth.accessToken,
+        };
+        headerMap.addAll(auth);
+      }
       print("url: " + uri.toString());
       print("body: " + payloadObject.toString());
+      print("header: " + headerMap.toString());
+
+
+
       var payload = json.encode(payloadObject);
+
+
       final response = await http
-          .post(uri, body: payloadObject)
+          .post(uri, body: payloadObject,headers: headerMap)
           .timeout(const Duration(seconds: timeoutDuration));
       logResponse(response);
       return handleResponse(response);

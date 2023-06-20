@@ -62,6 +62,8 @@ class _HomeViewState extends State<HomeView> {
 }
 
 class HomePage extends StatefulWidget {
+
+
   const HomePage({Key? key}) : super(key: key);
 
   @override
@@ -69,6 +71,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+   late CustomerDetails customerDetails;
   PageController controller = PageController(initialPage: 0, keepPage: true);
 
   @override
@@ -76,6 +79,7 @@ class _HomePageState extends State<HomePage> {
     controller.dispose();
     super.dispose();
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -118,6 +122,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget profileView(CustomerDetails userDetails) {
+    customerDetails = userDetails;
     return Container(
       width: double.infinity,
       color: Palette.primaryColor,
@@ -269,7 +274,7 @@ class _HomePageState extends State<HomePage> {
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
                         return MobileTopupView(
-                            categoryDetails: categoryDetails);
+                            categoryDetails: categoryDetails,customerDetails: customerDetails,);
                       }));
                       break;
                     default:
