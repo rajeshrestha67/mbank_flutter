@@ -128,7 +128,8 @@ class Services {
       String? labelPrefix, 
       String? instructions, 
       bool? fixedlabelSize, 
-      String? priceInput,
+      bool? priceInput,
+    String? priceRange,
       String? notificationUrl, 
       num? minValue, 
       num? maxValue, 
@@ -152,6 +153,7 @@ class Services {
     _instructions = instructions;
     _fixedlabelSize = fixedlabelSize;
     _priceInput = priceInput;
+    _priceRange=priceRange;
     _notificationUrl = notificationUrl;
     _minValue = minValue;
     _maxValue = maxValue;
@@ -178,6 +180,7 @@ class Services {
     _instructions = json['instructions'];
     _fixedlabelSize = json['fixedlabelSize'];
     _priceInput = json['priceInput'];
+    _priceRange = json['priceRange'];
     _notificationUrl = json['notificationUrl'];
     _minValue = json['minValue'];
     _maxValue = json['maxValue'];
@@ -201,7 +204,8 @@ class Services {
   String? _labelPrefix;
   String? _instructions;
   bool? _fixedlabelSize;
-  String? _priceInput;
+  bool? _priceInput;
+  String? _priceRange;
   String? _notificationUrl;
   num? _minValue;
   num? _maxValue;
@@ -225,7 +229,8 @@ class Services {
   String? get labelPrefix => _labelPrefix;
   String? get instructions => _instructions;
   bool? get fixedlabelSize => _fixedlabelSize;
-  String? get priceInput => _priceInput;
+  bool? get priceInput => _priceInput;
+  String? get priceRange => _priceRange;
   String? get notificationUrl => _notificationUrl;
   num? get minValue => _minValue;
   num? get maxValue => _maxValue;
@@ -252,6 +257,7 @@ class Services {
     map['instructions'] = _instructions;
     map['fixedlabelSize'] = _fixedlabelSize;
     map['priceInput'] = _priceInput;
+    map['priceRange'] = _priceRange;
     map['notificationUrl'] = _notificationUrl;
     map['minValue'] = _minValue;
     map['maxValue'] = _maxValue;

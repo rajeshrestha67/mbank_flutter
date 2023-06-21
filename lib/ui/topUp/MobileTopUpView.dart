@@ -12,7 +12,6 @@ import '../../configs/Patterns.dart';
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../network/repository/MobileTopUpRepository.dart';
-import '../../support/ConfigConstants/AppConstants.dart';
 import '../../support/constants/CategoryServiceConstants.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
@@ -23,9 +22,7 @@ class MobileTopupView extends StatefulWidget {
   final CategoryDetails categoryDetails;
   final CustomerDetails customerDetails;
 
-  const MobileTopupView(
-      {Key? key, required this.categoryDetails, required this.customerDetails})
-      : super(key: key);
+  const MobileTopupView({Key? key, required this.categoryDetails, required this.customerDetails}) : super(key: key);
 
   @override
   State<MobileTopupView> createState() => _MobileTopupViewState();
@@ -35,8 +32,6 @@ class _MobileTopupViewState extends State<MobileTopupView> {
   late CategoryDetails categoryDetails;
   late CustomerDetails customerDetails;
 
-  Map<String, String> topUpParams = {};
-
   @override
   void initState() {
     // TODO: implement initState
@@ -45,67 +40,60 @@ class _MobileTopupViewState extends State<MobileTopupView> {
     customerDetails = widget.customerDetails;
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         body: MultiRepositoryProvider(
-          providers: [
-            RepositoryProvider<MobileTopUpRepository>(
-              create: (context) => MobileTopUpRepository(),
-            )
-          ], child: MultiBlocProvider(
-          providers: [
-            BlocProvider<TopUpBloc>(
-                create: (context) =>
-                    TopUpBloc(
-                      mobileTopUpRepository: context.read<
-                          MobileTopUpRepository>(),
-                    ),)
-          ],
-          child: TopupPage(categoryDetails: categoryDetails,
-              customerDetails: customerDetails),
-
-        ),
+      providers: [
+        RepositoryProvider<MobileTopUpRepository>(
+          create: (context) => MobileTopUpRepository(),
         )
-    );
+      ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<TopUpBloc>(
+            create: (context) => TopUpBloc(
+              mobileTopUpRepository: context.read<MobileTopUpRepository>(),
+            ),
+          )
+        ],
+        child: TopupPage(
+            categoryDetails: categoryDetails, customerDetails: customerDetails),
+      ),
+    ));
   }
-
-
 }
 
-
 class TopupPage extends StatefulWidget {
-
   final CategoryDetails categoryDetails;
   final CustomerDetails customerDetails;
 
   const TopupPage(
-      {Key? key, required this.categoryDetails, required this.customerDetails})
-      : super(key: key);
+      {Key? key, required this.categoryDetails, required this.customerDetails}) : super(key: key);
 
   @override
   State<TopupPage> createState() => _TopupPageState();
 }
 
-
 class _TopupPageState extends State<TopupPage> {
   late CategoryDetails categoryDetails;
   late CustomerDetails customerDetails;
-
   List<Services> serviceDetailList = [];
   late Map<String, String> topUpParams;
-  final List<String> rangeData = [];
   String selectedValue = '';
   int selectedIndex = -1;
   final TextEditingController _textEditingController = TextEditingController();
   bool showServicesTypes = false;
   bool showAmountRange = false;
+  bool amountRangefield = true;
   String mobileNumber = '';
   String serviceName = '';
   String serviceIcon = '';
   String serviceIdentify = '';
   Services services1 = Services();
+
+  String amountRange = '10,20,30,40,50,60';
+  List<String> rangeData = [];
 
   @override
   void initState() {
@@ -114,6 +102,11 @@ class _TopupPageState extends State<TopupPage> {
     categoryDetails = widget.categoryDetails;
     customerDetails = widget.customerDetails;
     serviceDetailList = categoryDetails.services!;
+    splitAmountRange();
+  }
+
+  void splitAmountRange() {
+    rangeData = amountRange.split(',');
   }
 
   @override
@@ -125,40 +118,36 @@ class _TopupPageState extends State<TopupPage> {
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
     return BlocListener<TopUpBloc, ApiResponseState>(
-        listener: (context, state) {
-          switch(state.status){
-            case Status.loading:
+      listener: (context, state) {
+        switch (state.status) {
+          case Status.loading:
             LoadingDialog.show(context, key: ObjectKey("topup.."));
             break;
-            case Status.completed:
-              LoadingDialog.hide(context);
-              sucessfulMsg(state.data);
-              break;
+          case Status.completed:
+            LoadingDialog.hide(context);
+            sucessfulMsg(state.data);
+            break;
 
-            case Status.error:
-              LoadingDialog.hide(context);
-              Toastutils.showToast(state.message);
-              break;
+          case Status.error:
+            LoadingDialog.hide(context);
+            Toastutils.showToast(state.message);
+            break;
 
-            default:
-              LoadingDialog.hide(context);
-          }
-
-        },
-        child:Column(
-          children: [
-            const AppToolbarView(titleName: Strings.topUp),
-            mobileTopUpMainView(),
-    ],
-    ) ,
+          default:
+            LoadingDialog.hide(context);
+        }
+      },
+      child: Column(
+        children: [
+          const AppToolbarView(titleName: Strings.topUp),
+          mobileTopUpMainView(),
+        ],
+      ),
     );
-
   }
-
 
   Widget mobileTopUpMainView() {
     return Expanded(
@@ -301,11 +290,13 @@ class _TopupPageState extends State<TopupPage> {
                       borderRadius: BorderRadius.only(
                           topRight: Radius.circular(8),
                           bottomRight: Radius.circular(8))),
-                  child: Image.asset('assets/icons/ic_smart_phone.png',
-                      fit: BoxFit.contain,
-                      width: 25,
-                      height: 25,
-                      color: Palette.white),
+                  child: Center(
+                    child: Image.asset('assets/icons/ic_smart_phone.png',
+                        fit: BoxFit.fill,
+                        width: 25,
+                        height: 25,
+                        color: Palette.white),
+                  ),
                 ),
               ),
             ],
@@ -334,8 +325,10 @@ class _TopupPageState extends State<TopupPage> {
                         spreadRadius: 1,
                         color: Palette.boxShadowColor.withOpacity(0.2))
                   ]),
-              child: Image.network(
-                serviceIcon,
+              child: Image(
+                  image: NetworkImage(serviceIcon),
+                  fit: BoxFit.fill,
+
               ),
             ),
             Padding(
@@ -366,11 +359,13 @@ class _TopupPageState extends State<TopupPage> {
   }
 
   Widget amountRangeField() {
+    bool isRangeDataNull = rangeData.isEmpty;
+
     return Visibility(
       visible: showAmountRange,
       child: Padding(
-        padding: const EdgeInsets.only(
-            left: 10.0, right: 10, top: 5, bottom: 20),
+        padding:
+            const EdgeInsets.only(left: 10.0, right: 10, top: 5, bottom: 20),
         child: Column(
           children: [
             //amountField
@@ -391,10 +386,14 @@ class _TopupPageState extends State<TopupPage> {
                     borderRadius: BorderRadius.circular(10.0),
                   ),
                   child: TextField(
+                    // controller: _textEditingControllerAmount,
                     controller: TextEditingController(text: selectedValue),
-                    enabled: false,
+                    keyboardType: TextInputType.number,
+                    enabled: isRangeDataNull,
+                    textInputAction: TextInputAction.next,
                     onChanged: (value) {
                       setState(() {
+                        // value=_textEditingControllerAmount.text;
                         selectedValue = value;
                       });
                     },
@@ -414,50 +413,52 @@ class _TopupPageState extends State<TopupPage> {
             ),
 
             //amount range
-            Container(
-              height: 50,
-              margin: const EdgeInsets.all(10.0),
-
-
-              child: ListView.builder(
-                itemCount: rangeData.length,
-                scrollDirection: Axis.horizontal,
-                itemBuilder: (BuildContext context, int index) {
-                  return GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        selectedValue = rangeData[index].toString();
-                        selectedIndex = index;
-                      });
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Container(
-                        height: 25,
-                        width: 100,
-                        decoration: BoxDecoration(
-                            color: selectedIndex == index
-                                ? Palette.primaryColor
-                                : Palette.white,
-                            borderRadius: const BorderRadius.all(
-                                Radius.circular(6)),
-                            border: Border.all(
-                                color: Palette.primaryColor, width: 1.0)
-                        ),
-                        child: Center(
-                          child: Text(rangeData[index].toString(),
-                            style: TextStyle(color: selectedIndex == index
-                                ? Palette.white
-                                : Palette.textColor,
-                                fontSize: 14,
-                                fontWeight: FontWeight.normal),),
+            Visibility(
+              visible: amountRangefield,
+              child: Container(
+                height: 50,
+                margin: const EdgeInsets.all(10.0),
+                child: ListView.builder(
+                  itemCount: rangeData.length,
+                  scrollDirection: Axis.horizontal,
+                  itemBuilder: (BuildContext context, int index) {
+                    return GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          selectedValue = rangeData[index].toString();
+                          selectedIndex = index;
+                        });
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Container(
+                          height: 25,
+                          width: 100,
+                          decoration: BoxDecoration(
+                              color: selectedIndex == index
+                                  ? Palette.primaryColor
+                                  : Palette.white,
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(6)),
+                              border: Border.all(
+                                  color: Palette.primaryColor, width: 1.0)),
+                          child: Center(
+                            child: Text(
+                              rangeData[index].toString(),
+                              style: TextStyle(
+                                  color: selectedIndex == index
+                                      ? Palette.white
+                                      : Palette.textColor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.normal),
+                            ),
+                          ),
                         ),
                       ),
-
-
-                    ),
-                  );
-                },),
+                    );
+                  },
+                ),
+              ),
             ),
           ],
         ),
@@ -466,38 +467,34 @@ class _TopupPageState extends State<TopupPage> {
   }
 
   Widget buttonProceed() {
-    return BlocBuilder<TopUpBloc, ApiResponseState>(
-        builder: (context, state) {
-          return GestureDetector(
-            onTap: () {
-
-              context.read<TopUpBloc>().add(RequestTopUp(
-                  services:serviceIdentify,
-                amount:selectedValue,
-                mobileNumber:mobileNumber
-              ));
-            },
-            child: Container(
-              margin: const EdgeInsets.only(
-                  top: 10.0, right: 10.0, left: 10.0, bottom: 30.0),
-              height: 45,
-              decoration: const BoxDecoration(
-                color: Palette.primaryColor,
-                borderRadius: BorderRadius.all(Radius.circular(15)),
-              ),
-              child: const Center(
-                child: Text(
-                  Strings.next,
-                  style: TextStyle(
-                      color: Palette.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal),
-                ),
-              ),
+    return BlocBuilder<TopUpBloc, ApiResponseState>(builder: (context, state) {
+      return GestureDetector(
+        onTap: () {
+          context.read<TopUpBloc>().add(RequestTopUp(
+              services: serviceIdentify,
+              amount: selectedValue,
+              mobileNumber: mobileNumber));
+        },
+        child: Container(
+          margin: const EdgeInsets.only(
+              top: 10.0, right: 10.0, left: 10.0, bottom: 30.0),
+          height: 45,
+          decoration: const BoxDecoration(
+            color: Palette.primaryColor,
+            borderRadius: BorderRadius.all(Radius.circular(15)),
+          ),
+          child: const Center(
+            child: Text(
+              Strings.next,
+              style: TextStyle(
+                  color: Palette.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.normal),
             ),
-          );
-        }
-    );
+          ),
+        ),
+      );
+    });
   }
 
   Widget recentTransactionView() {
@@ -522,7 +519,6 @@ class _TopupPageState extends State<TopupPage> {
     );
   }
 
-
   bool phoneNumberTypes(String data) {
     bool valid = false;
     for (Services services in serviceDetailList) {
@@ -532,9 +528,8 @@ class _TopupPageState extends State<TopupPage> {
         if (prefixes.isNotEmpty) {
           for (String prefix in prefixes) {
             if (mobileNumber.startsWith(prefix)) {
-              setTopUpTypes(
-                  CategoryServiceConstants.ncell_prepaid_topup, services);
-              services = services1;
+
+              setTopUpTypes(CategoryServiceConstants.ncell_prepaid_topup, services);
 
               valid = true;
             }
@@ -554,14 +549,21 @@ class _TopupPageState extends State<TopupPage> {
 
   void setTopUpTypes(CategoryServiceConstants topUpTypes, Services services) {
     if (services != null) {
-      serviceIdentify = services.uniqueIdentifier.toString();
-      serviceIcon = AppConstants.baseUrl + (services.icon ?? '');
+      if(services.uniqueIdentifier!=null) {
+        serviceIdentify = services.uniqueIdentifier!;
+      }
+      serviceIcon = AppConstants.baseUrl +AppConstants.serviceImage+ (services.icon ?? '');
       serviceName = services.uniqueIdentifier!;
-      serviceIcon = services.icon!;
-      // if(services.priceInput!=null){
-      //   rangeData=services.priceInput.
-      // }
+      if (services.priceInput == true) {
+        amountRangefield = true;
+        if (services.priceRange != null) {
+          // rangeData=services.priceRange.split(',');
+        }
+      } else {
+        amountRangefield = false;
+      }
       setState(() {
+        showAmountRange = true;
         showServicesTypes = true;
       });
     } else {
@@ -577,53 +579,46 @@ class _TopupPageState extends State<TopupPage> {
   }
 
   Widget topUpSuccess(TopUpResponse topUpResponse) {
-    return Text(topUpResponse.message.toString(),
-      style: const TextStyle(color: Palette.primaryColor, fontSize: 25),);
+    return Text(
+      topUpResponse.message.toString(),
+      style: const TextStyle(color: Palette.primaryColor, fontSize: 25),
+    );
   }
 
   Widget sucessfulMsg(TopUpResponse response) {
-    return Text(response.message.toString(),style: TextStyle(fontSize: 15,color: Palette.primaryColor),);
+    return Text(
+      response.message.toString(),
+      style: TextStyle(fontSize: 15, color: Palette.primaryColor),
+    );
   }
 
-
-  void mobileNumberValidation(String phone,Map<String, Services> serviceDetails){
-    RegExp mobilePattern = RegExp(Patterns.mobile);
-    RegExp ncellPattern = RegExp(Patterns.nCell);
-    RegExp smartcellPattern = RegExp(Patterns.smartCell);
-    RegExp ntcPostpaidPattern = RegExp(Patterns.ntcPostpaid);
-    RegExp ntcPrepaidPattern = RegExp(Patterns.ntcPrepaid);
-    RegExp cdmaPattern = RegExp(Patterns.cdma);
-    RegExp ntLandlinePattern = RegExp(Patterns.ntLandLine);
-    RegExp utlPattern = RegExp(Patterns.utl);
-    RegExp cdmaPostpaidPattern = RegExp(Patterns.cdmaPostpaid);
-    if (mobilePattern.hasMatch(phone)) {
-      if (ncellPattern.hasMatch(phone)) {
-        setTopUpTypes(CategoryServiceConstants.ncell_prepaid_topup, serviceDetails[CategoryServiceConstants.ncell_prepaid_topup.toString()]!);
-      } else if (smartcellPattern.hasMatch(phone) || smartcellPattern.hasMatch(phone)) {
-        setTopUpTypes(CategoryServiceConstants.smartcell_topup, serviceDetails[CategoryServiceConstants.smartcell_topup.toString()]!);
-      } else if (ntcPostpaidPattern.hasMatch(phone)) {
-        setTopUpTypes(CategoryServiceConstants.ntc_postpaid_topup, serviceDetails[CategoryServiceConstants.ntc_postpaid_topup.toString()]!);
-      } else if (ntcPrepaidPattern.hasMatch(phone)) {
-        setTopUpTypes(CategoryServiceConstants.ntc_prepaid_topup, serviceDetails[CategoryServiceConstants.ntc_prepaid_topup.toString()]!);
-      } else if (cdmaPattern.hasMatch(phone)) {
-        setTopUpTypes(CategoryServiceConstants.cdma_online_topup, serviceDetails[CategoryServiceConstants.cdma_online_topup.toString()]!);
-      } else if (ntLandlinePattern.hasMatch(phone)) {
-        setTopUpTypes(CategoryServiceConstants.adslv_online_topup, serviceDetails[CategoryServiceConstants.adslv_online_topup.toString()]!);
-      } else if (ntLandlinePattern.hasMatch(phone)) {
-        setTopUpTypes(CategoryServiceConstants.adslu_online_topup, serviceDetails[CategoryServiceConstants.adslv_online_topup.toString()]!);
-      } else if (utlPattern.hasMatch(phone)) {
-        setTopUpTypes(CategoryServiceConstants.utl_online_topup, serviceDetails[CategoryServiceConstants.utl_online_topup.toString()]!);
-      } else if (cdmaPostpaidPattern.hasMatch(phone) || cdmaPattern.hasMatch(phone)) {
-        setTopUpTypes(CategoryServiceConstants.cdma_online_topup, serviceDetails[CategoryServiceConstants.cdma_online_topup.toString()]!);
-      } else {
-      }
-    } else {
-      if (ntLandlinePattern.hasMatch(phone)) {
-        setTopUpTypes(CategoryServiceConstants.adslu_online_topup, serviceDetails[CategoryServiceConstants.adslu_online_topup.toString()]!);
-      } else {
-        // view.showValidationError();
-      }
-    }
-  }
+  // void mobileNumberValidation(
+  //     String phone, Map<String, Services> serviceDetails) {
+  //   if (RegExp(Patterns.mobile).hasMatch(phone)) {
+  //     if (RegExp(Patterns.nCell).hasMatch(phone)) {setTopUpTypes(CategoryServiceConstants.ncell_prepaid_topup, serviceDetails[CategoryServiceConstants.ncell_prepaid_topup.toString()]!);
+  //     } else if (RegExp(Patterns.nCell).hasMatch(phone) || RegExp(Patterns.nCell).hasMatch(phone)) {
+  //       setTopUpTypes(CategoryServiceConstants.smartcell_topup, serviceDetails[CategoryServiceConstants.smartcell_topup.toString()]!);
+  //     } else if (RegExp(Patterns.ntcPostpaid).hasMatch(phone)) {
+  //       setTopUpTypes(CategoryServiceConstants.ntc_postpaid_topup, serviceDetails[CategoryServiceConstants.ntc_postpaid_topup.toString()]!);
+  //     } else if (RegExp(Patterns.ntcPostpaid).hasMatch(phone)) {
+  //       setTopUpTypes(CategoryServiceConstants.ntc_postpaid_topup, serviceDetails[CategoryServiceConstants.ntc_postpaid_topup.toString()]!);
+  //     } else if (RegExp(Patterns.cdma).hasMatch(phone)) {
+  //       setTopUpTypes(CategoryServiceConstants.cdma_online_topup, serviceDetails[CategoryServiceConstants.cdma_online_topup.toString()]!);
+  //     } else if (RegExp(Patterns.ntLandLine).hasMatch(phone)) {
+  //       setTopUpTypes(CategoryServiceConstants.adslv_online_topup, serviceDetails[CategoryServiceConstants.adslv_online_topup.toString()]!);
+  //     } else if (RegExp(Patterns.ntLandLine).hasMatch(phone)) {
+  //       setTopUpTypes(CategoryServiceConstants.adslu_online_topup, serviceDetails[CategoryServiceConstants.adslv_online_topup.toString()]!);
+  //     } else if (RegExp(Patterns.utl).hasMatch(phone)) {
+  //       setTopUpTypes(CategoryServiceConstants.utl_online_topup, serviceDetails[CategoryServiceConstants.utl_online_topup.toString()]!);
+  //     } else if (RegExp(Patterns.cdmaPostpaid).hasMatch(phone) || RegExp(Patterns.cdma).hasMatch(phone)) {
+  //       setTopUpTypes(CategoryServiceConstants.cdma_online_topup, serviceDetails[CategoryServiceConstants.cdma_online_topup.toString()]!);
+  //     } else {}
+  //   } else {
+  //     if (RegExp(Patterns.ntLandLine).hasMatch(phone)) {
+  //       setTopUpTypes(CategoryServiceConstants.adslu_online_topup, serviceDetails[CategoryServiceConstants.adslu_online_topup.toString()]!);
+  //     } else {
+  //       // view.showValidationError();
+  //     }
+  //   }
+  // }
 }
-
