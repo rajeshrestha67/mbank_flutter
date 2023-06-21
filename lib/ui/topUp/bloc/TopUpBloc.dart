@@ -8,25 +8,26 @@ import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import '../../../network/apiResponse/CategoryResponse.dart';
 import 'TopUpEvent.dart';
 
-class TopUpBloc extends Bloc<TopUpEvent,ApiResponseState>{
+class TopUpBloc extends Bloc<TopUpEvent, ApiResponseState> {
   final MobileTopUpRepository mobileTopUpRepository;
 
-  TopUpBloc({required this.mobileTopUpRepository}):super(ApiResponseState.loading('')){
+  TopUpBloc({required this.mobileTopUpRepository})
+      : super(ApiResponseState.loading('')) {
     on<RequestTopUp>(fetchTopUp);
   }
 
-  fetchTopUp(RequestTopUp event,Emitter<ApiResponseState> emitter)async {
+  fetchTopUp(RequestTopUp event, Emitter<ApiResponseState> emitter) async {
     if (event is RequestTopUp) {
       emitter(ApiResponseState.loading("loading..."));
       var topUpParams = {
-        'service_identifier': event.services,
+        'service_identifier': event.servicesIdentifier,
         'amount': event.amount,
-        'account_number': '001appdemoaccount',
+        'account_number': event.accountNumber,
         'phone_number': event.mobileNumber,
-        'mPin': '2287',
+        'mPin': event.mPin,
       };
       try {
-        final topUpResponse = await mobileTopUpRepository.TopUp(topUpParams);
+        final topUpResponse = await mobileTopUpRepository.topUp(topUpParams);
         if (topUpResponse != null) {
           emitter(ApiResponseState.completed(topUpResponse));
         } else {

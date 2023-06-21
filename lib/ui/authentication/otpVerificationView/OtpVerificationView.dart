@@ -1,7 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Strings.dart';
+import '../../../configs/Dimens.dart';
+import 'package:mbank_app_flutter/configs/Strings.dart';
 
 import '../../../configs/Palette.dart';
 import '../../../support/utils/AssetsManager.dart';

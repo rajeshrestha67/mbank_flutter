@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Palette.dart';
+import '../../../configs/Dimens.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';

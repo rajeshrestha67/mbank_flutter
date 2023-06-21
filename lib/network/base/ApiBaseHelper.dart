@@ -27,23 +27,25 @@ class ApiBaseHelper {
       return Uri.parse('${AppConstants.baseUrl}$endPointUrl');
     }
   }
+
   Uri postRequestUrl({
-    required String endPintUrl,Map<String, String>? payloadObject,
-}){
-    if(payloadObject!=null){
+    required String endPintUrl,
+    Map<String, String>? payloadObject,
+  }) {
+    if (payloadObject != null) {
       return Uri.parse('${AppConstants.baseUrl}$endPintUrl').replace(
         queryParameters: payloadObject,
       );
-    }else{
+    } else {
       return Uri.parse('${AppConstants.baseUrl}$endPintUrl');
-
     }
   }
 
   //GET
   Future<dynamic> get(String endpointUrl, Map<String, dynamic>? params) async {
     try {
-      var requestUrl = getRequestUrl(endPointUrl: endpointUrl, queryParameters: params);
+      var requestUrl =
+          getRequestUrl(endPointUrl: endpointUrl, queryParameters: params);
       var headerMap = {
         "Content-type": "application/json",
         "Accept": "application/json",
@@ -73,8 +75,7 @@ class ApiBaseHelper {
     }
   }
 
-
-  //POST
+  /* //POST
   Future<dynamic> post(
       String endpointUrl, Map<String, String> payloadObject) async {
     try {
@@ -110,8 +111,38 @@ class ApiBaseHelper {
   }
 
 
+*/
 
+  Future<dynamic> post(
+      String endpointUrl, Map<String, String> payloadObject) async {
+    try {
+      /* var headerMap = {
+        "Content-type": "application/json",
+        "Accept": "application/json",
+      };
+      OAuth? oAuth = await SharedPreferenceManager.getOAuth();
+      if (oAuth != null) {
+        var auth = {
+          'Authorization': 'bearer ' + oAuth.accessToken,
+        };
+        headerMap.addAll(auth);
+      }*/
 
+      var uri = Uri.parse(AppConstants.baseUrl + endpointUrl);
+      print("url: " + uri.toString());
+      print("body: " + payloadObject.toString());
+      var payload = json.encode(payloadObject);
+      final response = await http
+          .post(uri, body: payloadObject)
+          .timeout(const Duration(seconds: timeoutDuration));
+      logResponse(response);
+      return handleResponse(response);
+    } on SocketException {
+      throw FetchDataException("No internet connection");
+    } on TimeoutException {
+      throw ApiTimeoutException("Time out");
+    }
+  }
 
   dynamic handleResponse(http.Response response) {
     switch (response.statusCode) {

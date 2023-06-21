@@ -22,7 +22,9 @@ class MobileTopupView extends StatefulWidget {
   final CategoryDetails categoryDetails;
   final CustomerDetails customerDetails;
 
-  const MobileTopupView({Key? key, required this.categoryDetails, required this.customerDetails}) : super(key: key);
+  const MobileTopupView(
+      {Key? key, required this.categoryDetails, required this.customerDetails})
+      : super(key: key);
 
   @override
   State<MobileTopupView> createState() => _MobileTopupViewState();
@@ -69,7 +71,8 @@ class TopupPage extends StatefulWidget {
   final CustomerDetails customerDetails;
 
   const TopupPage(
-      {Key? key, required this.categoryDetails, required this.customerDetails}) : super(key: key);
+      {Key? key, required this.categoryDetails, required this.customerDetails})
+      : super(key: key);
 
   @override
   State<TopupPage> createState() => _TopupPageState();
@@ -82,7 +85,8 @@ class _TopupPageState extends State<TopupPage> {
   late Map<String, String> topUpParams;
   String selectedValue = '';
   int selectedIndex = -1;
-  final TextEditingController _textEditingController = TextEditingController();
+  final TextEditingController mobileNumberTextController =
+      TextEditingController();
   bool showServicesTypes = false;
   bool showAmountRange = false;
   bool amountRangefield = true;
@@ -112,8 +116,8 @@ class _TopupPageState extends State<TopupPage> {
   @override
   void dispose() {
     // TODO: implement dispose
-    _textEditingController.clear(); // Clear the text in the TextField
-    _textEditingController.dispose();
+    mobileNumberTextController.clear(); // Clear the text in the TextField
+    mobileNumberTextController.dispose();
 
     super.dispose();
   }
@@ -231,13 +235,13 @@ class _TopupPageState extends State<TopupPage> {
                     children: [
                       Expanded(
                         child: TextField(
-                          controller: _textEditingController,
+                          controller: mobileNumberTextController,
                           keyboardType: TextInputType.number,
                           textInputAction: TextInputAction.next,
                           onChanged: (value) {
                             if (value.isNotEmpty) {
                               setState(() {
-                                value = _textEditingController.text;
+                                value = mobileNumberTextController.text;
                                 phoneNumberTypes(value);
                                 showServicesTypes = true;
                                 showAmountRange = true;
@@ -277,7 +281,7 @@ class _TopupPageState extends State<TopupPage> {
                 onTap: () {
                   setState(() {
                     mobileNumber = customerDetails.mobileNumber;
-                    _textEditingController.text = mobileNumber;
+                    mobileNumberTextController.text = mobileNumber;
                     showServicesTypes = true;
                     showAmountRange = true;
                   });
@@ -326,9 +330,8 @@ class _TopupPageState extends State<TopupPage> {
                         color: Palette.boxShadowColor.withOpacity(0.2))
                   ]),
               child: Image(
-                  image: NetworkImage(serviceIcon),
-                  fit: BoxFit.fill,
-
+                image: NetworkImage(serviceIcon),
+                fit: BoxFit.fill,
               ),
             ),
             Padding(
@@ -471,9 +474,12 @@ class _TopupPageState extends State<TopupPage> {
       return GestureDetector(
         onTap: () {
           context.read<TopUpBloc>().add(RequestTopUp(
-              services: serviceIdentify,
-              amount: selectedValue,
-              mobileNumber: mobileNumber));
+                servicesIdentifier: serviceIdentify,
+                amount: selectedValue,
+                mobileNumber: mobileNumber,
+                accountNumber: "001appdemoaccount",
+                mPin: "2287",
+              ));
         },
         child: Container(
           margin: const EdgeInsets.only(
@@ -528,8 +534,8 @@ class _TopupPageState extends State<TopupPage> {
         if (prefixes.isNotEmpty) {
           for (String prefix in prefixes) {
             if (mobileNumber.startsWith(prefix)) {
-
-              setTopUpTypes(CategoryServiceConstants.ncell_prepaid_topup, services);
+              setTopUpTypes(
+                  CategoryServiceConstants.ncell_prepaid_topup, services);
 
               valid = true;
             }
@@ -549,10 +555,12 @@ class _TopupPageState extends State<TopupPage> {
 
   void setTopUpTypes(CategoryServiceConstants topUpTypes, Services services) {
     if (services != null) {
-      if(services.uniqueIdentifier!=null) {
+      if (services.uniqueIdentifier != null) {
         serviceIdentify = services.uniqueIdentifier!;
       }
-      serviceIcon = AppConstants.baseUrl +AppConstants.serviceImage+ (services.icon ?? '');
+      serviceIcon = AppConstants.baseUrl +
+          AppConstants.serviceImage +
+          (services.icon ?? '');
       serviceName = services.uniqueIdentifier!;
       if (services.priceInput == true) {
         amountRangefield = true;
@@ -592,33 +600,33 @@ class _TopupPageState extends State<TopupPage> {
     );
   }
 
-  // void mobileNumberValidation(
-  //     String phone, Map<String, Services> serviceDetails) {
-  //   if (RegExp(Patterns.mobile).hasMatch(phone)) {
-  //     if (RegExp(Patterns.nCell).hasMatch(phone)) {setTopUpTypes(CategoryServiceConstants.ncell_prepaid_topup, serviceDetails[CategoryServiceConstants.ncell_prepaid_topup.toString()]!);
-  //     } else if (RegExp(Patterns.nCell).hasMatch(phone) || RegExp(Patterns.nCell).hasMatch(phone)) {
-  //       setTopUpTypes(CategoryServiceConstants.smartcell_topup, serviceDetails[CategoryServiceConstants.smartcell_topup.toString()]!);
-  //     } else if (RegExp(Patterns.ntcPostpaid).hasMatch(phone)) {
-  //       setTopUpTypes(CategoryServiceConstants.ntc_postpaid_topup, serviceDetails[CategoryServiceConstants.ntc_postpaid_topup.toString()]!);
-  //     } else if (RegExp(Patterns.ntcPostpaid).hasMatch(phone)) {
-  //       setTopUpTypes(CategoryServiceConstants.ntc_postpaid_topup, serviceDetails[CategoryServiceConstants.ntc_postpaid_topup.toString()]!);
-  //     } else if (RegExp(Patterns.cdma).hasMatch(phone)) {
-  //       setTopUpTypes(CategoryServiceConstants.cdma_online_topup, serviceDetails[CategoryServiceConstants.cdma_online_topup.toString()]!);
-  //     } else if (RegExp(Patterns.ntLandLine).hasMatch(phone)) {
-  //       setTopUpTypes(CategoryServiceConstants.adslv_online_topup, serviceDetails[CategoryServiceConstants.adslv_online_topup.toString()]!);
-  //     } else if (RegExp(Patterns.ntLandLine).hasMatch(phone)) {
-  //       setTopUpTypes(CategoryServiceConstants.adslu_online_topup, serviceDetails[CategoryServiceConstants.adslv_online_topup.toString()]!);
-  //     } else if (RegExp(Patterns.utl).hasMatch(phone)) {
-  //       setTopUpTypes(CategoryServiceConstants.utl_online_topup, serviceDetails[CategoryServiceConstants.utl_online_topup.toString()]!);
-  //     } else if (RegExp(Patterns.cdmaPostpaid).hasMatch(phone) || RegExp(Patterns.cdma).hasMatch(phone)) {
-  //       setTopUpTypes(CategoryServiceConstants.cdma_online_topup, serviceDetails[CategoryServiceConstants.cdma_online_topup.toString()]!);
-  //     } else {}
-  //   } else {
-  //     if (RegExp(Patterns.ntLandLine).hasMatch(phone)) {
-  //       setTopUpTypes(CategoryServiceConstants.adslu_online_topup, serviceDetails[CategoryServiceConstants.adslu_online_topup.toString()]!);
-  //     } else {
-  //       // view.showValidationError();
-  //     }
-  //   }
-  // }
+// void mobileNumberValidation(
+//     String phone, Map<String, Services> serviceDetails) {
+//   if (RegExp(Patterns.mobile).hasMatch(phone)) {
+//     if (RegExp(Patterns.nCell).hasMatch(phone)) {setTopUpTypes(CategoryServiceConstants.ncell_prepaid_topup, serviceDetails[CategoryServiceConstants.ncell_prepaid_topup.toString()]!);
+//     } else if (RegExp(Patterns.nCell).hasMatch(phone) || RegExp(Patterns.nCell).hasMatch(phone)) {
+//       setTopUpTypes(CategoryServiceConstants.smartcell_topup, serviceDetails[CategoryServiceConstants.smartcell_topup.toString()]!);
+//     } else if (RegExp(Patterns.ntcPostpaid).hasMatch(phone)) {
+//       setTopUpTypes(CategoryServiceConstants.ntc_postpaid_topup, serviceDetails[CategoryServiceConstants.ntc_postpaid_topup.toString()]!);
+//     } else if (RegExp(Patterns.ntcPostpaid).hasMatch(phone)) {
+//       setTopUpTypes(CategoryServiceConstants.ntc_postpaid_topup, serviceDetails[CategoryServiceConstants.ntc_postpaid_topup.toString()]!);
+//     } else if (RegExp(Patterns.cdma).hasMatch(phone)) {
+//       setTopUpTypes(CategoryServiceConstants.cdma_online_topup, serviceDetails[CategoryServiceConstants.cdma_online_topup.toString()]!);
+//     } else if (RegExp(Patterns.ntLandLine).hasMatch(phone)) {
+//       setTopUpTypes(CategoryServiceConstants.adslv_online_topup, serviceDetails[CategoryServiceConstants.adslv_online_topup.toString()]!);
+//     } else if (RegExp(Patterns.ntLandLine).hasMatch(phone)) {
+//       setTopUpTypes(CategoryServiceConstants.adslu_online_topup, serviceDetails[CategoryServiceConstants.adslv_online_topup.toString()]!);
+//     } else if (RegExp(Patterns.utl).hasMatch(phone)) {
+//       setTopUpTypes(CategoryServiceConstants.utl_online_topup, serviceDetails[CategoryServiceConstants.utl_online_topup.toString()]!);
+//     } else if (RegExp(Patterns.cdmaPostpaid).hasMatch(phone) || RegExp(Patterns.cdma).hasMatch(phone)) {
+//       setTopUpTypes(CategoryServiceConstants.cdma_online_topup, serviceDetails[CategoryServiceConstants.cdma_online_topup.toString()]!);
+//     } else {}
+//   } else {
+//     if (RegExp(Patterns.ntLandLine).hasMatch(phone)) {
+//       setTopUpTypes(CategoryServiceConstants.adslu_online_topup, serviceDetails[CategoryServiceConstants.adslu_online_topup.toString()]!);
+//     } else {
+//       // view.showValidationError();
+//     }
+//   }
+// }
 }

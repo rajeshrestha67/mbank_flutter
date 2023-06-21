@@ -10,7 +10,7 @@ import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountBloc.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountEvent.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountRepository.dart';
 
-import '../../../configs/dart';
+import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/AccountResponse.dart';

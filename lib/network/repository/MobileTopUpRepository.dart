@@ -8,7 +8,7 @@ class MobileTopUpRepository with ExceptionManager{
   ApiBaseHelper apiBaseHelper=ApiBaseHelper();
   MobileTopUpRepository();
 
-  Future<TopUpResponse?>TopUp(dynamic paramsArgs)async{
+  Future<TopUpResponse?>topUp(dynamic paramsArgs)async{
     final response=await apiBaseHelper.post(ApiConstants.topUp, paramsArgs)
         .catchError(handleError);
     if(response==null){
