@@ -39,7 +39,7 @@ Widget bannerParentView() {
       Expanded(
         child: Image.asset(
           '${AssetsManager.getAssetFilePath()}img_bank_banner.png',
-          height: Dimens.bankBannerHeight,
+          height: bankBannerHeight,
         ),
       ),
       Padding(

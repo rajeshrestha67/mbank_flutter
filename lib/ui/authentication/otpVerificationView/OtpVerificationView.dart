@@ -1,8 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/configs/Strings.dart';
+import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Strings.dart';
 
 import '../../../configs/Palette.dart';
 import '../../../support/utils/AssetsManager.dart';
@@ -33,14 +32,14 @@ class OtpVerificationView extends StatelessWidget {
 
   Widget codeInputView(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(Dimens.padding),
+      padding: const EdgeInsets.all(padding),
       child: Container(
         width: MediaQuery.of(context).size.width,
         child: Card(
           shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(12))),
           child: Padding(
-            padding: const EdgeInsets.all(Dimens.padding),
+            padding: const EdgeInsets.all(padding),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -51,23 +50,23 @@ class OtpVerificationView extends StatelessWidget {
                   color: Palette.verifiedColor,
                 ),
                 const SizedBox(
-                  height: Dimens.margin,
+                  height: margin,
                 ),
                 const Text(
                   Strings.verifyYourNumber,
                   style: TextStyle(
                     color: Palette.black,
-                    fontSize: Dimens.regularTextSize,
+                    fontSize: regularTextSize,
                   ),
                 ),
                 const Padding(
-                  padding: EdgeInsets.all(Dimens.padding),
+                  padding: EdgeInsets.all(padding),
                   child: Text(
                     Strings.enterVerificationCodeMsg,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Palette.black,
-                      fontSize: Dimens.regularTextSize,
+                      fontSize: regularTextSize,
                     ),
                   ),
                 ),
@@ -75,12 +74,12 @@ class OtpVerificationView extends StatelessWidget {
                   Strings.verificationCode,
                   style: TextStyle(
                     color: Palette.green,
-                    fontSize: Dimens.regularTextSize,
+                    fontSize: regularTextSize,
                   ),
                 ),
-                const SizedBox(height: Dimens.margin),
+                const SizedBox(height: margin),
                 otpCodeField(),
-                const SizedBox(height: Dimens.margin),
+                const SizedBox(height: margin),
                 verifyButton(),
               ],
             ),
@@ -97,12 +96,12 @@ class OtpVerificationView extends StatelessWidget {
           enabledBorder: OutlineInputBorder(
             borderSide: const BorderSide(
                 color: Palette.editTextStrokeColor, width: 0.6),
-            borderRadius: BorderRadius.circular(Dimens.txtFieldCornerRadius),
+            borderRadius: BorderRadius.circular(txtFieldCornerRadius),
           ),
           focusedBorder: OutlineInputBorder(
               borderSide: const BorderSide(
                   color: Palette.editTextStrokeColor, width: 0.6),
-              borderRadius: BorderRadius.circular(Dimens.txtFieldCornerRadius))),
+              borderRadius: BorderRadius.circular(txtFieldCornerRadius))),
       keyboardType: TextInputType.number,
       textInputAction: TextInputAction.done,
     );
@@ -120,7 +119,7 @@ class OtpVerificationView extends StatelessWidget {
           minimumSize: const Size.fromHeight(60),
           shape: const RoundedRectangleBorder(
             borderRadius:
-                BorderRadius.all(Radius.circular(Dimens.buttonCornerRadius)),
+                BorderRadius.all(Radius.circular(buttonCornerRadius)),
           )),
       onPressed: () {},
     );
@@ -129,24 +128,24 @@ class OtpVerificationView extends StatelessWidget {
 
 Widget resendOtpView(BuildContext context) {
   return Padding(
-    padding: EdgeInsets.all(Dimens.padding),
+    padding: EdgeInsets.all(padding),
     child: Column(
       children: const [
-        SizedBox(height: Dimens.margin),
+        SizedBox(height: margin),
         Text(
           Strings.resend_sms_info,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Palette.black,
-            fontSize: Dimens.regularTextSize,
+            fontSize: regularTextSize,
           ),
         ),
-        SizedBox(height: Dimens.margin),
+        SizedBox(height: margin),
         Text(
           Strings.resend_verification_pin,
           style: TextStyle(
             color: Palette.green,
-            fontSize: Dimens.mediumTextSize,
+            fontSize: mediumTextSize,
           ),
         ),
       ],

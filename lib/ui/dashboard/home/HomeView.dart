@@ -147,7 +147,7 @@ class _HomePageState extends State<HomePage> {
               ));
       return Padding(
         padding: const EdgeInsets.only(
-            left: Dimens.halfMargin, right: Dimens.halfMargin),
+            left: halfMargin, right: halfMargin),
         child: Column(children: [
           SizedBox(
             height: 100,
@@ -165,7 +165,7 @@ class _HomePageState extends State<HomePage> {
                 dotHeight: 7, dotWidth: 7, activeDotColor: Palette.accentColor),
           ),
           const SizedBox(
-            height: Dimens.margin,
+            height: margin,
           )
         ]),
       );
@@ -198,7 +198,7 @@ class _HomePageState extends State<HomePage> {
         ImageManager().loadUserImage(
             'https://imagesvc.meredithcorp.io/123v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F47%2F2021%2F06%2F14%2Fsiberian-husky-puppy-grass-146571433-2000.jpg'),
         const SizedBox(
-          width: Dimens.padding,
+          width: padding,
         ),
         Column(
           children: [
@@ -255,7 +255,7 @@ class _HomePageState extends State<HomePage> {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.only(
-          top: Dimens.padding,
+          top: padding,
         ),
         child: Container(
           decoration: getRoundEdgesTopLeftRightOnly(),

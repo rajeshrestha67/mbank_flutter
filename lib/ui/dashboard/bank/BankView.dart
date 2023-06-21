@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/configs/Strings.dart';
+import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/accountInfo/AccountInfo.dart';
 import 'package:mbank_app_flutter/ui/balanceInfo/BalanceInquiry.dart';
 import 'package:mbank_app_flutter/ui/chequeRequest/ChequeRequestView.dart';
@@ -51,9 +50,9 @@ class _BankViewState extends State<BankView> {
             ),
             Padding(
               padding: const EdgeInsets.only(
-                left: Dimens.padding,
-                top: Dimens.padding,
-                right: Dimens.padding,
+                left: padding,
+                top: padding,
+                right: padding,
                 bottom: 65,
               ),
               child: Container(
@@ -72,7 +71,7 @@ class _BankViewState extends State<BankView> {
 Widget bankingContainer(BuildContext context) {
   return Card(
     elevation: 10,
-    margin: const EdgeInsets.only(left: Dimens.halfMargin,right: Dimens.halfMargin),
+    margin: const EdgeInsets.only(left: halfMargin,right: halfMargin),
     child: Container(
       height: MediaQuery.of(context).size.height / 1.4,
       width: MediaQuery.of(context).size.width / 1,
@@ -82,7 +81,7 @@ Widget bankingContainer(BuildContext context) {
       ),
       child: Padding(
         padding: const EdgeInsets.only(
-            left: Dimens.padding, right: Dimens.padding, top:Dimens.halfPadding, bottom: Dimens.halfPadding),
+            left: padding, right: padding, top:halfPadding, bottom: halfPadding),
         child: bankingDetailGridView(context),
       ),
     ),
@@ -128,7 +127,7 @@ Widget bankingDetailGridView(BuildContext context) {
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: Palette.textColor,
-                fontSize: Dimens.smallTextSize,
+                fontSize: smallTextSize,
                 fontWeight: FontWeight.normal,
               ),
             ),

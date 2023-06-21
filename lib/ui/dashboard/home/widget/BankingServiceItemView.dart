@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 
+import '../../../../configs/Dimens.dart';
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
 import '../../../../network/apiResponse/CategoryResponse.dart';
 
@@ -43,7 +43,7 @@ class BankingServiceItemView extends StatelessWidget {
                 bankingServiceDetail.name ?? '',
                 style: const TextStyle(
                     fontFamily: Strings.fontFamily,
-                    fontSize: Dimens.regularTextSize,
+                    fontSize: regularTextSize,
                     fontWeight: FontWeight.w500,
                     color: Palette.white),
               ),

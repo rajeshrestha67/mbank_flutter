@@ -99,7 +99,7 @@ class LoginPage extends StatelessWidget {
         }
       },
       child: Padding(
-        padding: const EdgeInsets.all(Dimens.padding),
+        padding: const EdgeInsets.all(padding),
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Column(
@@ -129,9 +129,9 @@ class LoginPage extends StatelessWidget {
         Card(
           shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(12))),
-          margin: const EdgeInsets.all(Dimens.margin),
+          margin: const EdgeInsets.all(margin),
           child: Padding(
-            padding: const EdgeInsets.all(Dimens.doublePadding),
+            padding: const EdgeInsets.all(doublePadding),
             child: Column(
               children: [
                 Row(
@@ -142,7 +142,7 @@ class LoginPage extends StatelessWidget {
                       Strings.login,
                       style: TextStyle(
                           color: Palette.textColor,
-                          fontSize: Dimens.largeTextSize,
+                          fontSize: largeTextSize,
                           fontFamily: 'Louis',
                           fontWeight: FontWeight.w700),
                     ),
@@ -169,7 +169,7 @@ class LoginPage extends StatelessWidget {
                 const Text(
                   Strings.signInConsent,
                   style: TextStyle(
-                      fontSize: Dimens.smallTextSize,
+                      fontSize: smallTextSize,
                       color: Palette.secondaryTextColor),
                 ),
 
@@ -187,19 +187,19 @@ class LoginPage extends StatelessWidget {
                     Text(
                       Strings.forgotPassword,
                       style: TextStyle(
-                          fontSize: Dimens.smallTextSize,
+                          fontSize: smallTextSize,
                           color: Palette.secondaryTextColor),
                     ),
                     Text(
                       Strings.loginHelp,
                       style: TextStyle(
-                          fontSize: Dimens.smallTextSize,
+                          fontSize: smallTextSize,
                           color: Palette.secondaryTextColor),
                     ),
                     Text(
                       Strings.faq,
                       style: TextStyle(
-                          fontSize: Dimens.smallTextSize,
+                          fontSize: smallTextSize,
                           color: Palette.secondaryTextColor),
                     ),
                   ],

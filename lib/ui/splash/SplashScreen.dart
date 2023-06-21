@@ -2,8 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/configs/Palette.dart';
+import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginScreen.dart';
 import 'package:mbank_app_flutter/ui/authentication/signUpView/SignUpView.dart';
@@ -43,7 +42,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 style: TextStyle(
                   color: Palette.primaryColor,
                   fontWeight: FontWeight.bold,
-                  fontSize: Dimens.regularTextSize,
+                  fontSize: regularTextSize,
                 ),
               ),
             )

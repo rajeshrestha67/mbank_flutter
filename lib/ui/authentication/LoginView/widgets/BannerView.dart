@@ -27,7 +27,7 @@ class BannerView extends StatelessWidget {
         if (state is BannerFetchedState) {
           List<Detail> bankBannerItemList = state.bannerResponse.detail;
           return Padding(
-            padding: const EdgeInsets.all(Dimens.padding),
+            padding: const EdgeInsets.all(padding),
             child: SizedBox(
               height: 170,
               child: CarouselSlider(

@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Dimens.dart';
+import '../../../../configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
@@ -36,7 +36,7 @@ class CategoryItemView extends StatelessWidget {
                 categoryDetails.name ?? '',
                 style: const TextStyle(
                     fontFamily: Strings.fontFamily,
-                    fontSize: Dimens.smallTextSize,
+                    fontSize: smallTextSize,
                     fontWeight: FontWeight.w600,
                     color: Palette.textColor),
               ),
