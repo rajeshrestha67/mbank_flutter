@@ -12,6 +12,7 @@ import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/scanAndPay/ScanAndpayView.dart';
 
 import '../accountInfo/AccountInfo.dart';
+import '../paymentAuthentication/PaymentAuthenticationView.dart';
 import '../profileDetails/ProfileDetailsView.dart';
 import 'bank/model/BankingDetails.dart';
 
@@ -180,12 +181,17 @@ class _DashboardState extends State<Dashboard> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'Hello, Barkha',
-                                style: TextStyle(
-                                    color: Palette.textColor,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.normal),
+                              GestureDetector(
+                                onTap:(){
+                                  Navigator.push(context,MaterialPageRoute(builder: (context)=> PaymentAuthenticationView()));
+                        },
+                                child: const Text(
+                                  'Hello, Barkha',
+                                  style: TextStyle(
+                                      color: Palette.textColor,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.normal),
+                                ),
                               ),
                               const SizedBox(
                                 height: 10,

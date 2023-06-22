@@ -169,21 +169,18 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                 ],
               ),
             ),
-            SizedBox(
-              child: Container(
-                height: 30,
-                color: Palette.primaryColor,
-                child: const Center(
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                        left: 15.0, right: 15.0, top: 5.0, bottom: 5.0),
-                    child: Text(
-                      Strings.primary,
-                      style: TextStyle(
-                          color: Palette.white,
-                          fontSize: regularTextSize,
-                          fontWeight: FontWeight.normal),
-                    ),
+            Container(
+              color: Palette.primaryColor,
+              child: const Center(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                      left: 15.0, right: 15.0),
+                  child: Text(
+                    Strings.primary,
+                    style: TextStyle(
+                        color: Palette.white,
+                        fontSize: regularTextSize,
+                        fontWeight: FontWeight.normal),
                   ),
                 ),
               ),

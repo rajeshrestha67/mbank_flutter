@@ -110,8 +110,10 @@ class _RecentViewState extends State<RecentView> {
                                               height: 5,
                                             ),
                                             Text(Strings.dateTest,style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal),),
-                                            SizedBox(
-                                              height: 5,
+                                            Expanded(
+                                              child: SizedBox(
+                                                height: 5,
+                                              ),
                                             ),
 
 

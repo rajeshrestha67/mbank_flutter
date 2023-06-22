@@ -67,6 +67,7 @@ class Strings {
   static const String primaryAccount = "Primary Account";
   static const String accountNumberInvisible = "XXXX XXXX XXXX XXXX";
   static const String balanceInvisible = "XXXX.XX";
+  static const String star = "*";
 
   static const String welcome = "Welcome";
   static const String currency = "NPR.";
@@ -104,4 +105,7 @@ class Strings {
 
   static const String getDetails = "Get Details";
   static const String cancel = "cancel";
+  static const String back = "back";
+  static const String confirmTransaction = "Confirm Transaction";
+  static const String enterMpin = "Please enter your MPIN to proceed";
 }
