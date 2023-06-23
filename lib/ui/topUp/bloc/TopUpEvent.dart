@@ -5,7 +5,7 @@ abstract class TopUpEvent {
 
 }
 
-class RequestTopUp extends TopUpEvent {
+class TopupRequest extends TopUpEvent {
 
   final String servicesIdentifier;
   final String amount;
@@ -13,7 +13,7 @@ class RequestTopUp extends TopUpEvent {
   final String mPin;
   final String accountNumber;
 
-  RequestTopUp(
+  TopupRequest(
       {required this.servicesIdentifier, required this.amount, required this.mobileNumber, required this.accountNumber, required this.mPin});
 
 

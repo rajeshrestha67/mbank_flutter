@@ -4,12 +4,12 @@ import '../../../../network/ApiConstants.dart';
 import '../../../../network/apiResponse/AccountResponse.dart';
 import '../../../../network/apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
 import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import '../../../../network/base/ApiBaseHelper.dart';
+import '../../../../network/base/NetworkService.dart';
 import '../../../../support/database/AppDatabaseHelper.dart';
 import '../../../../support/database/database.dart';
 
 class AccountRepository with ExceptionManager {
-  ApiBaseHelper apiBaseHelper = ApiBaseHelper();
+  NetworkService apiBaseHelper = NetworkService();
 
   AccountRepository();
 

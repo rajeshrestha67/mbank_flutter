@@ -9,6 +9,11 @@ class SharedPreferenceManager {
 
   static Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
 
+  static Future<void> clear() async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.clear();
+  }
+
   static getBoolValue(String key, bool defaultValue) async {
     return (await prefs).getBool(key) ?? defaultValue;
   }

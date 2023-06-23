@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiBaseHelper.dart';
+import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 
 import '../../support/database/database.dart';
@@ -13,7 +13,7 @@ import '../apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
 import '../apiResponse/customerDetailResponse/CustomerDetails.dart';
 
 class HomeRepository with ExceptionManager {
-  ApiBaseHelper apiBaseHelper = ApiBaseHelper();
+  NetworkService apiBaseHelper = NetworkService();
 
   HomeRepository();
 

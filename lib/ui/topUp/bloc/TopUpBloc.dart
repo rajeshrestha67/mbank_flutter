@@ -13,11 +13,11 @@ class TopUpBloc extends Bloc<TopUpEvent, ApiResponseState> {
 
   TopUpBloc({required this.mobileTopUpRepository})
       : super(ApiResponseState.loading('')) {
-    on<RequestTopUp>(fetchTopUp);
+    on<TopupRequest>(fetchTopUp);
   }
 
-  fetchTopUp(RequestTopUp event, Emitter<ApiResponseState> emitter) async {
-    if (event is RequestTopUp) {
+  fetchTopUp(TopUpEvent event, Emitter<ApiResponseState> emitter) async {
+    if (event is TopupRequest) {
       emitter(ApiResponseState.loading("loading..."));
       var topUpParams = {
         'service_identifier': event.servicesIdentifier,
@@ -27,7 +27,7 @@ class TopUpBloc extends Bloc<TopUpEvent, ApiResponseState> {
         'mPin': event.mPin,
       };
       try {
-        final topUpResponse = await mobileTopUpRepository.topUp(topUpParams);
+        final topUpResponse = await mobileTopUpRepository.topUp(topUpParams, null);
         if (topUpResponse != null) {
           emitter(ApiResponseState.completed(topUpResponse));
         } else {

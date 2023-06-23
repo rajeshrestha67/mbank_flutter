@@ -1,11 +1,11 @@
 import 'package:mbank_app_flutter/network/apiResponse/CoopActivitiesDetails.dart';
-import 'package:mbank_app_flutter/network/base/ApiBaseHelper.dart';
+import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 
 import '../ApiConstants.dart';
 
 class CoopRepository {
-  ApiBaseHelper apiBaseHelper = ApiBaseHelper();
+  NetworkService apiBaseHelper = NetworkService();
 
   final String coopActivityDetailUrl = "/getCoopdetail";
 
