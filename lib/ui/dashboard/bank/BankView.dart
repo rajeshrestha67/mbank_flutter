@@ -13,6 +13,7 @@ import 'package:mbank_app_flutter/ui/topUp/MobileTopUpView.dart';
 
 import '../../../configs/Palette.dart';
 import '../../decoration/Styles.dart';
+
 import '../widget/BankBannerView.dart';
 
 List<BankingDetails> details = [
@@ -162,7 +163,7 @@ void _goToPage(int length, BuildContext context) {
       page = const FundTransferView();
       break;
     case 6:
-      page = const FundTransferView();
+      page =  const RequestRemitView();
       break;
     default:
       page = const BankView(); // default item when no matching category found
