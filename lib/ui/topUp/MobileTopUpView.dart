@@ -282,8 +282,8 @@ class _TopupPageState extends State<TopupPage> {
                   setState(() {
                     mobileNumber = customerDetails.mobileNumber;
                     mobileNumberTextController.text = mobileNumber;
+                    phoneNumberTypes(mobileNumber);
                     showServicesTypes = true;
-                    showAmountRange = true;
                   });
                 },
                 child: Container(
@@ -362,10 +362,7 @@ class _TopupPageState extends State<TopupPage> {
   }
 
   Widget amountRangeField() {
-    bool isRangeDataNull = rangeData.isEmpty;
-
     return Visibility(
-      visible: showAmountRange,
       child: Padding(
         padding:
             const EdgeInsets.only(left: 10.0, right: 10, top: 5, bottom: 20),
@@ -389,11 +386,9 @@ class _TopupPageState extends State<TopupPage> {
                     borderRadius: BorderRadius.circular(10.0),
                   ),
                   child: TextField(
-                    // controller: _textEditingControllerAmount,
                     controller: TextEditingController(text: selectedValue),
                     keyboardType: TextInputType.number,
-                    enabled: isRangeDataNull,
-                    textInputAction: TextInputAction.next,
+                    enabled: false,
                     onChanged: (value) {
                       setState(() {
                         // value=_textEditingControllerAmount.text;
@@ -416,51 +411,49 @@ class _TopupPageState extends State<TopupPage> {
             ),
 
             //amount range
-            Visibility(
-              visible: amountRangefield,
-              child: Container(
-                height: 50,
-                margin: const EdgeInsets.all(10.0),
-                child: ListView.builder(
-                  itemCount: rangeData.length,
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (BuildContext context, int index) {
-                    return GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          selectedValue = rangeData[index].toString();
-                          selectedIndex = index;
-                        });
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Container(
-                          height: 25,
-                          width: 100,
-                          decoration: BoxDecoration(
-                              color: selectedIndex == index
-                                  ? Palette.primaryColor
-                                  : Palette.white,
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(6)),
-                              border: Border.all(
-                                  color: Palette.primaryColor, width: 1.0)),
-                          child: Center(
-                            child: Text(
-                              rangeData[index].toString(),
-                              style: TextStyle(
-                                  color: selectedIndex == index
-                                      ? Palette.white
-                                      : Palette.textColor,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.normal),
-                            ),
+
+            Container(
+              height: 50,
+              margin: const EdgeInsets.all(10.0),
+              child: ListView.builder(
+                itemCount: rangeData.length,
+                scrollDirection: Axis.horizontal,
+                itemBuilder: (BuildContext context, int index) {
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        selectedValue = rangeData[index].toString();
+                        selectedIndex = index;
+                      });
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Container(
+                        height: 25,
+                        width: 100,
+                        decoration: BoxDecoration(
+                            color: selectedIndex == index
+                                ? Palette.primaryColor
+                                : Palette.white,
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(6)),
+                            border: Border.all(
+                                color: Palette.primaryColor, width: 1.0)),
+                        child: Center(
+                          child: Text(
+                            rangeData[index].toString(),
+                            style: TextStyle(
+                                color: selectedIndex == index
+                                    ? Palette.white
+                                    : Palette.textColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.normal),
                           ),
                         ),
                       ),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                },
               ),
             ),
           ],
@@ -473,7 +466,7 @@ class _TopupPageState extends State<TopupPage> {
     return BlocBuilder<TopUpBloc, ApiResponseState>(builder: (context, state) {
       return GestureDetector(
         onTap: () {
-          context.read<TopUpBloc>().add(RequestTopUp(
+          context.read<TopUpBloc>().add(TopupRequest(
                 servicesIdentifier: serviceIdentify,
                 amount: selectedValue,
                 mobileNumber: mobileNumber,
@@ -536,7 +529,6 @@ class _TopupPageState extends State<TopupPage> {
             if (mobileNumber.startsWith(prefix)) {
               setTopUpTypes(
                   CategoryServiceConstants.ncell_prepaid_topup, services);
-
               valid = true;
             }
           }
@@ -563,13 +555,10 @@ class _TopupPageState extends State<TopupPage> {
           (services.icon ?? '');
       serviceName = services.uniqueIdentifier!;
       if (services.priceInput == true) {
-        amountRangefield = true;
         if (services.priceRange != null) {
           // rangeData=services.priceRange.split(',');
         }
-      } else {
-        amountRangefield = false;
-      }
+      } else {}
       setState(() {
         showAmountRange = true;
         showServicesTypes = true;

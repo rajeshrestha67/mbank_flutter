@@ -1,20 +1,24 @@
-import 'package:mbank_app_flutter/network/base/ApiBaseHelper.dart';
+import 'dart:ffi';
+
+import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 
 import '../../support/exceptions/ExceptionManager.dart';
 import '../ApiConstants.dart';
 import '../apiResponse/TopUpResponse.dart';
 
-class MobileTopUpRepository with ExceptionManager{
-  ApiBaseHelper apiBaseHelper=ApiBaseHelper();
+class MobileTopUpRepository with ExceptionManager {
+  NetworkService apiBaseHelper = NetworkService();
+
   MobileTopUpRepository();
 
-  Future<TopUpResponse?>topUp(dynamic paramsArgs)async{
-    final response=await apiBaseHelper.post(ApiConstants.topUp, paramsArgs)
+  Future<TopUpResponse?> topUp(
+      dynamic queryParamsArgs, dynamic bodyParams) async {
+    final response = await apiBaseHelper
+        .post(ApiConstants.topUp, queryParamsArgs, null)
         .catchError(handleError);
-    if(response==null){
+    if (response == null) {
       return null;
     }
     return TopUpResponse.fromJson(response);
   }
-
 }

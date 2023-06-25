@@ -1,0 +1,144 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/network/errorResponse/ResponseError.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+
+import '../errorResponse/OAuthError.dart';
+import 'interceptors/authorization_interceptor.dart';
+import 'interceptors/logger_interceptor.dart';
+
+class NetworkService {
+  final String tag = "NetworkService";
+  static const int timeoutDuration = 120;
+  late final Dio dioNetworkService;
+
+  NetworkService()
+      : dioNetworkService = Dio(
+          BaseOptions(
+            baseUrl: AppConstants.baseUrl,
+            connectTimeout: const Duration(seconds: timeoutDuration),
+            receiveTimeout: const Duration(seconds: timeoutDuration),
+            responseType: ResponseType.json,
+          ),
+        )..interceptors.addAll([
+            AuthorizationInterceptor(),
+            LoggerInterceptor(),
+          ]);
+
+  Future<dynamic> get(String endpointUrl, Map<String, dynamic>? params) async {
+    try {
+      final response =
+          await dioNetworkService.get(endpointUrl, queryParameters: params);
+      return handleResponse(response);
+    } on SocketException {
+      throw FetchDataException("No internet connection");
+    } on TimeoutException {
+      throw ApiTimeoutException("Time out");
+    } on Exception {
+      AppLog.e(tag, "Got exception on Api get Method");
+    }
+  }
+
+  Future<dynamic> post(String endpointUrl, Map<String, String> params,
+      Map<String, dynamic>? bodyParams) async {
+    try {
+      final response = await dioNetworkService.post(endpointUrl,
+          queryParameters: params, data: bodyParams);
+      return handleResponse(response);
+    } on DioException catch (error) {
+      AppLog.e(tag, "Exception" + jsonEncode(error));
+      return handleError(error.response?.data);
+    } on Exception catch (error) {
+      AppLog.e(tag, "Exception" + jsonEncode(error));
+    }
+  }
+
+  dynamic handleResponse(Response response) {
+    switch (response.statusCode) {
+      case 200:
+        return response.data;
+      case 400:
+        return handleError(response.data);
+      case 401:
+      case 403:
+        throw UnauthorisedException(response.data.toString());
+      case 500:
+      default:
+        throw FetchDataException(
+            'Error occured while Communication with Server with StatusCode : ${response.statusCode}');
+    }
+  }
+
+  String handleErrorResponse(String errorBody) {
+    OAuthError? oAuthError;
+    try {
+      oAuthError = OAuthError.fromJson(jsonDecode(errorBody));
+      AppLog.d("NetworkService", "parsed as oauth");
+    } on Exception catch (e) {
+      AppLog.d("NetworkService", "unable to parse OAuthError");
+    }
+
+    ResponseError? responseError;
+    try {
+      responseError = ResponseError.fromJson(jsonDecode(errorBody));
+    } on Exception catch (e) {
+      AppLog.d("NetworkService", "unable to parse Response error");
+    }
+
+    if (oAuthError != null) {
+      return oAuthError.errorDescription;
+    } else if (responseError != null) {
+      if (responseError.message != null) {
+        return responseError.message!;
+      } else {
+        return Strings.pleaseTryAgain;
+      }
+    } else {
+      return Strings.pleaseTryAgain;
+    }
+  }
+
+  dynamic handleError(String errorBody) {
+    OAuthError? oAuthError;
+    try {
+      oAuthError = OAuthError.fromJson(jsonDecode(errorBody));
+      AppLog.d("NetworkService", "parsed as oauth");
+    } on Exception catch (e) {
+      AppLog.d("NetworkService", "unable to parse OAuthError");
+    }
+
+    ResponseError? responseError;
+    try {
+      responseError = ResponseError.fromJson(jsonDecode(errorBody));
+    } on Exception catch (e) {
+      AppLog.d("NetworkService", "unable to parse Response error");
+    }
+
+    String errorMsg = "";
+    if (oAuthError != null) {
+      errorMsg = oAuthError.errorDescription;
+    } else if (responseError != null) {
+      if (responseError.message != null) {
+        errorMsg = responseError.message!;
+      } else {
+        errorMsg = Strings.pleaseTryAgain;
+      }
+    } else {
+      errorMsg = Strings.pleaseTryAgain;
+    }
+
+    if (errorMsg.contains("Bad credentials")) {
+      throw BadRequestException(errorMsg);
+    } else if (errorBody.contains("unauthorized device.")) {
+      throw UnauthorisedException(errorMsg);
+    } else {
+      throw AppException(errorMsg);
+    }
+  }
+}
