@@ -52,10 +52,11 @@ class NetworkService {
           queryParameters: params, data: bodyParams);
       return handleResponse(response);
     } on DioException catch (error) {
-      AppLog.e(tag, "Exception" + jsonEncode(error));
-      return handleError(error.response?.data);
+      String errorBody = "${error.response}";
+      AppLog.e(tag, "error string; $errorBody");
+      handleError(errorBody);
     } on Exception catch (error) {
-      AppLog.e(tag, "Exception" + jsonEncode(error));
+      throw AppException(error);
     }
   }
 
@@ -69,9 +70,10 @@ class NetworkService {
       case 403:
         throw UnauthorisedException(response.data.toString());
       case 500:
+        throw InternalServerException(response.data.toString());
       default:
         throw FetchDataException(
-            'Error occured while Communication with Server with StatusCode : ${response.statusCode}');
+            'Error occured while connecting with Server with StatusCode : ${response.statusCode}');
     }
   }
 
@@ -104,7 +106,7 @@ class NetworkService {
     }
   }
 
-  dynamic handleError(String errorBody) {
+  handleError(String errorBody) {
     OAuthError? oAuthError;
     try {
       oAuthError = OAuthError.fromJson(jsonDecode(errorBody));
@@ -137,6 +139,8 @@ class NetworkService {
       throw BadRequestException(errorMsg);
     } else if (errorBody.contains("unauthorized device.")) {
       throw UnauthorisedException(errorMsg);
+    } else if (errorBody.contains("accesstoken")) {
+      throw AccessTokenExpiredException("Access token expired");
     } else {
       throw AppException(errorMsg);
     }

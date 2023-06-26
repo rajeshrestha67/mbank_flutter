@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
 import 'package:mbank_app_flutter/network/apiServices/BankBannerApiService.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/network/repository/BankBannerRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/widgets/BannerView.dart';
 
@@ -92,6 +94,7 @@ class LoginPage extends StatelessWidget {
           case Status.error:
             LoadingDialog.hide(context);
             Toastutils.showToast(state.message);
+            ErrorHandler.handleError(state.exception);
             break;
 
           default:

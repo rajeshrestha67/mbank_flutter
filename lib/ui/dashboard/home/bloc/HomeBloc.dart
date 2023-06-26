@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import '../../../../configs/Strings.dart';
 import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../../network/repository/HomeRepository.dart';
+import '../../../../support/exceptions/AppException.dart';
 import 'HomeEvent.dart';
 
 mixin CustomerDetailBloc on Bloc<HomeEvent, ApiResponseState> {}
@@ -52,11 +53,10 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
       if (customerDetailsList != null) {
         emitter(ApiResponseState.completed(customerDetailsList));
       } else {
-        emitter(ApiResponseState.error(Strings.pleaseTryAgain));
+        emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
       }
-    } catch (e) {
-      print("HomeBloc error: $e");
-      emitter(ApiResponseState.error("exception"));
+    } on AppException catch (e) {
+      emitter(ApiResponseState.error(e));
     }
   }
 
@@ -68,10 +68,10 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
       if (response != null) {
         emitter(ApiResponseState.completed(response.details));
       } else {
-        emitter(ApiResponseState.error(Strings.pleaseTryAgain));
+        emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
       }
-    } catch (e) {
-      emitter(ApiResponseState.error("exception 2"));
+    }on AppException catch (e) {
+      emitter(ApiResponseState.error(e));
     }
   }
 
@@ -83,10 +83,10 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
       if (response != null) {
         emitter(ApiResponseState.completed(response.details));
       } else {
-        emitter(ApiResponseState.error(Strings.pleaseTryAgain));
+        emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
       }
-    } catch (e) {
-      emitter(ApiResponseState.error("exception 3"));
+    }on AppException catch (e) {
+      emitter(ApiResponseState.error(e));
     }
   }
 }

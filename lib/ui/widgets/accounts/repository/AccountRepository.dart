@@ -1,5 +1,3 @@
-import 'package:mbank_app_flutter/support/exceptions/ExceptionManager.dart';
-
 import '../../../../network/ApiConstants.dart';
 import '../../../../network/apiResponse/AccountResponse.dart';
 import '../../../../network/apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
@@ -8,15 +6,13 @@ import '../../../../network/base/NetworkService.dart';
 import '../../../../support/database/AppDatabaseHelper.dart';
 import '../../../../support/database/database.dart';
 
-class AccountRepository with ExceptionManager {
+class AccountRepository {
   NetworkService apiBaseHelper = NetworkService();
 
   AccountRepository();
 
   Future<List<AccountDetails>?> getAccount(Map<String, dynamic> params) async {
-    final response = await apiBaseHelper
-        .get(ApiConstants.accounts, params)
-        .catchError(handleError);
+    final response = await apiBaseHelper.get(ApiConstants.accounts, params);
     if (response == null) {
       return null;
     }
@@ -25,16 +21,15 @@ class AccountRepository with ExceptionManager {
     return accountDetailsList;
   }
 
-
   Future<CustomerDetails?> getCustomerDetail(
       Map<String, dynamic> params) async {
-    final response = await apiBaseHelper
-        .get(ApiConstants.customerdetails, params)
-        .catchError(handleError);
+    final response =
+        await apiBaseHelper.get(ApiConstants.customerdetails, params);
     if (response == null) {
       return null;
     }
-    CustomerDetails? customerDetails = CustomerDetailResponse.fromJson(response).details;
+    CustomerDetails? customerDetails =
+        CustomerDetailResponse.fromJson(response).details;
     saveCustomerDetailToDB(customerDetails);
     return customerDetails;
   }

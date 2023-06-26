@@ -1,24 +1,32 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-
-import '../../../support/utils/extensions/AppLog.dart';
+import 'package:logger/logger.dart';
 
 class LoggerInterceptor extends Interceptor {
   String tag = "";
+  Logger logger = Logger(
+    printer: PrettyPrinter(
+      methodCount: 0,
+      errorMethodCount: 5,
+      lineLength: 75,
+      colors: true,
+      printEmojis: true,
+      printTime: false,
+    ),
+  );
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final requestPath = '${options.baseUrl}${options.path}';
-    AppLog.i(tag,'${options.method} request => $requestPath');
-    AppLog.i(tag,
-        '${options.method} queryParameters => ${jsonEncode(options.queryParameters)}');
-    AppLog.i(tag,'${options.method} data => ${jsonEncode(options.data)}');
+   logger.i(tag,'${options.method} request => $requestPath');
+    logger.i(tag, '${options.method} queryParameters => ${jsonEncode(options.queryParameters)}');
+    logger.i(tag,'${options.method} data => ${jsonEncode(options.data)}');
     return super.onRequest(options, handler);
   }
 
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
-    AppLog.i(tag,'StatusCode: ${response.statusCode}, Data: ${response.data}');
+    logger.i(tag,'StatusCode: ${response.statusCode}, Data: ${response.data}');
     return super.onResponse(response, handler);
   }
 
@@ -26,9 +34,8 @@ class LoggerInterceptor extends Interceptor {
   void onError(DioException err, ErrorInterceptorHandler handler) {
     final options = err.requestOptions;
     final requestPath = '${options.baseUrl}${options.path}';
-    AppLog.e(tag,'${options.method} request => $requestPath');
-    AppLog.e(tag,
-        'Error: ${err.error}, Code : ${err.response?.statusCode} Message: ${err.response}');
+    logger.e(tag,'${options.method} request => $requestPath');
+    logger.e(tag, 'Error: ${err.error}, Code : ${err.response?.statusCode} Message: ${err.response}');
     return super.onError(err, handler);
   }
 }

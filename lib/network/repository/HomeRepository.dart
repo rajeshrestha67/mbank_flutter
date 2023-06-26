@@ -7,12 +7,12 @@ import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 
 import '../../support/database/database.dart';
 import 'package:mbank_app_flutter/support/database/AppDatabaseHelper.dart';
-import '../../support/exceptions/ExceptionManager.dart';
+
 import '../apiResponse/CategoryResponse.dart';
 import '../apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
 import '../apiResponse/customerDetailResponse/CustomerDetails.dart';
 
-class HomeRepository with ExceptionManager {
+class HomeRepository {
   NetworkService apiBaseHelper = NetworkService();
 
   HomeRepository();
@@ -20,8 +20,7 @@ class HomeRepository with ExceptionManager {
   Future<CustomerDetails?> getCustomerDetail(
       Map<String, dynamic> params) async {
     final response = await apiBaseHelper
-        .get(ApiConstants.customerdetails, params)
-        .catchError(handleError);
+        .get(ApiConstants.customerdetails, params);
     if (response == null) {
       return null;
     }
@@ -32,8 +31,7 @@ class HomeRepository with ExceptionManager {
 
   Future<BankingServiceResponse?> getBankingService() async {
     final response = await apiBaseHelper
-        .get(ApiConstants.bankingServices + "/" + AppConstants.clientId, null)
-        .catchError(handleError);
+        .get(ApiConstants.bankingServices + "/" + AppConstants.clientId, null);
     if (response == null) {
       return null;
     }
@@ -43,8 +41,7 @@ class HomeRepository with ExceptionManager {
   Future<CategoryResponse?> getCategoryWiseService() async {
     Map<String, String> params = {'withService': 'true'};
     final response = await apiBaseHelper
-        .get(ApiConstants.category, params)
-        .catchError(handleError);
+        .get(ApiConstants.category, params);
     if (response == null) {
       return null;
     }

@@ -2,11 +2,11 @@ import 'dart:ffi';
 
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 
-import '../../support/exceptions/ExceptionManager.dart';
+
 import '../ApiConstants.dart';
 import '../apiResponse/TopUpResponse.dart';
 
-class MobileTopUpRepository with ExceptionManager {
+class MobileTopUpRepository{
   NetworkService apiBaseHelper = NetworkService();
 
   MobileTopUpRepository();
@@ -14,8 +14,7 @@ class MobileTopUpRepository with ExceptionManager {
   Future<TopUpResponse?> topUp(
       dynamic queryParamsArgs, dynamic bodyParams) async {
     final response = await apiBaseHelper
-        .post(ApiConstants.topUp, queryParamsArgs, null)
-        .catchError(handleError);
+        .post(ApiConstants.topUp, queryParamsArgs, null);
     if (response == null) {
       return null;
     }

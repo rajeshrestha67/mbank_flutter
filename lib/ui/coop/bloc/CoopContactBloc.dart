@@ -22,9 +22,8 @@ class CoopContactBloc extends Bloc<CoopContactEvent, ApiResponseState> {
     try {
       CoopActivitiesDetails coopActivitiesDetails = await coopRepository.fetchCoopActivityDetails();
       emitter(ApiResponseState.completed(coopActivitiesDetails));
-    } catch (e) {
-      print("error: " + " Got error while getting coop activities.");
-      emit(ApiResponseState.error("Got error while getting coop activities."));
+    }on AppException catch (e) {
+      emitter(ApiResponseState.error(e));
     }
   }
 }

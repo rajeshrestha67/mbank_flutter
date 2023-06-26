@@ -10,6 +10,7 @@ import '../../../../configs/Strings.dart';
 import '../../../../network/apiResponse/AccountResponse.dart';
 import '../../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
+import '../../../../support/exceptions/AppException.dart';
 import '../repository/AccountRepository.dart';
 
 class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
@@ -36,11 +37,10 @@ class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
       if (accountDetailsList != null) {
         emitter(ApiResponseState.completed(accountDetailsList));
       } else {
-        emitter(ApiResponseState.error(Strings.pleaseTryAgain));
+        emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
       }
-    } catch (ex) {
-      debugPrint('$tag Exception $ex');
-      emitter(ApiResponseState.error("exception "));
+    } on AppException catch (e) {
+      emitter(ApiResponseState.error(e));
     }
   }
 
@@ -64,7 +64,7 @@ class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
         if (accountDetailList != null && accountDetailList.isNotEmpty) {
           emitter(ApiResponseState.completed(accountDetailList));
         } else {
-          emitter(ApiResponseState.error(Strings.pleaseTryAgain));
+          emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
         }
       } else {
         debugPrint("$tag no user details at db");
@@ -76,12 +76,11 @@ class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
         if (customerDetailsList != null) {
           emitter(ApiResponseState.completed(customerDetailsList));
         } else {
-          emitter(ApiResponseState.error(Strings.pleaseTryAgain));
+          emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
         }
       }
-    } catch (e) {
-      debugPrint("$tag  error: $e");
-      emitter(ApiResponseState.error("exception"));
+    } on AppException catch (e) {
+      emitter(ApiResponseState.error(e));
     }
   }
 }

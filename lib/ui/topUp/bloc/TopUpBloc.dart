@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/network/repository/MobileTopUpRepository.dart'
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 
 import '../../../network/apiResponse/CategoryResponse.dart';
+import '../../../support/exceptions/AppException.dart';
 import 'TopUpEvent.dart';
 
 class TopUpBloc extends Bloc<TopUpEvent, ApiResponseState> {
@@ -31,10 +32,10 @@ class TopUpBloc extends Bloc<TopUpEvent, ApiResponseState> {
         if (topUpResponse != null) {
           emitter(ApiResponseState.completed(topUpResponse));
         } else {
-          emitter(ApiResponseState.error(Strings.pleaseTryAgain));
+          emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
         }
-      } catch (e) {
-        emitter(ApiResponseState.error("error"));
+      } on AppException catch (e) {
+        emitter(ApiResponseState.error(e));
       }
     }
   }
