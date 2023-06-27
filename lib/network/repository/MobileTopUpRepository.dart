@@ -7,13 +7,13 @@ import '../ApiConstants.dart';
 import '../apiResponse/TopUpResponse.dart';
 
 class MobileTopUpRepository{
-  NetworkService apiBaseHelper = NetworkService();
+  NetworkService networkService = NetworkService();
 
   MobileTopUpRepository();
 
   Future<TopUpResponse?> topUp(
       dynamic queryParamsArgs, dynamic bodyParams) async {
-    final response = await apiBaseHelper
+    final response = await networkService
         .post(ApiConstants.topUp, queryParamsArgs, null);
     if (response == null) {
       return null;

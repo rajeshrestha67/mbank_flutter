@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
@@ -62,8 +63,6 @@ class _HomeViewState extends State<HomeView> {
 }
 
 class HomePage extends StatefulWidget {
-
-
   const HomePage({Key? key}) : super(key: key);
 
   @override
@@ -71,7 +70,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-   late CustomerDetails customerDetails;
+  late CustomerDetails customerDetails;
   PageController controller = PageController(initialPage: 0, keepPage: true);
 
   @override
@@ -79,7 +78,6 @@ class _HomePageState extends State<HomePage> {
     controller.dispose();
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +91,8 @@ class _HomePageState extends State<HomePage> {
           } else if (state.status == Status.completed) {
             return profileView(state.data);
           } else if (state.status == Status.error) {
-            return const Text("There is an error");
+            ErrorHandler.handleError(state.exception);
+            return Container();
           } else {
             return Container();
           }
@@ -146,8 +145,7 @@ class _HomePageState extends State<HomePage> {
                 accountDetail: userDetails.accountDetail![index],
               ));
       return Padding(
-        padding: const EdgeInsets.only(
-            left: halfMargin, right: halfMargin),
+        padding: const EdgeInsets.only(left: halfMargin, right: halfMargin),
         child: Column(children: [
           SizedBox(
             height: 100,
@@ -274,7 +272,9 @@ class _HomePageState extends State<HomePage> {
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
                         return MobileTopupView(
-                            categoryDetails: categoryDetails,customerDetails: customerDetails,);
+                          categoryDetails: categoryDetails,
+                          customerDetails: customerDetails,
+                        );
                       }));
                       break;
                     default:

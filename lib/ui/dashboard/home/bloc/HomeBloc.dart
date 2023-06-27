@@ -4,7 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 
 import '../../../../configs/Strings.dart';
+import '../../../../network/apiResponse/BankingServiceResponse.dart';
+import '../../../../network/apiResponse/CategoryResponse.dart';
+import '../../../../network/apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
 import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
+import '../../../../network/base/ApiResult.dart';
 import '../../../../network/repository/HomeRepository.dart';
 import '../../../../support/exceptions/AppException.dart';
 import 'HomeEvent.dart';
@@ -37,24 +41,27 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
 
       ///Load from database
       print("Loading userdetails from db");
-      CustomerDetails? customerDetails = await homeRepository.getCustomerDetailsFromDB();
+      CustomerDetails? customerDetails =
+          await homeRepository.getCustomerDetailsFromDB();
       if (customerDetails != null) {
         print("user detail from db: ${jsonEncode(customerDetails)}");
         emitter(ApiResponseState.completed(customerDetails));
-      }else{
+      } else {
         print("no user details at db");
       }
 
       /// Load from Api
       print("Loading userdetails from network");
 
-      final customerDetailsList =
+      ApiResult<CustomerDetailResponse> apiResult =
           await homeRepository.getCustomerDetail(params);
-      if (customerDetailsList != null) {
-        emitter(ApiResponseState.completed(customerDetailsList));
-      } else {
-        emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
-      }
+
+      apiResult.when(
+          success: (CustomerDetailResponse customerDetailResponse) async {
+        emitter(ApiResponseState.completed(customerDetailResponse.details));
+      }, failure: (AppException ex) async {
+        emitter(ApiResponseState.error(ex));
+      });
     } on AppException catch (e) {
       emitter(ApiResponseState.error(e));
     }
@@ -64,13 +71,16 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
       FetchBankingService event, Emitter<ApiResponseState> emitter) async {
     emitter(ApiResponseState.loading(''));
     try {
-      final response = await homeRepository.getBankingService();
-      if (response != null) {
-        emitter(ApiResponseState.completed(response.details));
-      } else {
-        emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
-      }
-    }on AppException catch (e) {
+      ApiResult<BankingServiceResponse> apiResult =
+          await homeRepository.getBankingService();
+
+      apiResult.when(
+          success: (BankingServiceResponse bankingServiceResponse) async {
+        emitter(ApiResponseState.completed(bankingServiceResponse.details));
+      }, failure: (AppException ex) async {
+        emitter(ApiResponseState.error(ex));
+      });
+    } on AppException catch (e) {
       emitter(ApiResponseState.error(e));
     }
   }
@@ -79,13 +89,14 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
       FetchCategoryWiseService event, Emitter<ApiResponseState> emitter) async {
     emitter(ApiResponseState.loading(''));
     try {
-      final response = await homeRepository.getCategoryWiseService();
-      if (response != null) {
-        emitter(ApiResponseState.completed(response.details));
-      } else {
-        emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
-      }
-    }on AppException catch (e) {
+      ApiResult<CategoryResponse> apiResult =
+          await homeRepository.getCategoryWiseService();
+      apiResult.when(success: (CategoryResponse categoryResponse) async {
+        emitter(ApiResponseState.completed(categoryResponse.details));
+      }, failure: (AppException ex) async {
+        emitter(ApiResponseState.error(ex));
+      });
+    } on AppException catch (e) {
       emitter(ApiResponseState.error(e));
     }
   }

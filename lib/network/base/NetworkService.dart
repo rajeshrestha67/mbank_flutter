@@ -36,12 +36,12 @@ class NetworkService {
       final response =
           await dioNetworkService.get(endpointUrl, queryParameters: params);
       return handleResponse(response);
-    } on SocketException {
-      throw FetchDataException("No internet connection");
-    } on TimeoutException {
-      throw ApiTimeoutException("Time out");
-    } on Exception {
-      AppLog.e(tag, "Got exception on Api get Method");
+    } on DioException catch (error) {
+      String errorBody = "${error.response}";
+      AppLog.e(tag, "error string; $errorBody");
+      handleError(errorBody);
+    } on Exception catch (error) {
+      throw AppException(error);
     }
   }
 

@@ -6,14 +6,14 @@ import '../apiResponse/OAuth.dart';
 import '../base/NetworkService.dart';
 
 class AuthRepository {
-  NetworkService apiBaseHelper = NetworkService();
+  NetworkService networkService = NetworkService();
 
   AuthRepository();
 
   Future<ApiResult<OAuth>> oAuth(dynamic paramsArgs) async {
     try {
       final response =
-          await apiBaseHelper.post(ApiConstants.oAuthUrl, paramsArgs, null);
+          await networkService.post(ApiConstants.oAuthUrl, paramsArgs, null);
       return ApiResult.success(data: OAuth.fromJson(response));
     } on AppException catch (e) {
       return ApiResult.failure(error: e);
