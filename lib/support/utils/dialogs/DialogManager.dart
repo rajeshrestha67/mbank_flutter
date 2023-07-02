@@ -52,6 +52,51 @@ class DialogManager {
     ));
   }
 
+  static void showTransactionSuccessDialog({
+    String title = "Success",
+    String description = "Transaction Success",
+  }) {
+    Get.dialog(Dialog(
+      child: Padding(
+        padding: const EdgeInsets.all(padding),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              "assets/images/img_tran_success.png",
+              height: 150,
+              width: 150,
+              //color: Palette.errorColor,
+            ),
+            const SizedBox(
+              height: margin,
+            ),
+            Text(
+              title ?? '',
+              style: Get.textTheme.headlineSmall,
+            ),
+            const SizedBox(
+              height: margin,
+            ),
+            Text(
+              description ?? '',
+              style: Get.textTheme.bodyMedium,
+            ),
+            TextButton(
+              onPressed: () {
+                /* if(Get.isDialogOpen) {
+                  Get.back();
+                }*/
+                Get.back();
+              },
+              child: const Text("ok"),
+            )
+          ],
+        ),
+      ),
+    ));
+  }
+
   static void showErrorDialog({
     String title = "Error",
     String description = "Some thing went wrong",
@@ -132,6 +177,50 @@ class DialogManager {
               onPressed: callback,
               child: const Text("ok"),
             )
+          ],
+        ),
+      ),
+    ));
+  }
+
+  static void showTransactionSuccessDialog1({
+    String title = "Success",
+    String description = "Transaction successful",
+    required VoidCallback callback,
+  }) {
+    Get.dialog(Dialog(
+      child: Padding(
+        padding: const EdgeInsets.all(padding),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              "assets/images/img_tran_success.png",
+              height: 150,
+              width: 150,
+              color: Palette.errorColor,
+            ),
+            const SizedBox(
+              height: margin,
+            ),
+            Text(
+              title ?? '',
+              style: Get.textTheme.headlineSmall,
+            ),
+            const SizedBox(
+              height: margin,
+            ),
+            Text(
+              description ?? '',
+              style: Get.textTheme.bodyMedium,
+            ),
+            TextButton(
+              onPressed: callback,
+              child: const Text("ok"),
+            )
+           /* GestureDetector(child: const Text("ok"), onTap: (){
+             callback.e
+            },)*/
           ],
         ),
       ),

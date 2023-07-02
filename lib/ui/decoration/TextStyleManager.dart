@@ -30,6 +30,14 @@ TextStyle getMediumHeadingStyle() {
       fontSize: mediumHeadingSize);
 }
 
+TextStyle getMediumHeadingStyleBlack() {
+  return const TextStyle(
+      color: Palette.black,
+      fontFamily: Strings.fontFamily,
+      fontWeight: FontWeight.w600,
+      fontSize: mediumHeadingSize);
+}
+
 /*TextStyle getMediumFontStyle(Color textColor) {
   Color txtColor = Palette.white;
   return const TextStyle(

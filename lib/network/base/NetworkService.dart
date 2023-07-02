@@ -135,11 +135,12 @@ class NetworkService {
       errorMsg = Strings.pleaseTryAgain;
     }
 
+    //errorMsg = '{"error":"invalid_token","error_description":"Access token expired: 270f7b1e-072d-4703-aac5-f9c6b7879ffd"}';
     if (errorMsg.contains("Bad credentials")) {
       throw BadRequestException(errorMsg);
-    } else if (errorBody.contains("unauthorized device.")) {
+    } else if (errorMsg.contains("unauthorized device.")) {
       throw UnauthorisedException(errorMsg);
-    } else if (errorBody.contains("accesstoken")) {
+    } else if (errorMsg.contains("Access token expired")) {
       throw AccessTokenExpiredException("Access token expired");
     } else {
       throw AppException(errorMsg);

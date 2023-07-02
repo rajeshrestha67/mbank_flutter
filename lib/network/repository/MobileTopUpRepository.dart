@@ -1,23 +1,25 @@
 import 'dart:ffi';
 
+import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 
-
+import '../../support/exceptions/AppException.dart';
 import '../ApiConstants.dart';
 import '../apiResponse/TopUpResponse.dart';
 
-class MobileTopUpRepository{
+class MobileTopUpRepository {
   NetworkService networkService = NetworkService();
 
   MobileTopUpRepository();
 
-  Future<TopUpResponse?> topUp(
+  Future<ApiResult<TopUpResponse>> topUp(
       dynamic queryParamsArgs, dynamic bodyParams) async {
-    final response = await networkService
-        .post(ApiConstants.topUp, queryParamsArgs, null);
-    if (response == null) {
-      return null;
+    try {
+      final response =
+          await networkService.post(ApiConstants.topUp, queryParamsArgs, null);
+      return ApiResult.success(data: TopUpResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
     }
-    return TopUpResponse.fromJson(response);
   }
 }

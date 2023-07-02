@@ -108,4 +108,8 @@ class Strings {
   static const String back = "back";
   static const String confirmTransaction = "Confirm Transaction";
   static const String enterMpin = "Please enter your MPIN to proceed";
+
+  static const String paymentSuccessful = "Payment Successful";
+  static const String downloadPdf = "Download Pdf";
+  static const String transactionDetails = "Transaction details";
 }

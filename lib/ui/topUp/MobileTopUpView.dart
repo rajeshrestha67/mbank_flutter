@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/TopUpResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
+import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 import '../../configs/Patterns.dart';
 import '../../network/apiResponse/CategoryResponse.dart';
@@ -14,6 +17,7 @@ import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../network/repository/MobileTopUpRepository.dart';
 import '../../support/constants/CategoryServiceConstants.dart';
 import '../../support/utils/ToastUtils.dart';
+import '../../support/utils/dialogs/DialogManager.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
 import 'bloc/TopUpBloc.dart';
 import 'bloc/TopUpEvent.dart';
@@ -36,7 +40,6 @@ class _MobileTopupViewState extends State<MobileTopupView> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     categoryDetails = widget.categoryDetails;
     customerDetails = widget.customerDetails;
@@ -132,12 +135,27 @@ class _TopupPageState extends State<TopupPage> {
             break;
           case Status.completed:
             LoadingDialog.hide(context);
-            sucessfulMsg(state.data);
+            Navigator.push(context, MaterialPageRoute(builder: (context) {
+              TopUpResponse responseData = state.data;
+              String message = responseData.message ?? "";
+              String transId = responseData.transactionIdentifier ?? "";
+
+              Map<String, String> data = {
+                "Service :": "${categoryDetails.name}",
+                "Transaction Id :": transId
+              };
+              return TransactionSuccessView(
+                data: data,
+                transactionId: transId,
+                message: message,
+              );
+            }));
             break;
 
           case Status.error:
             LoadingDialog.hide(context);
             Toastutils.showToast(state.message);
+            ErrorHandler.handleError(state.exception);
             break;
 
           default:
@@ -582,11 +600,23 @@ class _TopupPageState extends State<TopupPage> {
     );
   }
 
-  Widget sucessfulMsg(TopUpResponse response) {
-    return Text(
-      response.message.toString(),
-      style: TextStyle(fontSize: 15, color: Palette.primaryColor),
-    );
+  sucessfulMsg(TopUpResponse response) {
+    DialogManager.showTransactionSuccessDialog1(
+        description: "${response.message}",
+        callback: () {
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                  builder: (BuildContext context) => const Dashboard()),
+              (Route<dynamic> route) => false);
+        });
+  }
+
+  exitView() {
+    Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (BuildContext context) => const Dashboard()),
+        (Route<dynamic> route) => false);
   }
 
 // void mobileNumberValidation(
