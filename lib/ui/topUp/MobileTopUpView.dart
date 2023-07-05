@@ -15,6 +15,7 @@ import '../../network/repository/MobileTopUpRepository.dart';
 import '../../support/constants/CategoryServiceConstants.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
+import '../paymentAuthentication/PaymentAuthenticationView.dart';
 import 'bloc/TopUpBloc.dart';
 import 'bloc/TopUpEvent.dart';
 
@@ -96,6 +97,7 @@ class _TopupPageState extends State<TopupPage> {
   String serviceIdentify = '';
   Services services1 = Services();
 
+  String saveMpin='';
   String amountRange = '10,20,30,40,50,60';
   List<String> rangeData = [];
 
@@ -120,6 +122,15 @@ class _TopupPageState extends State<TopupPage> {
     mobileNumberTextController.dispose();
 
     super.dispose();
+  }
+  void mPinReceived(String data) {
+    setState(() {
+      saveMpin = data;
+      print('sucessfull mpin $saveMpin');
+
+      loginRequest(saveMpin);
+
+    });
   }
 
   @override
@@ -466,13 +477,10 @@ class _TopupPageState extends State<TopupPage> {
     return BlocBuilder<TopUpBloc, ApiResponseState>(builder: (context, state) {
       return GestureDetector(
         onTap: () {
-          context.read<TopUpBloc>().add(TopupRequest(
-                servicesIdentifier: serviceIdentify,
-                amount: selectedValue,
-                mobileNumber: mobileNumber,
-                accountNumber: "001appdemoaccount",
-                mPin: "2287",
-              ));
+          Navigator.push(context,MaterialPageRoute(builder: (context)=> PaymentAuthenticationView(onDataSave: mPinReceived,)));
+
+
+
         },
         child: Container(
           margin: const EdgeInsets.only(
@@ -587,6 +595,16 @@ class _TopupPageState extends State<TopupPage> {
       response.message.toString(),
       style: TextStyle(fontSize: 15, color: Palette.primaryColor),
     );
+  }
+
+  void loginRequest(String saveMpin) {
+    context.read<TopUpBloc>().add(TopupRequest(
+      servicesIdentifier: serviceIdentify,
+      amount: selectedValue,
+      mobileNumber: mobileNumber,
+      accountNumber: "001appdemoaccount",
+      mPin: saveMpin,
+    ));
   }
 
 // void mobileNumberValidation(

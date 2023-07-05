@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/utils/EncryptionHelper.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 
 class PaymentAuthenticationView extends StatefulWidget {
-  const PaymentAuthenticationView({Key? key}) : super(key: key);
+  final Function(String) onDataSave;
+  const PaymentAuthenticationView({Key? key, required this.onDataSave}) : super(key: key);
 
   @override
   State<PaymentAuthenticationView> createState() =>
@@ -12,13 +19,19 @@ class PaymentAuthenticationView extends StatefulWidget {
 }
 
 class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
+  final LocalAuthentication _localAuth = LocalAuthentication();
 
 
   String mPinCount = '2287';
   String mPin = '';
   bool fiveTextField = false;
   bool sixTextField = false;
-
+  bool _isPinVerificationView=false;
+  bool _isfingerPrintVerificationView=false;
+  bool useFingerprintLayout=true;
+  late SharedPreferences prefs;
+  bool isFingerprintLoginEnabled=false;
+  String fingerPrintMpin = '';
   final TextEditingController pinController = TextEditingController();
   final TextEditingController _fieldOne = TextEditingController();
   final TextEditingController _fieldTwo = TextEditingController();
@@ -27,10 +40,29 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
   final TextEditingController _fieldFive = TextEditingController();
   final TextEditingController _fieldSix = TextEditingController();
 
+  void fingerprintEnable() async {
+    bool isPaymentEnable =
+    await SharedPreferenceManager.getFingerPrintPaymentEnableClicked();
+    if (isPaymentEnable) {
+      setState(() {
+        _isPinVerificationView = false;
+        _isfingerPrintVerificationView = true;
+      });
+    } else {
+      setState(() {
+        _isPinVerificationView = true;
+        _isfingerPrintVerificationView = false;
+        useFingerprintLayout = false;
+      });
+    }
+  }
+
+
+
   @override
   void initState() {
+
     // TODO: implement initState
-    super.initState();
     if (mPinCount.length == 4) {
       fiveTextField;
       sixTextField;
@@ -38,7 +70,40 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
       fiveTextField = true;
       sixTextField = true;
     }
+
+    super.initState();
+    fingerprintEnable();
+    _mpinRetriever();
+    // isFingerprintLoginEnabled = prefs.getBool('fingerPrintEnableLoginClicked') ?? false;
+    // isMpinForEnableBiometric = prefs.getString('pin') ?? '';
+    // isMpin = prefs.getString('mPin') ?? '';
+
+
   }
+  // void loginEnable()async{
+  //   isFingerprintLoginEnabled = await SharedPreferenceManager.getFingerPrintLoginEnableClicked()??false;
+  //
+  // }
+  // void ismPin()async{
+  //   isMpin = await SharedPreferenceManager.getMpin()??"";
+  //   print(isMpin);
+  //
+  // }
+  // void enableBiometricMpin()async{
+  //   isMpinForEnableBiometric = await SharedPreferenceManager.getMpinForEnableBiometric()??'';
+  //
+  // }
+
+
+  _mpinRetriever() async {
+
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+      fingerPrintMpin = prefs.getString('pin') ?? '';
+
+  }
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -46,14 +111,16 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
       body: SafeArea(
         child: Container(
           height: double.infinity,
-          child: Column(
-            children: [
-              toolbar(),
-              mPinMainView(),
-            ],
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  toolbar(),
+                  mPinMainView(),
+                ],
+              ),
+            ),
           ),
         ),
-      ),
     );
   }
 
@@ -105,6 +172,8 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
   }
 
   Widget mPinMainView() {
+
+
     return Container(
       margin: const EdgeInsets.all(12),
       decoration: const BoxDecoration(
@@ -116,49 +185,20 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
           ),
         ],
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Expanded(
-          child: Center(
-            child: Column(
-              children: [
-                const SizedBox(
-                  height: 20,
-                ),
-                const Text(
-                  Strings.enterMpin,
-                  style: TextStyle(
-                      color: Palette.textColor,
-                      fontSize: mediumTextSize,
-                      fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(
-                  height: 40,
-                ),
-                mPinInputField(),
 
-                const SizedBox(
-                  height: 10,
-                ),
-                keyPadView(),
-
-                const SizedBox(
-                  height: 5,
-                ),
-                const Center(
-                    child: Text(
-                      Strings.back,
-                      style: TextStyle(
-                          color: Palette.textColor,
-                          fontSize: 14,
-                          fontWeight: FontWeight.normal),
-                    )),
-                const SizedBox(
-                  height: 10,
-                ),
-              ],
+      child: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        child: Column(
+          children: [
+            Visibility(
+              visible: _isPinVerificationView,
+              child: pinVerificationView(),
             ),
-          ),
+            Visibility(
+              visible: _isfingerPrintVerificationView,
+              child: fingerPrintVerificationView(),
+            ),
+          ],
         ),
       ),
     );
@@ -166,7 +206,168 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
 
   }
 
+  Widget pinVerificationView(){
+    return Padding(
+      padding: const EdgeInsets.all(12.0),
+      child: Expanded(
+        child: Center(
+          child: Column(
+            children: [
+              const SizedBox(
+                height: 20,
+              ),
+              const Text(
+                Strings.enterMpin,
+                style: TextStyle(
+                    color: Palette.textColor,
+                    fontSize: mediumTextSize,
+                    fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(
+                height: 40,
+              ),
+              mPinInputField(),
 
+              const SizedBox(
+                height: 10,
+              ),
+              keyPadView(),
+
+              const SizedBox(
+                height: 10,
+              ),
+              fingerPrintLayout(),
+
+              const Center(
+                  child: Text(
+                    Strings.back,
+                    style: TextStyle(
+                        color: Palette.textColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.normal),
+                  )),
+              const SizedBox(
+                height: 10,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+  }
+
+  Widget fingerPrintVerificationView(){
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        children: [
+          const SizedBox(
+            height: 20,
+          ),
+          GestureDetector(
+            onTap: () {
+              authenticate();
+            },
+            child: Column(
+              children: [
+                Center(
+                  child: Container(
+                    width: 100,
+                    height: 100,
+                    decoration: const BoxDecoration(
+                        color: Palette.primaryColor,
+                        shape: BoxShape.circle
+                    ),
+                    child: Center(child: Image.asset('assets/icons/ic_fingerprint.png',width: 50,height: 50,color: Palette.white,)),
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                const Padding(
+                  padding: EdgeInsets.only(left: 12.0,right: 12.0,top: 10,bottom: 10),
+                  child: Center(
+                    child: Text(Strings.fingerprintOnTapDescription,textAlign:TextAlign.center,style: TextStyle(color:Palette.textColor,fontSize: 12,fontWeight: FontWeight.bold),),
+                  ),
+                ),
+
+                const SizedBox(
+                  height: 40,
+                ),
+              ],
+            ),
+          ),
+
+          useMpin(),
+
+          const SizedBox(
+            height: 40,
+          ),
+          Center(
+            child: GestureDetector(onTap:(){Navigator.pop(context);},child: Text(Strings.back,style: TextStyle(color: Palette.textColor,fontSize: 12,fontWeight: FontWeight.normal),)),
+          ),
+          const SizedBox(
+            height: 30,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget useMpin() {
+    return GestureDetector(
+        onTap: (){
+          setState(() {
+            _isPinVerificationView = true;
+            _isfingerPrintVerificationView = false;
+          });
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: const [
+            Center(child: Icon(Icons.dialpad,color: Palette.primaryColor,size: 20,)),
+            SizedBox(
+              width: 10,
+            ),
+            Center(child: Text(Strings.useMpin,style: TextStyle(color: Palette.primaryColor,fontSize: 14,fontWeight: FontWeight.bold),),)
+          ],
+        ),
+      );
+  }
+ Widget fingerPrintLayout() {
+    return
+      Visibility(
+        visible: useFingerprintLayout,
+        child: GestureDetector(
+          onTap: (){
+            setState(() {
+              _isPinVerificationView=false;
+              _isfingerPrintVerificationView=true;
+
+            });
+
+          },
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  Center(child: Icon(Icons.fingerprint,color: Palette.primaryColor,size: 20,)),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Center(child: Text(Strings.useFingerPrint,style: TextStyle(color: Palette.primaryColor,fontSize: 14,fontWeight: FontWeight.bold),),)
+                ],
+              ),
+              const SizedBox(
+                height: 20,
+              )
+            ],
+          ),
+        ),
+      );
+  }
 
 
 
@@ -409,9 +610,28 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                     _fieldFive.text + _fieldSix.text;
 
                 if (mPin == mPinCount) {
+                  widget.onDataSave(mPin);
+                  Fluttertoast.showToast(
+                      msg: "mPin match",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.BOTTOM,
+                      backgroundColor: Palette.primaryColor,
+                      timeInSecForIosWeb: 1,
+                      textColor: Colors.white,
+                      fontSize: 16.0
+                  );
+                  Navigator.pop(context);
                   print('Success');
                 } else {
-                  print('mPin does not match');
+                  Fluttertoast.showToast(
+                      msg: "mPin does not match",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.BOTTOM,
+                      backgroundColor: Palette.primaryColor,
+                      timeInSecForIosWeb: 2,
+                      textColor: Colors.white,
+                      fontSize: 14.0
+                  );
                 }
               },
               child: Container(
@@ -430,6 +650,37 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
         ],
       ),
     );
+  }
+
+  Future<void> authenticate() async {
+    bool authenticated = false;
+    try {
+      authenticated = await _localAuth.authenticate(
+        localizedReason: 'Authenticate to proceed', // Reason for fingerprint authentication
+        biometricOnly: true, // Restrict to biometrics only (fingerprint, face)
+        stickyAuth: true, // Show authentication dialog until success or user cancels
+      );
+    } catch (e) {
+      print('Error: $e');
+    }
+
+    if (authenticated) {
+
+      if(fingerPrintMpin!=null){
+        widget.onDataSave(fingerPrintMpin);
+        Navigator.pop(context);
+
+        print(fingerPrintMpin);
+      }
+
+      // Fingerprint authentication successful, perform desired action
+
+      
+      print('Fingerprint authentication successful');
+    } else {
+      // Fingerprint authentication failed
+      print('Fingerprint authentication failed');
+    }
   }
 
 

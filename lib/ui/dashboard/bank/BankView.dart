@@ -14,6 +14,8 @@ import 'package:mbank_app_flutter/ui/topUp/MobileTopUpView.dart';
 import '../../../configs/Palette.dart';
 import '../../decoration/Styles.dart';
 
+import '../../paymentAuthentication/PaymentOptionView.dart';
+import '../../qrScan/QrScannerView.dart';
 import '../widget/BankBannerView.dart';
 
 List<BankingDetails> details = [
@@ -154,7 +156,7 @@ void _goToPage(int length, BuildContext context) {
       page = const LoanInfoView();
       break;
     case 3:
-      page = const ChequeRequestView();
+      page = const QrScannerView();
       break;
     case 4:
       page = const BalanceInquiryView();
@@ -163,7 +165,7 @@ void _goToPage(int length, BuildContext context) {
       page = const FundTransferView();
       break;
     case 6:
-      page =  const RequestRemitView();
+      page =  const PaymentOptionView();
       break;
     default:
       page = const BankView(); // default item when no matching category found

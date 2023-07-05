@@ -10,6 +10,7 @@ import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/model/LoginData.dart';
 
 import '../../../../../network/repository/AuthRepository.dart';
+import '../../../../../support/utils/EncryptionHelper.dart';
 
 part 'login_event.dart';
 
@@ -40,6 +41,11 @@ class LoginBloc extends Bloc<LoginEvent, ApiResponseState> {
         if (response != null) {
           SharedPreferenceManager.setOAuth(response);
           emitter(ApiResponseState.completed(response));
+          SharedPreferenceManager.setMpin(event.password);
+          // String encryptedPassword = EncryptionHelper.encryptString(event.password);
+          SharedPreferenceManager.setMpinForEnableBiometric(event.password);
+
+
         } else {
           emitter(ApiResponseState.error(Strings.pleaseTryAgain));
         }

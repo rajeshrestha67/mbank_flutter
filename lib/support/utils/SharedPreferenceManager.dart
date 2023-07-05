@@ -1,11 +1,24 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferenceManager {
   static const String isWalkthroughShown = "isWalkthroughShown";
+  static const String isFingerprintEnroll = "isFingerprintEnroll";
+  static const String fingerPrintDialog = "finger_print_dialog";
+
+  static const String fingerPrintEnablePaymentClicked =
+      "finger_print_enable_payment_clicked";
+
+  static const String showBioMetricFingerPrintDialog =
+      "show_bio_metric_finger_print_dialog";
+  static const String fingerPrintEnableLoginClicked =
+      "finger_print_enable_login_clicked";
   static const String oauth = "oauth";
+  static const String pin = "pin";
+  static const String mPin = "mpin";
 
   static Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
 
@@ -26,7 +39,86 @@ class SharedPreferenceManager {
     return (await prefs).getBool(isWalkthroughShown) ?? false;
   }
 
+  static setFingerPrintFirstView(bool status) async {
+    (await prefs).setBool(isFingerprintEnroll, status);
+  }
+
+  static getFingerPrintFirstView() async {
+    return (await prefs).getBool(isFingerprintEnroll) ?? false;
+  }
+
+
+  //FingerPrintDialogAtFirstLogin
+  static setFingerPrintDialog(bool oneTime) async {
+    (await prefs).setBool(fingerPrintDialog, oneTime);
+  }
+
+  static getFingerPrintDialog() async {
+    return (await prefs).getBool(fingerPrintDialog) ?? false;
+  }
+  //FingerPrintDialogAtFirstLogin
+
+
+//FingerPrintEnableForPayment
+  static getFingerPrintPaymentEnableClicked() async {
+    return (await prefs).getBool(fingerPrintEnablePaymentClicked) ?? false;
+  }
+
+  static setFingerPrintPaymentEnableClicked(bool isPaymentChecked) async {
+    (await prefs).setBool(fingerPrintEnablePaymentClicked, isPaymentChecked);
+  }
+
+  //FingerPrintEnableForPayment
+
+
+
+  static getShowBioMetricFingerPrintDialog() async {
+    return (await prefs).getBool(showBioMetricFingerPrintDialog) ?? true;
+  }
+
+  static setShowBioMetricFingerPrintDialog(bool fingerPrintDialog) async {
+    (await prefs).setBool(showBioMetricFingerPrintDialog, fingerPrintDialog);
+  }
+
+
+
   // static getWalkthroughShown() async => await getBoolValue(isWalkthroughShown, false);
+
+
+//setGetMpinForFingerprint
+  static setMpinForEnableBiometric(String mPin) async {
+    (await prefs).setString(pin, mPin);
+  }
+
+  static getMpinForEnableBiometric() async {
+    return (await prefs).getString(pin) ?? "";
+  }
+  //setMpinForFingerprint
+
+
+  //setMpinString
+  static getMpin() async {
+    (await prefs).getString(mPin) ?? '';
+  }
+
+  static setMpin(String pin) async {
+    (await prefs).setString(mPin, pin);
+  }
+  //setMpinString
+
+
+  //FingerPrintEnableForLogin
+
+  static getFingerPrintLoginEnableClicked() async {
+    return (await prefs).getBool(fingerPrintEnableLoginClicked) ?? false;
+  }
+
+  static setFingerPrintLoginEnableClicked(bool isLoginChecked) async {
+    (await prefs).setBool(fingerPrintEnableLoginClicked, isLoginChecked);
+  }
+
+  //FingerPrintEnableForLogin
+
 
   static setOAuth(OAuth oAuth) async {
     (await prefs).setString(oauth, jsonEncode(oAuth));

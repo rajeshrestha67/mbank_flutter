@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
@@ -11,7 +12,7 @@ import 'package:mbank_app_flutter/ui/dashboard/more/MoreView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/scanAndPay/ScanAndpayView.dart';
 
-import '../accountInfo/AccountInfo.dart';
+import '../customDialog/fingerAndPinOptionDialog.dart';
 import '../paymentAuthentication/PaymentAuthenticationView.dart';
 import '../profileDetails/ProfileDetailsView.dart';
 import 'bank/model/BankingDetails.dart';
@@ -44,14 +45,73 @@ class Dashboard extends StatefulWidget {
 }
 
 class _DashboardState extends State<Dashboard> {
+  final LocalAuthentication _localAuth = LocalAuthentication();
+
+
   int selectedIndex = 0;
   int counter = 0;
+  String saveMpin='';
 
   @override
   void initState() {
     super.initState();
     //loadUser();
+    // fingerPrintDialog();
+    bioMetricFingerPrint();
   }
+
+
+  void _showCustomDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return ShowFingerprintDialog();
+      },
+    );
+  }
+
+  void bioMetricFingerPrint() async {
+    bool isShowFingerprintDialog = await SharedPreferenceManager.getShowBioMetricFingerPrintDialog();
+    if (isShowFingerprintDialog) {
+      WidgetsBinding.instance!.addPostFrameCallback((_) {
+        _showCustomDialog(context);
+
+
+      });
+
+    } else {
+
+    }
+  }
+  void checkFingerprintCompatibility() async {
+    final bool canAuthenticateWithBiometrics = await _localAuth.canCheckBiometrics;
+    final bool canAuthenticate = canAuthenticateWithBiometrics || await _localAuth.isDeviceSupported();
+
+    bool isCompatible = canAuthenticate;
+    if (!isCompatible) {
+      // Biometric authentication is not available
+      // Show appropriate message or take necessary action
+    } else {
+      List<BiometricType> availableBiometrics = await _localAuth.getAvailableBiometrics();
+      if (availableBiometrics.isEmpty) {
+        // No biometrics (including fingerprints) are enrolled by the user
+        // Show appropriate message or take necessary action
+      } else {
+        _showCustomDialog(context);
+        // Biometric authentication is available and fingerprints are enrolled
+        // Show your fingerprint authentication dialog or take necessary action
+      }
+    }
+  }
+
+
+  // void mPinReceived(String data) {
+  //   setState(() {
+  //     saveMpin = data;
+  //     print('sucessfull mpin $saveMpin');
+  //   });
+  // }
+
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +243,6 @@ class _DashboardState extends State<Dashboard> {
                             children: [
                               GestureDetector(
                                 onTap:(){
-                                  Navigator.push(context,MaterialPageRoute(builder: (context)=> PaymentAuthenticationView()));
                         },
                                 child: const Text(
                                   'Hello, Barkha',
