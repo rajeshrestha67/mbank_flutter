@@ -7,7 +7,7 @@ class AppLog {
       errorMethodCount: 5,
       lineLength: 75,
       colors: true,
-      printEmojis: false,
+      printEmojis: true,
       printTime: false,
     ),
   );

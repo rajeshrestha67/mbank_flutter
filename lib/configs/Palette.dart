@@ -33,8 +33,9 @@ class Palette {
   static const Color verifiedColor = Color(0xFF07b66c);
   static const Color green = Color(0xFF008000);
   static const Color disclaimerColor = Color(0xFF008000);
+  static const Color ltGrey = Color(0xFFd3d3d3);
 
-  static Color getBackgroundColorWithOpacity(){
+  static Color getBackgroundColorWithOpacity() {
     return Palette.primaryColor.withOpacity(0.2);
   }
 }

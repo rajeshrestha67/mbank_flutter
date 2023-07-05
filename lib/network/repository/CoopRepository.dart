@@ -1,20 +1,26 @@
 import 'package:mbank_app_flutter/network/apiResponse/CoopActivitiesDetails.dart';
+import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 
+import '../../support/exceptions/AppException.dart';
 import '../ApiConstants.dart';
 
 class CoopRepository {
-  NetworkService apiBaseHelper = NetworkService();
+  NetworkService networkService = NetworkService();
 
   final String coopActivityDetailUrl = "/getCoopdetail";
 
-  Future<CoopActivitiesDetails> fetchCoopActivityDetails() async {
-    final params = <String, String>{
-      'clientId': AppConstants.clientId,
-      'pageNo': "1"
-    };
-    final response = await apiBaseHelper.get(coopActivityDetailUrl,params);
-    return CoopActivitiesDetails.fromJson(response);
+  Future<ApiResult<CoopActivitiesDetails>> fetchCoopActivityDetails() async {
+    try {
+      final params = <String, String>{
+        'clientId': AppConstants.clientId,
+        'pageNo': "1"
+      };
+      final response = await networkService.get(coopActivityDetailUrl, params);
+      return ApiResult.success(data: CoopActivitiesDetails.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
   }
 }

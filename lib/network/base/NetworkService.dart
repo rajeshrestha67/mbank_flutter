@@ -36,12 +36,12 @@ class NetworkService {
       final response =
           await dioNetworkService.get(endpointUrl, queryParameters: params);
       return handleResponse(response);
-    } on SocketException {
-      throw FetchDataException("No internet connection");
-    } on TimeoutException {
-      throw ApiTimeoutException("Time out");
-    } on Exception {
-      AppLog.e(tag, "Got exception on Api get Method");
+    } on DioException catch (error) {
+      String errorBody = "${error.response}";
+      AppLog.e(tag, "error string; $errorBody");
+      handleError(errorBody);
+    } on Exception catch (error) {
+      throw AppException(error);
     }
   }
 
@@ -52,10 +52,11 @@ class NetworkService {
           queryParameters: params, data: bodyParams);
       return handleResponse(response);
     } on DioException catch (error) {
-      AppLog.e(tag, "Exception" + jsonEncode(error));
-      return handleError(error.response?.data);
+      String errorBody = "${error.response}";
+      AppLog.e(tag, "error string; $errorBody");
+      handleError(errorBody);
     } on Exception catch (error) {
-      AppLog.e(tag, "Exception" + jsonEncode(error));
+      throw AppException(error);
     }
   }
 
@@ -69,9 +70,10 @@ class NetworkService {
       case 403:
         throw UnauthorisedException(response.data.toString());
       case 500:
+        throw InternalServerException(response.data.toString());
       default:
         throw FetchDataException(
-            'Error occured while Communication with Server with StatusCode : ${response.statusCode}');
+            'Error occured while connecting with Server with StatusCode : ${response.statusCode}');
     }
   }
 
@@ -104,7 +106,7 @@ class NetworkService {
     }
   }
 
-  dynamic handleError(String errorBody) {
+  handleError(String errorBody) {
     OAuthError? oAuthError;
     try {
       oAuthError = OAuthError.fromJson(jsonDecode(errorBody));
@@ -133,10 +135,13 @@ class NetworkService {
       errorMsg = Strings.pleaseTryAgain;
     }
 
+    //errorMsg = '{"error":"invalid_token","error_description":"Access token expired: 270f7b1e-072d-4703-aac5-f9c6b7879ffd"}';
     if (errorMsg.contains("Bad credentials")) {
       throw BadRequestException(errorMsg);
-    } else if (errorBody.contains("unauthorized device.")) {
+    } else if (errorMsg.contains("unauthorized device.")) {
       throw UnauthorisedException(errorMsg);
+    } else if (errorMsg.contains("Access token expired")) {
+      throw AccessTokenExpiredException("Access token expired");
     } else {
       throw AppException(errorMsg);
     }

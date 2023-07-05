@@ -2,10 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/TopUpResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/repository/MobileTopUpRepository.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 
 import '../../../network/apiResponse/CategoryResponse.dart';
+import '../../../support/exceptions/AppException.dart';
 import 'TopUpEvent.dart';
 
 class TopUpBloc extends Bloc<TopUpEvent, ApiResponseState> {
@@ -13,10 +15,10 @@ class TopUpBloc extends Bloc<TopUpEvent, ApiResponseState> {
 
   TopUpBloc({required this.mobileTopUpRepository})
       : super(ApiResponseState.loading('')) {
-    on<TopupRequest>(fetchTopUp);
+    on<TopupRequest>(topUp);
   }
 
-  fetchTopUp(TopUpEvent event, Emitter<ApiResponseState> emitter) async {
+  topUp(TopUpEvent event, Emitter<ApiResponseState> emitter) async {
     if (event is TopupRequest) {
       emitter(ApiResponseState.loading("loading..."));
       var topUpParams = {
@@ -27,14 +29,15 @@ class TopUpBloc extends Bloc<TopUpEvent, ApiResponseState> {
         'mPin': event.mPin,
       };
       try {
-        final topUpResponse = await mobileTopUpRepository.topUp(topUpParams, null);
-        if (topUpResponse != null) {
+        ApiResult<TopUpResponse> topUpResponse =
+            await mobileTopUpRepository.topUp(topUpParams, null);
+        topUpResponse.when(success: (TopUpResponse topUpResponse) async {
           emitter(ApiResponseState.completed(topUpResponse));
-        } else {
-          emitter(ApiResponseState.error(Strings.pleaseTryAgain));
-        }
-      } catch (e) {
-        emitter(ApiResponseState.error("error"));
+        }, failure: (AppException ex) async {
+          emitter(ApiResponseState.error(ex));
+        });
+      } on AppException catch (e) {
+        emitter(ApiResponseState.error(e));
       }
     }
   }

@@ -9,7 +9,10 @@ import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountEvent.dart';
 import '../../../../configs/Strings.dart';
 import '../../../../network/apiResponse/AccountResponse.dart';
 import '../../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
+import '../../../../network/apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
 import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
+import '../../../../network/base/ApiResult.dart';
+import '../../../../support/exceptions/AppException.dart';
 import '../repository/AccountRepository.dart';
 
 class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
@@ -31,16 +34,15 @@ class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
       };
 
       //load from api
-      List<AccountDetails>? accountDetailsList =
+      ApiResult<AccountResponse> apiResult =
           await accountRepository.getAccount(params);
-      if (accountDetailsList != null) {
-        emitter(ApiResponseState.completed(accountDetailsList));
-      } else {
-        emitter(ApiResponseState.error(Strings.pleaseTryAgain));
-      }
-    } catch (ex) {
-      debugPrint('$tag Exception $ex');
-      emitter(ApiResponseState.error("exception "));
+      apiResult.when(success: (AccountResponse accountResponse) async {
+        emitter(ApiResponseState.completed(accountResponse.details));
+      }, failure: (AppException ex) async {
+        emitter(ApiResponseState.error(ex));
+      });
+    } on AppException catch (e) {
+      emitter(ApiResponseState.error(e));
     }
   }
 
@@ -64,24 +66,26 @@ class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
         if (accountDetailList != null && accountDetailList.isNotEmpty) {
           emitter(ApiResponseState.completed(accountDetailList));
         } else {
-          emitter(ApiResponseState.error(Strings.pleaseTryAgain));
+          emitter(ApiResponseState.error(AppException(Strings.pleaseTryAgain)));
         }
       } else {
         debugPrint("$tag no user details at db");
 
         /// Load from Api
         debugPrint("$tag Loading userdetails from network");
-        final customerDetailsList =
+
+        ApiResult<CustomerDetailResponse> apiResult =
             await accountRepository.getCustomerDetail(params);
-        if (customerDetailsList != null) {
-          emitter(ApiResponseState.completed(customerDetailsList));
-        } else {
-          emitter(ApiResponseState.error(Strings.pleaseTryAgain));
-        }
+
+        apiResult.when(
+            success: (CustomerDetailResponse customerDetailResponse) async {
+          emitter(ApiResponseState.completed(customerDetailResponse.details));
+        }, failure: (AppException ex) async {
+          emitter(ApiResponseState.error(ex));
+        });
       }
-    } catch (e) {
-      debugPrint("$tag  error: $e");
-      emitter(ApiResponseState.error("exception"));
+    } on AppException catch (e) {
+      emitter(ApiResponseState.error(e));
     }
   }
 }

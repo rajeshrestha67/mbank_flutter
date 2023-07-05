@@ -1,4 +1,4 @@
-import 'package:mbank_app_flutter/support/exceptions/ExceptionManager.dart';
+import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 
 import '../../../../network/ApiConstants.dart';
 import '../../../../network/apiResponse/AccountResponse.dart';
@@ -7,36 +7,37 @@ import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.d
 import '../../../../network/base/NetworkService.dart';
 import '../../../../support/database/AppDatabaseHelper.dart';
 import '../../../../support/database/database.dart';
+import '../../../../support/exceptions/AppException.dart';
 
-class AccountRepository with ExceptionManager {
-  NetworkService apiBaseHelper = NetworkService();
+class AccountRepository {
+  NetworkService networkService = NetworkService();
 
   AccountRepository();
 
-  Future<List<AccountDetails>?> getAccount(Map<String, dynamic> params) async {
-    final response = await apiBaseHelper
-        .get(ApiConstants.accounts, params)
-        .catchError(handleError);
-    if (response == null) {
-      return null;
+  Future<ApiResult<AccountResponse>> getAccount(
+      Map<String, dynamic> params) async {
+    try {
+      final response = await networkService.get(ApiConstants.accounts, params);
+      return ApiResult.success(data: AccountResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
     }
-    AccountResponse accountResponse = AccountResponse.fromJson(response);
-    List<AccountDetails>? accountDetailsList = accountResponse.details;
-    return accountDetailsList;
   }
 
 
-  Future<CustomerDetails?> getCustomerDetail(
+  Future<ApiResult<CustomerDetailResponse>> getCustomerDetail(
       Map<String, dynamic> params) async {
-    final response = await apiBaseHelper
-        .get(ApiConstants.customerdetails, params)
-        .catchError(handleError);
-    if (response == null) {
-      return null;
+    try {
+      final response =
+      await networkService.get(ApiConstants.customerdetails, params);
+
+      CustomerDetailResponse customerDetailResponse =
+      CustomerDetailResponse.fromJson(response);
+      saveCustomerDetailToDB(customerDetailResponse.details);
+      return ApiResult.success(data: customerDetailResponse);
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
     }
-    CustomerDetails? customerDetails = CustomerDetailResponse.fromJson(response).details;
-    saveCustomerDetailToDB(customerDetails);
-    return customerDetails;
   }
 
   /// handle
