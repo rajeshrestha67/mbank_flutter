@@ -140,7 +140,9 @@ class NetworkService {
       throw BadRequestException(errorMsg);
     } else if (errorMsg.contains("unauthorized device.")) {
       throw UnauthorisedException(errorMsg);
-    } else if (errorMsg.contains("Access token expired")) {
+    } else if (errorMsg.contains("Access token expired") ||
+        errorMsg.contains("Invalid access token") ||
+        errorMsg.contains("invalid_token")) {
       throw AccessTokenExpiredException("Access token expired");
     } else {
       throw AppException(errorMsg);

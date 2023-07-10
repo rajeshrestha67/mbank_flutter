@@ -109,28 +109,38 @@ class Strings {
   static const String confirmTransaction = "Confirm Transaction";
   static const String confirm = "Confirm";
   static const String enterMpin = "Please enter your MPIN to proceed";
-  static const String fingerprintOnTapDescription = "Tap here to open a prompt for fingerprint scanner and verify this transaction.";
+  static const String fingerprintOnTapDescription =
+      "Tap here to open a prompt for fingerprint scanner and verify this transaction.";
   static const String useMpin = "Use MPIN";
   static const String useFingerPrint = "Use fingerprint";
   static const String lockSetUp = "Lock Setup";
   static const String fingerPrint = "Fingerprint";
   static const String fingerPrintEnable = "Enable Fingerprint";
   static const String fingerPrintSetUp = "Fingerprint Setup";
-  static const String fingerPrintTouchDescription = "Touch your fingerprint sensor to proceed";
+  static const String fingerPrintTouchDescription =
+      "Touch your fingerprint sensor to proceed";
   static const String remindInNextLogin = "Remind on next login";
-  static const String fingerPrintEnableForLogin = "Enable fingerprint for login";
-  static const String fingerPrintEnableForPayment = "Enable fingerprint for Payment";
+  static const String fingerPrintEnableForLogin =
+      "Enable fingerprint for login";
+  static const String fingerPrintEnableForPayment =
+      "Enable fingerprint for Payment";
   static const String pinLock = "PIN Lock";
-  static const String lockSetUpDescription = "Now use your fingerprint scanner for quick and easy access of mBank app and its services";
+  static const String lockSetUpDescription =
+      "Now use your fingerprint scanner for quick and easy access of mBank app and its services";
   static const String scanQrForPayment = "Scan QR code for payment";
   static const String ourPartners = "Our Partners";
   static const String showMyQr = "Show My QR";
 
-
-
-
   static const String paymentSuccessful = "Payment Successful";
   static const String downloadPdf = "Download Pdf";
   static const String transactionDetails = "Transaction details";
-}
 
+  static const String amountCannotBeEmpty = "Amount Can't be empty";
+  static const String invalidMobileNumber = "Invalid mobile number";
+
+  static const String successfullyValidated = "Successfully validated";
+  static const String accessTokenExpired =
+      "Access Token Expired. Please login again";
+
+  static String ok = "Ok";
+}

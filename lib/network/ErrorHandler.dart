@@ -16,7 +16,8 @@ class ErrorHandler {
         description: msg,
       );
     } else if (exception is AccessTokenExpiredException) {
-      DialogManager.showErrorDialog(description: exception.message);
+      // DialogManager.showErrorDialog(description: exception.message);
+      DialogManager().accessTokenExpiredDialog();
     } else if (exception is ApiTimeoutException) {
       DialogManager.showErrorDialog(description: exception.message);
     } else if (exception is InvalidInputException) {

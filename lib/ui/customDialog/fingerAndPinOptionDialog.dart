@@ -35,7 +35,7 @@ class _ShowFingerprintDialogState extends State<ShowFingerprintDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return Dialog.fullscreen(
+    return Dialog(
       child: Container(
         decoration: const BoxDecoration(
           color: Colors.white,

@@ -55,4 +55,18 @@ class ImageManager {
       ),
     );
   }
+
+  Widget loadNetworkImage(String url, double height, double width) {
+    return CachedNetworkImage(
+      width: width,
+      height: height,
+      imageUrl: url,
+      placeholder: (context, url) => Image.asset(
+        'assets/icons/ic_image_placeholder.png',
+      ),
+      errorWidget: (context, url, error) => Image.asset(
+        'assets/icons/ic_image_placeholder.png',
+      ),
+    );
+  }
 }

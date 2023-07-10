@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginDialog.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../RouteContants.dart';
@@ -45,6 +47,62 @@ class DialogManager {
                     RouteConstants.otpVerification);
               },
               child: const Text("ok"),
+            )
+          ],
+        ),
+      ),
+    ));
+  }
+
+  void accessTokenExpiredDialog() {
+    //showAccessTokenExpiredDialog(callback: () {
+    Get.dialog(const Dialog(
+      child: LoginDialog(),
+    ));
+    // });
+  }
+
+  void showAccessTokenExpiredDialog({
+    String title = "Error",
+    String description = Strings.accessTokenExpired,
+    required VoidCallback callback,
+  }) {
+    Get.dialog(Dialog(
+      child: Padding(
+        padding: const EdgeInsets.all(padding),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              "assets/icons/ic_error.png",
+              height: 50,
+              width: 50,
+              color: Palette.errorColor,
+            ),
+            const SizedBox(
+              height: margin,
+            ),
+            Text(
+              title ?? '',
+              style: Get.textTheme.headlineSmall,
+            ),
+            const SizedBox(
+              height: margin,
+            ),
+            Text(
+              description ?? '',
+              style: Get.textTheme.bodyMedium,
+            ),
+            TextButton(
+              onPressed: () {
+                // callback;
+                Get.back();
+              },
+              child: const Text(Strings.login),
+            ),
+            TextButton(
+              onPressed: () {},
+              child: const Text(Strings.cancel),
             )
           ],
         ),
@@ -218,7 +276,7 @@ class DialogManager {
               onPressed: callback,
               child: const Text("ok"),
             )
-           /* GestureDetector(child: const Text("ok"), onTap: (){
+            /* GestureDetector(child: const Text("ok"), onTap: (){
              callback.e
             },)*/
           ],
