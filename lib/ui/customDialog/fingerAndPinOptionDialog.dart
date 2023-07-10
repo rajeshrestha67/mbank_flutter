@@ -432,8 +432,7 @@ class _ShowAuthenticateDialogState extends State<ShowAuthenticateDialog> {
       try {
         bool isAuthenticated = await _localAuthentication.authenticate(
           localizedReason: 'Please authenticate to access the app',
-          useErrorDialogs: true,
-          stickyAuth: true,
+
         );
         if (isAuthenticated) {
           Navigator.of(context).pop();

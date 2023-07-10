@@ -15,6 +15,7 @@ import 'package:mbank_app_flutter/ui/dashboard/scanAndPay/ScanAndpayView.dart';
 import '../customDialog/fingerAndPinOptionDialog.dart';
 import '../paymentAuthentication/PaymentAuthenticationView.dart';
 import '../profileDetails/ProfileDetailsView.dart';
+import '../qrScan/QrScannerView.dart';
 import 'bank/model/BankingDetails.dart';
 
 List<BankingDetails> details = [
@@ -147,7 +148,9 @@ class _DashboardState extends State<Dashboard> {
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: FloatingActionButton(
           backgroundColor: Palette.primaryColor,
-          onPressed: () {},
+          onPressed: () {
+           Navigator.of(context).push(MaterialPageRoute(builder: (context)=>QrScannerView()));
+          },
           child: Icon(Icons.qr_code_scanner),
         ),
         bottomNavigationBar: BottomAppBar(

@@ -169,6 +169,7 @@ class _QrScannerViewState extends State<QrScannerView> {
 
       // Navigate to the next page on successful scan
 
+      Fluttertoast.showToast(msg: '$qrCodeResult');
       Fluttertoast.showToast(msg: 'Qr Scan Success');
     });
   }
@@ -176,7 +177,7 @@ class _QrScannerViewState extends State<QrScannerView> {
 
   void _pickImageFromGallery() async {
     final imagePicker = ImagePicker();
-    final pickedFile = await imagePicker.getImage(source: ImageSource.gallery);
+    final pickedFile = await imagePicker.pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
       qrCodeResult = pickedFile.path;
       // Use the imagePath to process the selected image

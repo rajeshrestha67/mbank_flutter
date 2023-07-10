@@ -657,8 +657,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
     try {
       authenticated = await _localAuth.authenticate(
         localizedReason: 'Authenticate to proceed', // Reason for fingerprint authentication
-        biometricOnly: true, // Restrict to biometrics only (fingerprint, face)
-        stickyAuth: true, // Show authentication dialog until success or user cancels
+// Show authentication dialog until success or user cancels
       );
     } catch (e) {
       print('Error: $e');

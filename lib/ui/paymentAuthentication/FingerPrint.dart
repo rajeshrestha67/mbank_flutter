@@ -15,8 +15,7 @@ Future<void> authenticateFingerprint() async {
   try {
     bool authenticated = await _localAuth.authenticate(
       localizedReason: 'Authenticate for payment',
-      useErrorDialogs: true,
-      stickyAuth: true,
+
     );
 
     if (authenticated) {
