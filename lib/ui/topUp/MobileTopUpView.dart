@@ -111,7 +111,7 @@ class _TopupPageState extends State<TopupPage> {
   String serviceIdentify = '';
   Services services1 = Services();
 
-  String saveMpin='';
+  String saveMpin = '';
   String amountRange = '10,20,30,40,50,60';
   List<String> rangeData = [];
 
@@ -146,13 +146,13 @@ class _TopupPageState extends State<TopupPage> {
     amountController.dispose();
     super.dispose();
   }
+
   void mPinReceived(String data) {
     setState(() {
       saveMpin = data;
       print('sucessfull mpin $saveMpin');
 
       loginRequest(saveMpin);
-
     });
   }
 
@@ -340,6 +340,7 @@ class _TopupPageState extends State<TopupPage> {
                     mobileNumberTextController.text = mobileNumber;
                     mobileNumberTypes(mobileNumber);
                     showServicesTypes = true;
+                    mobileNumberError = false;
                   });
                 },
                 child: Container(
@@ -510,8 +511,12 @@ class _TopupPageState extends State<TopupPage> {
       return GestureDetector(
         onTap: () {
           if (validateInputFields()) {
-            Navigator.push(context,MaterialPageRoute(builder: (context)=> PaymentAuthenticationView(onDataSave: mPinReceived,)));
-
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => PaymentAuthenticationView(
+                          onDataSave: mPinReceived,
+                        )));
           }
         },
         child: Container(
@@ -624,15 +629,13 @@ class _TopupPageState extends State<TopupPage> {
   }
 
   void loginRequest(String saveMpin) {
-
     context.read<TopUpBloc>().add(TopupRequest(
-      servicesIdentifier: serviceIdentify,
-      amount: topUpAmount,
-      mobileNumber: mobileNumber,
-      accountNumber: "001appdemoaccount",
-      mPin: "2287",
-    ));
-
+          servicesIdentifier: serviceIdentify,
+          amount: topUpAmount,
+          mobileNumber: mobileNumber,
+          accountNumber: "001appdemoaccount",
+          mPin: "2287",
+        ));
   }
 
   amountList() {
@@ -648,6 +651,7 @@ class _TopupPageState extends State<TopupPage> {
               setState(() {
                 topUpAmount = rangeData[index].toString();
                 topUpAmountSelectedIndex = index;
+                amountError = false;
               });
             },
             child: Padding(
