@@ -29,6 +29,7 @@ dependencies:
   encrypt: ^5.0.0
   local_auth: ^1.1.10
   qr_code_scanner: ^1.0.1
+  image_picker: ^0.8.4+4
 
 
 

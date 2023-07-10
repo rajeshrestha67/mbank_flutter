@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:local_auth/local_auth.dart';
 
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
 import '../custom/appToolbar/CurveToolbar.dart';
 import '../customDialog/fingerAndPinOptionDialog.dart';
-import 'PaymentAuthenticationView.dart';
 
 class PaymentOptionView extends StatefulWidget {
   const PaymentOptionView({Key? key}) : super(key: key);
