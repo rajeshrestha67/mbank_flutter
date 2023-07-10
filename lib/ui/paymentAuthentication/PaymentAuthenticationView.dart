@@ -611,15 +611,15 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
 
                 if (mPin == mPinCount) {
                   widget.onDataSave(mPin);
-                  Fluttertoast.showToast(
-                      msg: "mPin match",
-                      toastLength: Toast.LENGTH_SHORT,
-                      gravity: ToastGravity.BOTTOM,
-                      backgroundColor: Palette.primaryColor,
-                      timeInSecForIosWeb: 1,
-                      textColor: Colors.white,
-                      fontSize: 16.0
-                  );
+                  // Fluttertoast.showToast(
+                  //     msg: "mPin match",
+                  //     toastLength: Toast.LENGTH_SHORT,
+                  //     gravity: ToastGravity.BOTTOM,
+                  //     backgroundColor: Palette.primaryColor,
+                  //     timeInSecForIosWeb: 1,
+                  //     textColor: Colors.white,
+                  //     fontSize: 16.0
+                  // );
                   Navigator.pop(context);
                   print('Success');
                 } else {
