@@ -758,16 +758,20 @@ class KeyPadView extends StatelessWidget {
           controllerSix.text = n;
         }
       },
-      child: SizedBox(
-        height: 60,
-        width: 60,
-        child: Center(
-          child: Text(
-            n,
-            style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Palette.textColor,
-                fontSize: 25),
+      child: Padding(
+        padding: const EdgeInsets.all(2.0),
+        child: Container(
+          color: Palette.white,
+          height: 60,
+          width: 60,
+          child: Center(
+            child: Text(
+              n,
+              style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Palette.textColor,
+                  fontSize: 25),
+            ),
           ),
         ),
       ),

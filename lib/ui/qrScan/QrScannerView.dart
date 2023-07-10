@@ -7,6 +7,8 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
+import 'QrScanSucessView.dart';
+
 class QrScannerView extends StatefulWidget {
   const QrScannerView({Key? key}) : super(key: key);
 
@@ -171,6 +173,7 @@ class _QrScannerViewState extends State<QrScannerView> {
 
       Fluttertoast.showToast(msg: '$qrCodeResult');
       Fluttertoast.showToast(msg: 'Qr Scan Success');
+      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const QRScanSuccessView()));
     });
   }
 
