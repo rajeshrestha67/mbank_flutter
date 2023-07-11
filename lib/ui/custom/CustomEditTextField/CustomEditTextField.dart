@@ -2,6 +2,7 @@ import 'dart:ffi';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
 
 class CustomEditTextField extends StatefulWidget {
   final String labelName;
@@ -24,36 +25,27 @@ class CustomEditTextField extends StatefulWidget {
 }
 
 class _CustomEditTextFieldState extends State<CustomEditTextField> {
-
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child:
-          // Text(
-          //   widget.labelName,
-          //   style: const TextStyle(
-          //       color: Colors.black,
-          //       fontSize: 15,
-          //       fontWeight: FontWeight.normal),
-          // ),
-
-          SizedBox(
+      child: SizedBox(
         height: 60,
+        width: MediaQuery.of(context).size.width,
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: TextField(
-
             obscureText: widget.isPassword,
             decoration: InputDecoration(
               border: const OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.deepPurple)),
+                  borderSide: BorderSide(color: Palette.primaryColor)),
               focusedBorder: const OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.deepPurple),
+                borderSide: BorderSide(color: Palette.primaryColor),
               ),
               labelText: widget.labelName,
               isDense: true,
-              labelStyle: const TextStyle(fontSize: 12,color: Colors.deepPurple),
+              labelStyle:
+                  const TextStyle(fontSize: 12, color: Palette.primaryColor),
               hintText: widget.hintText,
               hintStyle: const TextStyle(
                 fontSize: 12,

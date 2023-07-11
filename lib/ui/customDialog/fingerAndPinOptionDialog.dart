@@ -432,6 +432,7 @@ class _ShowAuthenticateDialogState extends State<ShowAuthenticateDialog> {
       try {
         bool isAuthenticated = await _localAuthentication.authenticate(
           localizedReason: 'Please authenticate to access the app',
+            options: const AuthenticationOptions(useErrorDialogs: false)
 
         );
         if (isAuthenticated) {
@@ -493,28 +494,36 @@ class _ShowAuthenticateDialogState extends State<ShowAuthenticateDialog> {
           const SizedBox(
             height: 50,
           ),
-          Image.asset(
-            'assets/icons/ic_fingerprint.png',
-            height: 80,
-            width: 80,
-            color: Palette.grey,
+          GestureDetector(
+            onTap: (){authenticate();},
+            child: Image.asset(
+              'assets/icons/ic_fingerprint.png',
+              height: 80,
+              width: 80,
+              color: Palette.grey,
+            ),
           ),
           const SizedBox(
             height: 50,
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: const [
-              Icon(
-                Icons.arrow_back_ios_new,
-                size: 20,
-                color: Palette.grey,
-              ),
-              Text(
-                Strings.back,
-                style: TextStyle(color: Palette.grey),
-              )
-            ],
+          GestureDetector(
+            onTap: (){
+              Navigator.of(context).pop();
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: const [
+                Icon(
+                  Icons.arrow_back_ios_new,
+                  size: 20,
+                  color: Palette.grey,
+                ),
+                Text(
+                  Strings.back,
+                  style: TextStyle(color: Palette.grey),
+                )
+              ],
+            ),
           )
         ],
       ),

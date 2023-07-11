@@ -157,7 +157,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                         fontWeight: FontWeight.normal),
                   ),
                   const SizedBox(
-                    width: 20,
+                    width: 5,
                   ),
                   GestureDetector(
                     onTap: toggleObscure,
@@ -174,7 +174,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
               child: const Center(
                 child: Padding(
                   padding: EdgeInsets.only(
-                      left: 15.0, right: 15.0),
+                      left: 10.0, right: 10.0),
                   child: Text(
                     Strings.primary,
                     style: TextStyle(

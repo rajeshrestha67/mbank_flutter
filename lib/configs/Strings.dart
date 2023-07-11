@@ -20,6 +20,8 @@ class Strings {
   static const String addressTest = "Kathmandu";
   static const String phoneNo = "Phone No: ";
   static const String amount = "Amount";
+  static const String remarks = "Remarks";
+  static const String proceed = "Proceed";
 
   static const String home = "Home";
   static const String bank = "Bank";
@@ -137,6 +139,8 @@ class Strings {
 
   static const String amountCannotBeEmpty = "Amount Can't be empty";
   static const String invalidMobileNumber = "Invalid mobile number";
+  static const String destinationAccountNumber = "Destination Account Number";
+  static const String accountHolderName = "Account Holders Name";
 
   static const String successfullyValidated = "Successfully validated";
   static const String accessTokenExpired =
