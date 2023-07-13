@@ -48,10 +48,9 @@ class Dashboard extends StatefulWidget {
 class _DashboardState extends State<Dashboard> {
   final LocalAuthentication _localAuth = LocalAuthentication();
 
-
   int selectedIndex = 0;
   int counter = 0;
-  String saveMpin='';
+  String saveMpin = '';
 
   @override
   void initState() {
@@ -60,7 +59,6 @@ class _DashboardState extends State<Dashboard> {
     // fingerPrintDialog();
     bioMetricFingerPrint();
   }
-
 
   void _showCustomDialog(BuildContext context) {
     showDialog(
@@ -72,28 +70,28 @@ class _DashboardState extends State<Dashboard> {
   }
 
   void bioMetricFingerPrint() async {
-    bool isShowFingerprintDialog = await SharedPreferenceManager.getShowBioMetricFingerPrintDialog();
+    bool isShowFingerprintDialog =
+        await SharedPreferenceManager.getShowBioMetricFingerPrintDialog();
     if (isShowFingerprintDialog) {
       WidgetsBinding.instance!.addPostFrameCallback((_) {
         _showCustomDialog(context);
-
-
       });
-
-    } else {
-
     }
   }
+
   void checkFingerprintCompatibility() async {
-    final bool canAuthenticateWithBiometrics = await _localAuth.canCheckBiometrics;
-    final bool canAuthenticate = canAuthenticateWithBiometrics || await _localAuth.isDeviceSupported();
+    final bool canAuthenticateWithBiometrics =
+        await _localAuth.canCheckBiometrics;
+    final bool canAuthenticate =
+        canAuthenticateWithBiometrics || await _localAuth.isDeviceSupported();
 
     bool isCompatible = canAuthenticate;
     if (!isCompatible) {
       // Biometric authentication is not available
       // Show appropriate message or take necessary action
     } else {
-      List<BiometricType> availableBiometrics = await _localAuth.getAvailableBiometrics();
+      List<BiometricType> availableBiometrics =
+          await _localAuth.getAvailableBiometrics();
       if (availableBiometrics.isEmpty) {
         // No biometrics (including fingerprints) are enrolled by the user
         // Show appropriate message or take necessary action
@@ -105,14 +103,12 @@ class _DashboardState extends State<Dashboard> {
     }
   }
 
-
   // void mPinReceived(String data) {
   //   setState(() {
   //     saveMpin = data;
   //     print('sucessfull mpin $saveMpin');
   //   });
   // }
-
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +145,8 @@ class _DashboardState extends State<Dashboard> {
         floatingActionButton: FloatingActionButton(
           backgroundColor: Palette.primaryColor,
           onPressed: () {
-           Navigator.of(context).push(MaterialPageRoute(builder: (context)=>QrScannerView()));
+            Navigator.of(context)
+                .push(MaterialPageRoute(builder: (context) => QrScannerView()));
           },
           child: Icon(Icons.qr_code_scanner),
         ),
@@ -188,7 +185,7 @@ class _DashboardState extends State<Dashboard> {
               ),
               BottomNavigationBarItem(
                 icon:
-                ImageIcon(AssetImage('assets/icons/ic_nav_favourite.png')),
+                    ImageIcon(AssetImage('assets/icons/ic_nav_favourite.png')),
                 label: Strings.more,
               ),
             ],
@@ -203,8 +200,6 @@ class _DashboardState extends State<Dashboard> {
       selectedIndex = index;
     });
   }
-
-
 
   Widget sideNavBarView() {
     return Expanded(
@@ -229,7 +224,7 @@ class _DashboardState extends State<Dashboard> {
                           child: CircleAvatar(
                             radius: 35,
                             backgroundColor:
-                            Palette.primaryColor.withOpacity(0.1),
+                                Palette.primaryColor.withOpacity(0.1),
                             child: Center(
                               child: Image.asset(
                                   'assets/images/img_coop_logo.png',
@@ -245,8 +240,7 @@ class _DashboardState extends State<Dashboard> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               GestureDetector(
-                                onTap:(){
-                        },
+                                onTap: () {},
                                 child: const Text(
                                   'Hello, Barkha',
                                   style: TextStyle(
@@ -260,37 +254,44 @@ class _DashboardState extends State<Dashboard> {
                               ),
                               const Text(
                                 '9861155515',
-                                style:
-                                TextStyle(color: Palette.textColor),
+                                style: TextStyle(color: Palette.textColor),
                               ),
                               const SizedBox(
                                 height: 10,
                               ),
                               GestureDetector(
                                 onTap: () {
-                                  Navigator.push(context,
-                                      MaterialPageRoute(builder: (context) =>  const ProfileDetailsView(titleName: Strings.profile,)));
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) =>
+                                              const ProfileDetailsView(
+                                                titleName: Strings.profile,
+                                              )));
                                 },
                                 child: Container(
                                   height: 30,
                                   width: 100,
                                   decoration: const BoxDecoration(
                                       color: Palette.primaryColor,
-                                      borderRadius: BorderRadius.all(Radius.circular(8.0))
-                                  ),
-                                  child:  Center(
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(8.0))),
+                                  child: Center(
                                       child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        children: const [
-                                          Text(
-                                            'View Profile',
-                                            style: TextStyle(
-                                              color: Palette.white,
-                                            ),
-                                          ),
-                                          Icon(Icons.arrow_right,color: Palette.white,),
-                                        ],
-                                      )),
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: const [
+                                      Text(
+                                        'View Profile',
+                                        style: TextStyle(
+                                          color: Palette.white,
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons.arrow_right,
+                                        color: Palette.white,
+                                      ),
+                                    ],
+                                  )),
                                 ),
                               )
                             ],
@@ -307,14 +308,11 @@ class _DashboardState extends State<Dashboard> {
                       decoration: BoxDecoration(
                         color: Palette.primaryColor.withOpacity(0.4),
                         borderRadius:
-                        const BorderRadius.all(Radius.circular(12)),
+                            const BorderRadius.all(Radius.circular(12)),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.only(
-                            top: 15.0,
-                            left: 15.0,
-                            right: 15.0,
-                            bottom: 20.0),
+                            top: 15.0, left: 15.0, right: 15.0, bottom: 20.0),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: const [
@@ -354,8 +352,7 @@ class _DashboardState extends State<Dashboard> {
                     top: 5.0, left: 55.0, right: 55.0, bottom: 5.0),
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  borderRadius:
-                  const BorderRadius.all(Radius.circular(8)),
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
                   border: Border.all(
                     color: Palette.primaryColor,
                     width: 2,
@@ -363,12 +360,12 @@ class _DashboardState extends State<Dashboard> {
                 ),
                 child: const Center(
                     child: Text(
-                      Strings.logout,
-                      style: TextStyle(
-                          color: Palette.primaryColor,
-                          fontSize: 15,
-                          fontWeight: FontWeight.normal),
-                    )),
+                  Strings.logout,
+                  style: TextStyle(
+                      color: Palette.primaryColor,
+                      fontSize: 15,
+                      fontWeight: FontWeight.normal),
+                )),
               ),
             ),
             const Padding(
@@ -387,7 +384,6 @@ class _DashboardState extends State<Dashboard> {
         ),
       ),
     );
-
   }
 
   Widget sideNavListView() {
@@ -397,8 +393,7 @@ class _DashboardState extends State<Dashboard> {
           physics: const NeverScrollableScrollPhysics(),
           itemCount: details.length,
           shrinkWrap: true,
-          itemBuilder: (context, index) =>
-              ListTile(
+          itemBuilder: (context, index) => ListTile(
                 leading: Image.asset(details[index].image,
                     fit: BoxFit.cover,
                     width: 24,

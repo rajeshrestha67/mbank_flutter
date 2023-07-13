@@ -47,7 +47,6 @@ class SharedPreferenceManager {
     return (await prefs).getBool(isFingerprintEnroll) ?? false;
   }
 
-
   //FingerPrintDialogAtFirstLogin
   static setFingerPrintDialog(bool oneTime) async {
     (await prefs).setBool(fingerPrintDialog, oneTime);
@@ -56,8 +55,8 @@ class SharedPreferenceManager {
   static getFingerPrintDialog() async {
     return (await prefs).getBool(fingerPrintDialog) ?? false;
   }
-  //FingerPrintDialogAtFirstLogin
 
+  //FingerPrintDialogAtFirstLogin
 
 //FingerPrintEnableForPayment
   static getFingerPrintPaymentEnableClicked() async {
@@ -70,8 +69,6 @@ class SharedPreferenceManager {
 
   //FingerPrintEnableForPayment
 
-
-
   static getShowBioMetricFingerPrintDialog() async {
     return (await prefs).getBool(showBioMetricFingerPrintDialog) ?? true;
   }
@@ -80,10 +77,7 @@ class SharedPreferenceManager {
     (await prefs).setBool(showBioMetricFingerPrintDialog, fingerPrintDialog);
   }
 
-
-
   // static getWalkthroughShown() async => await getBoolValue(isWalkthroughShown, false);
-
 
 //setGetMpinForFingerprint
   static setMpinForEnableBiometric(String mPin) async {
@@ -93,19 +87,19 @@ class SharedPreferenceManager {
   static getMpinForEnableBiometric() async {
     return (await prefs).getString(pin) ?? "";
   }
+
   //setMpinForFingerprint
 
-
   //setMpinString
-  static getMpin() async {
-    (await prefs).getString(mPin) ?? '';
+  static Future<String> getMpin() async {
+    return (await prefs).getString(mPin) ?? '';
   }
 
   static setMpin(String pin) async {
     (await prefs).setString(mPin, pin);
   }
-  //setMpinString
 
+  //setMpinString
 
   //FingerPrintEnableForLogin
 
@@ -118,7 +112,6 @@ class SharedPreferenceManager {
   }
 
   //FingerPrintEnableForLogin
-
 
   static setOAuth(OAuth oAuth) async {
     (await prefs).setString(oauth, jsonEncode(oAuth));

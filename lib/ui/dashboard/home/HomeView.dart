@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/TestUI.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/CategoryServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
@@ -180,8 +181,11 @@ class _HomePageState extends State<HomePage> {
             scrollDirection: Axis.horizontal,
             itemCount: 10,
             itemBuilder: (context, index) {
-              return UserAccountItem(
-                accountDetail: userDetails.accountDetail![index],
+              return GestureDetector(
+                onTap: () {},
+                child: UserAccountItem(
+                  accountDetail: userDetails.accountDetail![index],
+                ),
               );
             }),
       );
@@ -193,8 +197,14 @@ class _HomePageState extends State<HomePage> {
   Widget profileImageView(CustomerDetails userDetail) {
     return Row(
       children: [
-        ImageManager().loadUserImage(
-            'https://imagesvc.meredithcorp.io/123v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F47%2F2021%2F06%2F14%2Fsiberian-husky-puppy-grass-146571433-2000.jpg'),
+        GestureDetector(
+          onTap: () {
+            Navigator.of(context)
+                .push(MaterialPageRoute(builder: (context) => TestUI()));
+          },
+          child: ImageManager().loadUserImage(
+              'https://imagesvc.meredithcorp.io/123v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F47%2F2021%2F06%2F14%2Fsiberian-husky-puppy-grass-146571433-2000.jpg'),
+        ),
         const SizedBox(
           width: padding,
         ),

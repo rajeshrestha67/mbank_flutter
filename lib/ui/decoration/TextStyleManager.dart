@@ -38,6 +38,14 @@ TextStyle getMediumHeadingStyleBlack() {
       fontSize: mediumHeadingSize);
 }
 
+TextStyle getLargeHeadingStyleBlack() {
+  return const TextStyle(
+      color: Palette.black,
+      fontFamily: Strings.fontFamily,
+      fontWeight: FontWeight.w900,
+      fontSize: largeTextSize);
+}
+
 /*TextStyle getMediumFontStyle(Color textColor) {
   Color txtColor = Palette.white;
   return const TextStyle(
@@ -45,3 +53,11 @@ TextStyle getMediumHeadingStyleBlack() {
       fontFamily: Strings.fontFamily,
       fontWeight: FontWeight.w800);
 }*/
+
+TextStyle toolbarStyleWhite() {
+  return const TextStyle(
+      color: Palette.white,
+      fontFamily: Strings.fontFamily,
+      fontWeight: FontWeight.w600,
+      fontSize: toolbarTextSize);
+}

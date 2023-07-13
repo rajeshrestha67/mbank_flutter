@@ -13,6 +13,8 @@ import '../topUp/MobileTopUpView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
 import 'SelectBeneficiaryView.dart';
 
+const String tag = "FundTransferView";
+
 class FundTransferView extends StatefulWidget {
   const FundTransferView({Key? key}) : super(key: key);
 
@@ -116,7 +118,8 @@ class _FundTransferViewState extends State<FundTransferView> {
                                   borderSide:
                                       BorderSide(color: Palette.primaryColor)),
                               focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Palette.primaryColor),
+                                borderSide:
+                                    BorderSide(color: Palette.primaryColor),
                               ),
                               labelText: Strings.destinationAccountNumber,
                               isDense: true,
@@ -141,8 +144,9 @@ class _FundTransferViewState extends State<FundTransferView> {
                       ),
                     ),
                     GestureDetector(
-                      onTap: (){
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context)=>SelectBeneficiaryView()));
+                      onTap: () {
+                        Navigator.of(context).push(MaterialPageRoute(
+                            builder: (context) => SelectBeneficiaryView()));
                       },
                       child: Icon(
                         Icons.account_circle,
