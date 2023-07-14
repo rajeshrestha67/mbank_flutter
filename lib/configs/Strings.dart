@@ -141,10 +141,13 @@ class Strings {
   static const String invalidMobileNumber = "Invalid mobile number";
   static const String destinationAccountNumber = "Destination Account Number";
   static const String accountHolderName = "Account Holders Name";
+  static const String enterName = "Enter Name";
+  static const String enterAccountNumber = "Enter Account Number";
 
   static const String successfullyValidated = "Successfully validated";
   static const String accessTokenExpired =
       "Access Token Expired. Please login again";
 
   static String ok = "Ok";
+  static String submit = "Submit";
 }

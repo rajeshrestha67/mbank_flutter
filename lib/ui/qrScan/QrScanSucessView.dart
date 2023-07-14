@@ -65,9 +65,9 @@ class _QRScanSuccessViewState extends State<QRScanSuccessView> {
                       const SizedBox(
                         height: 10,
                       ),
-
-                      CustomEditTextField(labelName: Strings.amount,keyboardType:TextInputType.number ,inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],isPassword: false, hintText: "Enter Amount"),
-                      CustomEditTextField(labelName: Strings.remarks,keyboardType:TextInputType.text ,inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.singleLineFormatter],isPassword: false, hintText: "Enter Remarks"),
+                      //
+                      // CustomEditTextField(labelName: Strings.amount,keyboardType:TextInputType.number ,inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],isPassword: false, hintText: "Enter Amount", inputValue: TextEditingController().text, errorMsg: 'Field is empty', isValidation: (bool ) {  },),
+                      // CustomEditTextField(labelName: Strings.remarks,keyboardType:TextInputType.text ,inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.singleLineFormatter],isPassword: false, hintText: "Enter Remarks", inputValue: TextEditingController().text, errorMsg: 'Field is empty', isValidation: (bool ) {  },),
 
                       const CustomProceedButton(titleName: Strings.proceed,),
                       SizedBox(

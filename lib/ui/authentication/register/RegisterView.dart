@@ -54,12 +54,12 @@ class _RegisterPageStateState extends State<RegisterPageState> {
                   Container(
                     height: 10,
                   ),
-                  CustomEditTextField(labelName: 'Username',keyboardType: TextInputType.text,inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.singleLineFormatter],isPassword: false, hintText: "Enter Your Username",),
-
-                  Container(
-                    height: 5,
-                  ),
-                  CustomEditTextField(labelName: 'Password',keyboardType: TextInputType.number,inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],isPassword: true, hintText: "Enter Your Password",),
+                  // CustomEditTextField(labelName: 'Username',keyboardType: TextInputType.text,inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.singleLineFormatter],isPassword: false, hintText: "Enter Your Username",inputValue: TextEditingController().text, errorMsg: 'Field is empty', isValidation: (bool ) {  },),
+                  //
+                  // Container(
+                  //   height: 5,
+                  // ),
+                  // CustomEditTextField(labelName: 'Password',keyboardType: TextInputType.number,inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],isPassword: true, hintText: "Enter Your Password",inputValue: TextEditingController().text, errorMsg: 'Field is empty', isValidation: (bool ) {  },),
 
                 ],
               ),

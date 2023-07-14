@@ -1,4 +1,3 @@
-import 'dart:ffi';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +9,10 @@ class CustomEditTextField extends StatefulWidget {
   final List<TextInputFormatter>? inputFormatters;
   final bool isPassword;
   final String hintText;
+  final Function(String) inputData;
+
+
+  final String errorMsg;
 
   const CustomEditTextField(
       {Key? key,
@@ -17,7 +20,9 @@ class CustomEditTextField extends StatefulWidget {
       required this.keyboardType,
       required this.inputFormatters,
       required this.isPassword,
-      required this.hintText})
+      required this.hintText,
+      required this.inputData,
+      required this.errorMsg})
       : super(key: key);
 
   @override
@@ -25,6 +30,16 @@ class CustomEditTextField extends StatefulWidget {
 }
 
 class _CustomEditTextFieldState extends State<CustomEditTextField> {
+  String textValue = '';
+  final TextEditingController textEditingController = TextEditingController();
+  bool isValidation=false;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -35,14 +50,34 @@ class _CustomEditTextFieldState extends State<CustomEditTextField> {
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: TextField(
+            controller: textEditingController,
             obscureText: widget.isPassword,
+            onChanged: (value){
+              setState(() {
+                isValidation=false;
+                textValue=textEditingController.text.toString();
+                widget.inputData(textValue);
+                if(textValue.isNotEmpty){
+                  isValidation=true;
+                }else{
+                  isValidation;
+                }
+              });
+            },
             decoration: InputDecoration(
               border: const OutlineInputBorder(
                   borderSide: BorderSide(color: Palette.primaryColor)),
               focusedBorder: const OutlineInputBorder(
                 borderSide: BorderSide(color: Palette.primaryColor),
               ),
+              contentPadding: const EdgeInsets.symmetric(
+                vertical: 10.0,
+                horizontal: 10.0,
+              ),
               labelText: widget.labelName,
+              errorMaxLines: 2,
+              errorStyle: const TextStyle(height: 0.1,fontSize:8),
+              errorText: isValidation ? null:widget.errorMsg ,
               isDense: true,
               labelStyle:
                   const TextStyle(fontSize: 12, color: Palette.primaryColor),

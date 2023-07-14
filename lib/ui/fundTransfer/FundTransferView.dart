@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
@@ -116,7 +117,8 @@ class _FundTransferViewState extends State<FundTransferView> {
                                   borderSide:
                                       BorderSide(color: Palette.primaryColor)),
                               focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Palette.primaryColor),
+                                borderSide:
+                                    BorderSide(color: Palette.primaryColor),
                               ),
                               labelText: Strings.destinationAccountNumber,
                               isDense: true,
@@ -141,10 +143,11 @@ class _FundTransferViewState extends State<FundTransferView> {
                       ),
                     ),
                     GestureDetector(
-                      onTap: (){
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context)=>SelectBeneficiaryView()));
+                      onTap: () {
+                        Navigator.of(context).push(MaterialPageRoute(
+                            builder: (context) => const SelectBeneficiaryView()));
                       },
-                      child: Icon(
+                      child: const Icon(
                         Icons.account_circle,
                         color: Palette.primaryColor,
                         size: 30,
@@ -156,56 +159,77 @@ class _FundTransferViewState extends State<FundTransferView> {
               Visibility(
                 visible: isSelectBranch,
                 child: Padding(
-                  padding: EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.all(8.0),
                   child: Container(
-                    margin: EdgeInsets.all(8),
+                    margin: const EdgeInsets.all(8),
                     height: 40,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(6),
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(4),
                       ),
                       color: Palette.white,
                       border: Border.all(
-                        color: Colors.black,
-                        width: 0.1,
+                        color: Palette.grey,
+                        width: 1,
                       ),
                     ),
-                    child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            'Select Branch',
-                            style: TextStyle(),
+                    child: Expanded(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: const [
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.all(8.0),
+                              child: Text(
+                                'Select Branch',
+                                maxLines: 1,
+                                style: TextStyle(
+                                  fontSize: smallTextSize,
+                                ),
+                              ),
+                            ),
                           ),
-                        )),
+                          SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: Icon(
+                              Icons.arrow_drop_down,
+                              size: 20,
+                            ),
+                          ),
+                          SizedBox(
+                            width: 5,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
-              CustomEditTextField(
-                  labelName: Strings.destinationAccountNumber,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: <TextInputFormatter>[
-                    FilteringTextInputFormatter.digitsOnly
-                  ],
-                  isPassword: false,
-                  hintText: Strings.destinationAccountNumber),
-              CustomEditTextField(
-                  labelName: Strings.accountHolderName,
-                  keyboardType: TextInputType.text,
-                  inputFormatters: <TextInputFormatter>[
-                    FilteringTextInputFormatter.singleLineFormatter
-                  ],
-                  isPassword: false,
-                  hintText: Strings.accountHolderName),
-              CustomEditTextField(
-                  labelName: Strings.amount,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: <TextInputFormatter>[
-                    FilteringTextInputFormatter.digitsOnly
-                  ],
-                  isPassword: false,
-                  hintText: "Enter the amount"),
+              // CustomEditTextField(
+              //     labelName: Strings.destinationAccountNumber,
+              //     keyboardType: TextInputType.number,
+              //     inputFormatters: <TextInputFormatter>[
+              //       FilteringTextInputFormatter.digitsOnly
+              //     ],
+              //     isPassword: false,
+              //     hintText: Strings.destinationAccountNumber, inputValue: TextEditingController().text, errorMsg: 'destination account Number empty', isValidation: (bool ) {  },),
+              // CustomEditTextField(
+              //     labelName: Strings.accountHolderName,
+              //     keyboardType: TextInputType.text,
+              //     inputFormatters: <TextInputFormatter>[
+              //       FilteringTextInputFormatter.singleLineFormatter
+              //     ],
+              //     isPassword: false,
+              //     hintText: Strings.accountHolderName, inputValue: TextEditingController().text, errorMsg: 'destination account Number empty', isValidation: (bool ) {  },),
+              // CustomEditTextField(
+              //     labelName: Strings.amount,
+              //     keyboardType: TextInputType.number,
+              //     inputFormatters: <TextInputFormatter>[
+              //       FilteringTextInputFormatter.digitsOnly
+              //     ],
+              //     isPassword: false,
+              //     hintText: "Enter the amount", inputValue: TextEditingController().text, errorMsg: 'destination account Number empty', isValidation: (bool ) {  },),
               const CustomRemarksTextField(
                 labelName: Strings.remarks,
               ),
