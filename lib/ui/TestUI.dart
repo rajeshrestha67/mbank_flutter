@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/Extensions.dart';
 
 import '../support/utils/Validation.dart';
@@ -9,7 +10,8 @@ class TestUI extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: MyFormView(),
+      // home: MyFormView(),
+      home: GridViewExample(),
     );
   }
 }
@@ -250,4 +252,83 @@ class _MyFormViewState extends State<MyFormView> {
       return Validation(true, "username validate successfully");
     }
   }*/
+}
+
+//another test ui
+
+class GridViewExample extends StatefulWidget {
+  const GridViewExample({Key? key}) : super(key: key);
+
+  @override
+  State<GridViewExample> createState() => _GridViewExampleState();
+}
+
+class _GridViewExampleState extends State<GridViewExample> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(4.0),
+          child: demoGrid(context),
+        ),
+      ),
+    );
+  }
+
+  Widget demoGrid(BuildContext context) {
+    List<Map> restaurArray = [
+      {"name": "Bank Bank Bank Bank"},
+      {"name": "Map"},
+      {"name": "Calender Calender Calender Calender Calender "},
+      {"name": "Contact Us"},
+      {"name": "Forex"},
+    ];
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: GridView.count(
+        crossAxisSpacing: 1,
+        mainAxisSpacing: 1,
+        crossAxisCount: 4,
+        childAspectRatio: MediaQuery.of(context).size.width / (MediaQuery.of(context).size.height),
+        children: List.generate(restaurArray.length, (index) {
+          return Card(
+            child: Expanded(
+              child: Container(
+                color: Palette.accentColor,
+                child: Column(
+                  children: [
+                    Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(15.0)),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: Column(
+                          children: [
+                            Image.asset(
+                              "assets/images/img_coop_logo.png",
+                              width: 40,
+                              height: 40,
+                              fit: BoxFit.contain,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Text(
+                      restaurArray[index]["name"].toString(),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 3,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
 }

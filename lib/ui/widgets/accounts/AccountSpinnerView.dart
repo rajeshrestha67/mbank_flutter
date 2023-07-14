@@ -1,9 +1,7 @@
-import 'dart:convert';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/support/constants/AccountType.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountEvent.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountRepository.dart';
 
@@ -13,7 +11,7 @@ import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'bloc/AccountBloc.dart';
 
-typedef void OnAccountSelected(AccountDetail accountDetails);
+typedef OnAccountSelected = void Function(AccountDetail accountDetails);
 
 class AccountSpinnerView extends StatefulWidget {
   final OnAccountSelected onAccountSelected;
@@ -22,23 +20,22 @@ class AccountSpinnerView extends StatefulWidget {
       : super(key: key);
 
   @override
-  State<StatefulWidget> createState() =>
-      _AccountSelectorView(onAccountSelected);
+  State<StatefulWidget> createState() => _AccountSelectorView();
 }
 
-bool _isObscure = false;
-IconData iconData = _isObscure ? Icons.visibility_off : Icons.visibility;
-String selectAccountValue = '';
-late AccountDetail selectedAccount;
-
 class _AccountSelectorView extends State<AccountSpinnerView> {
-  late OnAccountSelected onAccountSelected;
+  bool _isObscure = false;
+  late IconData iconData;
 
-  _AccountSelectorView(this.onAccountSelected);
+  String selectAccountValue = '';
+  late AccountDetail selectedAccount;
+
+  _AccountSelectorView();
 
   @override
   void initState() {
     super.initState();
+    iconData = _isObscure ? Icons.visibility_off : Icons.visibility;
   }
 
   @override
@@ -81,12 +78,15 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
     List<String> accountNumberList = [];
 
     for (var element in accountDetailsList) {
-      accountNumberList.add('${element.mainCode}');
+      if ((element.accountType!) != loanAccount) {
+        accountNumberList.add('${element.mainCode}');
+      }
+      //accountNumberList.add('${element.mainCode}');
     }
     if (selectAccountValue.isEmpty) {
-      selectAccountValue = accountNumberList[0];
       selectedAccount = getPrimeryAccount(accountDetailsList);
-      onAccountSelected(selectedAccount);
+      selectAccountValue = selectedAccount.mainCode!;
+      widget.onAccountSelected(selectedAccount);
     }
     return Padding(
       padding: const EdgeInsets.all(5.0),
@@ -125,7 +125,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                           selectAccountValue = newValue!;
                           selectedAccount = accountDetailsList[
                               accountNumberList.indexOf(newValue)];
-                          onAccountSelected(selectedAccount);
+                          widget.onAccountSelected(selectedAccount);
                         });
                       },
                       value: selectAccountValue,
@@ -173,8 +173,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
               color: Palette.primaryColor,
               child: const Center(
                 child: Padding(
-                  padding: EdgeInsets.only(
-                      left: 10.0, right: 10.0),
+                  padding: EdgeInsets.only(left: 10.0, right: 10.0),
                   child: Text(
                     Strings.primary,
                     style: TextStyle(

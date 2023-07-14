@@ -265,7 +265,8 @@ class _FingerPrintEnableDialogState extends State<FingerPrintEnableDialog> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    mPin = SharedPreferenceManager.getMpin().toString();
+   // mPin = SharedPreferenceManager.getMpin().toString();
+    mPin =" SharedPreferenceManager.getMpin().toString()";
   }
 
   void updatePaymentStatus(bool value) {

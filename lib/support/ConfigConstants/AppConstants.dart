@@ -9,7 +9,4 @@ class AppConstants {
   static String serviceImage = "mbank/serviceIcon/";
 
   static String appStart = "app_start";
-
-
-
 }

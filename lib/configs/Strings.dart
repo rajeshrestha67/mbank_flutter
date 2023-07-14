@@ -114,6 +114,7 @@ class Strings {
   static const String fingerprintOnTapDescription =
       "Tap here to open a prompt for fingerprint scanner and verify this transaction.";
   static const String useMpin = "Use MPIN";
+  static const String mPinDoesntMatch= "mPin does not match";
   static const String useFingerPrint = "Use fingerprint";
   static const String lockSetUp = "Lock Setup";
   static const String fingerPrint = "Fingerprint";

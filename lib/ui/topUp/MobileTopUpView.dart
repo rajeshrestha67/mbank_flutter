@@ -12,6 +12,7 @@ import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/Extensions.dart';
 import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
+import 'package:mbank_app_flutter/ui/TestUI.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
@@ -97,7 +98,8 @@ class _TopupPageState extends State<TopupPage> {
   late CustomerDetails customerDetails;
   List<Services> serviceDetailList = [];
   late Map<String, String> topUpParams;
-  String selectedValue = '';
+
+  late AccountDetail selectedAccount;
 
   String topUpAmount = '';
   int topUpAmountSelectedIndex = -1;
@@ -111,7 +113,6 @@ class _TopupPageState extends State<TopupPage> {
   String serviceIdentify = '';
   Services services1 = Services();
 
-  String saveMpin = '';
   String amountRange = '10,20,30,40,50,60';
   List<String> rangeData = [];
 
@@ -148,12 +149,11 @@ class _TopupPageState extends State<TopupPage> {
   }
 
   void mPinReceived(String data) {
-    setState(() {
-      saveMpin = data;
-      print('sucessfull mpin $saveMpin');
-
-      loginRequest(saveMpin);
-    });
+    AppLog.i(tag, "mPin on callback: $data");
+    /* setState(() {
+      topupRequest(data);
+    });*/
+    topupRequest(data);
   }
 
   @override
@@ -186,7 +186,7 @@ class _TopupPageState extends State<TopupPage> {
 
           case Status.error:
             LoadingDialog.hide(context);
-            Toastutils.showToast(state.message);
+            Toastutils.showToast(state.exception.message);
             ErrorHandler.handleError(state.exception);
             break;
 
@@ -233,6 +233,10 @@ class _TopupPageState extends State<TopupPage> {
                 onAccountSelected: (AccountDetail accountDetails) {
                   AppLog.i(
                       tag, "on account selected: ${accountDetails.mainCode}");
+                  //setState(() {
+                  selectedAccount = accountDetails;
+                  selectedAccountError = false;
+                  //});
                 },
               ),
             ),
@@ -405,9 +409,14 @@ class _TopupPageState extends State<TopupPage> {
     setState(() {
       mobileNumberError = !validateMobileNumber();
       amountError = !validateAmount();
+      //selectedAccountError = !validateSelectedAccount();
     });
 
-    if (!mobileNumberError && !amountError) {
+    if (!mobileNumberError &&
+            !amountError /* &&
+        selectedAccount != null &&
+        !selectedAccountError*/
+        ) {
       return true;
     } else {
       return false;
@@ -426,6 +435,14 @@ class _TopupPageState extends State<TopupPage> {
   bool validateAmount() {
     String amount = amountController.text.toString();
     if (amount.isNotEmpty) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  bool validateSelectedAccount() {
+    if (selectedAccount != null) {
       return true;
     } else {
       return false;
@@ -628,13 +645,13 @@ class _TopupPageState extends State<TopupPage> {
         (Route<dynamic> route) => false);
   }
 
-  void loginRequest(String saveMpin) {
+  void topupRequest(String mPin) {
     context.read<TopUpBloc>().add(TopupRequest(
           servicesIdentifier: serviceIdentify,
           amount: topUpAmount,
           mobileNumber: mobileNumber,
-          accountNumber: "001appdemoaccount",
-          mPin: "2287",
+          accountNumber: selectedAccount.accountNumber!,
+          mPin: mPin,
         ));
   }
 

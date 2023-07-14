@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
-import 'package:mbank_app_flutter/support/utils/EncryptionHelper.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 
+import '../decoration/TextStyleManager.dart';
+
+const String tag = "PaymentAuthenticationView";
 
 class PaymentAuthenticationView extends StatefulWidget {
   final Function(String) onDataSave;
-  const PaymentAuthenticationView({Key? key, required this.onDataSave}) : super(key: key);
+
+  const PaymentAuthenticationView({Key? key, required this.onDataSave})
+      : super(key: key);
 
   @override
   State<PaymentAuthenticationView> createState() =>
@@ -21,17 +25,17 @@ class PaymentAuthenticationView extends StatefulWidget {
 class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
   final LocalAuthentication _localAuth = LocalAuthentication();
 
+  bool _isObscure = false;
 
-  String mPinCount = '2287';
+  String inputMPin = '';
   String mPin = '';
+
   bool fiveTextField = false;
   bool sixTextField = false;
-  bool _isPinVerificationView=false;
-  bool _isfingerPrintVerificationView=false;
-  bool useFingerprintLayout=true;
-  late SharedPreferences prefs;
-  bool isFingerprintLoginEnabled=false;
-  String fingerPrintMpin = '';
+  bool _isPinVerificationView = false;
+  bool _isfingerPrintVerificationView = false;
+  bool useFingerprintLayout = true;
+  bool isFingerprintLoginEnabled = false;
   final TextEditingController pinController = TextEditingController();
   final TextEditingController _fieldOne = TextEditingController();
   final TextEditingController _fieldTwo = TextEditingController();
@@ -42,7 +46,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
 
   void fingerprintEnable() async {
     bool isPaymentEnable =
-    await SharedPreferenceManager.getFingerPrintPaymentEnableClicked();
+        await SharedPreferenceManager.getFingerPrintPaymentEnableClicked();
     if (isPaymentEnable) {
       setState(() {
         _isPinVerificationView = false;
@@ -57,195 +61,147 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
     }
   }
 
-
+  _mpinRetriever() async {
+    mPin = await SharedPreferenceManager.getMpin();
+  }
 
   @override
   void initState() {
+    fingerprintEnable();
+    _mpinRetriever();
 
-    // TODO: implement initState
-    if (mPinCount.length == 4) {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (mPin.length == 4) {
       fiveTextField;
       sixTextField;
-    } else if (mPinCount.length == 6) {
+    } else if (mPin.length == 5) {
+      fiveTextField = true;
+      sixTextField;
+    } else if (mPin.length == 6) {
       fiveTextField = true;
       sixTextField = true;
     }
 
-    super.initState();
-    fingerprintEnable();
-    _mpinRetriever();
-    // isFingerprintLoginEnabled = prefs.getBool('fingerPrintEnableLoginClicked') ?? false;
-    // isMpinForEnableBiometric = prefs.getString('pin') ?? '';
-    // isMpin = prefs.getString('mPin') ?? '';
-
-
-  }
-  // void loginEnable()async{
-  //   isFingerprintLoginEnabled = await SharedPreferenceManager.getFingerPrintLoginEnableClicked()??false;
-  //
-  // }
-  // void ismPin()async{
-  //   isMpin = await SharedPreferenceManager.getMpin()??"";
-  //   print(isMpin);
-  //
-  // }
-  // void enableBiometricMpin()async{
-  //   isMpinForEnableBiometric = await SharedPreferenceManager.getMpinForEnableBiometric()??'';
-  //
-  // }
-
-
-  _mpinRetriever() async {
-
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-      fingerPrintMpin = prefs.getString('pin') ?? '';
-
-  }
-
-
-
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: Container(
-          height: double.infinity,
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  toolbar(),
-                  mPinMainView(),
-                ],
-              ),
-            ),
-          ),
-        ),
+            height: double.infinity,
+            child: Stack(
+              children: [
+                toolbar(),
+                Positioned(
+                  top: 60,
+                  left: 10,
+                  right: 10,
+                  child: mPinMainView(),
+                ),
+              ],
+            )),
+      ),
     );
   }
 
   Widget toolbar() {
     return Container(
-      height: 100,
+      height: 120,
       decoration: const BoxDecoration(
           color: Palette.primaryColor,
           borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(12),
-              bottomRight: Radius.circular(12))),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+              bottomLeft: Radius.circular(30),
+              bottomRight: Radius.circular(30))),
+      child: Column(
         children: [
-          Flexible(
-            flex: 1,
-            fit: FlexFit.tight,
-            child: GestureDetector(
-              onTap: () {
-                Navigator.pop(context, true);
-              },
-              child: const Padding(
-                padding: EdgeInsets.all(4),
-                child: Icon(
-                  Icons.arrow_back_ios_new,
-                  color: Palette.white,
-                  size: 16,
+          SizedBox(
+            height: kToolbarHeight,
+            child: Row(
+              children: [
+                const SizedBox(width: margin),
+                backButton(),
+                const SizedBox(width: 20),
+                Text(
+                  Strings.confirmTransaction,
+                  style: toolbarStyleWhite(),
                 ),
-              ),
-            ),
-          ),
-          const SizedBox(
-            width: 20,
-          ),
-          const Flexible(
-            flex: 3,
-            fit: FlexFit.tight,
-            child: Text(
-              Strings.confirmTransaction,
-              style: TextStyle(
-                  color: Palette.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.normal),
+              ],
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget backButton() {
+    return GestureDetector(
+      onTap: () {
+        Navigator.pop(context, true);
+      },
+      child: const Padding(
+        padding: EdgeInsets.all(4),
+        child: Icon(
+          Icons.arrow_back_ios_new,
+          color: Palette.white,
+          size: nav_back_icon_size,
+        ),
       ),
     );
   }
 
   Widget mPinMainView() {
-
-
-    return Container(
-      margin: const EdgeInsets.all(12),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(8)),
-        boxShadow: [
-          BoxShadow(
-            blurRadius: 1.0,
+    return Card(
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cardRadius)),
+      child: Container(
+        margin: const EdgeInsets.all(12),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: Column(
+            children: [
+              Visibility(
+                visible: _isPinVerificationView,
+                child: pinVerificationView(),
+              ),
+              Visibility(
+                visible: _isfingerPrintVerificationView,
+                child: fingerPrintVerificationView(),
+              ),
+            ],
           ),
-        ],
-      ),
-
-      child: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Column(
-          children: [
-            Visibility(
-              visible: _isPinVerificationView,
-              child: pinVerificationView(),
-            ),
-            Visibility(
-              visible: _isfingerPrintVerificationView,
-              child: fingerPrintVerificationView(),
-            ),
-          ],
         ),
       ),
     );
-
-
   }
 
-  Widget pinVerificationView(){
+  Widget pinVerificationView() {
     return Padding(
-      padding: const EdgeInsets.all(12.0),
+      padding: const EdgeInsets.all(1.0),
       child: Expanded(
         child: Center(
           child: Column(
             children: [
-              const SizedBox(
-                height: 20,
-              ),
-              const Text(
+              const SizedBox(height: 20),
+              Text(
                 Strings.enterMpin,
-                style: TextStyle(
-                    color: Palette.textColor,
-                    fontSize: mediumTextSize,
-                    fontWeight: FontWeight.bold),
+                style: getMediumHeadingStyleBlack(),
               ),
-              const SizedBox(
-                height: 40,
-              ),
+              const SizedBox(height: 40),
               mPinInputField(),
-
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               keyPadView(),
-
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 20),
               fingerPrintLayout(),
-
               const Center(
-                  child: Text(
-                    Strings.back,
-                    style: TextStyle(
-                        color: Palette.textColor,
-                        fontSize: 14,
-                        fontWeight: FontWeight.normal),
-                  )),
+                child: Text(
+                  Strings.back,
+                  style: TextStyle(
+                      color: Palette.textColor,
+                      fontSize: 14,
+                      fontWeight: FontWeight.normal),
+                ),
+              ),
               const SizedBox(
                 height: 10,
               ),
@@ -254,10 +210,9 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
         ),
       ),
     );
-
   }
 
-  Widget fingerPrintVerificationView(){
+  Widget fingerPrintVerificationView() {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
@@ -276,36 +231,53 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                     width: 100,
                     height: 100,
                     decoration: const BoxDecoration(
-                        color: Palette.primaryColor,
-                        shape: BoxShape.circle
-                    ),
-                    child: Center(child: Image.asset('assets/icons/ic_fingerprint.png',width: 50,height: 50,color: Palette.white,)),
+                        color: Palette.primaryColor, shape: BoxShape.circle),
+                    child: Center(
+                        child: Image.asset(
+                      'assets/icons/ic_fingerprint.png',
+                      width: 50,
+                      height: 50,
+                      color: Palette.white,
+                    )),
                   ),
                 ),
                 const SizedBox(
                   height: 10,
                 ),
                 const Padding(
-                  padding: EdgeInsets.only(left: 12.0,right: 12.0,top: 10,bottom: 10),
+                  padding: EdgeInsets.only(
+                      left: 12.0, right: 12.0, top: 10, bottom: 10),
                   child: Center(
-                    child: Text(Strings.fingerprintOnTapDescription,textAlign:TextAlign.center,style: TextStyle(color:Palette.textColor,fontSize: 12,fontWeight: FontWeight.bold),),
+                    child: Text(
+                      Strings.fingerprintOnTapDescription,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontFamily: Strings.fontFamily,
+                          color: Palette.textColor,
+                          fontSize: regularTextSize,
+                          fontWeight: FontWeight.w600),
+                    ),
                   ),
                 ),
-
                 const SizedBox(
                   height: 40,
                 ),
               ],
             ),
           ),
-
           useMpin(),
-
           const SizedBox(
             height: 40,
           ),
           Center(
-            child: GestureDetector(onTap:(){Navigator.pop(context);},child: Text(Strings.back,style: TextStyle(color: Palette.textColor,fontSize: 12,fontWeight: FontWeight.normal),)),
+            child: GestureDetector(
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                child: Text(
+                  Strings.back,
+                  style: regularTextStyleColorblack(),
+                )),
           ),
           const SizedBox(
             height: 30,
@@ -317,130 +289,159 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
 
   Widget useMpin() {
     return GestureDetector(
-        onTap: (){
+      onTap: () {
+        setState(() {
+          _isPinVerificationView = true;
+          _isfingerPrintVerificationView = false;
+        });
+      },
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: const [
+          Center(
+              child: Icon(
+            Icons.dialpad,
+            color: Palette.primaryColor,
+            size: 25,
+          )),
+          SizedBox(
+            width: 10,
+          ),
+          Center(
+            child: Text(
+              Strings.useMpin,
+              style: TextStyle(
+                  color: Palette.primaryColor,
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget fingerPrintLayout() {
+    return Visibility(
+      visible: useFingerprintLayout,
+      child: GestureDetector(
+        onTap: () {
           setState(() {
-            _isPinVerificationView = true;
-            _isfingerPrintVerificationView = false;
+            _isPinVerificationView = false;
+            _isfingerPrintVerificationView = true;
           });
         },
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
-            Center(child: Icon(Icons.dialpad,color: Palette.primaryColor,size: 20,)),
-            SizedBox(
-              width: 10,
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: const [
+                Center(
+                    child: Icon(
+                  Icons.fingerprint,
+                  color: Palette.primaryColor,
+                  size: 30,
+                )),
+                SizedBox(
+                  width: 10,
+                ),
+                Center(
+                  child: Text(
+                    Strings.useFingerPrint,
+                    style: TextStyle(
+                        color: Palette.primaryColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold),
+                  ),
+                )
+              ],
             ),
-            Center(child: Text(Strings.useMpin,style: TextStyle(color: Palette.primaryColor,fontSize: 14,fontWeight: FontWeight.bold),),)
+            const SizedBox(
+              height: 20,
+            )
           ],
         ),
-      );
+      ),
+    );
   }
- Widget fingerPrintLayout() {
-    return
-      Visibility(
-        visible: useFingerprintLayout,
-        child: GestureDetector(
-          onTap: (){
-            setState(() {
-              _isPinVerificationView=false;
-              _isfingerPrintVerificationView=true;
-
-            });
-
-          },
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Center(child: Icon(Icons.fingerprint,color: Palette.primaryColor,size: 20,)),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Center(child: Text(Strings.useFingerPrint,style: TextStyle(color: Palette.primaryColor,fontSize: 14,fontWeight: FontWeight.bold),),)
-                ],
-              ),
-              const SizedBox(
-                height: 20,
-              )
-            ],
-          ),
-        ),
-      );
-  }
-
-
 
   Widget mPinInputField() {
-    bool _isObscure = false;
-    IconData iconData = _isObscure ? Icons.visibility_off : Icons.visibility;
     return Padding(
-      padding: const EdgeInsets.all(5.0),
+      padding: const EdgeInsets.all(1.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Expanded(
-              child: OtpInput(
-                _fieldOne,
-
-              )),
+              child: InputView(
+            _fieldOne,
+            isObscure: _isObscure,
+          )),
           // auto focus
           Expanded(
-              child: OtpInput(
-                _fieldTwo,
-
-              )),
+              child: InputView(
+            _fieldTwo,
+            isObscure: _isObscure,
+          )),
           // auto focus
           Expanded(
-              child: OtpInput(
-                _fieldThree,
-
-              )),
+              child: InputView(
+            _fieldThree,
+            isObscure: _isObscure,
+          )),
           // auto focus
           Expanded(
-              child: OtpInput(
-                _fieldFour,
-
-              )),
+              child: InputView(
+            _fieldFour,
+            isObscure: _isObscure,
+          )),
           // auto focus
           Visibility(
             visible: fiveTextField,
             child: Expanded(
-                child: OtpInput(
-                  _fieldFive,
-
-                )),
+                child: InputView(
+              _fieldFive,
+              isObscure: _isObscure,
+            )),
           ),
           // auto focus
           Visibility(
             visible: sixTextField,
             child: Expanded(
-                child: OtpInput(
-                  _fieldSix,
-
-                )),
+                child: InputView(
+              _fieldSix,
+              isObscure: _isObscure,
+            )),
           ),
           // auto focus
           const SizedBox(
             width: 3,
           ),
-          Expanded(child: Icon(iconData))
+          Expanded(
+            child: GestureDetector(
+                onTap: () {
+                  setState(() {
+                    _isObscure = !_isObscure;
+                  });
+                },
+                child:
+                    Icon(_isObscure ? Icons.visibility_off : Icons.visibility)),
+          )
         ],
       ),
     );
   }
 
   Widget keyPadView() {
-    return  Column(
+    return Column(
       children: [
         keyPadFirstRow(),
         keyPadSecondRow(),
         keyPadThirdRow(),
         keyPadForthRow(),
-
       ],
     );
   }
+
   Widget keyPadFirstRow() {
     return Padding(
       padding: const EdgeInsets.all(5.0),
@@ -448,38 +449,42 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
         children: [
           Expanded(
             child: KeyPadView(
-              n: '1',
+              num: '1',
               controllerOne: _fieldOne,
               controllerTwo: _fieldTwo,
               controllerThree: _fieldThree,
               controllerFour: _fieldFour,
               controllerFive: _fieldFive,
-              controllerSix: _fieldSix,),
+              controllerSix: _fieldSix,
+            ),
           ),
           Expanded(
             child: KeyPadView(
-              n: '2',
+              num: '2',
               controllerOne: _fieldOne,
               controllerTwo: _fieldTwo,
               controllerThree: _fieldThree,
               controllerFour: _fieldFour,
               controllerFive: _fieldFive,
-              controllerSix: _fieldSix,),
+              controllerSix: _fieldSix,
+            ),
           ),
           Expanded(
             child: KeyPadView(
-              n: '3',
+              num: '3',
               controllerOne: _fieldOne,
               controllerTwo: _fieldTwo,
               controllerThree: _fieldThree,
               controllerFour: _fieldFour,
               controllerFive: _fieldFive,
-              controllerSix: _fieldSix,),
+              controllerSix: _fieldSix,
+            ),
           ),
         ],
       ),
     );
   }
+
   Widget keyPadSecondRow() {
     return Padding(
       padding: const EdgeInsets.all(5.0),
@@ -487,38 +492,42 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
         children: [
           Expanded(
             child: KeyPadView(
-              n: '4',
+              num: '4',
               controllerOne: _fieldOne,
               controllerTwo: _fieldTwo,
               controllerThree: _fieldThree,
               controllerFour: _fieldFour,
               controllerFive: _fieldFive,
-              controllerSix: _fieldSix,),
+              controllerSix: _fieldSix,
+            ),
           ),
           Expanded(
             child: KeyPadView(
-              n: '5',
+              num: '5',
               controllerOne: _fieldOne,
               controllerTwo: _fieldTwo,
               controllerThree: _fieldThree,
               controllerFour: _fieldFour,
               controllerFive: _fieldFive,
-              controllerSix: _fieldSix,),
+              controllerSix: _fieldSix,
+            ),
           ),
           Expanded(
             child: KeyPadView(
-              n: '6',
+              num: '6',
               controllerOne: _fieldOne,
               controllerTwo: _fieldTwo,
               controllerThree: _fieldThree,
               controllerFour: _fieldFour,
               controllerFive: _fieldFive,
-              controllerSix: _fieldSix,),
+              controllerSix: _fieldSix,
+            ),
           ),
         ],
       ),
     );
   }
+
   Widget keyPadThirdRow() {
     return Padding(
       padding: const EdgeInsets.all(5.0),
@@ -526,38 +535,42 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
         children: [
           Expanded(
             child: KeyPadView(
-              n: '7',
+              num: '7',
               controllerOne: _fieldOne,
               controllerTwo: _fieldTwo,
               controllerThree: _fieldThree,
               controllerFour: _fieldFour,
               controllerFive: _fieldFive,
-              controllerSix: _fieldSix,),
+              controllerSix: _fieldSix,
+            ),
           ),
           Expanded(
             child: KeyPadView(
-              n: '8',
+              num: '8',
               controllerOne: _fieldOne,
               controllerTwo: _fieldTwo,
               controllerThree: _fieldThree,
               controllerFour: _fieldFour,
               controllerFive: _fieldFive,
-              controllerSix: _fieldSix,),
+              controllerSix: _fieldSix,
+            ),
           ),
           Expanded(
             child: KeyPadView(
-              n: '9',
+              num: '9',
               controllerOne: _fieldOne,
               controllerTwo: _fieldTwo,
               controllerThree: _fieldThree,
               controllerFour: _fieldFour,
               controllerFive: _fieldFive,
-              controllerSix: _fieldSix,),
+              controllerSix: _fieldSix,
+            ),
           ),
         ],
       ),
     );
   }
+
   Widget keyPadForthRow() {
     return Padding(
       padding: EdgeInsets.all(5.0),
@@ -565,73 +578,61 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
         children: [
           Expanded(
               child: GestureDetector(
-                onTap: () {
-                  if (_fieldSix.text.isNotEmpty) {
-                    _fieldSix.text = '';
-                  } else if (_fieldFive.text.isNotEmpty) {
-                    _fieldFive.text = '';
-                  } else if (_fieldFour.text.isNotEmpty) {
-                    _fieldFour.text = '';
-                  } else if (_fieldThree.text.isNotEmpty) {
-                    _fieldThree.text = '';
-                  } else if (_fieldTwo.text.isNotEmpty) {
-                    _fieldTwo.text = '';
-                  } else if (_fieldOne.text.isNotEmpty) {
-                    _fieldOne.text = '';
-                  }
-                },
-                child: Container(
-                  height: 60,
-                  width: 60,
-                  child: const Center(
-                    child: Icon(
-                      Icons.backspace_outlined,
-                      size: 30,
-                      color: Palette.black,),
-                  ),
+            onTap: () {
+              if (_fieldSix.text.isNotEmpty) {
+                _fieldSix.text = '';
+              } else if (_fieldFive.text.isNotEmpty) {
+                _fieldFive.text = '';
+              } else if (_fieldFour.text.isNotEmpty) {
+                _fieldFour.text = '';
+              } else if (_fieldThree.text.isNotEmpty) {
+                _fieldThree.text = '';
+              } else if (_fieldTwo.text.isNotEmpty) {
+                _fieldTwo.text = '';
+              } else if (_fieldOne.text.isNotEmpty) {
+                _fieldOne.text = '';
+              }
+            },
+            child: Container(
+              height: 60,
+              width: 60,
+              child: const Center(
+                child: Icon(
+                  Icons.backspace_outlined,
+                  size: 30,
+                  color: Palette.black,
                 ),
-              )
-          ),
+              ),
+            ),
+          )),
           Expanded(
             child: KeyPadView(
-              n: '0',
+              num: '0',
               controllerOne: _fieldOne,
               controllerTwo: _fieldTwo,
               controllerThree: _fieldThree,
               controllerFour: _fieldFour,
               controllerFive: _fieldFive,
-              controllerSix: _fieldSix,),
+              controllerSix: _fieldSix,
+            ),
           ),
           Expanded(
             child: GestureDetector(
               onTap: () {
-                mPin = _fieldOne.text + _fieldTwo.text +
-                    _fieldThree.text + _fieldFour.text +
-                    _fieldFive.text + _fieldSix.text;
+                AppLog.i(tag, "check button clicked");
+                inputMPin = _fieldOne.text +
+                    _fieldTwo.text +
+                    _fieldThree.text +
+                    _fieldFour.text +
+                    _fieldFive.text +
+                    _fieldSix.text;
 
-                if (mPin == mPinCount) {
-                  widget.onDataSave(mPin);
-                  // Fluttertoast.showToast(
-                  //     msg: "mPin match",
-                  //     toastLength: Toast.LENGTH_SHORT,
-                  //     gravity: ToastGravity.BOTTOM,
-                  //     backgroundColor: Palette.primaryColor,
-                  //     timeInSecForIosWeb: 1,
-                  //     textColor: Colors.white,
-                  //     fontSize: 16.0
-                  // );
+                if (inputMPin == mPin) {
+                  widget.onDataSave(inputMPin);
                   Navigator.pop(context);
                   print('Success');
                 } else {
-                  Fluttertoast.showToast(
-                      msg: "mPin does not match",
-                      toastLength: Toast.LENGTH_SHORT,
-                      gravity: ToastGravity.BOTTOM,
-                      backgroundColor: Palette.primaryColor,
-                      timeInSecForIosWeb: 2,
-                      textColor: Colors.white,
-                      fontSize: 14.0
-                  );
+                  Toastutils.showToast(Strings.mPinDoesntMatch);
                 }
               },
               child: Container(
@@ -641,12 +642,12 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                   child: Icon(
                     Icons.check,
                     size: 30,
-                    color: Palette.black,),
+                    color: Palette.black,
+                  ),
                 ),
               ),
             ),
           ),
-
         ],
       ),
     );
@@ -656,48 +657,41 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
     bool authenticated = false;
     try {
       authenticated = await _localAuth.authenticate(
-        localizedReason: 'Authenticate to proceed', // Reason for fingerprint authentication
-// Show authentication dialog until success or user cancels
+        localizedReason: 'Authenticate to proceed',
+        // Show authentication dialog until success or user cancels
       );
     } catch (e) {
-      print('Error: $e');
+      AppLog.e(tag, 'Error: $e');
     }
 
     if (authenticated) {
-
-      if(fingerPrintMpin!=null){
-        widget.onDataSave(fingerPrintMpin);
+      if (mPin != null) {
+        widget.onDataSave(mPin);
         Navigator.pop(context);
-
-        print(fingerPrintMpin);
+        print(mPin);
       }
 
       // Fingerprint authentication successful, perform desired action
-
-      
       print('Fingerprint authentication successful');
     } else {
       // Fingerprint authentication failed
       print('Fingerprint authentication failed');
     }
   }
-
-
-
-
-
-
-
 }
-class OtpInput extends StatelessWidget {
+
+class InputView extends StatelessWidget {
   final TextEditingController controller;
 
-  const OtpInput(this.controller, {Key? key}) : super(key: key);
+  final bool isObscure;
+
+  const InputView(this.controller, {Key? key, required this.isObscure})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(1.0),
+      padding: const EdgeInsets.all(3.0),
       child: SizedBox(
         height: 60,
         width: 50,
@@ -706,10 +700,9 @@ class OtpInput extends StatelessWidget {
           keyboardType: TextInputType.number,
           controller: controller,
           maxLength: 1,
+          obscureText: isObscure,
           readOnly: true,
-          cursorColor: Theme
-              .of(context)
-              .primaryColor,
+          cursorColor: Theme.of(context).primaryColor,
           decoration: const InputDecoration(
               border: OutlineInputBorder(),
               counterText: '',
@@ -725,9 +718,8 @@ class OtpInput extends StatelessWidget {
   }
 }
 
-
 class KeyPadView extends StatelessWidget {
-  final String n;
+  final String num;
   final TextEditingController controllerOne;
   final TextEditingController controllerTwo;
   final TextEditingController controllerThree;
@@ -736,26 +728,32 @@ class KeyPadView extends StatelessWidget {
   final TextEditingController controllerSix;
 
   const KeyPadView(
-      {Key? key, required this.n, required this.controllerOne, required this.controllerTwo, required this.controllerThree, required this.controllerFour, required this.controllerFive, required this.controllerSix})
+      {Key? key,
+      required this.num,
+      required this.controllerOne,
+      required this.controllerTwo,
+      required this.controllerThree,
+      required this.controllerFour,
+      required this.controllerFive,
+      required this.controllerSix})
       : super(key: key);
-
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
         if (controllerOne.text.isEmpty) {
-          controllerOne.text = n;
+          controllerOne.text = num;
         } else if (controllerTwo.text.isEmpty) {
-          controllerTwo.text = n;
+          controllerTwo.text = num;
         } else if (controllerThree.text.isEmpty) {
-          controllerThree.text = n;
+          controllerThree.text = num;
         } else if (controllerFour.text.isEmpty) {
-          controllerFour.text = n;
+          controllerFour.text = num;
         } else if (controllerFive.text.isEmpty) {
-          controllerFive.text = n;
+          controllerFive.text = num;
         } else if (controllerSix.text.isEmpty) {
-          controllerSix.text = n;
+          controllerSix.text = num;
         }
       },
       child: Padding(
@@ -766,21 +764,12 @@ class KeyPadView extends StatelessWidget {
           width: 60,
           child: Center(
             child: Text(
-              n,
-              style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: Palette.textColor,
-                  fontSize: 25),
+              num,
+              style: getLargeHeadingStyleBlack(),
             ),
           ),
         ),
       ),
     );
   }
-
-
-
-
 }
-
-

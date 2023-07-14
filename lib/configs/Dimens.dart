@@ -24,3 +24,7 @@ const double categoryItemHeight = 76;
 const double cardRadius = 15;
 
 const double mediumHeadingSize = 18;
+
+const double toolbarTextSize = 18;
+const double nav_back_icon_size = 20;
+
