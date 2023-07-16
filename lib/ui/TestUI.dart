@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/support/utils/extensions/Extensions.dart';
+import 'package:flutter/services.dart';
+import 'package:local_auth/local_auth.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 
-import '../support/utils/Validation.dart';
+const String tag = "TestUI";
 
 class TestUI extends StatelessWidget {
   const TestUI({Key? key}) : super(key: key);
@@ -11,324 +12,168 @@ class TestUI extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       // home: MyFormView(),
-      home: GridViewExample(),
+      home: BiometricTest(),
     );
   }
 }
 
-class MyFormView extends StatefulWidget {
-  const MyFormView({Key? key}) : super(key: key);
+class BiometricTest extends StatefulWidget {
+  const BiometricTest({Key? key}) : super(key: key);
 
   @override
-  State<MyFormView> createState() => _MyFormViewState();
+  State<BiometricTest> createState() => _BiometricTestState();
 }
 
-class _MyFormViewState extends State<MyFormView> {
-  final _formKey = GlobalKey<FormState>();
-
-  FocusNode emailFocusNode = FocusNode();
-  FocusNode phoneFocusNode = FocusNode();
-  FocusNode usernameFocusNode = FocusNode();
-
-  final emailTextController = TextEditingController();
-  final phoneTextController = TextEditingController();
-  final usernameTextController = TextEditingController();
-
-  bool emailError = false;
-  bool phoneError = false;
-  bool userNameError = false;
-
-  late Validation validation;
+class _BiometricTestState extends State<BiometricTest> {
+  final LocalAuthentication auth = LocalAuthentication();
+  _SupportState _supportState = _SupportState.unknown;
+  bool? _canCheckBiometrics;
+  List<BiometricType>? _availableBiometrics;
+  String _authorized = 'Not Authorized';
+  bool _isAuthenticating = false;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    validation = Validation(false, "error");
+    auth.isDeviceSupported().then(
+          (bool isSupported) => setState(() => _supportState = isSupported
+              ? _SupportState.supported
+              : _SupportState.unsupported),
+        );
+    _getAvailableBiometrics();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return getForm1();
-  }
-
-  Widget getForm() {
-    return SafeArea(
-      child: Scaffold(
-        body: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: SingleChildScrollView(
-            child: Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  TextFormField(
-                    focusNode: emailFocusNode,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      labelText: "Email",
-                    ),
-                    onChanged: (value) {
-                      if (value.isNotEmpty) {
-                        if (emailFocusNode.hasFocus) {
-                          _formKey.currentState!.validate();
-                        }
-                      }
-                    },
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Email cannot be empty';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    focusNode: phoneFocusNode,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      labelText: "Phone",
-                    ),
-                    onChanged: (value) {
-                      if (value.isNotEmpty) {
-                        if (phoneFocusNode.hasFocus) {
-                          _formKey.currentState!.validate();
-                        }
-                      }
-                    },
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'phone number cannot be empty';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    focusNode: usernameFocusNode,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      labelText: "Username",
-                    ),
-                    onChanged: (value) {
-                      if (value.isNotEmpty) {
-                        if (usernameFocusNode.hasFocus) {
-                          _formKey.currentState!.validate();
-                        }
-                      }
-                    },
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Username cannot be empty';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {}
-                      },
-                      child: const Text("Submit"))
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget getForm1() {
-    return SafeArea(
-      child: Scaffold(
-        body: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              TextField(
-                controller: emailTextController,
-                focusNode: emailFocusNode,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(),
-                  labelText: "Email",
-                  errorMaxLines: 1,
-                  errorText: emailError ? "Email error" : null,
-                ),
-                onChanged: (value) {
-                  setState(() {
-                    emailError = false;
-                  });
-                },
-                onSubmitted: (value) {},
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: phoneTextController,
-                focusNode: phoneFocusNode,
-                decoration: InputDecoration(
-                  border: const OutlineInputBorder(),
-                  labelText: "Phone",
-                  errorText: phoneError ? "phone error" : null,
-                ),
-                onChanged: (value) {
-                  setState(() {
-                    phoneError = false;
-                  });
-                },
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: usernameTextController,
-                focusNode: usernameFocusNode,
-                decoration: InputDecoration(
-                  border: const OutlineInputBorder(),
-                  labelText: "Username",
-                  errorText: userNameError ? "userNameError error" : null,
-                ),
-                onChanged: (value) {
-                  setState(() {
-                    userNameError = false;
-                  });
-                },
-              ),
-              const SizedBox(height: 16),
-              TextButton(
-                  onPressed: () {
-                    validateInputFields();
-                  },
-                  child: const Text("Submit"))
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  void validateInputFields() {
-    /* validateEmail();
-    validateMobileNumber();
-    validateUsername();*/
+  Future<void> _checkBiometrics() async {
+    late bool canCheckBiometrics;
+    try {
+      canCheckBiometrics = await auth.canCheckBiometrics;
+    } on PlatformException catch (e) {
+      canCheckBiometrics = false;
+      print(e);
+    }
+    if (!mounted) {
+      return;
+    }
 
     setState(() {
-      // emailTextController.text.isEmpty ? emailError = true : emailError = false;
-      emailError = !validateEmail();
-      phoneError = !validatePhone();
-      userNameError = !validateUsername();
-
-      /*phoneTextController.text.isEmpty ? phoneError = true : phoneError = false;
-      usernameTextController.text.isEmpty
-          ? userNameError = true
-          : userNameError = false;*/
+      _canCheckBiometrics = canCheckBiometrics;
     });
   }
 
-  bool validateEmail() {
-    return emailTextController.text.toString().isValidEmail;
-  }
-
-  bool validatePhone() {
-    return phoneTextController.text.toString().isValidPhone;
-  }
-
-  bool validateUsername() {
-    return usernameTextController.text.toString().isValidName;
-  }
-
-/*  Validation validateMobileNumber() {
-    String mobileNumber = phoneTextController.text.toString();
-    if (mobileNumber.length != 10) {
-      return Validation(false, "Invalid mobile number");
-    } else {
-      return Validation(true, "Mobile number validate successfully");
+  Future<void> _getAvailableBiometrics() async {
+    late List<BiometricType> availableBiometrics;
+    try {
+      availableBiometrics = await auth.getAvailableBiometrics();
+    } on PlatformException catch (e) {
+      availableBiometrics = <BiometricType>[];
+      print(e);
     }
+    if (!mounted) {
+      return;
+    }
+
+    setState(() {
+      _availableBiometrics = availableBiometrics;
+
+      if (_availableBiometrics != null) {
+        for (var element in _availableBiometrics!) {
+          AppLog.i(tag, "Available biometrics: ${element.name}");
+        }
+      }
+    });
   }
 
-  Validation validateUsername() {
-    String userName = usernameTextController.text.toString();
-    if (userName.isEmpty) {
-      return Validation(false, "Invalid username");
-    } else {
-      return Validation(true, "username validate successfully");
+  Future<void> _authenticate() async {
+    bool authenticated = false;
+    try {
+      setState(() {
+        _isAuthenticating = true;
+        _authorized = 'Authenticating';
+      });
+      authenticated = await auth.authenticate(
+        localizedReason: 'Let OS determine authentication method',
+        options: const AuthenticationOptions(
+          stickyAuth: true,
+        ),
+      );
+      setState(() {
+        _isAuthenticating = false;
+      });
+    } on PlatformException catch (e) {
+      print(e);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Error - ${e.message}';
+      });
+      return;
     }
-  }*/
-}
+    if (!mounted) {
+      return;
+    }
 
-//another test ui
+    setState(
+        () => _authorized = authenticated ? 'Authorized' : 'Not Authorized');
+  }
 
-class GridViewExample extends StatefulWidget {
-  const GridViewExample({Key? key}) : super(key: key);
+  Future<void> _authenticateWithBiometrics() async {
+    bool authenticated = false;
+    try {
+      setState(() {
+        _isAuthenticating = true;
+        _authorized = 'Authenticating';
+      });
+      authenticated = await auth.authenticate(
+        localizedReason:
+            'Scan your fingerprint (or face or whatever) to authenticate',
+        options: const AuthenticationOptions(
+          stickyAuth: true,
+          biometricOnly: true,
+        ),
+      );
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Authenticating';
+      });
+    } on PlatformException catch (e) {
+      print(e);
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Error - ${e.message}';
+      });
+      return;
+    }
+    if (!mounted) {
+      return;
+    }
 
-  @override
-  State<GridViewExample> createState() => _GridViewExampleState();
-}
+    final String message = authenticated ? 'Authorized' : 'Not Authorized';
+    setState(() {
+      _authorized = message;
+    });
+  }
 
-class _GridViewExampleState extends State<GridViewExample> {
+  Future<void> _cancelAuthentication() async {
+    await auth.stopAuthentication();
+    setState(() => _isAuthenticating = false);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(4.0),
-          child: demoGrid(context),
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Biometrics'),
+        ),
+        body: const Center(
+          child: Text("Working on Biometrics"),
         ),
       ),
     );
   }
+}
 
-  Widget demoGrid(BuildContext context) {
-    List<Map> restaurArray = [
-      {"name": "Bank Bank Bank Bank"},
-      {"name": "Map"},
-      {"name": "Calender Calender Calender Calender Calender "},
-      {"name": "Contact Us"},
-      {"name": "Forex"},
-    ];
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: GridView.count(
-        crossAxisSpacing: 1,
-        mainAxisSpacing: 1,
-        crossAxisCount: 4,
-        childAspectRatio: MediaQuery.of(context).size.width / (MediaQuery.of(context).size.height),
-        children: List.generate(restaurArray.length, (index) {
-          return Card(
-            child: Expanded(
-              child: Container(
-                color: Palette.accentColor,
-                child: Column(
-                  children: [
-                    Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(15.0)),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Column(
-                          children: [
-                            Image.asset(
-                              "assets/images/img_coop_logo.png",
-                              width: 40,
-                              height: 40,
-                              fit: BoxFit.contain,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 10),
-                    Text(
-                      restaurArray[index]["name"].toString(),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 3,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
-        }),
-      ),
-    );
-  }
+enum _SupportState {
+  unknown,
+  supported,
+  unsupported,
 }

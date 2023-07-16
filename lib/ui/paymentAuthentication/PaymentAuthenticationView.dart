@@ -657,9 +657,9 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
     bool authenticated = false;
     try {
       authenticated = await _localAuth.authenticate(
-        localizedReason: 'Authenticate to proceed',
-        // Show authentication dialog until success or user cancels
-      );
+          localizedReason: 'Authenticate to proceed',
+          options: const AuthenticationOptions(
+              useErrorDialogs: false, biometricOnly: true));
     } catch (e) {
       AppLog.e(tag, 'Error: $e');
     }

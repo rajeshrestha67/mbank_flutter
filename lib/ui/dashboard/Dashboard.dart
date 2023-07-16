@@ -12,8 +12,7 @@ import 'package:mbank_app_flutter/ui/dashboard/more/MoreView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/scanAndPay/ScanAndpayView.dart';
 
-import '../customDialog/fingerAndPinOptionDialog.dart';
-import '../paymentAuthentication/PaymentAuthenticationView.dart';
+import '../biometricSetup/BiometricSetupPromptDialog.dart';
 import '../profileDetails/ProfileDetailsView.dart';
 import '../qrScan/QrScannerView.dart';
 import 'bank/model/BankingDetails.dart';
@@ -56,25 +55,24 @@ class _DashboardState extends State<Dashboard> {
   void initState() {
     super.initState();
     //loadUser();
-    // fingerPrintDialog();
-    bioMetricFingerPrint();
+    biometricEnableDialog();
   }
 
-  void _showCustomDialog(BuildContext context) {
+  void showBiometricSetupDialog(BuildContext context) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return ShowFingerprintDialog();
+        return const BiometricSetupPromptDialog();
       },
     );
   }
 
-  void bioMetricFingerPrint() async {
+  void biometricEnableDialog() async {
     bool isShowFingerprintDialog =
         await SharedPreferenceManager.getShowBioMetricFingerPrintDialog();
     if (isShowFingerprintDialog) {
-      WidgetsBinding.instance!.addPostFrameCallback((_) {
-        _showCustomDialog(context);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showBiometricSetupDialog(context);
       });
     }
   }
@@ -94,11 +92,8 @@ class _DashboardState extends State<Dashboard> {
           await _localAuth.getAvailableBiometrics();
       if (availableBiometrics.isEmpty) {
         // No biometrics (including fingerprints) are enrolled by the user
-        // Show appropriate message or take necessary action
       } else {
-        _showCustomDialog(context);
-        // Biometric authentication is available and fingerprints are enrolled
-        // Show your fingerprint authentication dialog or take necessary action
+        showBiometricSetupDialog(context);
       }
     }
   }
