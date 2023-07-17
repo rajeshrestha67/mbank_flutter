@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/ui/bankTransfer/SendMoneyView.dart';
 import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/accountInfo/AccountInfo.dart';
 import 'package:mbank_app_flutter/ui/balanceInfo/BalanceInquiry.dart';
@@ -165,7 +166,7 @@ void _goToPage(int length, BuildContext context) {
       page = const FundTransferView();
       break;
     case 6:
-      page =  const PaymentOptionView();
+      page =   SendMoneyView();
       break;
     default:
       page = const BankView(); // default item when no matching category found

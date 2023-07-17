@@ -86,6 +86,9 @@ class Strings {
   static const String interestRate = "Interest Rate: ";
   static const String actualBalance = "Actual Balance: ";
   static const String smartCell = "SmartCell";
+  static const String sendMoney = "Send Money";
+  static const String selectBeneficiary = "Select Beneficiary";
+  static const String searchNameAndAccount = 'Search Name and Account Number';
   static const String dateTest = "2023-05-30 11:11:16";
 
   static const String disclaimerContactList =
@@ -149,6 +152,12 @@ class Strings {
   static const String accessTokenExpired =
       "Access Token Expired. Please login again";
 
-  static String ok = "Ok";
+  static String ok = "OK";
   static String submit = "Submit";
+  static String realTimeBankTransfer = "Real Time Bank Transfer";
+  static String internalFundTransfer = "Internal Fund Transfer";
+  static String favouriteAccount = "Favourite Account";
+  static String favouriteAccountDescription = "Send Money to Favourite Account";
+  static String internalFundTransferDescription = "Send Money to account maintained at same bank";
+  static String realTimeBankTransferDescription = "Send Money to account maintained at different bank";
 }

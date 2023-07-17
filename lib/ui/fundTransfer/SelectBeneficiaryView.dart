@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
@@ -19,6 +18,8 @@ class SelectBeneficiaryView extends StatefulWidget {
 
 class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
   bool showBeneficiaryView = true;
+  bool addBeneficiaryView = false;
+  bool addFloatingActionButton = true;
   String _chosenValue = '';
   String accountNumberText = '';
   String nameText = '';
@@ -56,8 +57,15 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: Visibility(
+        visible: addFloatingActionButton,
         child: FloatingActionButton(
-          onPressed: () {},
+          onPressed: () {
+            setState(() {
+              addBeneficiaryView = true;
+              showBeneficiaryView = false;
+              addFloatingActionButton = false;
+            });
+          },
           child: Icon(
             Icons.add,
           ),
@@ -70,7 +78,7 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
           child: Column(
             children: [
               const AppToolbarView(
-                titleName: 'Select Beneficiary',
+                titleName: Strings.selectBeneficiary,
               ),
               mainCardView(),
             ],
@@ -170,7 +178,15 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                           ),
                           GestureDetector(
                               onTap: () {
-                                
+                                setState(() {
+                                  showBeneficiaryView = false;
+                                  addBeneficiaryView = true;
+                                  nameText = beneficiaryModel[index].name;
+                                  accountNumberText =
+                                      beneficiaryModel[index].accountNumber;
+                                  _chosenValue =
+                                      beneficiaryModel[index].branchName;
+                                });
                               },
                               child: const Icon(
                                 Icons.edit,
@@ -180,16 +196,55 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                             width: 10,
                           ),
                           GestureDetector(
-                            onTap: (){
-                              setState(() {
-                                beneficiaryModel.removeAt(index);
+                              onTap: () {
+                                setState(() {
+                                  showDialog(context: context,builder: (context)=>
+                                      Padding(
+                                        padding: const EdgeInsets.all(15.0),
+                                        child: AlertDialog(
+                                          insetPadding: EdgeInsets.zero,
+                                          shape: RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.all(Radius.circular(8))
+                                          ),
+                                          title: const Text(
+                                            "Are You Sure?",style: TextStyle(fontSize: mediumTextSize,fontWeight: FontWeight.bold),
+                                          ),
+                                          content: Builder(
+                                              builder: (context) {
+                                                var width = MediaQuery.of(context).size.width;
 
-                              });
-                            },
+                                                return SizedBox(
+                                                    width: width,
+
+                                                    child: Text('Do you really want to delete?',style: TextStyle(fontSize: smallTextSize,fontWeight: FontWeight.normal),));
+                                              }
+                                          ),
+
+                                          actions: [
+                                            TextButton(
+                                                onPressed: () {
+                                                  Navigator.of(context).pop();
+                                                },
+                                                child: Text('Cancel',style: TextStyle(fontSize: smallTextSize,fontWeight: FontWeight.normal),)),
+                                            TextButton(
+                                                onPressed: () {
+                                                  Navigator.of(context).pop();
+                                                  setState(() {
+                                                    beneficiaryModel.removeAt(index);
+
+                                                  });
+                                                },
+                                                child: Text('OK',style: TextStyle(fontSize: smallTextSize,fontWeight: FontWeight.normal),))
+                                          ],
+                                        ),
+                                      )
+                                  );
+                                });
+                              },
                               child: const Icon(
-                            Icons.delete,
-                            size: 25,
-                          )),
+                                Icons.delete,
+                                size: 25,
+                              )),
                           const SizedBox(
                             width: 5,
                           ),
@@ -242,7 +297,7 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                         fontFamily: "OpenSans",
                         fontWeight: FontWeight.w300,
                       ),
-                      hintText: 'Search Name and Account Number'),
+                      hintText: Strings.searchNameAndAccount),
                 ),
               )
             ],
@@ -253,93 +308,135 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
   }
 
   Widget showAddBeneficiaryView() {
-    return Column(
-      children: [
-        CustomEditTextField(
-          labelName: Strings.enterName,
-          keyboardType: TextInputType.text,
-          inputFormatters: <TextInputFormatter>[
-            FilteringTextInputFormatter.singleLineFormatter
-          ],
-          isPassword: false,
-          hintText: "",
-          errorMsg: 'Name is empty',
-          inputData: nameData,
-        ),
-        CustomEditTextField(
-          labelName: Strings.enterAccountNumber,
-          keyboardType: TextInputType.text,
-          inputFormatters: <TextInputFormatter>[
-            FilteringTextInputFormatter.singleLineFormatter
-          ],
-          isPassword: false,
-          hintText: "",
-          errorMsg: 'Account Number is empty',
-          inputData: accountNumberData,
-        ),
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Container(
-              margin: const EdgeInsets.all(10.0),
-              height: 40,
-              decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(4)),
-                  border: Border.all(
-                    color: Palette.grey,
-                    width: 1,
-                  )),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton(
-                  items: selectBeneficiaryBranch.map((String item) {
-                    return DropdownMenuItem(
-                        value: item,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            item,
-                            style: const TextStyle(
-                                color: Palette.black,
-                                fontSize: smallTextSize,
-                                fontWeight: FontWeight.normal),
-                          ),
-                        ));
-                  }).toList(),
-                  onChanged: (String? newValue) {
-                    setState(() {
-                      _chosenValue = newValue!;
-                    });
-                  },
-                  value: _chosenValue,
-                  icon: const Padding(
-                    padding: EdgeInsets.all(8.0),
-                    child: Icon(Icons.keyboard_arrow_down),
-                  ),
-                  isExpanded: true,
-                ),
-              )),
-        ),
-        GestureDetector(
-          onTap: () {
-            setState(() {
-              if (accountNumberText.isNotEmpty && nameText.isNotEmpty) {
-                beneficiaryModel.add(BeneficiaryModel(
-                    name: nameText,
-                    accountNumber: accountNumberText,
-                    branchName: _chosenValue));
-                print('proceed');
-              } else {
-                print('invalid');
-              }
-            });
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: CustomProceedButton(
-              titleName: Strings.submit,
-            ),
+    return Visibility(
+      visible: addBeneficiaryView,
+      child: Column(
+        children: [
+          CustomEditTextField(
+            labelName: Strings.enterName,
+            keyboardType: TextInputType.text,
+            inputFormatters: <TextInputFormatter>[
+              FilteringTextInputFormatter.singleLineFormatter
+            ],
+            isPassword: false,
+            hintText: "",
+            errorMsg: 'Name is empty',
+            inputData: nameData,
           ),
-        )
-      ],
+          CustomEditTextField(
+            labelName: Strings.enterAccountNumber,
+            keyboardType: TextInputType.text,
+            inputFormatters: <TextInputFormatter>[
+              FilteringTextInputFormatter.singleLineFormatter
+            ],
+            isPassword: false,
+            hintText: "",
+            errorMsg: 'Account Number is empty',
+            inputData: accountNumberData,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Container(
+                margin: const EdgeInsets.all(10.0),
+                height: 40,
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    border: Border.all(
+                      color: Palette.grey,
+                      width: 1,
+                    )),
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton(
+                    items: selectBeneficiaryBranch.map((String item) {
+                      return DropdownMenuItem(
+                          value: item,
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Text(
+                              item,
+                              style: const TextStyle(
+                                  color: Palette.black,
+                                  fontSize: smallTextSize,
+                                  fontWeight: FontWeight.normal),
+                            ),
+                          ));
+                    }).toList(),
+                    onChanged: (String? newValue) {
+                      setState(() {
+                        _chosenValue = newValue!;
+                      });
+                    },
+                    value: _chosenValue,
+                    icon: const Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Icon(Icons.keyboard_arrow_down),
+                    ),
+                    isExpanded: true,
+                  ),
+                )),
+          ),
+          GestureDetector(
+            onTap: () {
+              setState(() {
+                if (accountNumberText.isNotEmpty && nameText.isNotEmpty) {
+                  showDialog(context: context,builder: (context)=>
+                      Padding(
+                        padding: const EdgeInsets.all(15.0),
+                        child: AlertDialog(
+                          insetPadding: EdgeInsets.zero,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(8))
+                          ),
+                          title: const Text(
+                            "Beneficiary Added/Updated",style: TextStyle(fontSize: mediumTextSize,fontWeight: FontWeight.bold),
+                          ),
+                          content: Builder(
+                            builder: (context) {
+                              var width = MediaQuery.of(context).size.width;
+
+                              return SizedBox(
+                                  width: width,
+
+                                  child: Text('Beneficiary Added/Updated Successfully',style: TextStyle(fontSize: smallTextSize,fontWeight: FontWeight.normal),));
+                            }
+                          ),
+
+                          actions: [
+                            TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                  setState(() {
+                                    beneficiaryModel.add(BeneficiaryModel(
+                                        name: nameText,
+                                        accountNumber: accountNumberText,
+                                        branchName: _chosenValue));
+                                    nameController.clear();
+                                    accountNumberController.clear();
+                                    addBeneficiaryView = false;
+                                    showBeneficiaryView = true;
+                                    addFloatingActionButton = true;
+                                  });
+                                },
+                                child: Text(Strings.ok,style: TextStyle(fontSize: smallTextSize,fontWeight: FontWeight.normal),))],
+                        ),
+                      )
+                  );
+
+
+                } else {
+                  print('invalid');
+                }
+              });
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: CustomProceedButton(
+                titleName: Strings.submit,
+              ),
+            ),
+          )
+        ],
+      ),
     );
   }
 
