@@ -1,13 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 
+import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
 
 class InternetPaymentView extends StatefulWidget {
@@ -97,7 +97,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
 
   Widget usernameField() {
     return TextField(
-      decoration: inputDecoration("Username"),
+      decoration: inputDecoration("Username", false, "some error"),
     );
   }
 

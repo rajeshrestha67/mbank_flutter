@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
@@ -10,9 +11,8 @@ import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/Cus
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
-import 'package:mbank_app_flutter/support/utils/extensions/Extensions.dart';
 import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
-import 'package:mbank_app_flutter/ui/TestUI.dart';
+import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
@@ -21,7 +21,6 @@ import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../network/repository/MobileTopUpRepository.dart';
-import '../../support/constants/CategoryServiceConstants.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/DialogManager.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
@@ -227,17 +226,20 @@ class _TopupPageState extends State<TopupPage> {
             color: Palette.white),
         child: Column(
           children: [
-            SizedBox(
-              height: 100,
-              child: AccountSpinnerView(
-                onAccountSelected: (AccountDetail accountDetails) {
-                  AppLog.i(
-                      tag, "on account selected: ${accountDetails.mainCode}");
-                  //setState(() {
-                  selectedAccount = accountDetails;
-                  selectedAccountError = false;
-                  //});
-                },
+            Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: SizedBox(
+                height: 100,
+                child: AccountSpinnerView(
+                  onAccountSelected: (AccountDetail accountDetails) {
+                    AppLog.i(
+                        tag, "on account selected: ${accountDetails.mainCode}");
+                    //setState(() {
+                    selectedAccount = accountDetails;
+                    selectedAccountError = false;
+                    //});
+                  },
+                ),
               ),
             ),
             const SizedBox(
@@ -375,34 +377,19 @@ class _TopupPageState extends State<TopupPage> {
     amountController.text = topUpAmount;
     amountController.selection = TextSelection(
         baseOffset: topUpAmount.length, extentOffset: topUpAmount.length);
-    return Container(
-      height: 50.0,
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: Colors.black,
-          width: 0.1,
-        ),
-        borderRadius: BorderRadius.circular(10.0),
-      ),
-      child: TextField(
+    return AppTextField(
+        label: Strings.amount,
         controller: amountController,
         keyboardType: TextInputType.number,
-        enabled: true,
+        isEnabled: true,
         onChanged: (value) {
           amountError = false;
           setState(() {
             topUpAmount = value;
           });
         },
-        decoration: InputDecoration(
-            border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(
-              vertical: 10.0,
-              horizontal: 10.0,
-            ),
-            errorText: amountError ? "Amount cannot be empty" : null),
-      ),
-    );
+        hasError: amountError,
+        errorText: amountError ? "Amount cannot be empty" : "");
   }
 
   bool validateInputFields() {
@@ -512,7 +499,7 @@ class _TopupPageState extends State<TopupPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             //amountField
-            const Text(Strings.amount),
+            //const Text(Strings.amount),
             const SizedBox(height: 5),
             amountTextField(),
             const SizedBox(height: 5),
@@ -658,7 +645,7 @@ class _TopupPageState extends State<TopupPage> {
   amountList() {
     return Container(
       height: 50,
-      margin: const EdgeInsets.all(10.0),
+      margin: const EdgeInsets.only(top: margin),
       child: ListView.builder(
         itemCount: rangeData.length,
         scrollDirection: Axis.horizontal,
@@ -672,7 +659,7 @@ class _TopupPageState extends State<TopupPage> {
               });
             },
             child: Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.only(right: 10.0),
               child: Container(
                 height: 25,
                 width: 100,

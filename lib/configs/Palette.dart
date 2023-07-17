@@ -21,8 +21,9 @@ class Palette {
   static const Color toastTextColor = Color(0xffFFFFFF);
 
   // static const Color editTextBgColor = Color(0xFFedeff1);
-  static const Color editTextBgColor = Color(0xFFf3f3f3);
+  static const Color editTextBgColor = Color(0xFFFFFFFF);
   static const Color editTextStrokeColor = Color(0xFF9d9d9d);
+  static const Color editTextErrorColor = Color(0xFFff0000);
 
   static const Color success = Color(0xFF008000);
   static const Color failed = Color(0xFFFF0000);

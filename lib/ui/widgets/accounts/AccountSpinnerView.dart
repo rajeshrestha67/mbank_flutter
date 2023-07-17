@@ -88,54 +88,51 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
       selectAccountValue = selectedAccount.mainCode!;
       widget.onAccountSelected(selectedAccount);
     }
-    return Padding(
-      padding: const EdgeInsets.all(5.0),
-      child: Container(
-        height: 90,
-        margin: const EdgeInsets.all(10.0),
-        decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(15)),
-            border: Border.all(width: 0.2, color: Palette.black)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            accountFirstColumn(),
-            const SizedBox(
-              height: 5,
-            ),
-            Expanded(
-              child: Padding(
-                  padding: const EdgeInsets.only(
-                      left: 10.0, right: 10.0, bottom: 10.0),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton(
-                      items: accountNumberList.map((String item) {
-                        return DropdownMenuItem(
-                            value: item,
-                            child: Text(
-                              item,
-                              style: const TextStyle(
-                                  color: Palette.black,
-                                  fontSize: mediumTextSize,
-                                  fontWeight: FontWeight.normal),
-                            ));
-                      }).toList(),
-                      onChanged: (String? newValue) {
-                        setState(() {
-                          selectAccountValue = newValue!;
-                          selectedAccount = accountDetailsList[
-                              accountNumberList.indexOf(newValue)];
-                          widget.onAccountSelected(selectedAccount);
-                        });
-                      },
-                      value: selectAccountValue,
-                      icon: const Icon(Icons.keyboard_arrow_down),
-                      isExpanded: true,
-                    ),
-                  )),
-            ),
-          ],
-        ),
+    return Container(
+      height: 90,
+      margin: const EdgeInsets.only(top: 10.0),
+      decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(15)),
+          border: Border.all(width: 0.2, color: Palette.black)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          accountFirstColumn(),
+          const SizedBox(
+            height: 5,
+          ),
+          Expanded(
+            child: Padding(
+                padding: const EdgeInsets.only(
+                    left: 10.0, right: 10.0, bottom: 10.0),
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton(
+                    items: accountNumberList.map((String item) {
+                      return DropdownMenuItem(
+                          value: item,
+                          child: Text(
+                            item,
+                            style: const TextStyle(
+                                color: Palette.black,
+                                fontSize: mediumTextSize,
+                                fontWeight: FontWeight.normal),
+                          ));
+                    }).toList(),
+                    onChanged: (String? newValue) {
+                      setState(() {
+                        selectAccountValue = newValue!;
+                        selectedAccount = accountDetailsList[
+                            accountNumberList.indexOf(newValue)];
+                        widget.onAccountSelected(selectedAccount);
+                      });
+                    },
+                    value: selectAccountValue,
+                    icon: const Icon(Icons.keyboard_arrow_down),
+                    isExpanded: true,
+                  ),
+                )),
+          ),
+        ],
       ),
     );
   }
@@ -150,7 +147,9 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
               child: Row(
                 children: [
                   Text(
-                    getText(),
+                    _isObscure
+                        ? Strings.balanceInvisible
+                        : "${Strings.currency} ${selectedAccount.availableBalance!}",
                     style: const TextStyle(
                         color: Palette.black,
                         fontSize: mediumTextSize,
@@ -190,11 +189,11 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
     );
   }
 
-  String getText() {
+  String getBalance() {
     if (_isObscure) {
       return Strings.balanceInvisible;
     }
-    return "some balance";
+    return "${Strings.currency} ${selectedAccount.availableBalance!}";
   }
 
   String getAccountText(String item) {

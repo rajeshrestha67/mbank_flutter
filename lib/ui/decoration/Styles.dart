@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../configs/Palette.dart';
@@ -40,24 +39,49 @@ BoxDecoration getbackgroundWithPrimaryColor() {
   );
 }
 
-InputDecoration inputDecoration(String? hint) {
+InputDecoration inputDecoration(String label, bool hasError, String errorText) {
   return InputDecoration(
-      filled: true,
-      fillColor: Palette.editTextBgColor,
-      hintText: hint ?? '',
-      hintStyle: const TextStyle(
-          color: Palette.hintTextColor, fontFamily: Strings.fontFamily),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(30),
-        borderSide:
-            const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderSide:
-            const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
-        borderRadius: BorderRadius.circular(30.0),
-      ),
-      contentPadding: const EdgeInsets.only(left: 10, right: 10));
+    filled: true,
+    fillColor: Palette.editTextBgColor,
+    //hintText: label ?? '',
+    labelText: label ?? '',
+    hintStyle: const TextStyle(
+        color: Palette.hintTextColor, fontFamily: Strings.fontFamily),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: BorderSide(
+          color: hasError
+              ? Palette.editTextErrorColor
+              : Palette.editTextStrokeColor,
+          width: 0.6),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10.0),
+      borderSide: BorderSide(
+          color: hasError
+              ? Palette.editTextErrorColor
+              : Palette.editTextStrokeColor,
+          width: 0.6),
+    ),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10.0),
+      borderSide: BorderSide(
+          color: hasError
+              ? Palette.editTextErrorColor
+              : Palette.editTextStrokeColor,
+          width: 0.6),
+    ),
+    /*errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10.0),
+        borderSide: BorderSide(
+            color: hasError
+                ? Palette.editTextErrorColor
+                : Palette.editTextStrokeColor,
+            width: 0.6),
+      ),*/
+    contentPadding: const EdgeInsets.only(left: 10, right: 10),
+    errorText: hasError ? errorText : null,
+  );
 }
 
 buttonBgWithPrimaryColor() {

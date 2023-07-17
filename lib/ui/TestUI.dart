@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:local_auth/local_auth.dart';
-import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 
 const String tag = "TestUI";
 
@@ -12,168 +11,106 @@ class TestUI extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       // home: MyFormView(),
-      home: BiometricTest(),
+      home: CustomUI(),
     );
   }
 }
 
-class BiometricTest extends StatefulWidget {
-  const BiometricTest({Key? key}) : super(key: key);
+class CustomUI extends StatefulWidget {
+  const CustomUI({Key? key}) : super(key: key);
 
   @override
-  State<BiometricTest> createState() => _BiometricTestState();
+  State<CustomUI> createState() => _CustomUIState();
 }
 
-class _BiometricTestState extends State<BiometricTest> {
-  final LocalAuthentication auth = LocalAuthentication();
-  _SupportState _supportState = _SupportState.unknown;
-  bool? _canCheckBiometrics;
-  List<BiometricType>? _availableBiometrics;
-  String _authorized = 'Not Authorized';
-  bool _isAuthenticating = false;
+class _CustomUIState extends State<CustomUI> {
+  TextEditingController emailTextController = TextEditingController();
+  TextEditingController mobileTextController = TextEditingController();
 
-  @override
-  void initState() {
-    super.initState();
-    auth.isDeviceSupported().then(
-          (bool isSupported) => setState(() => _supportState = isSupported
-              ? _SupportState.supported
-              : _SupportState.unsupported),
-        );
-    _getAvailableBiometrics();
-  }
+  bool emailError = false;
+  bool mobileNumberError = false;
 
-  Future<void> _checkBiometrics() async {
-    late bool canCheckBiometrics;
-    try {
-      canCheckBiometrics = await auth.canCheckBiometrics;
-    } on PlatformException catch (e) {
-      canCheckBiometrics = false;
-      print(e);
-    }
-    if (!mounted) {
-      return;
-    }
-
-    setState(() {
-      _canCheckBiometrics = canCheckBiometrics;
-    });
-  }
-
-  Future<void> _getAvailableBiometrics() async {
-    late List<BiometricType> availableBiometrics;
-    try {
-      availableBiometrics = await auth.getAvailableBiometrics();
-    } on PlatformException catch (e) {
-      availableBiometrics = <BiometricType>[];
-      print(e);
-    }
-    if (!mounted) {
-      return;
-    }
-
-    setState(() {
-      _availableBiometrics = availableBiometrics;
-
-      if (_availableBiometrics != null) {
-        for (var element in _availableBiometrics!) {
-          AppLog.i(tag, "Available biometrics: ${element.name}");
-        }
-      }
-    });
-  }
-
-  Future<void> _authenticate() async {
-    bool authenticated = false;
-    try {
-      setState(() {
-        _isAuthenticating = true;
-        _authorized = 'Authenticating';
-      });
-      authenticated = await auth.authenticate(
-        localizedReason: 'Let OS determine authentication method',
-        options: const AuthenticationOptions(
-          stickyAuth: true,
-        ),
-      );
-      setState(() {
-        _isAuthenticating = false;
-      });
-    } on PlatformException catch (e) {
-      print(e);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = 'Error - ${e.message}';
-      });
-      return;
-    }
-    if (!mounted) {
-      return;
-    }
-
-    setState(
-        () => _authorized = authenticated ? 'Authorized' : 'Not Authorized');
-  }
-
-  Future<void> _authenticateWithBiometrics() async {
-    bool authenticated = false;
-    try {
-      setState(() {
-        _isAuthenticating = true;
-        _authorized = 'Authenticating';
-      });
-      authenticated = await auth.authenticate(
-        localizedReason:
-            'Scan your fingerprint (or face or whatever) to authenticate',
-        options: const AuthenticationOptions(
-          stickyAuth: true,
-          biometricOnly: true,
-        ),
-      );
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = 'Authenticating';
-      });
-    } on PlatformException catch (e) {
-      print(e);
-      setState(() {
-        _isAuthenticating = false;
-        _authorized = 'Error - ${e.message}';
-      });
-      return;
-    }
-    if (!mounted) {
-      return;
-    }
-
-    final String message = authenticated ? 'Authorized' : 'Not Authorized';
-    setState(() {
-      _authorized = message;
-    });
-  }
-
-  Future<void> _cancelAuthentication() async {
-    await auth.stopAuthentication();
-    setState(() => _isAuthenticating = false);
-  }
+  String email = '';
+  String mobileNumber = '';
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Biometrics'),
-        ),
-        body: const Center(
-          child: Text("Working on Biometrics"),
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              AppTextField(
+                label: "Email",
+                keyboardType: TextInputType.emailAddress,
+                controller: emailTextController,
+                hasError: emailError,
+                errorText: emailError ? "invalid email" : "",
+                onChanged: (value) {
+                  email = value;
+                  setState(() {
+                    emailError = false;
+                  });
+                },
+              ),
+              const SizedBox(height: 20),
+              AppTextField(
+                label: "Mobile",
+                keyboardType: TextInputType.phone,
+                controller: mobileTextController,
+                hasError: mobileNumberError,
+                errorText: mobileNumberError ? "invalid Mobile number" : "",
+                onChanged: (value) {
+                  mobileNumber = value;
+                  setState(() {
+                    mobileNumberError = false;
+                  });
+                },
+              ),
+              TextButton(
+                onPressed: () {
+                  setState(() {
+                    emailError =
+                        !validateEmail(emailTextController.text.toString());
+                    mobileNumberError = !validateMobileNumber(
+                        mobileTextController.text.toString());
+                    if (!emailError && !mobileNumberError) {
+                      Toastutils.showToast("All data valid");
+                    }
+                  });
+                },
+                child: const Text('Submit'),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
-}
 
-enum _SupportState {
-  unknown,
-  supported,
-  unsupported,
+  bool validateEmail(String email) {
+    if (email.length == 5) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  bool validateMobileNumber(String mobileNumber) {
+    if (mobileNumber.length == 10) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+/*bool validateMobileNumber() {
+    String mobileNumber = mobileTextController.text.toString();
+    if (mobileNumber.length == 10 */ /* && mobileNumber.isValidPhone*/ /*) {
+      return true;
+    } else {
+      return false;
+    }
+  }*/
 }
