@@ -103,17 +103,24 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
   Widget cardView() {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Card(
-        shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(8))),
-        child: Column(
-          children: [
-            const SizedBox(
-              height: 20,
+      child: Container(
+        height: MediaQuery.of(context).size.height*0.8,
+        child: Card(
+          shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(8))),
+          child: SingleChildScrollView(
+            child: Expanded(
+              child: Column(
+                children: [
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  showBeneficiaryListView(),
+                  showAddBeneficiaryView(),
+                ],
+              ),
             ),
-            showBeneficiaryListView(),
-            showAddBeneficiaryView(),
-          ],
+          ),
         ),
       ),
     );

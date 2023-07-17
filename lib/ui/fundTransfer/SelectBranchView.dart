@@ -1,24 +1,34 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/DefaultToolBar.dart';
 
 import '../../configs/Strings.dart';
+import 'FundTransferView.dart';
 
 class SelectBranchView extends StatefulWidget {
-  const SelectBranchView({Key? key}) : super(key: key);
+  final Function(String) onBranchSeleted;
+
+  const SelectBranchView({Key? key,required this.onBranchSeleted}) : super(key: key);
 
   @override
   State<SelectBranchView> createState() => _SelectBranchViewState();
 }
 
 class _SelectBranchViewState extends State<SelectBranchView> {
+  String selectedBranch='';
+  var selectBeneficiaryBranch = [
+    'Head Office',
+    'Dahachok Service Center',
+    'Shubhatara Service Center',
+    'Newroad Service Center',
+    'Dhunibesi Service Center',
+  ];
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
       body: SafeArea(
         child: Container(
-          color: Palette.getBackgroundColorWithOpacity(),
           child: Column(
             children: [
               DefaultToolBar(titleName: "Select Branch",),
@@ -87,13 +97,31 @@ class _SelectBranchViewState extends State<SelectBranchView> {
     return Expanded(
       child: ListView.builder(
           shrinkWrap: true,
-          itemCount: 5,
+          itemCount: selectBeneficiaryBranch.length,
           itemBuilder: (BuildContext context,int index){
-        return Container(
-          height: 30,
-          child: Text("data"),
-        );
+        return GestureDetector(
+          onTap: (){
+            setState(() {
+              selectedBranch=selectBeneficiaryBranch[index];
+              widget.onBranchSeleted(selectedBranch);
+              Navigator.of(context).pop();
 
+
+            });
+          },
+          child: Card(
+            color: Palette.liteGrey,
+            child: Padding(
+              padding: const EdgeInsets.all(halfMargin),
+              child: Center(
+                child: Text(
+                  selectBeneficiaryBranch[index],
+                  style: TextStyle(fontSize: regularTextSize),
+                ),
+              ),
+            ),
+          ),
+        );
       }
       ),
     );

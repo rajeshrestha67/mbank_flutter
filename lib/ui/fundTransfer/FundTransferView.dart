@@ -17,7 +17,7 @@ import 'SelectBeneficiaryView.dart';
 import 'SelectBranchView.dart';
 
 class FundTransferView extends StatefulWidget {
-  const FundTransferView({Key? key}) : super(key: key);
+  const FundTransferView( {Key? key}) : super(key: key);
 
   @override
   State<FundTransferView> createState() => _FundTransferViewState();
@@ -25,6 +25,7 @@ class FundTransferView extends StatefulWidget {
 
 class _FundTransferViewState extends State<FundTransferView> {
   bool isSelectBranch = false;
+  String branchName='Select Branch';
   bool accountHolderError = false;
   bool amountError = false;
   String accountHolderName='';
@@ -167,7 +168,7 @@ class _FundTransferViewState extends State<FundTransferView> {
                 visible: isSelectBranch,
                 child: GestureDetector(
                   onTap: (){
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>SelectBranchView()));
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>SelectBranchView(onBranchSeleted:branchSelected,)));
                   },
                   child: Padding(
                     padding: const EdgeInsets.all(halfMargin),
@@ -186,16 +187,18 @@ class _FundTransferViewState extends State<FundTransferView> {
                       child: Expanded(
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: const [
+                          children:  [
                             Expanded(
                               child: Padding(
                                 padding: EdgeInsets.all(8.0),
                                 child: Text(
-                                  'Select Branch',
+
+                                  branchName,
                                   maxLines: 1,
                                   style: TextStyle(
                                     fontSize: smallTextSize,
                                   ),
+
                                 ),
                               ),
                             ),
@@ -273,5 +276,11 @@ class _FundTransferViewState extends State<FundTransferView> {
         ),
       ),
     );
+  }
+
+  branchSelected(String data) {
+    if(data!=null){
+      branchName=data;
+    }
   }
 }

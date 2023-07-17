@@ -22,6 +22,7 @@ const double bankBannerHeight = 56;
 const double categoryItemHeight = 76;
 
 const double cardRadius = 15;
+const double editTextRadius = 5;
 
 const double mediumHeadingSize = 18;
 
