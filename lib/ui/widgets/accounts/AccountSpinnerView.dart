@@ -1,3 +1,4 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
@@ -102,36 +103,32 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
             height: 5,
           ),
           Expanded(
-            child: Padding(
-                padding: const EdgeInsets.only(
-                    left: 10.0, right: 10.0, bottom: 10.0),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton(
-                    items: accountNumberList.map((String item) {
-                      return DropdownMenuItem(
-                          value: item,
-                          child: Text(
-                            item,
-                            style: const TextStyle(
-                                color: Palette.black,
-                                fontSize: mediumTextSize,
-                                fontWeight: FontWeight.normal),
-                          ));
-                    }).toList(),
-                    onChanged: (String? newValue) {
-                      setState(() {
-                        selectAccountValue = newValue!;
-                        selectedAccount = accountDetailsList[
-                            accountNumberList.indexOf(newValue)];
-                        widget.onAccountSelected(selectedAccount);
-                      });
-                    },
-                    value: selectAccountValue,
-                    icon: const Icon(Icons.keyboard_arrow_down),
-                    isExpanded: true,
-                  ),
-                )),
-          ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton2(
+                value: selectAccountValue,
+                isExpanded: true,
+                items: accountNumberList.map((String item) {
+                  return DropdownMenuItem(
+                      value: item,
+                      child: Text(
+                        item,
+                        style: const TextStyle(
+                            color: Palette.black,
+                            fontSize: mediumTextSize,
+                            fontWeight: FontWeight.normal),
+                      ));
+                }).toList(),
+                onChanged: (String? newValue) {
+                  setState(() {
+                    selectAccountValue = newValue!;
+                    selectedAccount =
+                        accountDetailsList[accountNumberList.indexOf(newValue)];
+                    widget.onAccountSelected(selectedAccount);
+                  });
+                },
+              ),
+            ),
+          )
         ],
       ),
     );
