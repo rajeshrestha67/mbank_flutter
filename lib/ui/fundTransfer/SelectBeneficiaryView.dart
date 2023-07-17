@@ -145,7 +145,7 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
             child: Container(
               decoration: const BoxDecoration(
                   borderRadius: BorderRadius.all(Radius.circular(12)),
-                  color: Palette.ltGrey),
+                  color: Palette.liteGrey),
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Row(
@@ -267,7 +267,7 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
         height: 35,
         decoration: const BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(12)),
-            color: Palette.ltGrey),
+            color: Palette.liteGrey),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Row(

@@ -8,11 +8,13 @@ import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dar
 
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../support/utils/extensions/AppLog.dart';
+import '../custom/CustomEditTextField/AppTextField.dart';
 import '../custom/CustomEditTextField/CustomEditTextField.dart';
 import '../custom/CustomEditTextField/CustomRemarksTextField.dart';
 import '../topUp/MobileTopUpView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
 import 'SelectBeneficiaryView.dart';
+import 'SelectBranchView.dart';
 
 class FundTransferView extends StatefulWidget {
   const FundTransferView({Key? key}) : super(key: key);
@@ -23,6 +25,15 @@ class FundTransferView extends StatefulWidget {
 
 class _FundTransferViewState extends State<FundTransferView> {
   bool isSelectBranch = false;
+  bool accountHolderError = false;
+  bool amountError = false;
+  String accountHolderName='';
+  String amountValue='';
+
+  TextEditingController nameController=TextEditingController();
+  TextEditingController accountHolderController=TextEditingController();
+  TextEditingController amountController=TextEditingController();
+  TextEditingController remarksController=TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +77,6 @@ class _FundTransferViewState extends State<FundTransferView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('data'),
               const SizedBox(
                 height: 20,
               ),
@@ -98,10 +108,8 @@ class _FundTransferViewState extends State<FundTransferView> {
                   children: [
                     Flexible(
                       child: SizedBox(
-                        height: 60,
                         width: MediaQuery.of(context).size.width,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
+
                           child: TextField(
                             onChanged: (value) {
                               setState(() {
@@ -140,7 +148,6 @@ class _FundTransferViewState extends State<FundTransferView> {
                             textInputAction: TextInputAction.next,
                           ),
                         ),
-                      ),
                     ),
                     GestureDetector(
                       onTap: () {
@@ -158,81 +165,103 @@ class _FundTransferViewState extends State<FundTransferView> {
               ),
               Visibility(
                 visible: isSelectBranch,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Container(
-                    margin: const EdgeInsets.all(8),
-                    height: 40,
-                    decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(
-                        Radius.circular(4),
+                child: GestureDetector(
+                  onTap: (){
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>SelectBranchView()));
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(halfMargin),
+                    child: Container(
+                      height: 40,
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(4),
+                        ),
+                        color: Palette.white,
+                        border: Border.all(
+                          color: Palette.grey,
+                          width: 1,
+                        ),
                       ),
-                      color: Palette.white,
-                      border: Border.all(
-                        color: Palette.grey,
-                        width: 1,
-                      ),
-                    ),
-                    child: Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: const [
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.all(8.0),
-                              child: Text(
-                                'Select Branch',
-                                maxLines: 1,
-                                style: TextStyle(
-                                  fontSize: smallTextSize,
+                      child: Expanded(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: const [
+                            Expanded(
+                              child: Padding(
+                                padding: EdgeInsets.all(8.0),
+                                child: Text(
+                                  'Select Branch',
+                                  maxLines: 1,
+                                  style: TextStyle(
+                                    fontSize: smallTextSize,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: Icon(
-                              Icons.arrow_drop_down,
-                              size: 20,
+                            SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: Icon(
+                                Icons.arrow_drop_down,
+                                size: 20,
+                              ),
                             ),
-                          ),
-                          SizedBox(
-                            width: 5,
-                          ),
-                        ],
+                            SizedBox(
+                              width: 5,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-              // CustomEditTextField(
-              //     labelName: Strings.destinationAccountNumber,
-              //     keyboardType: TextInputType.number,
-              //     inputFormatters: <TextInputFormatter>[
-              //       FilteringTextInputFormatter.digitsOnly
-              //     ],
-              //     isPassword: false,
-              //     hintText: Strings.destinationAccountNumber, inputValue: TextEditingController().text, errorMsg: 'destination account Number empty', isValidation: (bool ) {  },),
-              // CustomEditTextField(
-              //     labelName: Strings.accountHolderName,
-              //     keyboardType: TextInputType.text,
-              //     inputFormatters: <TextInputFormatter>[
-              //       FilteringTextInputFormatter.singleLineFormatter
-              //     ],
-              //     isPassword: false,
-              //     hintText: Strings.accountHolderName, inputValue: TextEditingController().text, errorMsg: 'destination account Number empty', isValidation: (bool ) {  },),
-              // CustomEditTextField(
-              //     labelName: Strings.amount,
-              //     keyboardType: TextInputType.number,
-              //     inputFormatters: <TextInputFormatter>[
-              //       FilteringTextInputFormatter.digitsOnly
-              //     ],
-              //     isPassword: false,
-              //     hintText: "Enter the amount", inputValue: TextEditingController().text, errorMsg: 'destination account Number empty', isValidation: (bool ) {  },),
-              const CustomRemarksTextField(
-                labelName: Strings.remarks,
+              Padding(
+                padding: const EdgeInsets.all(halfMargin),
+                child: AppTextField(
+                  label: Strings.accountHolderName,
+                  keyboardType: TextInputType.text,
+                  controller: accountHolderController,
+                  hasError: accountHolderError,
+                  errorText: accountHolderError ? "Empty account Holder" : "",
+                  onChanged: (value) {
+                    accountHolderName = value;
+                    setState(() {
+                      accountHolderError = false;
+                    });
+                  },
+                ),
               ),
+              SizedBox(
+                height: 10,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(halfMargin),
+                child: AppTextField(
+                  label: Strings.amount,
+                  keyboardType: TextInputType.number,
+                  controller: amountController,
+                  hasError: amountError,
+                  errorText: amountError ? "Empty amount input" : "",
+                  onChanged: (value) {
+                    amountValue = value;
+                    setState(() {
+                      amountError = false;
+                    });
+                  },
+                ),
+              ),
+               SizedBox(
+                 height: 10,
+               ),
+
+               Padding(
+                 padding: const EdgeInsets.all(halfMargin),
+                 child: CustomRemarksTextField(
+                  labelName: Strings.remarks,
+              ),
+               ),
               CustomProceedButton(
                 titleName: Strings.fundTransfer,
               ),

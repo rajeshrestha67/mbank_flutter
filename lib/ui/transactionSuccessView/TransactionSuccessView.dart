@@ -65,7 +65,7 @@ class TransactionSuccessView extends StatelessWidget {
                             Container(
                               height: 1,
                               width: MediaQuery.of(context).size.width,
-                              color: Palette.ltGrey,
+                              color: Palette.liteGrey,
                             ),
 
                             const SizedBox(height: margin),

@@ -15,14 +15,7 @@ class CustomRemarksTextField extends StatefulWidget {
 class _CustomRemarksTextFieldState extends State<CustomRemarksTextField> {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: SizedBox(
-        height: 60,
-        width: MediaQuery.of(context).size.width,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: TextField(
+    return TextField(
             maxLines: 6,
             decoration: InputDecoration(
               border: const OutlineInputBorder(
@@ -44,10 +37,8 @@ class _CustomRemarksTextFieldState extends State<CustomRemarksTextField> {
             ),
             keyboardType: TextInputType.multiline,
             textInputAction: TextInputAction.next,
-          ),
-        ),
-      ),
-    );
+          );
+
 
   }
 }

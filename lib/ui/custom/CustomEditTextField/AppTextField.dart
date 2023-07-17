@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
 
 import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
@@ -90,17 +91,15 @@ class AppTextFieldState extends State<AppTextField> {
                       ? Palette.editTextErrorColor
                       : Palette.primaryColor)
                   : Palette.hintTextColor,
+              fontSize: smallTextSize
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: getBorderColor(), width: 0.6),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10.0),
               borderSide: BorderSide(color: getBorderColor(), width: 0.6),
             ),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10.0),
               borderSide: BorderSide(color: getBorderColor(), width: 0.6),
             ),
             /*errorBorder: OutlineInputBorder(
@@ -110,6 +109,14 @@ class AppTextFieldState extends State<AppTextField> {
                 ? Palette.editTextErrorColor
                 : Palette.editTextStrokeColor,
             width: 0.6),
+              // CustomEditTextField(
+              //     labelName: Strings.amount,
+              //     keyboardType: TextInputType.number,
+              //     inputFormatters: <TextInputFormatter>[
+              //       FilteringTextInputFormatter.digitsOnly
+              //     ],
+              //     isPassword: false,
+              //     hintText: "Enter the amount", inputValue: TextEditingController().text, errorMsg: 'destination account Number empty', isValidation: (bool ) {  },),
       ),*/
             contentPadding: const EdgeInsets.only(left: 10, right: 10),
             errorText: widget.hasError ? widget.errorText : null,
