@@ -25,6 +25,7 @@ class Palette {
   static const Color editTextBgColor = Color(0xFFFFFFFF);
   static const Color editTextStrokeColor = Color(0xFF9d9d9d);
   static const Color editTextErrorColor = Color(0xFFff0000);
+  static const Color textFieldEditColor = Color(0xFFFFCE30);
 
   static const Color success = Color(0xFF008000);
   static const Color failed = Color(0xFFFF0000);

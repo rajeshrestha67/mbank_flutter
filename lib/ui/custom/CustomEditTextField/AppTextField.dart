@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 
 import '../../../configs/Palette.dart';
-import '../../../configs/Strings.dart';
 
 class AppTextField extends StatefulWidget {
   final String label;
@@ -16,6 +15,7 @@ class AppTextField extends StatefulWidget {
   final bool obscureText;
   final TextInputAction textInputAction;
   final bool isEnabled;
+  final borderWidth = 1;
 
   //final List<TextInputFormatter> inputFormatters;
   //final Function validator;
@@ -71,11 +71,10 @@ class AppTextFieldState extends State<AppTextField> {
           focusNode: focusNode,
           onChanged: (text) {
             widget.onChanged(text);
+            //requestFocus();
           },
           onTap: () {
-            setState(() {
-              FocusScope.of(context).requestFocus(focusNode);
-            });
+            requestFocus();
           },
           // decoration: inputDecoration(widget.label, widget.hasError, widget.errorText),
           decoration: InputDecoration(
@@ -83,41 +82,23 @@ class AppTextFieldState extends State<AppTextField> {
             fillColor: Palette.editTextBgColor,
             //hintText: label ?? '',
             labelText: widget.label ?? '',
-            hintStyle: const TextStyle(
-                color: Palette.hintTextColor, fontFamily: Strings.fontFamily),
+            // hintStyle: const TextStyle(color: Palette.hintTextColor, fontFamily: Strings.fontFamily),
             labelStyle: TextStyle(
-              color: focusNode.hasFocus
-                  ? (widget.hasError
-                      ? Palette.editTextErrorColor
-                      : Palette.primaryColor)
-                  : Palette.hintTextColor,
-              fontSize: smallTextSize
-            ),
+                color: focusNode.hasFocus
+                    ? (widget.hasError
+                        ? Palette.editTextErrorColor
+                        : Palette.hintTextColor)
+                    : Palette.hintTextColor,
+                fontSize: smallTextSize),
             enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: getBorderColor(), width: 0.6),
+              borderSide: BorderSide(color: getBorderColor(), width: 1),
             ),
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: getBorderColor(), width: 0.6),
+              borderSide: BorderSide(color: getBorderColor(), width: 1),
             ),
             border: OutlineInputBorder(
-              borderSide: BorderSide(color: getBorderColor(), width: 0.6),
+              borderSide: BorderSide(color: getBorderColor(), width: 1),
             ),
-            /*errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10.0),
-        borderSide: BorderSide(
-            color: hasError
-                ? Palette.editTextErrorColor
-                : Palette.editTextStrokeColor,
-            width: 0.6),
-              // CustomEditTextField(
-              //     labelName: Strings.amount,
-              //     keyboardType: TextInputType.number,
-              //     inputFormatters: <TextInputFormatter>[
-              //       FilteringTextInputFormatter.digitsOnly
-              //     ],
-              //     isPassword: false,
-              //     hintText: "Enter the amount", inputValue: TextEditingController().text, errorMsg: 'destination account Number empty', isValidation: (bool ) {  },),
-      ),*/
             contentPadding: const EdgeInsets.only(left: 10, right: 10),
             errorText: widget.hasError ? widget.errorText : null,
           ),
@@ -126,9 +107,16 @@ class AppTextFieldState extends State<AppTextField> {
     );
   }
 
+  requestFocus() {
+    setState(() {
+      FocusScope.of(context).requestFocus(focusNode);
+    });
+  }
+
   getBorderColor() {
     if (focusNode.hasFocus) {
-      return Palette.primaryColor;
+      //return Palette.primaryColor;
+      return Palette.textFieldEditColor;
     } else {
       return Palette.editTextStrokeColor;
     }
