@@ -53,6 +53,7 @@ class _CustomUIState extends State<CustomUI> {
                     emailError = false;
                   });
                 },
+                maxLines: 1,
               ),
               const SizedBox(height: 20),
               AppTextField(
@@ -66,15 +67,14 @@ class _CustomUIState extends State<CustomUI> {
                   setState(() {
                     mobileNumberError = false;
                   });
-                },
+                }, maxLines: 1,
               ),
               TextButton(
                 onPressed: () {
                   setState(() {
-                    emailError =
-                        !validateEmail(emailTextController.text.toString());
-                    mobileNumberError = !validateMobileNumber(
-                        mobileTextController.text.toString());
+                    emailError =!validateEmail(emailTextController.text.toString());
+                    mobileNumberError = !validateMobileNumber(mobileTextController.text.toString());
+
                     if (!emailError && !mobileNumberError) {
                       Toastutils.showToast("All data valid");
                     }

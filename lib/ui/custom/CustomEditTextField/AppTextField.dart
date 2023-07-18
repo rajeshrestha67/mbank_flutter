@@ -12,6 +12,7 @@ class AppTextField extends StatefulWidget {
   final Color errorColor = Colors.red;
   final bool hasError;
   final String errorText;
+  final int maxLines;
   final TextInputType keyboardType;
   final bool obscureText;
   final TextInputAction textInputAction;
@@ -31,7 +32,7 @@ class AppTextField extends StatefulWidget {
     this.hasError = false,
     this.keyboardType = TextInputType.text,
     this.obscureText = false,
-    this.isEnabled = true,
+    this.isEnabled = true, required this.maxLines,
   }) : super(key: key);
 
   @override
@@ -69,6 +70,7 @@ class AppTextFieldState extends State<AppTextField> {
           obscureText: widget.obscureText,
           enabled: widget.isEnabled,
           focusNode: focusNode,
+          maxLines: widget.maxLines,
           onChanged: (text) {
             widget.onChanged(text);
           },

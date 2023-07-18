@@ -7,11 +7,21 @@ import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/CustomEditTextFi
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
 import '../../configs/Palette.dart';
+import '../custom/CustomEditTextField/AppTextField.dart';
 import '../custom/customButton/CustomProceedButton.dart';
 import 'BeneficiaryModel.dart';
 
 class SelectBeneficiaryView extends StatefulWidget {
-  const SelectBeneficiaryView({Key? key}) : super(key: key);
+  final Function(String) onAccountHolderName;
+  final Function(String) onAccountNumber;
+  final Function(String) onBranch;
+
+  const SelectBeneficiaryView(
+      {Key? key,
+      required this.onAccountHolderName,
+      required this.onAccountNumber,
+      required this.onBranch})
+      : super(key: key);
 
   @override
   State<SelectBeneficiaryView> createState() => _SelectBeneficiaryViewState();
@@ -21,13 +31,29 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
   bool showBeneficiaryView = true;
   bool addBeneficiaryView = false;
   bool addFloatingActionButton = true;
+
+  //add Beneficiary View Data
   String _chosenValue = '';
   String accountNumberText = '';
   String nameText = '';
+
+  String nameErrorMsg="";
+  String accountNumberErrorMsg="";
+  //add Beneficiary View Data
+
+
+  //Listview Selected Data
+  String selectedAccountNumber = "";
+  String selectedAccountHolderName = "";
+  String selectedBranch = "";
+  //Listview Selected Data
+
   final TextEditingController nameController = TextEditingController();
   final TextEditingController accountNumberController = TextEditingController();
 
-  // late BeneficiaryModel beneficiaryModel;
+  bool nameHolderError=false;
+  bool accountNumberError=false;
+
 
   List<BeneficiaryModel> beneficiaryModel = [];
   var selectBeneficiaryBranch = [
@@ -38,8 +64,7 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
     'Dhunibesi Service Center',
   ];
 
-  bool nameError = false;
-  bool accountNumberError = true;
+
 
   @override
   void initState() {
@@ -48,64 +73,54 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
     _chosenValue = selectBeneficiaryBranch[0];
   }
 
-  void isValidation(bool isValidated) {
-    setState(() {
-      accountNumberError = isValidated;
-    });
-  }
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: Visibility(
-        visible: addFloatingActionButton,
-        child: FloatingActionButton(
-          onPressed: () {
-            setState(() {
-              addBeneficiaryView = true;
-              showBeneficiaryView = false;
-              addFloatingActionButton = false;
-            });
-          },
-          child: Icon(
-            Icons.add,
-          ),
-          foregroundColor: Palette.white,
-        ),
-      ),
+      floatingActionButton: floatingActionView(),
       body: SafeArea(
-        child: Container(
-          color: Palette.getBackgroundColorWithOpacity(),
-          child: Column(
-            children: [
-              const AppToolbarView(
-                titleName: Strings.selectBeneficiary,
-              ),
-              mainCardView(),
-            ],
-          ),
+        child: screenView(),
+      ),
+    );
+  }
+
+  Widget floatingActionView() {
+    return Visibility(
+      visible: addFloatingActionButton,
+      child: FloatingActionButton(
+        onPressed: () {
+          setState(() {
+            addBeneficiaryView = true;
+            showBeneficiaryView = false;
+            addFloatingActionButton = false;
+          });
+        },
+        foregroundColor: Palette.white,
+        child: const Icon(
+          Icons.add,
         ),
       ),
     );
-    return const Placeholder();
   }
 
-  Widget mainCardView() {
-    return Expanded(
-        child: SingleChildScrollView(
+  Widget screenView() {
+    return Container(
+      color: Palette.getBackgroundColorWithOpacity(),
       child: Column(
         children: [
-          cardView(),
+          const AppToolbarView(titleName: Strings.selectBeneficiary,),
+          mainContextView(),
         ],
       ),
-    ));
+    );
   }
 
-  Widget cardView() {
+  Widget mainContextView() {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Container(
-        height: MediaQuery.of(context).size.height*0.8,
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height * 0.8,
         child: Card(
           shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(8))),
@@ -118,6 +133,9 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                   ),
                   showBeneficiaryListView(),
                   showAddBeneficiaryView(),
+                  SizedBox(
+                    height: 10,
+                  ),
                 ],
               ),
             ),
@@ -125,7 +143,9 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
         ),
       ),
     );
+
   }
+
 
   Widget showBeneficiaryListView() {
     return Visibility(
@@ -146,39 +166,88 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
     return ListView.builder(
         shrinkWrap: true,
         itemCount: beneficiaryModel.length,
-        physics: NeverScrollableScrollPhysics(),
+        physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (BuildContext context, int index) {
-          return Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Container(
-              decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(12)),
-                  color: Palette.liteGrey),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Container(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(beneficiaryModel[index].name),
-                                Text(beneficiaryModel[index].accountNumber),
-                                Text(beneficiaryModel[index].branchName),
-                                Text(Strings.appName),
-                              ],
-                            ),
-                          ],
+          return GestureDetector(
+            onTap: () {
+              setState(() {
+                //accountNumber
+                selectedAccountNumber = beneficiaryModel[index].accountNumber;
+                //name
+                selectedAccountHolderName = beneficiaryModel[index].name;
+                //branch
+                selectedBranch = beneficiaryModel[index].branchName;
+
+                //name
+                widget.onAccountHolderName(selectedAccountHolderName);
+                //accountNumber
+                widget.onAccountNumber(selectedAccountNumber);
+                //branch
+                widget.onBranch(selectedBranch);
+
+                Navigator.of(context).pop();
+              });
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                    color: Palette.liteGrey),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.all(halfMargin),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                beneficiaryModel[index].name,
+                                style: const TextStyle(
+                                    fontSize: mediumTextSize,
+                                    fontFamily: Strings.fontFamily,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              const SizedBox(
+                                height: 5,
+                              ),
+                              Text(
+                                beneficiaryModel[index].accountNumber,
+                                style: const TextStyle(
+                                    fontSize: regularTextSize,
+                                    fontFamily: Strings.fontFamily,
+                                    fontWeight: FontWeight.normal),
+                              ),
+                              const SizedBox(
+                                height: 5,
+                              ),
+                              Text(
+                                beneficiaryModel[index].branchName,
+                                style: const TextStyle(
+                                    fontSize: regularTextSize,
+                                    fontFamily: Strings.fontFamily,
+                                    fontWeight: FontWeight.normal),
+                              ),
+                              const SizedBox(
+                                height: 5,
+                              ),
+                              const Text(
+                                Strings.appName,
+                                style: TextStyle(
+                                    fontSize: regularTextSize,
+                                    fontFamily: Strings.fontFamily,
+                                    fontWeight: FontWeight.normal),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    Container(
-                      child: Row(
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           const SizedBox(
@@ -212,14 +281,18 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                                             padding: const EdgeInsets.all(15.0),
                                             child: AlertDialog(
                                               insetPadding: EdgeInsets.zero,
-                                              shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.all(
-                                                          Radius.circular(8))),
+                                              shape:
+                                                  const RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.all(
+                                                              Radius.circular(
+                                                                  8))),
                                               title: const Text(
                                                 "Are You Sure?",
                                                 style: TextStyle(
                                                     fontSize: mediumTextSize,
+                                                    fontFamily:
+                                                        Strings.fontFamily,
                                                     fontWeight:
                                                         FontWeight.bold),
                                               ),
@@ -232,11 +305,13 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
 
                                                 return SizedBox(
                                                     width: width,
-                                                    child: Text(
+                                                    child: const Text(
                                                       'Do you really want to delete?',
                                                       style: TextStyle(
                                                           fontSize:
                                                               smallTextSize,
+                                                          fontFamily: Strings
+                                                              .fontFamily,
                                                           fontWeight: FontWeight
                                                               .normal),
                                                     ));
@@ -247,11 +322,13 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                                                       Navigator.of(context)
                                                           .pop();
                                                     },
-                                                    child: Text(
+                                                    child: const Text(
                                                       'Cancel',
                                                       style: TextStyle(
                                                           fontSize:
                                                               smallTextSize,
+                                                          fontFamily: Strings
+                                                              .fontFamily,
                                                           fontWeight: FontWeight
                                                               .normal),
                                                     )),
@@ -264,11 +341,13 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                                                             .removeAt(index);
                                                       });
                                                     },
-                                                    child: Text(
+                                                    child: const Text(
                                                       'OK',
                                                       style: TextStyle(
                                                           fontSize:
                                                               smallTextSize,
+                                                          fontFamily: Strings
+                                                              .fontFamily,
                                                           fontWeight: FontWeight
                                                               .normal),
                                                     ))
@@ -285,9 +364,9 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                             width: 5,
                           ),
                         ],
-                      ),
-                    )
-                  ],
+                      )
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -330,7 +409,7 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                       hintStyle: TextStyle(
                         fontSize: 12,
                         color: Colors.grey,
-                        fontFamily: "OpenSans",
+                        fontFamily: Strings.fontFamily,
                         fontWeight: FontWeight.w300,
                       ),
                       hintText: Strings.searchNameAndAccount),
@@ -348,33 +427,52 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
       visible: addBeneficiaryView,
       child: Column(
         children: [
-          CustomEditTextField(
-            labelName: Strings.enterName,
-            keyboardType: TextInputType.text,
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.singleLineFormatter
-            ],
-            isPassword: false,
-            hintText: "",
-            errorMsg: 'Name is empty',
-            inputData: nameData,
+          Padding(
+            padding: const EdgeInsets.all(halfMargin),
+            child: Container(
+              margin: const EdgeInsets.all(halfMargin),
+              child: AppTextField(
+                label: Strings.enterName,
+                keyboardType: TextInputType.text,
+                controller: nameController,
+                maxLines: 1,
+                hasError: nameHolderError,
+                errorText: nameHolderError ? nameErrorMsg: "",
+                onChanged: (value) {
+                  nameText=value;
+                  setState(() {
+                    nameHolderError = false;
+                  });
+                },
+              ),
+            ),
           ),
-          CustomEditTextField(
-            labelName: Strings.enterAccountNumber,
-            keyboardType: TextInputType.text,
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.singleLineFormatter
-            ],
-            isPassword: false,
-            hintText: "",
-            errorMsg: 'Account Number is empty',
-            inputData: accountNumberData,
+          Padding(
+            padding: const EdgeInsets.all(halfMargin),
+            child: Container(
+              margin: const EdgeInsets.all(halfMargin),
+              child: AppTextField(
+                label: Strings.enterAccountNumber,
+                keyboardType: TextInputType.text,
+                controller: accountNumberController,
+                hasError: accountNumberError,
+                maxLines: 1,
+                errorText: accountNumberError ? accountNumberErrorMsg: "",
+                onChanged: (value) {
+                  accountNumberText=value;
+                  setState(() {
+                    accountNumberError = false;
+                  });
+                },
+              ),
+            ),
           ),
+
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Container(
                 margin: const EdgeInsets.all(10.0),
-                height: 40,
+                height: 50,
                 decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(4)),
                     border: Border.all(
@@ -394,6 +492,7 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                               item,
                               style: const TextStyle(
                                   color: Palette.black,
+                                  fontFamily: Strings.fontFamily,
                                   fontSize: smallTextSize,
                                   fontWeight: FontWeight.normal),
                             ),
@@ -410,20 +509,24 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
           GestureDetector(
             onTap: () {
               setState(() {
-                if (accountNumberText.isNotEmpty && nameText.isNotEmpty) {
+                nameHolderError=!nameValidation(nameController.text.toString());
+                accountNumberError=!accountNumberValidation(accountNumberController.text.toString());
+
+                if (!nameHolderError && !accountNumberError) {
                   showDialog(
                       context: context,
                       builder: (context) => Padding(
                             padding: const EdgeInsets.all(15.0),
                             child: AlertDialog(
                               insetPadding: EdgeInsets.zero,
-                              shape: RoundedRectangleBorder(
+                              shape: const RoundedRectangleBorder(
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(8))),
                               title: const Text(
                                 "Beneficiary Added/Updated",
                                 style: TextStyle(
                                     fontSize: mediumTextSize,
+                                    fontFamily: Strings.fontFamily,
                                     fontWeight: FontWeight.bold),
                               ),
                               content: Builder(builder: (context) {
@@ -431,10 +534,11 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
 
                                 return SizedBox(
                                     width: width,
-                                    child: Text(
+                                    child: const Text(
                                       'Beneficiary Added/Updated Successfully',
                                       style: TextStyle(
                                           fontSize: smallTextSize,
+                                          fontFamily: Strings.fontFamily,
                                           fontWeight: FontWeight.normal),
                                     ));
                               }),
@@ -456,8 +560,9 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
                                     },
                                     child: Text(
                                       Strings.ok,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           fontSize: smallTextSize,
+                                          fontFamily: Strings.fontFamily,
                                           fontWeight: FontWeight.normal),
                                     ))
                               ],
@@ -490,5 +595,25 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
     setState(() {
       nameText = data;
     });
+  }
+  bool nameValidation(String name) {
+    if(name.isEmpty){
+      nameErrorMsg="Empty Name Field";
+      return false;
+    }else if (name.split(" ").length==1) {
+      nameErrorMsg="Enter Full Name";
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  bool accountNumberValidation(String accountNumber) {
+    if(accountNumber.isEmpty){
+      accountNumberErrorMsg="Empty Account Number Field";
+      return false;
+    } else {
+      return true;
+    }
   }
 }

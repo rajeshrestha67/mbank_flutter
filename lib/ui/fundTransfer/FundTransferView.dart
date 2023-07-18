@@ -3,13 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
 
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../support/utils/extensions/AppLog.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
-import '../custom/CustomEditTextField/CustomEditTextField.dart';
 import '../custom/CustomEditTextField/CustomRemarksTextField.dart';
 import '../topUp/MobileTopUpView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
@@ -25,16 +25,55 @@ class FundTransferView extends StatefulWidget {
 
 class _FundTransferViewState extends State<FundTransferView> {
   bool isSelectBranch = false;
-  String branchName='Select Branch';
-  bool accountHolderError = false;
-  bool amountError = false;
-  String accountHolderName='';
-  String amountValue='';
 
-  TextEditingController nameController=TextEditingController();
+  //account selected
+  late AccountDetail selectedAccount;
+  bool selectedAccountError = false;
+
+
+  //bool for error
+  bool accountHolderError = false;
+  bool accountNumberError = false;
+  bool amountError = false;
+  bool remarksError = false;
+
+  //string error msg
+  String nameErrorMsg="";
+  String accountNumberErrorMsg="";
+
+  String branchName='Select Branch';
+  String accountHolderName='';
+  String accountNumber='';
+  String amountValue='';
+  String remarksValue='';
+
+  TextEditingController accountNumberController=TextEditingController();
   TextEditingController accountHolderController=TextEditingController();
   TextEditingController amountController=TextEditingController();
   TextEditingController remarksController=TextEditingController();
+
+  //branch selected from on click in branch field
+  branchSelected(String data) {
+    branchName=data;
+  }
+
+
+  // data received from beneficiary view
+  _accountHolderName(String data) {
+    accountHolderName=data;
+    accountHolderController.text=accountHolderName;
+    isSelectBranch=true;
+  }
+  _accountNumber(String data) {
+
+    accountNumber=data;
+    accountNumberController.text=accountNumber;
+
+  }
+  _selectedBranch(String data) {
+    branchName=data;
+  }
+  // data received from beneficiary view
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +91,7 @@ class _FundTransferViewState extends State<FundTransferView> {
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
-                    children: [mainFundTransferView(), Text('data')],
+                    children: [mainFundTransferView()],
                   ),
                 ),
               ),
@@ -87,20 +126,15 @@ class _FundTransferViewState extends State<FundTransferView> {
                   Flexible(
                     child: SizedBox(
                       height: 100,
-                      child: AccountSpinnerView(
-                        onAccountSelected: (AccountDetail accountDetails) {
-                          AppLog.i(tag,
-                              "on account selected: ${accountDetails.mainCode}");
-                        },
-                      ),
+                      child: accountSelectView(),
                     ),
                   ),
-                  const Icon(
-                    Icons.info_outline_rounded,
-                    size: 30,
-                    color: Palette.black,
-                  ),
+                  informationIcon(),
+
                 ],
+              ),
+              const SizedBox(
+                height: 10,
               ),
               Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -110,164 +144,29 @@ class _FundTransferViewState extends State<FundTransferView> {
                     Flexible(
                       child: SizedBox(
                         width: MediaQuery.of(context).size.width,
-
-                          child: TextField(
-                            onChanged: (value) {
-                              setState(() {
-                                if (value.length == 1) {
-                                  isSelectBranch = true;
-                                } else if (value.isEmpty) {
-                                  isSelectBranch = false;
-                                }
-                              });
-                            },
-                            decoration: const InputDecoration(
-                              border: OutlineInputBorder(
-                                  borderSide:
-                                      BorderSide(color: Palette.primaryColor)),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide:
-                                    BorderSide(color: Palette.primaryColor),
-                              ),
-                              labelText: Strings.destinationAccountNumber,
-                              isDense: true,
-                              labelStyle: TextStyle(
-                                  fontSize: 12, color: Palette.primaryColor),
-                              hintText: Strings.destinationAccountNumber,
-                              hintStyle: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey,
-                                fontFamily: "OpenSans",
-                                fontWeight: FontWeight.w300,
-                              ),
-                              // hintText: widget.hintText,
-                            ),
-                            keyboardType: TextInputType.text,
-                            inputFormatters: <TextInputFormatter>[
-                              FilteringTextInputFormatter.singleLineFormatter
-                            ],
-                            textInputAction: TextInputAction.next,
-                          ),
+                          child:  accountNumberField()
                         ),
                     ),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.of(context).push(MaterialPageRoute(
-                            builder: (context) => const SelectBeneficiaryView()));
-                      },
-                      child: const Icon(
-                        Icons.account_circle,
-                        color: Palette.primaryColor,
-                        size: 30,
-                      ),
-                    )
+
+                    selectBeneficiaryIcon(),
+
                   ],
                 ),
               ),
-              Visibility(
-                visible: isSelectBranch,
-                child: GestureDetector(
-                  onTap: (){
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>SelectBranchView(onBranchSeleted:branchSelected,)));
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.all(halfMargin),
-                    child: Container(
-                      height: 40,
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(4),
-                        ),
-                        color: Palette.white,
-                        border: Border.all(
-                          color: Palette.grey,
-                          width: 1,
-                        ),
-                      ),
-                      child: Expanded(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children:  [
-                            Expanded(
-                              child: Padding(
-                                padding: EdgeInsets.all(8.0),
-                                child: Text(
-
-                                  branchName,
-                                  maxLines: 1,
-                                  style: TextStyle(
-                                    fontSize: smallTextSize,
-                                  ),
-
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: Icon(
-                                Icons.arrow_drop_down,
-                                size: 20,
-                              ),
-                            ),
-                            SizedBox(
-                              width: 5,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(halfMargin),
-                child: AppTextField(
-                  label: Strings.accountHolderName,
-                  keyboardType: TextInputType.text,
-                  controller: accountHolderController,
-                  hasError: accountHolderError,
-                  errorText: accountHolderError ? "Empty account Holder" : "",
-                  onChanged: (value) {
-                    accountHolderName = value;
-                    setState(() {
-                      accountHolderError = false;
-                    });
-                  },
-                ),
-              ),
-              SizedBox(
+              selectBranchField(),
+              accountHolderNameField(),
+              const SizedBox(
                 height: 10,
               ),
-              Padding(
-                padding: const EdgeInsets.all(halfMargin),
-                child: AppTextField(
-                  label: Strings.amount,
-                  keyboardType: TextInputType.number,
-                  controller: amountController,
-                  hasError: amountError,
-                  errorText: amountError ? "Empty amount input" : "",
-                  onChanged: (value) {
-                    amountValue = value;
-                    setState(() {
-                      amountError = false;
-                    });
-                  },
-                ),
-              ),
-               SizedBox(
+              amountField(),
+
+               const SizedBox(
                  height: 10,
                ),
 
-               Padding(
-                 padding: const EdgeInsets.all(halfMargin),
-                 child: CustomRemarksTextField(
-                  labelName: Strings.remarks,
-              ),
-               ),
-              CustomProceedButton(
-                titleName: Strings.fundTransfer,
-              ),
+              remarksField(),
+              proceedButton(),
+
               const SizedBox(
                 height: 20,
               )
@@ -278,9 +177,260 @@ class _FundTransferViewState extends State<FundTransferView> {
     );
   }
 
-  branchSelected(String data) {
-    if(data!=null){
-      branchName=data;
+  //proceed Button
+  Widget proceedButton(){
+    return GestureDetector(
+      onTap: (){
+        setState(() {
+          accountHolderError=!nameValidation(accountHolderController.text.toString());
+          accountNumberError=!accountNumberValidation(accountNumberController.text.toString());
+          amountError=!amountValidation(amountController.text.toString());
+          remarksError=!remarksValidation(remarksController.text.toString());
+
+          // if(branchName=="Select Branch"){
+            if(!accountHolderError && !accountNumberError &&!amountError &&!remarksError){
+              if(branchName=="Select Branch"){
+                  Toastutils.showToast("Branch not selected");
+              }else{
+                Toastutils.showToast('success');
+
+              }
+            }
+            else{
+              Toastutils.showToast('failed');
+
+            }
+          // }
+
+        });
+      },
+      child: const CustomProceedButton(
+        titleName: Strings.fundTransfer,
+      ),
+    );
+  }
+
+
+  //validation method
+  bool nameValidation(String name) {
+    if(name.isEmpty){
+      nameErrorMsg="Empty Name Field";
+      return false;
+    }else if (name.split(" ").length==1) {
+      nameErrorMsg="Enter Full Name";
+      return false;
+    } else {
+      return true;
     }
   }
+  bool accountNumberValidation(String accountNumber) {
+    if(accountNumber.isEmpty){
+      accountNumberErrorMsg="Empty Account Number Field";
+      return false;
+    } else {
+      return true;
+    }
+  }
+  bool amountValidation(String amount) {
+    if(amount.isEmpty){
+      return false;
+    } else {
+      return true;
+    }
+  }
+ bool remarksValidation(String remarks) {
+    if(remarks.isEmpty){
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+
+
+  //select Account View
+  Widget accountSelectView(){
+    return  AccountSpinnerView(
+      onAccountSelected: (AccountDetail accountDetails) {
+        AppLog.i(
+            tag, "on account selected: ${accountDetails.mainCode}");
+        //setState(() {
+        selectedAccount = accountDetails;
+        selectedAccountError = false;
+        //});
+      },
+    );
+  }
+
+
+//fields View
+  Widget accountHolderNameField(){
+    return Padding(
+      padding: const EdgeInsets.all(halfMargin),
+      child: AppTextField(
+        label: Strings.accountHolderName,
+        keyboardType: TextInputType.text,
+        maxLines: 1,
+        controller: accountHolderController,
+        hasError: accountHolderError,
+        errorText: accountHolderError ? nameErrorMsg : "",
+        onChanged: (value) {
+          accountHolderName=value;
+          setState(() {
+            accountHolderError = false;
+          });
+        },
+      ),
+    );
+  }
+  Widget accountNumberField(){
+    return AppTextField(
+      label: Strings.destinationAccountNumber,
+      keyboardType: TextInputType.text,
+      maxLines: 1,
+      controller: accountNumberController,
+      hasError: accountNumberError,
+      errorText: accountNumberError ? "Empty account Account Number" : "",
+      onChanged: (value) {
+        setState(() {
+          accountNumberError = false;
+          accountNumber=value;
+          if (accountNumber.isNotEmpty) {
+            isSelectBranch = true;
+          } else if (accountNumber.isEmpty) {
+            isSelectBranch = false;
+          }
+        });
+      },
+    );
+  }
+  Widget remarksField(){
+    return Padding(
+      padding: const EdgeInsets.all(halfMargin),
+
+
+      child:  AppTextField(
+        label: Strings.remarks,
+        maxLines: 4,
+        keyboardType: TextInputType.text,
+        controller: remarksController,
+        hasError: remarksError,
+        errorText: remarksError ? "Empty Remarks input" : "",
+        onChanged: (value) {
+          remarksValue = value;
+          setState(() {
+            remarksError = false;
+          });
+        },
+      ),
+    );
+  }
+  Widget amountField(){
+    return Padding(
+      padding: const EdgeInsets.all(halfMargin),
+      child: AppTextField(
+        label: Strings.amount,
+        keyboardType: TextInputType.number,
+        controller: amountController,
+        hasError: amountError,
+        maxLines: 1,
+        errorText: amountError ? "Empty amount input" : "",
+        onChanged: (value) {
+          amountValue = value;
+          setState(() {
+            amountError = false;
+          });
+        },
+      ),
+    );
+  }
+  Widget selectBranchField(){
+    return Visibility(
+      visible: isSelectBranch,
+      child: GestureDetector(
+        onTap: (){
+          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>SelectBranchView(onBranchSeleted:branchSelected,)));
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(halfMargin),
+          child: Container(
+            height: 50,
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.all(
+                Radius.circular(4),
+              ),
+              color: Palette.white,
+              border: Border.all(
+                color: Palette.grey,
+                width: 1,
+              ),
+            ),
+            child: Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children:  [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text(
+                        branchName,
+                        maxLines: 1,
+                        style: const TextStyle(
+                          fontSize: smallTextSize,
+                        ),
+
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: Icon(
+                      Icons.arrow_drop_down,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 5,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  //Field
+
+  //Icons on click//
+  Widget selectBeneficiaryIcon(){
+    return GestureDetector(
+      onTap: () {
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (context) =>  SelectBeneficiaryView(
+              onAccountHolderName: _accountHolderName,
+              onAccountNumber: _accountNumber,
+              onBranch: _selectedBranch,)));
+      },
+      child: const Icon(
+        Icons.account_circle,
+        color: Palette.primaryColor,
+        size: 30,
+      ),
+    );
+  }
+  Widget informationIcon(){
+    return  const Icon(
+      Icons.info_outline_rounded,
+      size: 30,
+      color: Palette.black,
+    );
+  }
+  // Icons on Click
+
+
+
+
 }

@@ -380,6 +380,7 @@ class _TopupPageState extends State<TopupPage> {
     return AppTextField(
         label: Strings.amount,
         controller: amountController,
+        maxLines: 1,
         keyboardType: TextInputType.number,
         isEnabled: true,
         onChanged: (value) {
