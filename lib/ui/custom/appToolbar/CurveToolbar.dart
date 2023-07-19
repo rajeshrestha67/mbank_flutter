@@ -52,6 +52,7 @@ class _CurveToolBarState extends State<CurveToolBar> {
               style: TextStyle(
                   color: Palette.white,
                   fontSize: 16,
+                  fontFamily: Strings.fontFamily,
                   fontWeight: FontWeight.normal),
             ),
           ),

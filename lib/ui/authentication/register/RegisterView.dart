@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/CustomEditTextField.dart';
 
+import '../../../configs/Strings.dart';
+
 
 
 class RegisterScreen extends StatelessWidget {
@@ -48,7 +50,10 @@ class _RegisterPageStateState extends State<RegisterPageState> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   const Text("Register",
-                    style: TextStyle(color: Colors.deepPurple,fontSize: 16,fontWeight: FontWeight.normal),
+                    style: TextStyle(color: Colors.deepPurple,fontSize: 16,
+                      fontFamily: Strings.fontFamily,
+                      fontWeight: FontWeight.normal,
+                    ),
                   ),
 
                   Container(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 
 import '../../../configs/Dimens.dart';
+import '../../../configs/Strings.dart';
 
 class DefaultToolBar extends StatefulWidget {
   final String? titleName;
@@ -52,6 +53,7 @@ class _DefaultToolBarState extends State<DefaultToolBar> {
               style: const TextStyle(
                   color: Palette.white,
                   fontSize: mediumTextSize,
+                  fontFamily: Strings.fontFamily,
                   fontWeight: FontWeight.normal),
             ),
           ),

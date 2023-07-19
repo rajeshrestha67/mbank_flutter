@@ -241,6 +241,7 @@ class _DashboardState extends State<Dashboard> {
                                   style: TextStyle(
                                       color: Palette.textColor,
                                       fontSize: 15,
+                                      fontFamily: Strings.fontFamily,
                                       fontWeight: FontWeight.normal),
                                 ),
                               ),
@@ -249,7 +250,9 @@ class _DashboardState extends State<Dashboard> {
                               ),
                               const Text(
                                 '9861155515',
-                                style: TextStyle(color: Palette.textColor),
+                                style: TextStyle(color: Palette.textColor,
+                                  fontFamily: Strings.fontFamily,
+                                ),
                               ),
                               const SizedBox(
                                 height: 10,
@@ -279,6 +282,8 @@ class _DashboardState extends State<Dashboard> {
                                         'View Profile',
                                         style: TextStyle(
                                           color: Palette.white,
+                                          fontFamily: Strings.fontFamily,
+
                                         ),
                                       ),
                                       Icon(
@@ -316,6 +321,8 @@ class _DashboardState extends State<Dashboard> {
                               style: TextStyle(
                                   color: Palette.textColor,
                                   fontSize: 14,
+                                  fontFamily: Strings.fontFamily,
+
                                   fontWeight: FontWeight.normal),
                             ),
                             SizedBox(
@@ -326,6 +333,8 @@ class _DashboardState extends State<Dashboard> {
                               style: TextStyle(
                                   color: Palette.textColor,
                                   fontSize: 20,
+                                  fontFamily: Strings.fontFamily,
+
                                   fontWeight: FontWeight.bold),
                             ),
                           ],
@@ -359,6 +368,8 @@ class _DashboardState extends State<Dashboard> {
                   style: TextStyle(
                       color: Palette.primaryColor,
                       fontSize: 15,
+                      fontFamily: Strings.fontFamily,
+
                       fontWeight: FontWeight.normal),
                 )),
               ),
@@ -371,6 +382,8 @@ class _DashboardState extends State<Dashboard> {
                   style: TextStyle(
                       color: Palette.textColor,
                       fontSize: 12,
+                      fontFamily: Strings.fontFamily,
+
                       fontWeight: FontWeight.normal),
                 ),
               ),
@@ -399,6 +412,8 @@ class _DashboardState extends State<Dashboard> {
                   style: const TextStyle(
                       color: Palette.textColor,
                       fontSize: 14,
+                      fontFamily: Strings.fontFamily,
+
                       fontWeight: FontWeight.normal),
                 ),
               )),

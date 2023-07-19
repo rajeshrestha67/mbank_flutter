@@ -24,7 +24,8 @@ class _CustomProceedButtonState extends State<CustomProceedButton> {
           color: Palette.primaryColor
         ),
         child:  Center(
-          child: Text(widget.titleName,style: TextStyle(color: Palette.white,fontSize: 14,fontWeight: FontWeight.bold),
+          child: Text(widget.titleName,style: TextStyle(color: Palette.white,fontSize: 14,fontFamily: Strings.fontFamily,
+              fontWeight: FontWeight.bold),
           ),
         ),
       ),

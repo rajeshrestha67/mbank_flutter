@@ -115,6 +115,8 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                         style: const TextStyle(
                             color: Palette.black,
                             fontSize: mediumTextSize,
+                            fontFamily: Strings.fontFamily,
+
                             fontWeight: FontWeight.normal),
                       ));
                 }).toList(),
@@ -150,6 +152,8 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                     style: const TextStyle(
                         color: Palette.black,
                         fontSize: mediumTextSize,
+                        fontFamily: Strings.fontFamily,
+
                         fontWeight: FontWeight.normal),
                   ),
                   const SizedBox(
@@ -175,6 +179,8 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                     style: TextStyle(
                         color: Palette.white,
                         fontSize: regularTextSize,
+                        fontFamily: Strings.fontFamily,
+
                         fontWeight: FontWeight.normal),
                   ),
                 ),

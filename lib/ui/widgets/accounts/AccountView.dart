@@ -111,6 +111,8 @@ class _AccountSelectorView extends State<AccountSelectorView> {
                               style: const TextStyle(
                                   color: Palette.black,
                                   fontSize: mediumTextSize,
+                                  fontFamily: Strings.fontFamily,
+
                                   fontWeight: FontWeight.normal),
                             ));
                       }).toList(),
@@ -148,6 +150,8 @@ class _AccountSelectorView extends State<AccountSelectorView> {
                     style: const TextStyle(
                         color: Palette.black,
                         fontSize: mediumTextSize,
+                        fontFamily: Strings.fontFamily,
+
                         fontWeight: FontWeight.normal),
                   ),
                   const SizedBox(
@@ -176,6 +180,7 @@ class _AccountSelectorView extends State<AccountSelectorView> {
                       style: TextStyle(
                           color: Palette.white,
                           fontSize: regularTextSize,
+                          fontFamily: Strings.fontFamily,
                           fontWeight: FontWeight.normal),
                     ),
                   ),

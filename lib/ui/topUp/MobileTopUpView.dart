@@ -325,6 +325,8 @@ class _TopupPageState extends State<TopupPage> {
                             filled: true,
                             fillColor: Palette.editTextBgColor,
                             labelStyle: TextStyle(
+                                fontFamily: Strings.fontFamily,
+
                                 color: mobileNumberFocusNode.hasFocus
                                     ? (mobileNumberError
                                         ? Palette.editTextErrorColor
@@ -521,6 +523,8 @@ class _TopupPageState extends State<TopupPage> {
                 style: const TextStyle(
                     color: Palette.primaryColor,
                     fontSize: 12,
+                    fontFamily: Strings.fontFamily,
+
                     fontWeight: FontWeight.normal),
               ),
             )
@@ -537,6 +541,8 @@ class _TopupPageState extends State<TopupPage> {
           style: TextStyle(
               color: Palette.disclaimerColor,
               fontSize: 10,
+              fontFamily: Strings.fontFamily,
+
               fontWeight: FontWeight.normal)),
     );
   }
@@ -588,6 +594,8 @@ class _TopupPageState extends State<TopupPage> {
               style: TextStyle(
                   color: Palette.white,
                   fontSize: 18,
+                  fontFamily: Strings.fontFamily,
+
                   fontWeight: FontWeight.normal),
             ),
           ),
@@ -607,7 +615,10 @@ class _TopupPageState extends State<TopupPage> {
           children: const [
             Text(
               Strings.recentTransactions,
-              style: TextStyle(color: Palette.primaryColor),
+              style: TextStyle(
+                  fontFamily: Strings.fontFamily,
+
+                  color: Palette.primaryColor),
             ),
             Divider(
               color: Colors.black,
@@ -660,7 +671,10 @@ class _TopupPageState extends State<TopupPage> {
   Widget topUpSuccess(TopUpResponse topUpResponse) {
     return Text(
       topUpResponse.message.toString(),
-      style: const TextStyle(color: Palette.primaryColor, fontSize: 25),
+      style: const TextStyle(
+          fontFamily: Strings.fontFamily,
+
+          color: Palette.primaryColor, fontSize: 25),
     );
   }
 
@@ -729,6 +743,8 @@ class _TopupPageState extends State<TopupPage> {
                             ? Palette.white
                             : Palette.textColor,
                         fontSize: 14,
+                        fontFamily: Strings.fontFamily,
+
                         fontWeight: FontWeight.normal),
                   ),
                 ),

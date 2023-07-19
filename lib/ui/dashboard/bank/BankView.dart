@@ -132,6 +132,8 @@ Widget bankingDetailGridView(BuildContext context) {
               style: const TextStyle(
                 color: Palette.textColor,
                 fontSize: smallTextSize,
+                fontFamily: Strings.fontFamily,
+
                 fontWeight: FontWeight.normal,
               ),
             ),

@@ -60,6 +60,8 @@ class _QrScannerViewState extends State<QrScannerView> {
                         style: TextStyle(
                             color: Palette.white,
                             fontSize: 16,
+                            fontFamily: Strings.fontFamily,
+
                             fontWeight: FontWeight.bold),
                       ),
                     ),
@@ -103,6 +105,8 @@ class _QrScannerViewState extends State<QrScannerView> {
                     style: TextStyle(
                         color: Palette.white,
                         fontSize: 18,
+                        fontFamily: Strings.fontFamily,
+
                         fontWeight: FontWeight.normal),
                   ),
                 ],
@@ -119,6 +123,8 @@ class _QrScannerViewState extends State<QrScannerView> {
                       style: TextStyle(
                           color: Palette.white,
                           fontSize: 16,
+                          fontFamily: Strings.fontFamily,
+
                           fontWeight: FontWeight.normal),
                     ),
                     const SizedBox(
@@ -143,6 +149,8 @@ class _QrScannerViewState extends State<QrScannerView> {
                           Strings.showMyQr,
                           style: TextStyle(
                               color: Palette.white,
+                              fontFamily: Strings.fontFamily,
+
                               fontWeight: FontWeight.bold,
                               fontSize: 14),
                         ),

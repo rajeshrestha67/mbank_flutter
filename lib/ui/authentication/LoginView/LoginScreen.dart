@@ -128,7 +128,9 @@ class LoginPage extends StatelessWidget {
         ),
         const Text(
           Strings.enterYourCredentialsBelowToLogin,
-          style: TextStyle(fontSize: 12, color: Palette.white),
+          style: TextStyle(fontSize: 12, color: Palette.white,
+            fontFamily: Strings.fontFamily,
+          ),
         ),
         Card(
           shape: const RoundedRectangleBorder(
@@ -204,7 +206,9 @@ class LoginPage extends StatelessWidget {
                       Strings.faq,
                       style: TextStyle(
                           fontSize: smallTextSize,
-                          color: Palette.secondaryTextColor),
+                          color: Palette.secondaryTextColor,
+                        fontFamily: Strings.fontFamily,
+                      ),
                     ),
                   ],
                 )

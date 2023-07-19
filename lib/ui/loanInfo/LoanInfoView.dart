@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 
+import '../../configs/Strings.dart';
+
 class LoanInfoView extends StatefulWidget {
   const LoanInfoView({Key? key}) : super(key: key);
 
@@ -16,7 +18,9 @@ class _LoanInfoViewState extends State<LoanInfoView> {
       child: const Center(
         child: Text(
           'Loan Details Page',style: TextStyle(
-          color: Palette.textColor,fontWeight:FontWeight.bold,fontSize: 25
+            fontFamily: Strings.fontFamily,
+
+            color: Palette.textColor,fontWeight:FontWeight.bold,fontSize: 25
         ),
         ),
       ),

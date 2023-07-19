@@ -10,6 +10,8 @@ import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountRepository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../configs/Strings.dart';
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
 
@@ -42,6 +44,8 @@ class _SplashScreenState extends State<SplashScreen> {
                 style: TextStyle(
                   color: Palette.primaryColor,
                   fontWeight: FontWeight.bold,
+                  fontFamily: Strings.fontFamily,
+
                   fontSize: regularTextSize,
                 ),
               ),

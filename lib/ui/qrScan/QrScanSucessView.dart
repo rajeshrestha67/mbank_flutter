@@ -48,7 +48,11 @@ class _QRScanSuccessViewState extends State<QRScanSuccessView> {
                       const SizedBox(
                         height: 20,
                       ),
-                      const Center(child: Text('Fonpay Pasal name',style: TextStyle(fontSize: 16,fontWeight: FontWeight.normal,),)),
+                      const Center(child: Text('Fonpay Pasal name',style: TextStyle(
+                        fontSize: 16,
+                        fontFamily: Strings.fontFamily,
+
+                        fontWeight: FontWeight.normal,),)),
                       const SizedBox(
                         height: 20,
                       ),

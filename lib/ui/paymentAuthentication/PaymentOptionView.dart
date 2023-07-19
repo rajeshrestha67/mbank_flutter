@@ -101,6 +101,8 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                                   style: TextStyle(
                                       color: Palette.textColor,
                                       fontSize: 12,
+                                      fontFamily: Strings.fontFamily,
+
                                       fontWeight: FontWeight.bold),
                                 ),
                               ),
@@ -125,6 +127,8 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                               style: TextStyle(
                                   color: Palette.textColor,
                                   fontSize: 12,
+                                  fontFamily: Strings.fontFamily,
+
                                   fontWeight: FontWeight.normal),
                             )),
                       ),
@@ -165,6 +169,8 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
               style: TextStyle(
                   color: Palette.primaryColor,
                   fontSize: 14,
+                  fontFamily: Strings.fontFamily,
+
                   fontWeight: FontWeight.bold),
             ),
           )

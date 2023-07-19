@@ -100,15 +100,18 @@ class _RecentViewState extends State<RecentView> {
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: const [
-                                            Text(Strings.smartCell,style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),
+                                            Text(Strings.smartCell,style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal,fontFamily: Strings.fontFamily,
+                                            ),),
                                             SizedBox(
                                               height: 5,
                                             ),
-                                            Text(Strings.customerNumberTest,style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal),),
+                                            Text(Strings.customerNumberTest,style: TextStyle(fontSize: 12,fontFamily: Strings.fontFamily,
+                                                fontWeight: FontWeight.normal),),
                                             SizedBox(
                                               height: 5,
                                             ),
-                                            Text(Strings.dateTest,style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal),),
+                                            Text(Strings.dateTest,style: TextStyle(fontSize: 12,                    fontFamily: Strings.fontFamily,
+                                                fontWeight: FontWeight.normal),),
                                             Expanded(
                                               child: SizedBox(
                                                 height: 5,
@@ -120,7 +123,8 @@ class _RecentViewState extends State<RecentView> {
                                           ],
                                         ),
                                       ),
-                                       Flexible(child: Text('20.0 Cancelled with Refund',textAlign: TextAlign.right,style: TextStyle(color:transaction?Palette.success:Palette.failed,fontSize: 12,fontWeight: FontWeight.normal),)),
+                                       Flexible(child: Text('20.0 Cancelled with Refund',textAlign: TextAlign.right,style: TextStyle(color:transaction?Palette.success:Palette.failed,fontSize: 12,                    fontFamily: Strings.fontFamily,
+                                           fontWeight: FontWeight.normal),)),
 
                                     ],
                                   ),

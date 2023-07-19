@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
+import '../../../configs/Strings.dart';
 
 class AppToolbarView extends StatefulWidget {
   final String? titleName;
@@ -43,6 +44,7 @@ class _AppToolbarViewState extends State<AppToolbarView> {
                 style: const TextStyle(
                     color: Palette.black,
                     fontSize: mediumTextSize,
+                    fontFamily: Strings.fontFamily,
                     fontWeight: FontWeight.normal),
               ),
             ),

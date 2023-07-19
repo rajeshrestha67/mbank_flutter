@@ -76,7 +76,8 @@ class _MoreState extends State<More> {
                                   const SizedBox(
                                     height: 5,
                                   ),
-                                  const Text(Strings.favorites,textAlign:TextAlign.center,style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal),)
+                                  const Text(Strings.favorites,textAlign:TextAlign.center,style: TextStyle(fontSize: 12,fontFamily: Strings.fontFamily,
+                                      fontWeight: FontWeight.normal),)
                                 ],
                               ),
                             ),
@@ -101,7 +102,8 @@ class _MoreState extends State<More> {
                                   const SizedBox(
                                     height: 5,
                                   ),
-                                  const Text(Strings.discountCalculator,textAlign:TextAlign.center,style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal),)
+                                  const Text(Strings.discountCalculator,textAlign:TextAlign.center,style: TextStyle(fontSize: 12, fontFamily: Strings.fontFamily,
+                                      fontWeight: FontWeight.normal),)
                                 ],
                               ),
                             ),
@@ -124,7 +126,11 @@ class _MoreState extends State<More> {
                                 const SizedBox(
                                   height: 5,
                                 ),
-                                const Text(Strings.emiCalculator,textAlign:TextAlign.center,style: TextStyle(fontSize: 12,fontWeight: FontWeight.normal),)
+                                const Text(Strings.emiCalculator,textAlign:TextAlign.center,style: TextStyle(fontSize: 12,
+                                  fontFamily: Strings.fontFamily,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                                )
                               ],
                             ),
                           ),

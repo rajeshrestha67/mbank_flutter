@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 
+import '../../../configs/Strings.dart';
+
 class CustomEditTextField extends StatefulWidget {
   final String labelName;
   final TextInputType keyboardType;
@@ -52,6 +54,8 @@ class _CustomEditTextFieldState extends State<CustomEditTextField> {
           child: TextField(
             controller: textEditingController,
             obscureText: widget.isPassword,
+            style: TextStyle(fontFamily: Strings.fontFamily,
+            ),
             onChanged: (value){
               setState(() {
                 isValidation=false;
@@ -76,16 +80,19 @@ class _CustomEditTextFieldState extends State<CustomEditTextField> {
               ),
               labelText: widget.labelName,
               errorMaxLines: 2,
-              errorStyle: const TextStyle(height: 0.1,fontSize:8),
+              errorStyle: const TextStyle(height: 0.1,fontSize:8,                    fontFamily: Strings.fontFamily,
+
+              ),
               errorText: isValidation ? null:widget.errorMsg ,
               isDense: true,
               labelStyle:
-                  const TextStyle(fontSize: 12, color: Palette.primaryColor),
+                  const TextStyle(fontSize: 12, color: Palette.primaryColor,                    fontFamily: Strings.fontFamily,
+                  ),
               hintText: widget.hintText,
               hintStyle: const TextStyle(
                 fontSize: 12,
                 color: Colors.grey,
-                fontFamily: "OpenSans",
+                fontFamily: Strings.fontFamily,
                 fontWeight: FontWeight.w300,
               ),
               // hintText: widget.hintText,
