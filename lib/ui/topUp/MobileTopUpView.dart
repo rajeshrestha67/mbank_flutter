@@ -123,6 +123,7 @@ class _TopupPageState extends State<TopupPage> {
   bool mobileNumberError = false;
   bool amountError = false;
   bool selectedAccountError = false;
+  FocusNode mobileNumberFocusNode = FocusNode();
 
   @override
   void initState() {
@@ -144,6 +145,7 @@ class _TopupPageState extends State<TopupPage> {
     mobileNumberTextController.clear(); // Clear the text in the TextField
     mobileNumberTextController.dispose();
     amountController.dispose();
+    mobileNumberFocusNode.dispose();
     super.dispose();
   }
 
@@ -193,11 +195,14 @@ class _TopupPageState extends State<TopupPage> {
             LoadingDialog.hide(context);
         }
       },
-      child: Column(
-        children: [
-          const AppToolbarView(titleName: Strings.topUp),
-          mobileTopUpMainView(),
-        ],
+      child: Container(
+        color: Palette.getBackgroundColorWithOpacity(),
+        child: Column(
+          children: [
+            const AppToolbarView(titleName: Strings.topUp),
+            mobileTopUpMainView(),
+          ],
+        ),
       ),
     );
   }
@@ -273,28 +278,28 @@ class _TopupPageState extends State<TopupPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(Strings.mobileNumber),
-          const SizedBox(
-            height: 5,
-          ),
+          //const Text(Strings.mobileNumber),
+          const SizedBox(height: 5),
           //Textfield and contact access icon
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Expanded(
                 child: Container(
-                  height: 50.0,
-                  decoration: BoxDecoration(
+                  // height: 50.0,
+                  /*decoration: BoxDecoration(
                     border: Border.all(
                       color: Colors.black,
                       width: 0.1,
                     ),
                     borderRadius: BorderRadius.circular(10.0),
-                  ),
+                  ),*/
                   child: Row(
                     children: [
                       Expanded(
                         child: TextField(
+                          focusNode: mobileNumberFocusNode,
                           controller: mobileNumberTextController,
                           keyboardType: TextInputType.number,
                           textInputAction: TextInputAction.next,
@@ -312,8 +317,32 @@ class _TopupPageState extends State<TopupPage> {
                               }
                             });
                           },
+                          onTap: () {
+                            requestFocus();
+                          },
                           decoration: InputDecoration(
-                            border: InputBorder.none,
+                            labelText: Strings.mobileNumber,
+                            filled: true,
+                            fillColor: Palette.editTextBgColor,
+                            labelStyle: TextStyle(
+                                color: mobileNumberFocusNode.hasFocus
+                                    ? (mobileNumberError
+                                        ? Palette.editTextErrorColor
+                                        : Palette.hintTextColor)
+                                    : Palette.hintTextColor,
+                                fontSize: smallTextSize),
+                            border: OutlineInputBorder(
+                              borderSide: BorderSide(
+                                  color: getBorderColor(), width: 0.6),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderSide:
+                                  BorderSide(color: getBorderColor(), width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide:
+                                  BorderSide(color: getBorderColor(), width: 1),
+                            ),
                             contentPadding: const EdgeInsets.symmetric(
                               vertical: 10.0,
                               horizontal: 10.0,
@@ -321,24 +350,33 @@ class _TopupPageState extends State<TopupPage> {
                             errorText: mobileNumberError
                                 ? "Invalid mobile number"
                                 : null,
+                            /*suffixIcon: GestureDetector(
+                              child: Image.asset(
+                                'assets/icons/ic_phonebook.png',
+                                width: 10,
+                                height: 10,
+                                color: Palette.primaryColor,
+                              ),
+                              onTap: () {
+                                Toastutils.showToast("contact book clicked");
+                              },
+                            ),*/
                           ),
                         ),
                       ),
-                      Padding(
+                      /*Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Image.asset('assets/icons/ic_phonebook.png',
                             fit: BoxFit.contain,
                             width: 40,
                             height: 40,
                             color: Palette.primaryColor),
-                      ),
+                      ),*/
                     ],
                   ),
                 ),
               ),
-              const SizedBox(
-                width: 5,
-              ),
+              const SizedBox(width: 5),
               GestureDetector(
                 onTap: () {
                   setState(() {
@@ -350,13 +388,11 @@ class _TopupPageState extends State<TopupPage> {
                   });
                 },
                 child: Container(
-                  height: 40,
-                  width: 40,
+                  height: 48,
+                  width: 45,
                   decoration: const BoxDecoration(
                       color: Palette.primaryColor,
-                      borderRadius: BorderRadius.only(
-                          topRight: Radius.circular(8),
-                          bottomRight: Radius.circular(8))),
+                      borderRadius: BorderRadius.all(Radius.circular(8))),
                   child: Center(
                     child: Image.asset('assets/icons/ic_smart_phone.png',
                         fit: BoxFit.fill,
@@ -371,6 +407,20 @@ class _TopupPageState extends State<TopupPage> {
         ],
       ),
     );
+  }
+
+  requestFocus() {
+    setState(() {
+      FocusScope.of(context).requestFocus(mobileNumberFocusNode);
+    });
+  }
+
+  getBorderColor() {
+    if (mobileNumberFocusNode.hasFocus) {
+      return Palette.textFieldEditColor;
+    } else {
+      return Palette.editTextStrokeColor;
+    }
   }
 
   Widget amountTextField() {
