@@ -59,6 +59,7 @@ dependencies:
   freezed_annotation: ^2.2.0
   freezed: ^2.3.5
   dropdown_button2: ^2.1.4
+  horizontal_list: ^0.0.7
 #  flutter_form_builder: ^8.0.0
 #  form_builder_validators: ^8.3.0
 
@@ -135,3 +136,11 @@ flutter:
         - asset: fonts/louis_george_cafe_bold.ttf
         - asset: fonts/louis_george_cafe_italic.ttf
           style: italic
+
+    - family: OpenSans
+      fonts:
+        - asset: fonts/opensans_bold.ttf
+          weight: 500
+        - asset: fonts/opensans_regular.ttf
+        - asset: fonts/opensans_medium.ttf
+        - asset: fonts/opensans_light.ttf

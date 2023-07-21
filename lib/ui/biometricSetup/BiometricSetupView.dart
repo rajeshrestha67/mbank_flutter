@@ -26,7 +26,8 @@ class _BiometricSetupViewState extends State<BiometricSetupView> {
     if (canCheckBiometrics) {
       try {
         bool isAuthenticated = await _localAuthentication.authenticate(
-            localizedReason: 'Please authenticate to access the app',
+            //authMessages: "Biometric Setup",
+            localizedReason: 'Enable biometrics for login and transaction',
             options: const AuthenticationOptions(
                 useErrorDialogs: false, biometricOnly: true));
         if (isAuthenticated) {

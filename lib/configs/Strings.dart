@@ -37,6 +37,8 @@ class Strings {
       "I hereby declare to accept the given policies";
 
   static const String fontFamily = "Louis";
+
+  // static const String fontFamily = "OpenSans";
   static const String showQr = "Show QR";
 
   static const String verifyYourNumber = "Verify Your Number";
@@ -117,7 +119,7 @@ class Strings {
   static const String fingerprintOnTapDescription =
       "Tap here to open a prompt for fingerprint scanner and verify this transaction.";
   static const String useMpin = "Use MPIN";
-  static const String mPinDoesntMatch= "mPin does not match";
+  static const String mPinDoesntMatch = "mPin does not match";
   static const String useFingerPrint = "Use fingerprint";
   static const String lockSetUp = "Lock Setup";
   static const String fingerPrint = "Fingerprint";
@@ -158,6 +160,10 @@ class Strings {
   static String internalFundTransfer = "Internal Fund Transfer";
   static String favouriteAccount = "Favourite Account";
   static String favouriteAccountDescription = "Send Money to Favourite Account";
-  static String internalFundTransferDescription = "Send Money to account maintained at same bank";
-  static String realTimeBankTransferDescription = "Send Money to account maintained at different bank";
+  static String internalFundTransferDescription =
+      "Send Money to account maintained at same bank";
+  static String realTimeBankTransferDescription =
+      "Send Money to account maintained at different bank";
+
+  static String loginWithBiometrics = "Login with biometrics";
 }

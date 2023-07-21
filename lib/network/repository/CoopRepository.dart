@@ -4,7 +4,6 @@ import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 
 import '../../support/exceptions/AppException.dart';
-import '../ApiConstants.dart';
 
 class CoopRepository {
   NetworkService networkService = NetworkService();
@@ -17,7 +16,8 @@ class CoopRepository {
         'clientId': AppConstants.clientId,
         'pageNo': "1"
       };
-      final response = await networkService.get(coopActivityDetailUrl, params);
+      final response =
+          await networkService.get(coopActivityDetailUrl, params, null);
       return ApiResult.success(data: CoopActivitiesDetails.fromJson(response));
     } on AppException catch (e) {
       return ApiResult.failure(error: e);

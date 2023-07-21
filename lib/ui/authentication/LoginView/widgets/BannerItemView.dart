@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BannerResponse.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 
 class BannerItemView extends StatelessWidget {
   final Detail detail;
-
-  final String baseUrl = "http://172.16.55.3:9091/";
 
   const BannerItemView({
     Key? key,
@@ -19,11 +19,12 @@ class BannerItemView extends StatelessWidget {
         width: width,
         height: 160,
         child: detail.image != null
-            ? loadBanner(baseUrl + detail.image!)
+            ? loadBanner(AppConstants.baseUrl + detail.image!)
             : showEmptyBanner());
   }
 
   Widget loadBanner(String url) {
+    AppLog.i("tag", "url: $url");
     return GestureDetector(
       child: Image.network(url),
       onTap: () {

@@ -17,6 +17,8 @@ class Palette {
   static const Color secondaryTextColor = Color(0xFF9d9d9d);
   static const Color hintTextColor = Color(0xFF9d9d9d);
 
+  static const Color iconColor = Color(0xFF555555);
+
   static const Color toastColor = Color(0xffdd7643);
 
   static const Color toastTextColor = Color(0xffFFFFFF);

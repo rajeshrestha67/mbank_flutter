@@ -10,7 +10,6 @@ import 'package:mbank_app_flutter/ui/TestUI.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/CategoryServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
-import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserAccountItem.dart';
 import 'package:mbank_app_flutter/ui/dashboard/widget/BankBannerView.dart';
@@ -72,7 +71,8 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late CustomerDetails customerDetails;
-  PageController controller = PageController(initialPage: 0, keepPage: true);
+  PageController controller =
+      PageController(initialPage: 0, keepPage: true, viewportFraction: 0.93);
 
   @override
   void dispose() {
@@ -107,6 +107,36 @@ class _HomePageState extends State<HomePage> {
           }
         }),
 
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            decoration: BoxDecoration(
+                color: Palette.getBackgroundColorWithOpacity(),
+                borderRadius: const BorderRadius.all(Radius.circular(6)),
+                border: Border.all(color: Palette.primaryColor, width: 1.0)),
+            child: Padding(
+              padding: const EdgeInsets.all(halfPadding),
+              child: Row(
+                children: [
+                  Image.asset(
+                    "assets/icons/ic_badge.png",
+                    height: 30,
+                    width: 30,
+                    color: Palette.primaryColor,
+                  ),
+                  const SizedBox(width: 4),
+                  const Flexible(
+                    child: Text(
+                      "mBank मोबाइल बैंकिंग मार्फत IME Pay मा लोड गर्नेलाई गजब को अफर !! रु १००० भन्दा माथि लोड गर्ने ग्राहकहरु लाई रु १०० सम्म cashback !! ",
+                      style: TextStyle(fontSize: 11),
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+        ),
+
         //category bloc builder
         BlocBuilder<CategoryBloc, ApiResponseState>(builder: (context, state) {
           if (state.status == Status.completed) {
@@ -124,10 +154,9 @@ class _HomePageState extends State<HomePage> {
   Widget profileView(CustomerDetails userDetails) {
     customerDetails = userDetails;
     return Container(
-      width: double.infinity,
       color: Palette.primaryColor,
       child: Padding(
-        padding: const EdgeInsets.all(12.0),
+        padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
         child: Column(
           children: [
             profileImageView(userDetails),
@@ -146,48 +175,33 @@ class _HomePageState extends State<HomePage> {
                 accountDetail: userDetails.accountDetail![index],
               ));
       return Padding(
-        padding: const EdgeInsets.only(left: halfMargin, right: halfMargin),
+        padding: const EdgeInsets.only(left: 0, right: 0),
         child: Column(children: [
           SizedBox(
-            height: 100,
+            height: 120,
             child: PageView.builder(
                 controller: controller,
+                clipBehavior: Clip.none,
                 itemBuilder: (_, index) {
                   return pages[index];
                   // return pages[index % pages.length];
                 }),
           ),
-          SmoothPageIndicator(
-            controller: controller,
-            count: pages.length,
-            effect: const ExpandingDotsEffect(
-                dotHeight: 7, dotWidth: 7, activeDotColor: Palette.accentColor),
+          Visibility(
+            visible: false,
+            child: SmoothPageIndicator(
+              controller: controller,
+              count: pages.length,
+              effect: const ExpandingDotsEffect(
+                  dotHeight: 7,
+                  dotWidth: 7,
+                  activeDotColor: Palette.accentColor),
+            ),
           ),
           const SizedBox(
             height: margin,
           )
         ]),
-      );
-    } else {
-      return Container();
-    }
-  }
-
-  userAccountListView(CustomerDetails userDetails) {
-    if (userDetails.accountDetail != null) {
-      return SizedBox(
-        height: 200,
-        child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: 10,
-            itemBuilder: (context, index) {
-              return GestureDetector(
-                onTap: () {},
-                child: UserAccountItem(
-                  accountDetail: userDetails.accountDetail![index],
-                ),
-              );
-            }),
       );
     } else {
       return Container();
@@ -245,18 +259,16 @@ class _HomePageState extends State<HomePage> {
 
   Widget loadBankingService(List<BankingServiceDetails> data) {
     List<BankingServiceDetails> activeService = data;
-    print("all data size: ${data.length}");
-    print("active list size: ${activeService.length}");
     return Container(
-      color: Palette.primaryColor,
+        /* color: Palette.primaryColor,
       height: 100,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: activeService.length,
         itemBuilder: (BuildContext context, int index) =>
             BankingServiceItemView(bankingServiceDetail: activeService[index]),
-      ),
-    );
+      ),*/
+        );
   }
 
   Widget loadCategories(List<CategoryDetails> categoryDetailsList) {

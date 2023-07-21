@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
@@ -31,7 +30,11 @@ class NetworkService {
             LoggerInterceptor(),
           ]);
 
-  Future<dynamic> get(String endpointUrl, Map<String, dynamic>? params) async {
+  Future<dynamic> get(String endpointUrl, Map<String, dynamic>? params,
+      Map<String, dynamic>? headers) async {
+    if (headers != null) {
+      dioNetworkService.options.headers = headers;
+    }
     try {
       final response =
           await dioNetworkService.get(endpointUrl, queryParameters: params);

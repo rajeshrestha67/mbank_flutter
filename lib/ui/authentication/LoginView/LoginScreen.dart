@@ -1,29 +1,21 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
-import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
-import 'package:mbank_app_flutter/network/apiServices/BankBannerApiService.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
-import 'package:mbank_app_flutter/network/repository/BankBannerRepository.dart';
-import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
-import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
-import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/widgets/BannerView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
 import '../../../support/RouteContants.dart';
 import '../../../support/utils/AssetsManager.dart';
+import '../../../support/utils/SharedPreferenceManager.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
 import 'bloc/authBloc/login_bloc.dart';
-import 'bloc/bannerBloc/BannerBloc.dart';
-import 'bloc/bannerBloc/BannerEvent.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -39,24 +31,16 @@ class _LoginScreenState extends State<LoginScreen> {
         backgroundColor: Palette.loginBgColor,
         body: MultiRepositoryProvider(
           providers: [
-            RepositoryProvider<BankBannerRepository>(
-                create: (context) => BankBannerRepository(
-                    bankBannerApiService: BankBannerApiService())),
             RepositoryProvider<AuthRepository>(
                 create: (context) => AuthRepository()),
           ],
           child: MultiBlocProvider(
             providers: [
-              BlocProvider<BannerBloc>(
-                create: (context) => BannerBloc(
-                  bankBannerRepository: context.read<BankBannerRepository>(),
-                )..add(BannerFetchEvent()),
-              ),
               BlocProvider<LoginBloc>(
                 create: (context) => LoginBloc(
                   authRepository: context.read<AuthRepository>(),
                 ),
-              )
+              ),
             ],
             child: LoginPage(),
           ),
@@ -64,7 +48,14 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
+  const LoginPage({Key? key}) : super(key: key);
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
   final mobileNumberController = TextEditingController(text: "9861446290");
   final passwordController = TextEditingController(text: "2287");
 
@@ -74,17 +65,42 @@ class LoginPage extends StatelessWidget {
 
   double width = 0;
 
-  LoginPage({Key? key}) : super(key: key);
+  bool loginWithBiometric = false;
+
+  retriveLoginWithBiometrics() async {
+    loginWithBiometric =
+        await SharedPreferenceManager.getFingerPrintLoginEnableClicked();
+    setState(() {
+      loginWithBiometric;
+    });
+  }
+
+  Widget biometricView(BuildContext context) {
+    return FutureBuilder<String>(
+      future: null,
+      builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
+        retriveLoginWithBiometrics();
+        return Center(
+          child: loginWithBiometricsView(),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    width = MediaQuery.of(context).size.width;
+    return Column(
+      children: [loginInputView(context), BannerView(type: "login")],
+    );
+  }
+
+  Widget loginInputView(BuildContext context) {
     width = MediaQuery.of(context).size.width;
     return BlocListener<LoginBloc, ApiResponseState>(
       listener: (context, state) {
         switch (state.status) {
           case Status.loading:
-            //show loading screen
-            // const CircularProgressIndicator();
             LoadingDialog.show(context, key: ObjectKey("Logging in"));
             break;
           case Status.completed:
@@ -109,7 +125,6 @@ class LoginPage extends StatelessWidget {
           child: Column(
             children: [
               loginForm(),
-              const BannerView(),
             ],
           ),
         ),
@@ -184,6 +199,8 @@ class LoginPage extends StatelessWidget {
                 //Login button
                 loginButton(),
 
+                biometricView(context),
+                //loginWithBiometricsView(),
                 const SizedBox(height: 20),
 
                 Row(
@@ -299,6 +316,36 @@ class LoginPage extends StatelessWidget {
           },
         );
       },
+    );
+  }
+
+  Widget loginWithBiometricsView() {
+    return Visibility(
+      visible: loginWithBiometric,
+      maintainSize: false,
+      maintainAnimation: true,
+      maintainState: true,
+      child: Padding(
+          padding: const EdgeInsets.all(halfPadding),
+          child: GestureDetector(
+            onTap: () {
+              Toastutils.showToast("show auth dialog");
+              BiometricAuthenticator().authenticate();
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(
+                  "assets/icons/ic_fingerprint.png",
+                  height: 40,
+                  width: 40,
+                  color: Palette.primaryColor,
+                ),
+                const SizedBox(width: padding),
+                Text(Strings.loginWithBiometrics)
+              ],
+            ),
+          )),
     );
   }
 

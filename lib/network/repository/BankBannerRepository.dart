@@ -1,14 +1,28 @@
-import 'package:mbank_app_flutter/network/apiServices/BankBannerApiService.dart';
+import 'package:mbank_app_flutter/network/ApiConstants.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BannerResponse.dart';
+import 'package:mbank_app_flutter/network/base/ApiResult.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 
-import '../apiResponse/BannerResponse.dart';
+import '../base/NetworkService.dart';
 
 class BankBannerRepository {
-  final BankBannerApiService bankBannerApiService;
+  String tag = "BankBannerRepository";
+  NetworkService networkService = NetworkService();
 
-  const BankBannerRepository({required this.bankBannerApiService});
+  BankBannerRepository();
 
-  Future<BannerResponse> getBankBanner() async => bankBannerApiService.getBankBanner();
+  //Future<BannerResponse> getBankBanner() async => bankBannerApiService.getBankBanner();
 
-  //Future<BannerResponse> getBankFooterBanner() async => bankBannerApiService.getBankBanner();
-
+  Future<ApiResult<BannerResponse>> getBankBanner(
+      dynamic queryParamsArgs, dynamic headers) async {
+    try {
+      final response = await networkService.get(
+          ApiConstants.bannerImage, queryParamsArgs, headers);
+      return ApiResult.success(data: BannerResponse.fromJson(response));
+    } on AppException catch (ex) {
+      AppLog.e(tag, ex.message);
+      return ApiResult.failure(error: ex);
+    }
+  }
 }

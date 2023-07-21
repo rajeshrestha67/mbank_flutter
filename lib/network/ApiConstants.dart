@@ -16,7 +16,6 @@ class UatCreds {
   // static String clientId = "VBMRDWEVFV";
   // static String clientSecret = "199204";
 
-
   static String baseUrl = "https://www.mbank.com.np/";
   static String clientId = "JGUPGKBN2M";
   static String clientSecret = "205249";

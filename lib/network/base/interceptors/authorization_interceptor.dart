@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -10,18 +9,22 @@ import '../../apiResponse/OAuth.dart';
 
 class AuthorizationInterceptor extends Interceptor {
   @override
-  Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+  Future<void> onRequest(
+      RequestOptions options, RequestInterceptorHandler handler) async {
     if (options.path != ApiConstants.oAuthUrl) {
       OAuth? oAuth = await SharedPreferenceManager.getOAuth();
       if (oAuth != null) {
-        options.headers = {
+        /*  options.headers = {
           HttpHeaders.authorizationHeader: 'bearer ${oAuth.accessToken}',
+        };*/
+        Map<String, String> authHeader = {
+          HttpHeaders.authorizationHeader: 'bearer ${oAuth.accessToken}'
         };
-        AppLog.i("AuthorizationInterceptor", 'bearer ${oAuth.accessToken}');
+        options.headers.addAll(authHeader);
       }
     }
-    // options.headers['Content-type'] = 'application/json';
-    // options.headers['Accept'] = 'application/json';
+    AppLog.i("AuthorizationInterceptor", "${options.headers}");
+
     super.onRequest(options, handler);
   }
 }

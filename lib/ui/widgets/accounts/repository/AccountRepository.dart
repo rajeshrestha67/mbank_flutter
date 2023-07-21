@@ -17,22 +17,22 @@ class AccountRepository {
   Future<ApiResult<AccountResponse>> getAccount(
       Map<String, dynamic> params) async {
     try {
-      final response = await networkService.get(ApiConstants.accounts, params);
+      final response =
+          await networkService.get(ApiConstants.accounts, params, null);
       return ApiResult.success(data: AccountResponse.fromJson(response));
     } on AppException catch (e) {
       return ApiResult.failure(error: e);
     }
   }
 
-
   Future<ApiResult<CustomerDetailResponse>> getCustomerDetail(
       Map<String, dynamic> params) async {
     try {
       final response =
-      await networkService.get(ApiConstants.customerdetails, params);
+          await networkService.get(ApiConstants.customerdetails, params, null);
 
       CustomerDetailResponse customerDetailResponse =
-      CustomerDetailResponse.fromJson(response);
+          CustomerDetailResponse.fromJson(response);
       saveCustomerDetailToDB(customerDetailResponse.details);
       return ApiResult.success(data: customerDetailResponse);
     } on AppException catch (e) {
