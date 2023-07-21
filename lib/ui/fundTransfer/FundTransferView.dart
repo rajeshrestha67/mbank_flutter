@@ -14,7 +14,7 @@ import '../custom/CustomEditTextField/AppTextField.dart';
 import '../custom/CustomEditTextField/CustomRemarksTextField.dart';
 import '../topUp/MobileTopUpView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
-import 'SelectBeneficiaryView.dart';
+import '../beneficiary/SelectBeneficiaryView.dart';
 import 'SelectBranchView.dart';
 
 class FundTransferView extends StatefulWidget {
@@ -97,6 +97,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
   }
 
   _selectedBranch(String data) {
+    isSelectBranch=true;
     branchName = data;
   }
 
@@ -454,7 +455,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
       onTap: () {
         Navigator.of(context).push(MaterialPageRoute(
             builder: (context) =>
-                SelectBeneficiaryView(
+                BeneficiaryPage(
                   onAccountHolderName: _accountHolderName,
                   onAccountNumber: _accountNumber,
                   onBranch: _selectedBranch,)));

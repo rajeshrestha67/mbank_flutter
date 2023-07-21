@@ -8,6 +8,7 @@ class ApiConstants {
   static String bankingServices = "/appServiceManagement/appServices/bank/app";
   static String accounts = "api/accounts";
   static String topUp = "api/topup";
+  static String getBeneficiary = "api/getbeneficiary";
 }
 
 class UatCreds {
