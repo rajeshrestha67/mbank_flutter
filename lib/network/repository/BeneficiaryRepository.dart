@@ -14,7 +14,7 @@ class BeneficiaryRepository {
       Map<String, dynamic> params) async {
     try {
       final response =
-          await networkService.get(ApiConstants.getBeneficiary, params, null);
+          await networkService.get(ApiConstants.getBeneficiary, null, params);
       return ApiResult.success(data: BeneficiaryResponse.fromJson(response));
     } on AppException catch (e) {
       return ApiResult.failure(error: e);

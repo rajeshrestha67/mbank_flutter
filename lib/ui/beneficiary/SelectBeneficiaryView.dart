@@ -1,6 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
@@ -16,49 +15,52 @@ import '../custom/CustomEditTextField/AppTextField.dart';
 import '../custom/customButton/CustomProceedButton.dart';
 import 'bloc/BeneficiaryBloc.dart';
 import 'bloc/BeneficiaryEvent.dart';
-import 'model/BeneficiaryModel.dart';
 
 class SelectBeneficiaryView extends StatefulWidget {
-
-
-  const SelectBeneficiaryView({Key? key, }) : super(key: key);
+  const SelectBeneficiaryView({
+    Key? key,
+  }) : super(key: key);
 
   @override
   State<SelectBeneficiaryView> createState() => _SelectBeneficiaryViewState();
 }
 
 class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
-
   @override
   Widget build(BuildContext context) {
-    return  MultiRepositoryProvider(
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<BeneficiaryRepository>(
+            create: (context) => BeneficiaryRepository()),
+      ],
+      child: MultiBlocProvider(
           providers: [
-            RepositoryProvider<BeneficiaryRepository>(
-                create: (context)=>BeneficiaryRepository()
-            ),
+            BlocProvider<BeneficiaryBloc>(
+                create: (context) => BeneficiaryBloc(
+                      beneficiaryRepository:
+                          context.read<BeneficiaryRepository>(),
+                    )..add(BeneficiaryRequest()))
           ],
-          child: MultiBlocProvider(
-            providers: [
-              BlocProvider<BeneficiaryBloc>(
-                  create: (context)=>BeneficiaryBloc(
-                    beneficiaryRepository: context.read<BeneficiaryRepository>(),
-                  )..add(BeneficiaryRequest())
-              )
-            ],
-            child:BeneficiaryPage(onAccountHolderName: (String){} , onAccountNumber: (String ) {  }, onBranch: (String ) {  },)
-          ),
-      
+          child: BeneficiaryPage(
+            onAccountHolderName: (String) {},
+            onAccountNumber: (String) {},
+            onBranch: (String) {},
+          )),
     );
   }
-
 }
-
 
 class BeneficiaryPage extends StatefulWidget {
   final Function(String) onAccountHolderName;
   final Function(String) onAccountNumber;
   final Function(String) onBranch;
-  const BeneficiaryPage({Key? key, required this.onAccountHolderName, required this.onAccountNumber, required this.onBranch}) : super(key: key);
+
+  const BeneficiaryPage(
+      {Key? key,
+      required this.onAccountHolderName,
+      required this.onAccountNumber,
+      required this.onBranch})
+      : super(key: key);
 
   @override
   State<BeneficiaryPage> createState() => _BeneficiaryPageState();
@@ -74,23 +76,23 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   String accountNumberText = '';
   String nameText = '';
 
-  String nameErrorMsg="";
-  String accountNumberErrorMsg="";
-  //add Beneficiary View Data
+  String nameErrorMsg = "";
+  String accountNumberErrorMsg = "";
 
+  //add Beneficiary View Data
 
   //Listview Selected Data
   String selectedAccountNumber = "";
   String selectedAccountHolderName = "";
   String selectedBranch = "";
+
   //Listview Selected Data
 
   final TextEditingController nameController = TextEditingController();
   final TextEditingController accountNumberController = TextEditingController();
 
-  bool nameHolderError=false;
-  bool accountNumberError=false;
-
+  bool nameHolderError = false;
+  bool accountNumberError = false;
 
   // List<BeneficiaryModel> beneficiaryModel = [];
   var selectBeneficiaryBranch = [
@@ -101,29 +103,31 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
     'Dhunibesi Service Center',
   ];
 
-  List<BeneficiaryResponseDetails> beneficiaryResponseDetails=[];
-
-
+  List<BeneficiaryResponseDetails> beneficiaryResponseDetails = [];
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _chosenValue = selectBeneficiaryBranch[0];
-    setState(() {
-
-    });
-
   }
-
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: floatingActionView(),
-      body: SafeArea(
-        child:screenView(),
-      ));
+        floatingActionButton: floatingActionView(),
+        body: SafeArea(
+          child: Container(
+            color: Palette.getBackgroundColorWithOpacity(),
+            child: Column(
+              children: [
+                const AppToolbarView(
+                  titleName: Strings.selectBeneficiary,
+                ),
+                mainContextView(),
+              ],
+            ),
+          ),
+        ));
   }
 
   Widget floatingActionView() {
@@ -145,18 +149,6 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
     );
   }
 
-  Widget screenView() {
-    return Container(
-      color: Palette.getBackgroundColorWithOpacity(),
-      child: Column(
-        children: [
-          const AppToolbarView(titleName: Strings.selectBeneficiary,),
-          mainContextView(),
-        ],
-      ),
-    );
-  }
-
   Widget mainContextView() {
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -169,14 +161,10 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
             child: Expanded(
               child: Column(
                 children: [
-                  const SizedBox(
-                    height: 20,
-                  ),
+                  const SizedBox(height: 20),
                   showBeneficiaryListView(),
                   showAddBeneficiaryView(),
-                  SizedBox(
-                    height: 10,
-                  ),
+                  const SizedBox(height: 10),
                 ],
               ),
             ),
@@ -184,9 +172,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
         ),
       ),
     );
-
   }
-
 
   Widget showBeneficiaryListView() {
     return Visibility(
@@ -204,11 +190,11 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   }
 
   Widget beneficiaryListView() {
-    return BlocBuilder<BeneficiaryBloc,ApiResponseState>(
-      builder: (context,state){
-        if(state.status==Status.loading){
+    return BlocBuilder<BeneficiaryBloc, ApiResponseState>(
+      builder: (context, state) {
+        if (state.status == Status.loading) {
           return const CircularProgressIndicator();
-        }else if(state.status==Status.completed){
+        } else if (state.status == Status.completed) {
           return showListView(state.data);
         } else if (state.status == Status.error) {
           ErrorHandler.handleError(state.exception);
@@ -216,17 +202,12 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
         } else {
           return Container();
         }
-
       },
-
-
-
     );
-
   }
 
-  Widget showListView(BeneficiaryResponse data){
-    beneficiaryResponseDetails=data.details!;
+  Widget showListView(BeneficiaryResponse data) {
+    beneficiaryResponseDetails = data.details!;
 
     return ListView.builder(
         shrinkWrap: true,
@@ -237,11 +218,14 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
             onTap: () {
               setState(() {
                 //accountNumber
-                selectedAccountNumber = beneficiaryResponseDetails[index].accountNumber??"";
+                selectedAccountNumber =
+                    beneficiaryResponseDetails[index].accountNumber ?? "";
                 //name
-                selectedAccountHolderName = beneficiaryResponseDetails[index].name??"";
+                selectedAccountHolderName =
+                    beneficiaryResponseDetails[index].name ?? "";
                 //branch
-                selectedBranch = beneficiaryResponseDetails[index].bankBranchName??"";
+                selectedBranch =
+                    beneficiaryResponseDetails[index].bankBranchName ?? "";
 
                 //name
                 widget.onAccountHolderName(selectedAccountHolderName);
@@ -272,7 +256,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                beneficiaryResponseDetails[index].name??"",
+                                beneficiaryResponseDetails[index].name ?? "",
                                 style: const TextStyle(
                                     fontSize: mediumTextSize,
                                     fontFamily: Strings.fontFamily,
@@ -282,7 +266,9 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                                 height: 5,
                               ),
                               Text(
-                                beneficiaryResponseDetails[index].accountNumber??"",
+                                beneficiaryResponseDetails[index]
+                                        .accountNumber ??
+                                    "",
                                 style: const TextStyle(
                                     fontSize: regularTextSize,
                                     fontFamily: Strings.fontFamily,
@@ -292,8 +278,9 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                                 height: 5,
                               ),
                               Text(
-                                beneficiaryResponseDetails[index].bankBranchName??"",
-
+                                beneficiaryResponseDetails[index]
+                                        .bankBranchName ??
+                                    "",
                                 style: const TextStyle(
                                     fontSize: regularTextSize,
                                     fontFamily: Strings.fontFamily,
@@ -303,7 +290,8 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                                 height: 5,
                               ),
                               Text(
-                                beneficiaryResponseDetails[index].bankName??"",
+                                beneficiaryResponseDetails[index].bankName ??
+                                    "",
                                 style: TextStyle(
                                     fontSize: regularTextSize,
                                     fontFamily: Strings.fontFamily,
@@ -324,11 +312,17 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                                 setState(() {
                                   showBeneficiaryView = false;
                                   addBeneficiaryView = true;
-                                  nameText = beneficiaryResponseDetails[index].name??"";
+                                  nameText =
+                                      beneficiaryResponseDetails[index].name ??
+                                          "";
                                   accountNumberText =
-                                      beneficiaryResponseDetails[index].accountNumber??"";
+                                      beneficiaryResponseDetails[index]
+                                              .accountNumber ??
+                                          "";
                                   _chosenValue =
-                                      beneficiaryResponseDetails[index].bankBranchName??"";
+                                      beneficiaryResponseDetails[index]
+                                              .bankBranchName ??
+                                          "";
                                 });
                               },
                               child: const Icon(
@@ -344,82 +338,82 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                                   showDialog(
                                       context: context,
                                       builder: (context) => Padding(
-                                        padding: const EdgeInsets.all(15.0),
-                                        child: AlertDialog(
-                                          insetPadding: EdgeInsets.zero,
-                                          shape:
-                                          const RoundedRectangleBorder(
-                                              borderRadius:
-                                              BorderRadius.all(
-                                                  Radius.circular(
-                                                      8))),
-                                          title: const Text(
-                                            "Are You Sure?",
-                                            style: TextStyle(
-                                                fontSize: mediumTextSize,
-                                                fontFamily:
-                                                Strings.fontFamily,
-                                                fontWeight:
-                                                FontWeight.bold),
-                                          ),
-                                          content:
-                                          Builder(builder: (context) {
-                                            var width =
-                                                MediaQuery.of(context)
-                                                    .size
-                                                    .width;
+                                            padding: const EdgeInsets.all(15.0),
+                                            child: AlertDialog(
+                                              insetPadding: EdgeInsets.zero,
+                                              shape:
+                                                  const RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.all(
+                                                              Radius.circular(
+                                                                  8))),
+                                              title: const Text(
+                                                "Are You Sure?",
+                                                style: TextStyle(
+                                                    fontSize: mediumTextSize,
+                                                    fontFamily:
+                                                        Strings.fontFamily,
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                              ),
+                                              content:
+                                                  Builder(builder: (context) {
+                                                var width =
+                                                    MediaQuery.of(context)
+                                                        .size
+                                                        .width;
 
-                                            return SizedBox(
-                                                width: width,
-                                                child: const Text(
-                                                  'Do you really want to delete?',
-                                                  style: TextStyle(
-                                                      fontSize:
-                                                      smallTextSize,
-                                                      fontFamily: Strings
-                                                          .fontFamily,
-                                                      fontWeight: FontWeight
-                                                          .normal),
-                                                ));
-                                          }),
-                                          actions: [
-                                            TextButton(
-                                                onPressed: () {
-                                                  Navigator.of(context)
-                                                      .pop();
-                                                },
-                                                child: const Text(
-                                                  'Cancel',
-                                                  style: TextStyle(
-                                                      fontSize:
-                                                      smallTextSize,
-                                                      fontFamily: Strings
-                                                          .fontFamily,
-                                                      fontWeight: FontWeight
-                                                          .normal),
-                                                )),
-                                            TextButton(
-                                                onPressed: () {
-                                                  Navigator.of(context)
-                                                      .pop();
-                                                  setState(() {
-                                                    beneficiaryResponseDetails
-                                                        .removeAt(index);
-                                                  });
-                                                },
-                                                child: const Text(
-                                                  'OK',
-                                                  style: TextStyle(
-                                                      fontSize:
-                                                      smallTextSize,
-                                                      fontFamily: Strings
-                                                          .fontFamily,
-                                                      fontWeight: FontWeight
-                                                          .normal),
-                                                ))
-                                          ],
-                                        ),
-                                      ));
+                                                return SizedBox(
+                                                    width: width,
+                                                    child: const Text(
+                                                      'Do you really want to delete?',
+                                                      style: TextStyle(
+                                                          fontSize:
+                                                              smallTextSize,
+                                                          fontFamily: Strings
+                                                              .fontFamily,
+                                                          fontWeight: FontWeight
+                                                              .normal),
+                                                    ));
+                                              }),
+                                              actions: [
+                                                TextButton(
+                                                    onPressed: () {
+                                                      Navigator.of(context)
+                                                          .pop();
+                                                    },
+                                                    child: const Text(
+                                                      'Cancel',
+                                                      style: TextStyle(
+                                                          fontSize:
+                                                              smallTextSize,
+                                                          fontFamily: Strings
+                                                              .fontFamily,
+                                                          fontWeight: FontWeight
+                                                              .normal),
+                                                    )),
+                                                TextButton(
+                                                    onPressed: () {
+                                                      Navigator.of(context)
+                                                          .pop();
+                                                      setState(() {
+                                                        beneficiaryResponseDetails
+                                                            .removeAt(index);
+                                                      });
+                                                    },
+                                                    child: const Text(
+                                                      'OK',
+                                                      style: TextStyle(
+                                                          fontSize:
+                                                              smallTextSize,
+                                                          fontFamily: Strings
+                                                              .fontFamily,
+                                                          fontWeight: FontWeight
+                                                              .normal),
+                                                    ))
+                                              ],
+                                            ),
+                                          ));
                                 });
                               },
                               child: const Icon(
@@ -469,7 +463,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                   decoration: InputDecoration(
                       border: InputBorder.none,
                       labelStyle:
-                      TextStyle(fontSize: 12, color: Palette.primaryColor),
+                          TextStyle(fontSize: 12, color: Palette.primaryColor),
                       contentPadding: EdgeInsets.zero,
                       isDense: true,
                       hintStyle: TextStyle(
@@ -503,9 +497,9 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                 controller: nameController,
                 maxLines: 1,
                 hasError: nameHolderError,
-                errorText: nameHolderError ? nameErrorMsg: "",
+                errorText: nameHolderError ? nameErrorMsg : "",
                 onChanged: (value) {
-                  nameText=value;
+                  nameText = value;
                   setState(() {
                     nameHolderError = false;
                   });
@@ -523,9 +517,9 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                 controller: accountNumberController,
                 hasError: accountNumberError,
                 maxLines: 1,
-                errorText: accountNumberError ? accountNumberErrorMsg: "",
+                errorText: accountNumberError ? accountNumberErrorMsg : "",
                 onChanged: (value) {
-                  accountNumberText=value;
+                  accountNumberText = value;
                   setState(() {
                     accountNumberError = false;
                   });
@@ -533,7 +527,6 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
               ),
             ),
           ),
-
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Container(
@@ -575,67 +568,68 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
           GestureDetector(
             onTap: () {
               setState(() {
-
-                nameHolderError=!nameValidation(nameController.text.toString());
-                accountNumberError=!accountNumberValidation(accountNumberController.text.toString());
+                nameHolderError =
+                    !nameValidation(nameController.text.toString());
+                accountNumberError = !accountNumberValidation(
+                    accountNumberController.text.toString());
 
                 if (!nameHolderError && !accountNumberError) {
                   showDialog(
                       context: context,
                       builder: (context) => Padding(
-                        padding: const EdgeInsets.all(15.0),
-                        child: AlertDialog(
-                          insetPadding: EdgeInsets.zero,
-                          shape: const RoundedRectangleBorder(
-                              borderRadius:
-                              BorderRadius.all(Radius.circular(8))),
-                          title: const Text(
-                            "Beneficiary Added/Updated",
-                            style: TextStyle(
-                                fontSize: mediumTextSize,
-                                fontFamily: Strings.fontFamily,
-                                fontWeight: FontWeight.bold),
-                          ),
-                          content: Builder(builder: (context) {
-                            var width = MediaQuery.of(context).size.width;
+                            padding: const EdgeInsets.all(15.0),
+                            child: AlertDialog(
+                              insetPadding: EdgeInsets.zero,
+                              shape: const RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(8))),
+                              title: const Text(
+                                "Beneficiary Added/Updated",
+                                style: TextStyle(
+                                    fontSize: mediumTextSize,
+                                    fontFamily: Strings.fontFamily,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              content: Builder(builder: (context) {
+                                var width = MediaQuery.of(context).size.width;
 
-                            return SizedBox(
-                                width: width,
-                                child: const Text(
-                                  'Beneficiary Added/Updated Successfully',
-                                  style: TextStyle(
-                                      fontSize: smallTextSize,
-                                      fontFamily: Strings.fontFamily,
-                                      fontWeight: FontWeight.normal),
-                                ));
-                          }),
-                          actions: [
-                            TextButton(
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                  setState(() {
-                                    beneficiaryResponseDetails.add(BeneficiaryResponseDetails(
-                                        name: nameText,
-                                        accountNumber: accountNumberText,
-
+                                return SizedBox(
+                                    width: width,
+                                    child: const Text(
+                                      'Beneficiary Added/Updated Successfully',
+                                      style: TextStyle(
+                                          fontSize: smallTextSize,
+                                          fontFamily: Strings.fontFamily,
+                                          fontWeight: FontWeight.normal),
                                     ));
-                                    nameController.clear();
-                                    accountNumberController.clear();
-                                    addBeneficiaryView = false;
-                                    showBeneficiaryView = true;
-                                    addFloatingActionButton = true;
-                                  });
-                                },
-                                child: Text(
-                                  Strings.ok,
-                                  style: const TextStyle(
-                                      fontSize: smallTextSize,
-                                      fontFamily: Strings.fontFamily,
-                                      fontWeight: FontWeight.normal),
-                                ))
-                          ],
-                        ),
-                      ));
+                              }),
+                              actions: [
+                                TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context).pop();
+                                      setState(() {
+                                        beneficiaryResponseDetails
+                                            .add(BeneficiaryResponseDetails(
+                                          name: nameText,
+                                          accountNumber: accountNumberText,
+                                        ));
+                                        nameController.clear();
+                                        accountNumberController.clear();
+                                        addBeneficiaryView = false;
+                                        showBeneficiaryView = true;
+                                        addFloatingActionButton = true;
+                                      });
+                                    },
+                                    child: Text(
+                                      Strings.ok,
+                                      style: const TextStyle(
+                                          fontSize: smallTextSize,
+                                          fontFamily: Strings.fontFamily,
+                                          fontWeight: FontWeight.normal),
+                                    ))
+                              ],
+                            ),
+                          ));
                 } else {
                   print('invalid');
                 }
@@ -664,12 +658,13 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
       nameText = data;
     });
   }
+
   bool nameValidation(String name) {
-    if(name.isEmpty){
-      nameErrorMsg="Empty Name Field";
+    if (name.isEmpty) {
+      nameErrorMsg = "Empty Name Field";
       return false;
-    }else if (name.split(" ").length==1) {
-      nameErrorMsg="Enter Full Name";
+    } else if (name.split(" ").length == 1) {
+      nameErrorMsg = "Enter Full Name";
       return false;
     } else {
       return true;
@@ -677,8 +672,8 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   }
 
   bool accountNumberValidation(String accountNumber) {
-    if(accountNumber.isEmpty){
-      accountNumberErrorMsg="Empty Account Number Field";
+    if (accountNumber.isEmpty) {
+      accountNumberErrorMsg = "Empty Account Number Field";
       return false;
     } else {
       return true;
