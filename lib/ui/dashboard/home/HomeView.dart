@@ -10,6 +10,7 @@ import 'package:mbank_app_flutter/ui/TestUI.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/CategoryServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserAccountItem.dart';
 import 'package:mbank_app_flutter/ui/dashboard/widget/BankBannerView.dart';
@@ -19,9 +20,12 @@ import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
+import '../../../support/ConfigConstants/AppConstants.dart';
 import '../../../support/utils/managers/ImageManager.dart';
+import '../../banner/BannerView.dart';
 import '../../categoryServices/serviceList/CategoryServiceListView.dart';
 import '../../decoration/Styles.dart';
+import '../../decoration/TextStyleManager.dart';
 import '../../topUp/MobileTopUpView.dart';
 
 class HomeView extends StatefulWidget {
@@ -35,30 +39,31 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: MultiRepositoryProvider(
-      providers: [
-        RepositoryProvider<HomeRepository>(
-          create: (context) => HomeRepository(),
-        )
-      ],
-      child: MultiBlocProvider(
+      body: MultiRepositoryProvider(
         providers: [
-          BlocProvider<CustomerDetailBloc>(
-              create: (context) => HomeBloc(
-                    homeRepository: context.read<HomeRepository>(),
-                  )..add(FetchUserDetail())),
-          BlocProvider<BankingServiceBloc>(
-              create: (context) => HomeBloc(
-                    homeRepository: context.read<HomeRepository>(),
-                  )..add(FetchBankingService())),
-          BlocProvider<CategoryBloc>(
-              create: (context) => HomeBloc(
-                    homeRepository: context.read<HomeRepository>(),
-                  )..add(FetchCategoryWiseService())),
+          RepositoryProvider<HomeRepository>(
+            create: (context) => HomeRepository(),
+          ),
         ],
-        child: HomePage(),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider<CustomerDetailBloc>(
+                create: (context) => HomeBloc(
+                      homeRepository: context.read<HomeRepository>(),
+                    )..add(FetchUserDetail())),
+            BlocProvider<BankingServiceBloc>(
+                create: (context) => HomeBloc(
+                      homeRepository: context.read<HomeRepository>(),
+                    )..add(FetchBankingService())),
+            BlocProvider<CategoryBloc>(
+                create: (context) => HomeBloc(
+                      homeRepository: context.read<HomeRepository>(),
+                    )..add(FetchCategoryWiseService())),
+          ],
+          child: const HomePage(),
+        ),
       ),
-    ));
+    );
   }
 }
 
@@ -82,72 +87,69 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const BankBannerView(),
-        BlocBuilder<CustomerDetailBloc, ApiResponseState>(
-            builder: (context, state) {
-          if (state.status == Status.loading) {
-            return const CircularProgressIndicator();
-          } else if (state.status == Status.completed) {
-            return profileView(state.data);
-          } else if (state.status == Status.error) {
-            ErrorHandler.handleError(state.exception);
-            return Container();
-          } else {
-            return Container();
-          }
-        }),
-        BlocBuilder<BankingServiceBloc, ApiResponseState>(
-            builder: (context, state) {
-          if (state.status == Status.completed) {
-            return loadBankingService(state.data);
-          } else {
-            return Container();
-          }
-        }),
-
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Container(
-            decoration: BoxDecoration(
-                color: Palette.getBackgroundColorWithOpacity(),
-                borderRadius: const BorderRadius.all(Radius.circular(6)),
-                border: Border.all(color: Palette.primaryColor, width: 1.0)),
-            child: Padding(
-              padding: const EdgeInsets.all(halfPadding),
-              child: Row(
-                children: [
-                  Image.asset(
-                    "assets/icons/ic_badge.png",
-                    height: 30,
-                    width: 30,
-                    color: Palette.primaryColor,
-                  ),
-                  const SizedBox(width: 4),
-                  const Flexible(
-                    child: Text(
-                      "mBank मोबाइल बैंकिंग मार्फत IME Pay मा लोड गर्नेलाई गजब को अफर !! रु १००० भन्दा माथि लोड गर्ने ग्राहकहरु लाई रु १०० सम्म cashback !! ",
-                      style: TextStyle(fontSize: 11),
-                    ),
-                  )
-                ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Container(
+            margin: EdgeInsets.zero,
+            decoration: const BoxDecoration(
+              color: Palette.primaryColor,
+              borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(cardRadius),
+                  bottomRight: Radius.circular(cardRadius)),
+            ),
+            child: Column(
+              children: [
+                const BankBannerView(),
+                BlocBuilder<CustomerDetailBloc, ApiResponseState>(
+                  builder: (context, state) {
+                    if (state.status == Status.loading) {
+                      return const CircularProgressIndicator();
+                    } else if (state.status == Status.completed) {
+                      return profileView(state.data);
+                    } else if (state.status == Status.error) {
+                      ErrorHandler.handleError(state.exception);
+                      return Container();
+                    } else {
+                      return Container();
+                    }
+                  },
+                ),
+                const SizedBox(height: 20)
+              ],
+            ),
+          ),
+          BlocBuilder<BankingServiceBloc, ApiResponseState>(
+              builder: (context, state) {
+            if (state.status == Status.completed) {
+              return loadBankingService(state.data);
+            } else {
+              return Container();
+            }
+          }),
+          loadEventView(),
+          BannerView(type: BannerType.WithOutType),
+          //category bloc builder
+          Padding(
+            padding: const EdgeInsets.only(left: padding),
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Text(
+                Strings.quickPayments,
+                style: getMediumHeadingStyleBlack(),
               ),
             ),
           ),
-        ),
-
-        //category bloc builder
-        BlocBuilder<CategoryBloc, ApiResponseState>(builder: (context, state) {
-          if (state.status == Status.completed) {
-            return loadCategories(state.data);
-          } else {
-            return Container();
-          }
-        }),
-
-        //banking service bloc builder
-      ],
+          BlocBuilder<CategoryBloc, ApiResponseState>(
+              builder: (context, state) {
+            if (state.status == Status.completed) {
+              return loadCategories(state.data);
+            } else {
+              return Container();
+            }
+          }),
+        ],
+      ),
     );
   }
 
@@ -259,75 +261,86 @@ class _HomePageState extends State<HomePage> {
 
   Widget loadBankingService(List<BankingServiceDetails> data) {
     List<BankingServiceDetails> activeService = data;
-    return Container(
-        /* color: Palette.primaryColor,
-      height: 100,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: activeService.length,
-        itemBuilder: (BuildContext context, int index) =>
-            BankingServiceItemView(bankingServiceDetail: activeService[index]),
-      ),*/
-        );
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Palette.primaryColor,
+          // borderRadius: const BorderRadius.all(Radius.circular(15)),
+          // border: Border.all(width: 0.2, color: Palette.black),
+        ),
+        height: 100,
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          itemCount: activeService.length,
+          itemBuilder: (BuildContext context, int index) =>
+              BankingServiceItemView(
+                  bankingServiceDetail: activeService[index]),
+        ),
+      ),
+    );
   }
 
   Widget loadCategories(List<CategoryDetails> categoryDetailsList) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.only(
-          top: padding,
-        ),
-        child: Container(
-          decoration: getRoundEdgesTopLeftRightOnly(),
-          child: GridView.count(
-            crossAxisCount: 4,
-            children: List.generate(categoryDetailsList.length, (index) {
-              CategoryDetails categoryDetails = categoryDetailsList[index];
-              return GestureDetector(
-                child: CategoryItemView(categoryDetails: categoryDetails),
-                onTap: () {
-                  switch (categoryDetails.name!.toLowerCase()) {
-                    case "category":
-                    case "mobile top-up":
-                    case "mobile -top up":
-                    case "top up":
+    /* return Expanded(
+      child:*/
+    return Padding(
+      padding: const EdgeInsets.only(
+        top: padding,
+      ),
+      child: Container(
+        decoration: getRoundEdgesTopLeftRightOnly(),
+        child: GridView.count(
+          crossAxisCount: 4,
+          shrinkWrap: true,
+          physics: const PageScrollPhysics(),
+          children: List.generate(categoryDetailsList.length, (index) {
+            CategoryDetails categoryDetails = categoryDetailsList[index];
+            return GestureDetector(
+              child: CategoryItemView(categoryDetails: categoryDetails),
+              onTap: () {
+                switch (categoryDetails.name!.toLowerCase()) {
+                  case "category":
+                  case "mobile top-up":
+                  case "mobile -top up":
+                  case "top up":
+                    Navigator.push(context,
+                        MaterialPageRoute(builder: (context) {
+                      return MobileTopupView(
+                        categoryDetails: categoryDetails,
+                        customerDetails: customerDetails,
+                      );
+                    }));
+                    break;
+                  default:
+                    if (categoryDetails.services != null &&
+                        categoryDetails.services!.length > 1) {
+                      List<Services> serviceList = categoryDetails.services!;
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
-                        return MobileTopupView(
-                          categoryDetails: categoryDetails,
-                          customerDetails: customerDetails,
-                        );
+                        return CategoryServiceListView(
+                            title: categoryDetails.name ?? '',
+                            serviceList: serviceList);
                       }));
-                      break;
-                    default:
+                    } else {
                       if (categoryDetails.services != null &&
-                          categoryDetails.services!.length > 1) {
-                        List<Services> serviceList = categoryDetails.services!;
+                          categoryDetails.services!.isNotEmpty) {
+                        Services services = categoryDetails.services![0];
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) {
-                          return CategoryServiceListView(
-                              title: categoryDetails.name ?? '',
-                              serviceList: serviceList);
+                          return CategoryServiceView(services: services);
                         }));
-                      } else {
-                        if (categoryDetails.services != null &&
-                            categoryDetails.services!.isNotEmpty) {
-                          Services services = categoryDetails.services![0];
-                          Navigator.push(context,
-                              MaterialPageRoute(builder: (context) {
-                            return CategoryServiceView(services: services);
-                          }));
-                        }
                       }
+                    }
 
-                      break;
-                  }
-                },
-              );
-            }),
-          ),
+                    break;
+                }
+              },
+            );
+          }),
         ),
       ),
+      /*),*/
     );
   }
 
@@ -348,5 +361,37 @@ class _HomePageState extends State<HomePage> {
       activeService.add(service);
     }
     return activeService;
+  }
+
+  Widget loadEventView() {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Container(
+        decoration: BoxDecoration(
+            color: Palette.getBackgroundColorWithOpacity(),
+            borderRadius: const BorderRadius.all(Radius.circular(6)),
+            border: Border.all(color: Palette.primaryColor, width: 1.0)),
+        child: Padding(
+          padding: const EdgeInsets.all(halfPadding),
+          child: Row(
+            children: [
+              Image.asset(
+                "assets/icons/ic_badge.png",
+                height: 30,
+                width: 30,
+                color: Palette.primaryColor,
+              ),
+              const SizedBox(width: 4),
+              const Flexible(
+                child: Text(
+                  "mBank मोबाइल बैंकिंग मार्फत IME Pay मा लोड गर्नेलाई गजब को अफर !! रु १००० भन्दा माथि लोड गर्ने ग्राहकहरु लाई रु १०० सम्म cashback !! ",
+                  style: TextStyle(fontSize: 11),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

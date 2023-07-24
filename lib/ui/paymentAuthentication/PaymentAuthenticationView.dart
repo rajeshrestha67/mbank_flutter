@@ -200,7 +200,6 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                       color: Palette.textColor,
                       fontSize: 14,
                       fontFamily: Strings.fontFamily,
-
                       fontWeight: FontWeight.normal),
                 ),
               ),
@@ -278,7 +277,6 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                 },
                 child: Text(
                   Strings.back,
-
                   style: regularTextStyleColorblack(),
                 )),
           ),
@@ -317,7 +315,6 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                   color: Palette.primaryColor,
                   fontSize: 14,
                   fontFamily: Strings.fontFamily,
-
                   fontWeight: FontWeight.bold),
             ),
           )
@@ -357,7 +354,6 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                         color: Palette.primaryColor,
                         fontSize: 14,
                         fontFamily: Strings.fontFamily,
-
                         fontWeight: FontWeight.bold),
                   ),
                 )
@@ -715,7 +711,8 @@ class InputView extends StatelessWidget {
               counterText: '',
               hintStyle: TextStyle(
                   fontFamily: Strings.fontFamily,
-                  color: Colors.black, fontSize: 20.0)),
+                  color: Colors.black,
+                  fontSize: 20.0)),
           onChanged: (value) {
             if (value.length == 1) {
               FocusScope.of(context).nextFocus();

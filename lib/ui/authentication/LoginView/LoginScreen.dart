@@ -6,15 +6,16 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
-import 'package:mbank_app_flutter/ui/authentication/LoginView/widgets/BannerView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
+import '../../../support/ConfigConstants/AppConstants.dart';
 import '../../../support/RouteContants.dart';
 import '../../../support/utils/AssetsManager.dart';
 import '../../../support/utils/SharedPreferenceManager.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
+import '../../banner/BannerView.dart';
 import 'bloc/authBloc/login_bloc.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -90,8 +91,16 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     width = MediaQuery.of(context).size.width;
-    return Column(
-      children: [loginInputView(context), BannerView(type: "login")],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          loginInputView(context),
+          BannerView(
+            type: BannerType.WithType,
+            bannerService: BannerService.LoginScreenImage,
+          ),
+        ],
+      ),
     );
   }
 
@@ -143,7 +152,9 @@ class _LoginPageState extends State<LoginPage> {
         ),
         const Text(
           Strings.enterYourCredentialsBelowToLogin,
-          style: TextStyle(fontSize: 12, color: Palette.white,
+          style: TextStyle(
+            fontSize: 12,
+            color: Palette.white,
             fontFamily: Strings.fontFamily,
           ),
         ),
@@ -222,8 +233,8 @@ class _LoginPageState extends State<LoginPage> {
                     Text(
                       Strings.faq,
                       style: TextStyle(
-                          fontSize: smallTextSize,
-                          color: Palette.secondaryTextColor,
+                        fontSize: smallTextSize,
+                        color: Palette.secondaryTextColor,
                         fontFamily: Strings.fontFamily,
                       ),
                     ),

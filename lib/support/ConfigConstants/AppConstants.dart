@@ -10,3 +10,20 @@ class AppConstants {
 
   static String appStart = "app_start";
 }
+
+class BannerService {
+  static String LoadWalletBanner = "LoadWalletBanner";
+  static String BankingBannerHeader = "BankingBannerHeader";
+  static String LoginScreenImage = "LoginScreenImage";
+  static String HomeScreenImage = "HomeScreenImage";
+  static String OfferBanner = "OfferBanner";
+  static String BankingBannerFooter = "BankingBannerFooter";
+  static String LoanBannerHeader = "LoanBannerHeader";
+  static String LoanBannerFooter = "LoanBannerFooter";
+}
+
+class BannerType {
+  static String WithType = "WithType";
+  static String WithOutType = "WithOutType";
+  static String footer = "footer";
+}

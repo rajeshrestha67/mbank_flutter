@@ -2,6 +2,7 @@ class ApiConstants {
   static const bool isProductionMode = false;
 
   static String bannerImage = "get/bannerimage";
+  static String footerImage = "get/footerimages";
   static String oAuthUrl = "oauth/token";
   static String customerdetails = "api/customerdetails";
   static String category = "api/category";
@@ -16,11 +17,11 @@ class ApiConstants {
 }
 
 class UatCreds {
-  // static String baseUrl = "http://172.16.55.3:9091/";
-  // static String clientId = "VBMRDWEVFV";
-  // static String clientSecret = "199204";
+  static String baseUrl = "http://172.16.55.3:9091/";
+  static String clientId = "VBMRDWEVFV";
+  static String clientSecret = "199204";
 
-  static String baseUrl = "https://www.mbank.com.np/";
+/*static String baseUrl = "https://www.mbank.com.np/";
   static String clientId = "JGUPGKBN2M";
-  static String clientSecret = "205249";
+  static String clientSecret = "205249";*/
 }

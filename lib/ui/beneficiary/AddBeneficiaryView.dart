@@ -1,8 +1,5 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
@@ -14,7 +11,6 @@ import '../bankBranch/SelectBranchView.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
 import '../custom/appToolbar/AppToolbar.dart';
 import '../custom/customButton/CustomProceedButton.dart';
-import 'bloc/BeneficiaryEvent.dart';
 
 class AddBeneficiaryView extends StatefulWidget {
   final List<BeneficiaryResponseDetails> beneficiaryResponseDetails;
@@ -191,15 +187,16 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
                                         onPressed: () {
                                           Navigator.of(context).pop();
                                           setState(() {
-                                            context.read<BeneficiaryBloc>().add(AddBeneficiary(beneficiaryDetails));
+                                            /*context.read<BeneficiaryBloc>().add(AddBeneficiary(beneficiaryDetails));
                                             widget.beneficiaryResponseDetails
                                                 .add(BeneficiaryResponseDetails(
                                               name: nameText,
                                               accountNumber: accountNumberText,
                                             ));
                                             nameController.clear();
-                                            accountNumberController.clear();
-                                          });
+                                            accountNumberController.clear();*/
+                                          }
+                                          );
                                         },
                                         child: Text(
                                           Strings.ok,

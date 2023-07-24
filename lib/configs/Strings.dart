@@ -166,4 +166,6 @@ class Strings {
       "Send Money to account maintained at different bank";
 
   static String loginWithBiometrics = "Login with biometrics";
+
+  static String quickPayments = "Quick Payments";
 }

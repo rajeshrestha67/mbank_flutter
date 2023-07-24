@@ -14,9 +14,9 @@ class BannerItemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
-    return SizedBox(
+    return Container(
         width: width,
-        height: 160,
+        height: 130,
         child: detail.image != null
             ? loadBanner(AppConstants.baseUrl + detail.image!)
             : showEmptyBanner());
@@ -24,7 +24,10 @@ class BannerItemView extends StatelessWidget {
 
   Widget loadBanner(String url) {
     return GestureDetector(
-      child: Image.network(url),
+      child: Image.network(
+        url,
+        fit: BoxFit.fill,
+      ),
       onTap: () {
         Toastutils.showToast("show banner details");
       },

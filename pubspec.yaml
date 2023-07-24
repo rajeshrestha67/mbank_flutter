@@ -60,6 +60,7 @@ dependencies:
   freezed: ^2.3.5
   dropdown_button2: ^2.1.4
   horizontal_list: ^0.0.7
+#  flutter_expandable_fab: ^1.8.1
 #  flutter_form_builder: ^8.0.0
 #  form_builder_validators: ^8.3.0
 
