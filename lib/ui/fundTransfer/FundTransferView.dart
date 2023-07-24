@@ -12,7 +12,7 @@ import '../beneficiary/SelectBeneficiaryView.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
 import '../topUp/MobileTopUpView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
-import 'SelectBranchView.dart';
+import '../bankBranch/SelectBranchView.dart';
 
 class FundTransferView extends StatefulWidget {
   const FundTransferView({Key? key}) : super(key: key);
@@ -27,11 +27,7 @@ class _FundTransferViewState extends State<FundTransferView> {
     return Scaffold(
       body: SafeArea(
         child: FundTransferPage(),
-        // child: MultiRepositoryProvider(
-        //   providers: [
-        //
-        //   ],
-        // ),
+
       ),
     );
   }
@@ -74,7 +70,10 @@ class _FundTransferPageState extends State<FundTransferPage> {
 
   //branch selected from on click in branch field
   branchSelected(String data) {
-    branchName = data;
+    setState(() {
+      branchName = data;
+
+    });
   }
 
   // data received from beneficiary view
@@ -359,10 +358,13 @@ class _FundTransferPageState extends State<FundTransferPage> {
       visible: isSelectBranch,
       child: GestureDetector(
         onTap: () {
-          Navigator.of(context).push(MaterialPageRoute(
-              builder: (context) => SelectBranchView(
-                    onBranchSeleted: branchSelected,
-                  )));
+          setState(() {
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => SelectBranchView(
+                  onBranchSeleted: branchSelected,
+                )));
+          });
+
         },
         child: Padding(
           padding: const EdgeInsets.all(halfMargin),
@@ -423,12 +425,11 @@ class _FundTransferPageState extends State<FundTransferPage> {
       onTap: () {
         Navigator.of(context).push(MaterialPageRoute(
             builder:
-                (context) => /*
-                BeneficiaryPage(
+                (context) =>
+                    SelectBeneficiaryView(
                   onAccountHolderName: _accountHolderName,
                   onAccountNumber: _accountNumber,
-                  onBranch: _selectedBranch,)*/
-                    SelectBeneficiaryView()));
+                  onBranch: _selectedBranch,)));
       },
       child: const Icon(
         Icons.account_circle,

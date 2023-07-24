@@ -23,6 +23,7 @@ const double categoryItemHeight = 76;
 
 const double cardRadius = 15;
 const double editTextRadius = 5;
+const double containerRadius = 6;
 
 const double mediumHeadingSize = 18;
 

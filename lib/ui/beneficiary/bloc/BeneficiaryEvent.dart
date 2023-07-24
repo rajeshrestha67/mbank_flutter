@@ -1,5 +1,8 @@
 
+import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
+
 abstract class BeneficiaryEvent{
+
 
   const BeneficiaryEvent();
 
@@ -11,6 +14,11 @@ class BeneficiaryRequest extends BeneficiaryEvent{
 }
 
 class AddBeneficiary extends BeneficiaryEvent{
+  BeneficiaryResponseDetails beneficiaryDetails;
+
+  AddBeneficiary({required this.beneficiaryDetails});
+
+
   @override
   List<Object?> get props => [];
 

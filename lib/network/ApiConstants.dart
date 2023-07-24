@@ -9,6 +9,10 @@ class ApiConstants {
   static String accounts = "api/accounts";
   static String topUp = "api/topup";
   static String getBeneficiary = "api/getbeneficiary";
+  static String addBeneficiary = "api/addcustomerbeneficiary";
+  static String updatedBeneficiary = "api/editcustomerbeneficiary";
+  static String deleteBeneficiary = "api/deletecustomerbeneficiary";
+  static String bankBranches = "get/bankbranches";
 }
 
 class UatCreds {
