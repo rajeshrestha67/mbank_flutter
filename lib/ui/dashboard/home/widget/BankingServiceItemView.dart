@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
@@ -7,7 +6,6 @@ import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 
 import '../../../../configs/Dimens.dart';
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
-import '../../../../network/apiResponse/CategoryResponse.dart';
 
 //Home top section item view
 class BankingServiceItemView extends StatelessWidget {
@@ -24,8 +22,10 @@ class BankingServiceItemView extends StatelessWidget {
         child: Column(
           children: [
             Card(
+              shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(10))),
               child: Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.all(12.0),
                 child: Image.network(
                   AppConstants.baseUrl + (bankingServiceDetail.imageUrl ?? ''),
                   height: 30,
@@ -45,7 +45,7 @@ class BankingServiceItemView extends StatelessWidget {
                     fontFamily: Strings.fontFamily,
                     fontSize: regularTextSize,
                     fontWeight: FontWeight.w500,
-                    color: Palette.white),
+                    color: Palette.textColor),
               ),
             )
           ],
