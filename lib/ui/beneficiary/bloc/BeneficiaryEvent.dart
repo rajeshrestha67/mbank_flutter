@@ -16,18 +16,21 @@ class BeneficiaryRequest extends BeneficiaryEvent{
 class AddBeneficiary extends BeneficiaryEvent{
   BeneficiaryResponseDetails beneficiaryDetails;
 
-  AddBeneficiary({required this.beneficiaryDetails});
-
+  AddBeneficiary( this.beneficiaryDetails);
 
   @override
   List<Object?> get props => [];
 
 }
-class UpdateBeneficiary extends BeneficiaryEvent{
-  @override
-  List<Object?> get props => [];
-
-}
+// class UpdateBeneficiary extends BeneficiaryEvent{
+//   @override
+//   List<Object?> get props => [];
+//
+// }
 class DeleteBeneficiary extends BeneficiaryEvent{
+  int id;
+  DeleteBeneficiary(this.id);
 
+  @override
+  List<Object?> get props => [];
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
@@ -68,10 +69,13 @@ class _FundTransferPageState extends State<FundTransferPage> {
   TextEditingController amountController = TextEditingController();
   TextEditingController remarksController = TextEditingController();
 
+  late BankBranchResponseDetails bankBranchResponseDetails;
+
   //branch selected from on click in branch field
-  branchSelected(String data) {
+  branchSelected(BankBranchResponseDetails data) {
     setState(() {
-      branchName = data;
+      bankBranchResponseDetails=data;
+      branchName = bankBranchResponseDetails.name??"";
 
     });
   }
@@ -361,7 +365,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
           setState(() {
             Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => SelectBranchView(
-                  onBranchSeleted: branchSelected,
+                  bankBranchDetails: branchSelected,
                 )));
           });
 

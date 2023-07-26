@@ -48,8 +48,11 @@ class NetworkService {
     }
   }
 
-  Future<dynamic> post(String endpointUrl, Map<String, String> params,
-      Map<String, dynamic>? bodyParams) async {
+  Future<dynamic> post(String endpointUrl, Map<String, dynamic>? params,
+  Map<String, dynamic>? headers, Map<String, dynamic>? bodyParams,) async {
+    if (headers != null) {
+      dioNetworkService.options.headers = headers;
+    }
     try {
       final response = await dioNetworkService.post(endpointUrl,
           queryParameters: params, data: bodyParams);
@@ -62,6 +65,20 @@ class NetworkService {
       throw AppException(error);
     }
   }
+  // Future<dynamic> post1(String endpointUrl, Map<String, String> params,
+  //     Object? bodyParams) async {
+  //   try {
+  //     final response = await dioNetworkService.post(endpointUrl,
+  //         queryParameters: params, data: bodyParams);
+  //     return handleResponse(response);
+  //   } on DioException catch (error) {
+  //     String errorBody = "${error.response}";
+  //     AppLog.e(tag, "error string; $errorBody");
+  //     handleError(errorBody);
+  //   } on Exception catch (error) {
+  //     throw AppException(error);
+  //   }
+  // }
 
   dynamic handleResponse(Response response) {
     switch (response.statusCode) {

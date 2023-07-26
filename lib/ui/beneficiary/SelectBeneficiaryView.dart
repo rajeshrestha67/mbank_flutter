@@ -12,6 +12,8 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
 import '../../configs/Palette.dart';
 import '../../network/ErrorHandler.dart';
+import '../../support/utils/ToastUtils.dart';
+import '../../support/utils/dialogs/LoadingDialog.dart';
 import 'bloc/BeneficiaryBloc.dart';
 import 'bloc/BeneficiaryEvent.dart';
 
@@ -33,6 +35,12 @@ class SelectBeneficiaryView extends StatefulWidget {
 
 class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
   @override
+  void initState() {
+    super.initState();
+
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
@@ -41,11 +49,16 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
       ],
       child: MultiBlocProvider(
           providers: [
-            BlocProvider<BeneficiaryBloc>(
+            BlocProvider<GetBeneficiaryBloc>(
                 create: (context) => BeneficiaryBloc(
                       beneficiaryRepository:
                           context.read<BeneficiaryRepository>(),
-                    )..add(BeneficiaryRequest()))
+                    )..add(BeneficiaryRequest())),
+            BlocProvider<DeleteBeneficiaryBloc>(
+              create: (context) => BeneficiaryBloc(
+                beneficiaryRepository: context.read<BeneficiaryRepository>(),
+              ),
+            ),
           ],
           child: BeneficiaryPage(
             onAccountHolderName: widget.onAccountHolderName,
@@ -100,10 +113,13 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   // List<BeneficiaryModel> beneficiaryModel = [];
 
   List<BeneficiaryResponseDetails> beneficiaryResponseDetails = [];
+  late BeneficiaryResponseDetails beneficiaryDetails;
 
   @override
   void initState() {
     super.initState();
+
+
   }
 
   @override
@@ -129,8 +145,10 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
     return FloatingActionButton(
       onPressed: () {
         setState(() {
-          Navigator.of(context).push(
-              MaterialPageRoute(builder: (context)=>AddUpdateBeneficiaryPage(beneficiaryResponseDetails: beneficiaryResponseDetails,)));
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (context) => AddBeneficiaryView(
+                    beneficiaryResponseDetails: beneficiaryResponseDetails,
+                  )));
         });
       },
       foregroundColor: Palette.white,
@@ -153,7 +171,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
               const SizedBox(height: 20),
               searchView(),
               const SizedBox(height: 10),
-              beneficiaryListView(),
+              Expanded(child: beneficiaryListView()),
               const SizedBox(height: 10),
             ],
           ),
@@ -211,7 +229,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   }
 
   Widget beneficiaryListView() {
-    return BlocBuilder<BeneficiaryBloc, ApiResponseState>(
+    return BlocBuilder<GetBeneficiaryBloc, ApiResponseState>(
       builder: (context, state) {
         if (state.status == Status.loading) {
           return const CircularProgressIndicator();
@@ -230,12 +248,13 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   Widget beneficiaryList(BeneficiaryResponse data) {
     beneficiaryResponseDetails = data.details!;
     return ListView.builder(
-        shrinkWrap: true,
-        itemCount: beneficiaryResponseDetails.length,
-        physics: const NeverScrollableScrollPhysics(),
-        itemBuilder: (BuildContext context, int index) {
-          return showListContainer(index);
-        });
+          itemCount: beneficiaryResponseDetails.length,
+          physics: const AlwaysScrollableScrollPhysics(),
+          itemBuilder: (BuildContext context, int index) {
+            beneficiaryDetails = beneficiaryResponseDetails[index];
+            return showListContainer(index);
+          }
+    );
   }
 
   Widget showListContainer(int index) {
@@ -406,8 +425,15 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                                               onPressed: () {
                                                 Navigator.of(context).pop();
                                                 setState(() {
-                                                  beneficiaryResponseDetails
-                                                      .removeAt(index);
+                                                  context
+                                                      .read<
+                                                          DeleteBeneficiaryBloc>()
+                                                      .add(DeleteBeneficiary(
+                                                          beneficiaryDetails
+                                                              .id!));
+
+                                                  // beneficiaryResponseDetails
+                                                  //     .removeAt(index);
                                                 });
                                               },
                                               child: const Text(
@@ -418,7 +444,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                                                         Strings.fontFamily,
                                                     fontWeight:
                                                         FontWeight.normal),
-                                              ))
+                                              )),
                                         ],
                                       ),
                                     ));

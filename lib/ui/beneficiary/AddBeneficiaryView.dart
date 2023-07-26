@@ -1,56 +1,73 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryBloc.dart';
 
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
+import '../../network/ErrorHandler.dart';
+import '../../support/utils/ToastUtils.dart';
+import '../../support/utils/dialogs/LoadingDialog.dart';
 import '../bankBranch/SelectBranchView.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
 import '../custom/appToolbar/AppToolbar.dart';
 import '../custom/customButton/CustomProceedButton.dart';
+import 'bloc/BeneficiaryEvent.dart';
 
 class AddBeneficiaryView extends StatefulWidget {
   final List<BeneficiaryResponseDetails> beneficiaryResponseDetails;
 
-  const AddBeneficiaryView({Key? key, required this.beneficiaryResponseDetails}) : super(key: key);
+  const AddBeneficiaryView({Key? key, required this.beneficiaryResponseDetails})
+      : super(key: key);
 
   @override
   State<AddBeneficiaryView> createState() => _AddBeneficiaryViewState();
 }
 
 class _AddBeneficiaryViewState extends State<AddBeneficiaryView> {
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return MultiRepositoryProvider(
-        providers: [
-          RepositoryProvider<BeneficiaryRepository>(
-              create: (context)=> BeneficiaryRepository()),
-        ],
-        child: MultiBlocProvider(
-         providers: [
-            BlocProvider<AddBeneficiaryBloc>(
-                create: (context)=>BeneficiaryBloc(
-                    beneficiaryRepository: context.read<BeneficiaryRepository>()
-                )
-            ),
+    return Scaffold(
+      body: MultiRepositoryProvider(
+          providers: [
+            RepositoryProvider<BeneficiaryRepository>(
+                create: (context) => BeneficiaryRepository()),
           ],
-              child: AddUpdateBeneficiaryPage(beneficiaryResponseDetails:widget.beneficiaryResponseDetails),
-        ));
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<AddBeneficiaryBloc>(
+                  create: (context) => BeneficiaryBloc(
+                      beneficiaryRepository:
+                          context.read<BeneficiaryRepository>())),
+            ],
+            child: AddUpdateBeneficiaryPage(
+                beneficiaryResponseDetails: widget.beneficiaryResponseDetails),
+          )),
+    );
   }
 }
-
 
 class AddUpdateBeneficiaryPage extends StatefulWidget {
   final List<BeneficiaryResponseDetails> beneficiaryResponseDetails;
 
-  const AddUpdateBeneficiaryPage({Key? key, required this.beneficiaryResponseDetails})
+  const AddUpdateBeneficiaryPage(
+      {Key? key, required this.beneficiaryResponseDetails})
       : super(key: key);
 
   @override
-  State<AddUpdateBeneficiaryPage> createState() => _AddUpdateBeneficiaryPageState();
+  State<AddUpdateBeneficiaryPage> createState() =>
+      _AddUpdateBeneficiaryPageState();
 }
 
 class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
@@ -68,7 +85,9 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   String accountNumberText = '';
   String nameText = '';
   String branchName = 'Select Branch';
-  List<BeneficiaryResponseDetails> beneficiaryDetails = [];
+  late BeneficiaryResponseDetails beneficiaryDetails;
+  
+  late BankBranchResponseDetails bankBranchResponseDetails;
 
   bool nameValidation(String name) {
     if (name.isEmpty) {
@@ -81,6 +100,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
       return true;
     }
   }
+  
 
   bool accountNumberValidation(String accountNumber) {
     if (accountNumber.isEmpty) {
@@ -95,37 +115,104 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    beneficiaryDetails = widget.beneficiaryResponseDetails;
-    _chosenValue = beneficiaryDetails[0];
+    beneficiaryDetails = widget.beneficiaryResponseDetails[0];
   }
 
   @override
   Widget build(BuildContext context) {
-    return MultiRepositoryProvider(
-      providers: [
-        RepositoryProvider<BeneficiaryRepository>(
-            create: (context) => BeneficiaryRepository()),
-      ],
-      child: MultiBlocProvider(
-        providers: [
-          BlocProvider<BeneficiaryBloc>(
-              create: (context) => BeneficiaryBloc(
-                  beneficiaryRepository: context.read<BeneficiaryRepository>()))
-        ],
-        child: Scaffold(
-            body: SafeArea(
-          child: Container(
-            color: Palette.getBackgroundColorWithOpacity(),
-            child: Column(
-              children: [
-                const AppToolbarView(
-                  titleName: Strings.addBeneficiary,
-                ),
-                mainView(),
-              ],
+    return BlocListener<AddBeneficiaryBloc,ApiResponseState>(
+      listener: (context,state){
+        switch (state.status) {
+          case Status.loading:
+            LoadingDialog.show(context,
+                key: const ObjectKey("Adding.."));
+            break;
+          case Status.completed:
+            LoadingDialog.hide(context);
+            showDialog(
+                context: context,
+                builder: (context) => Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: AlertDialog(
+                    insetPadding: EdgeInsets.zero,
+                    shape: const RoundedRectangleBorder(
+                        borderRadius:
+                        BorderRadius.all(Radius.circular(8))),
+                    title: const Text(
+                      "Beneficiary Added/Updated",
+                      style: TextStyle(
+                          fontSize: mediumTextSize,
+                          fontFamily: Strings.fontFamily,
+                          fontWeight: FontWeight.bold),
+                    ),
+                    content: Builder(builder: (context) {
+                      var width =
+                          MediaQuery.of(context).size.width;
+
+                      return SizedBox(
+                          width: width,
+                          child: const Text(
+                            'Beneficiary Added/Updated Successfully',
+                            style: TextStyle(
+                                fontSize: smallTextSize,
+                                fontFamily: Strings.fontFamily,
+                                fontWeight: FontWeight.normal),
+                          ));
+                    }),
+                    actions: [
+                      TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                            setState(() {
+                              BeneficiaryResponse beneficiaryResponse= state.data;
+                              List<BeneficiaryResponseDetails> beneficiaryDetails=beneficiaryResponse.details!;
+                              beneficiaryDetails
+                                  .add(BeneficiaryResponseDetails(
+                                name: nameText,
+                                accountNumber: accountNumberText,
+                                bankBranchName: branchName,
+                                bankName:bankBranchResponseDetails.bank
+
+                              ));
+                              nameController.clear();
+                              accountNumberController.clear();
+                            });
+                          },
+                          child: Text(
+                            Strings.ok,
+                            style: const TextStyle(
+                                fontSize: smallTextSize,
+                                fontFamily: Strings.fontFamily,
+                                fontWeight: FontWeight.normal),
+                          ))
+                    ],
+                  ),
+                ));
+            break;
+
+          case Status.error:
+            LoadingDialog.hide(context);
+            Toastutils.showToast(state.exception.message);
+            ErrorHandler.handleError(state.exception);
+            break;
+
+          default:
+            LoadingDialog.hide(context);
+        }
+      },
+      child: SafeArea(
+            child: Container(
+              color: Palette.getBackgroundColorWithOpacity(),
+              child: Column(
+                children: [
+                  const AppToolbarView(
+                    titleName: Strings.addBeneficiary,
+                  ),
+                  mainView(),
+                ],
+              ),
             ),
-          ),
-        )),
+
       ),
     );
   }
@@ -140,86 +227,13 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
               borderRadius: BorderRadius.all(Radius.circular(8))),
           child: Column(
             children: [
+              SizedBox(
+                height: 20,
+              ),
               accountHolderNameField(),
               accountNumberField(),
               selectBranchField(),
-              GestureDetector(
-                onTap: () {
-                  setState(() {
-                    nameHolderError =
-                        !nameValidation(nameController.text.toString());
-                    accountNumberError = !accountNumberValidation(
-                        accountNumberController.text.toString());
-
-                    if (!nameHolderError && !accountNumberError) {
-                      showDialog(
-                          context: context,
-                          builder: (context) => Padding(
-                                padding: const EdgeInsets.all(15.0),
-                                child: AlertDialog(
-                                  insetPadding: EdgeInsets.zero,
-                                  shape: const RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.all(Radius.circular(8))),
-                                  title: const Text(
-                                    "Beneficiary Added/Updated",
-                                    style: TextStyle(
-                                        fontSize: mediumTextSize,
-                                        fontFamily: Strings.fontFamily,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                  content: Builder(builder: (context) {
-                                    var width =
-                                        MediaQuery.of(context).size.width;
-
-                                    return SizedBox(
-                                        width: width,
-                                        child: const Text(
-                                          'Beneficiary Added/Updated Successfully',
-                                          style: TextStyle(
-                                              fontSize: smallTextSize,
-                                              fontFamily: Strings.fontFamily,
-                                              fontWeight: FontWeight.normal),
-                                        ));
-                                  }),
-                                  actions: [
-                                    TextButton(
-                                        onPressed: () {
-                                          Navigator.of(context).pop();
-                                          setState(() {
-                                            /*context.read<BeneficiaryBloc>().add(AddBeneficiary(beneficiaryDetails));
-                                            widget.beneficiaryResponseDetails
-                                                .add(BeneficiaryResponseDetails(
-                                              name: nameText,
-                                              accountNumber: accountNumberText,
-                                            ));
-                                            nameController.clear();
-                                            accountNumberController.clear();*/
-                                          }
-                                          );
-                                        },
-                                        child: Text(
-                                          Strings.ok,
-                                          style: const TextStyle(
-                                              fontSize: smallTextSize,
-                                              fontFamily: Strings.fontFamily,
-                                              fontWeight: FontWeight.normal),
-                                        ))
-                                  ],
-                                ),
-                              ));
-                    } else {
-                      print('invalid');
-                    }
-                  });
-                },
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: CustomProceedButton(
-                    titleName: Strings.submit,
-                  ),
-                ),
-              )
+              submitButton(),
             ],
           ),
         ),
@@ -275,108 +289,107 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
 
   Widget selectBranchField() {
     return GestureDetector(
-        onTap: () {
-          setState(() {
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => SelectBranchView(
-                  onBranchSeleted: branchSelected,
-                )));
-          });
-
-        },
-        child: Padding(
-          padding: const EdgeInsets.all(halfMargin),
-          child: Container(
-            height: 50,
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(4),
-              ),
-              color: Palette.white,
-              border: Border.all(
-                color: Palette.grey,
-                width: 1,
-              ),
+      onTap: () {
+        setState(() {
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (context) => SelectBranchView(
+                    bankBranchDetails: branchSelected,
+                  )));
+        });
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(halfMargin),
+        child: Container(
+          height: 50,
+          margin: const EdgeInsets.all(halfMargin),
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(
+              Radius.circular(4),
             ),
-            child: Expanded(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        branchName,
-                        maxLines: 1,
-                        style: const TextStyle(
-                          fontFamily: Strings.fontFamily,
-                          fontSize: smallTextSize,
-                        ),
+            color: Palette.white,
+            border: Border.all(
+              color: Palette.grey,
+              width: 1,
+            ),
+          ),
+          child: Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text(
+                      branchName,
+                      maxLines: 1,
+                      style: const TextStyle(
+                        fontFamily: Strings.fontFamily,
+                        fontSize: smallTextSize,
                       ),
                     ),
                   ),
-                  const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: Icon(
-                      Icons.arrow_drop_down,
-                      size: 20,
-                    ),
+                ),
+                const SizedBox(
+                  height: 20,
+                  width: 20,
+                  child: Icon(
+                    Icons.arrow_drop_down,
+                    size: 20,
                   ),
-                  const SizedBox(
-                    width: 5,
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(
+                  width: 5,
+                ),
+              ],
             ),
           ),
         ),
-      );
+      ),
+    );
   }
-  branchSelected(String data) {
-    setState(() {
-      branchName = data;
 
+  branchSelected(BankBranchResponseDetails data) {
+    setState(() {
+      bankBranchResponseDetails=data;
+      branchName = bankBranchResponseDetails.name??"";
     });
   }
-  // Widget branchSelectField() {
-  //   return Padding(
-  //     padding: const EdgeInsets.all(8.0),
-  //     child: Container(
-  //         margin: const EdgeInsets.all(10.0),
-  //         height: 50,
-  //         decoration: BoxDecoration(
-  //             borderRadius: const BorderRadius.all(Radius.circular(4)),
-  //             border: Border.all(
-  //               color: Palette.grey,
-  //               width: 1,
-  //             )),
-  //         child: DropdownButtonHideUnderline(
-  //           child: DropdownButton2<BeneficiaryResponseDetails>(
-  //             value: _chosenValue,
-  //             isExpanded: true,
-  //             onChanged: (newValue) {
-  //               setState(() {
-  //                 _chosenValue = newValue!;
-  //               });
-  //             },
-  //             items: beneficiaryDetails.map<DropdownMenuItem<BeneficiaryResponseDetails>>((BeneficiaryResponseDetails item) {
-  //               return DropdownMenuItem(
-  //                   value: item,
-  //                   child: Padding(
-  //                     padding: const EdgeInsets.all(8.0),
-  //                     child: Text(
-  //                       item.name ?? "",
-  //                       style: const TextStyle(
-  //                           color: Palette.black,
-  //                           fontFamily: Strings.fontFamily,
-  //                           fontSize: smallTextSize,
-  //                           fontWeight: FontWeight.normal),
-  //                     ),
-  //                   ));
-  //             }).toList(),
-  //           ),
-  //         )),
-  //   );
-  // }
+
+  Widget submitButton(){
+    return BlocBuilder<AddBeneficiaryBloc,ApiResponseState>(builder: (context,state){
+      return GestureDetector(
+        onTap: () {
+          setState(() {
+            nameHolderError = !nameValidation(nameController.text.toString());
+            accountNumberError = !accountNumberValidation(accountNumberController.text.toString());
+
+            if (!nameHolderError && !accountNumberError) {
+              if (branchName == "Select Branch") {
+                Toastutils.showToast("Branch not selected");
+              } else {
+                context
+                    .read<AddBeneficiaryBloc>()
+                    .add(AddBeneficiary(beneficiaryDetails));
+
+
+              }
+
+            } else {
+              print('invalid');
+            }
+          });
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: CustomProceedButton(
+            titleName: Strings.submit,
+          ),
+        ),
+      );
+    },
+
+    );
+  }
+
+
 }

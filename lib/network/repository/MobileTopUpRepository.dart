@@ -16,7 +16,7 @@ class MobileTopUpRepository {
       dynamic queryParamsArgs, dynamic bodyParams) async {
     try {
       final response =
-          await networkService.post(ApiConstants.topUp, queryParamsArgs, null);
+          await networkService.post(ApiConstants.topUp,queryParamsArgs, null,null);
       return ApiResult.success(data: TopUpResponse.fromJson(response));
     } on AppException catch (e) {
       return ApiResult.failure(error: e);

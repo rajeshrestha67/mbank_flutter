@@ -4,6 +4,7 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BankBranchRepository.dart';
 import 'package:mbank_app_flutter/ui/bankBranch/bloc/BankBranchBloc.dart';
@@ -15,9 +16,9 @@ import '../../network/ErrorHandler.dart';
 
 
 class SelectBranchView extends StatefulWidget {
-  final Function(String) onBranchSeleted;
+  final Function(BankBranchResponseDetails) bankBranchDetails;
 
-  const SelectBranchView({Key? key,required this.onBranchSeleted}) : super(key: key);
+  const SelectBranchView({Key? key,required this.bankBranchDetails}) : super(key: key);
 
   @override
   State<SelectBranchView> createState() => _SelectBranchViewState();
@@ -34,7 +35,7 @@ class _SelectBranchViewState extends State<SelectBranchView> {
           bankBranchRepository:
           context.read<BankBranchRepository>(),
         )..add(BankBranchRequest()),
-      child: SelectBankBranchPage(onBranchSeleted: widget.onBranchSeleted),
+      child: SelectBankBranchPage(onBranchSeleted: widget.bankBranchDetails),
     ),
     );
   }
@@ -42,7 +43,7 @@ class _SelectBranchViewState extends State<SelectBranchView> {
 }
 
 class SelectBankBranchPage extends StatefulWidget {
-  final Function(String) onBranchSeleted;
+  final Function(BankBranchResponseDetails) onBranchSeleted;
 
   const SelectBankBranchPage({Key? key, required this.onBranchSeleted}) : super(key: key);
 
@@ -61,6 +62,7 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
   //   'Dhunibesi Service Center',
   // ];
   List<BankBranchResponseDetails> bankBranchResponseDetails = [];
+
 
 
   @override
@@ -157,7 +159,7 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
               onTap: (){
                 setState(() {
                   selectedBranch=bankBranchResponseDetails[index].name??"";
-                  widget.onBranchSeleted(selectedBranch);
+                  widget.onBranchSeleted(bankBranchResponseDetails[index]);
                   Navigator.of(context).pop();
 
 
