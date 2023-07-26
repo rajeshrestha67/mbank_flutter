@@ -6,7 +6,6 @@ import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
-import 'package:mbank_app_flutter/ui/TestUI.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/CategoryServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
@@ -14,6 +13,7 @@ import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceItemVie
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserAccountItem.dart';
 import 'package:mbank_app_flutter/ui/dashboard/widget/BankBannerView.dart';
+import 'package:mbank_app_flutter/ui/z_test_UI/TestUI.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../configs/Dimens.dart';
@@ -90,45 +90,59 @@ class _HomePageState extends State<HomePage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          Container(
-            margin: EdgeInsets.zero,
-            decoration: const BoxDecoration(
-              color: Palette.primaryColor,
-              borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(cardRadius),
-                  bottomRight: Radius.circular(cardRadius)),
-            ),
-            child: Column(
-              children: [
-                const BankBannerView(),
-                BlocBuilder<CustomerDetailBloc, ApiResponseState>(
-                  builder: (context, state) {
-                    if (state.status == Status.loading) {
-                      return const CircularProgressIndicator();
-                    } else if (state.status == Status.completed) {
-                      return profileView(state.data);
-                    } else if (state.status == Status.error) {
-                      ErrorHandler.handleError(state.exception);
-                      return Container();
-                    } else {
-                      return Container();
-                    }
-                  },
+          Stack(
+            alignment: Alignment.bottomCenter,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 50),
+                child: Container(
+                  height: 320,
+                  margin: EdgeInsets.zero,
+                  decoration: const BoxDecoration(
+                    color: Palette.primaryColor,
+                    borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(cardRadius),
+                        bottomRight: Radius.circular(cardRadius)),
+                  ),
+                  child: Column(
+                    children: [
+                      const BankBannerView(), //70
+                      BlocBuilder<CustomerDetailBloc, ApiResponseState>(
+                        builder: (context, state) {
+                          if (state.status == Status.loading) {
+                            return const CircularProgressIndicator();
+                          } else if (state.status == Status.completed) {
+                            return profileView(state.data);
+                          } else if (state.status == Status.error) {
+                            ErrorHandler.handleError(state.exception);
+                            return Container();
+                          } else {
+                            return Container();
+                          }
+                        },
+                      ),
+                      const SizedBox(height: 20)
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 20)
-              ],
-            ),
+              ),
+             // const SizedBox(height: 50),
+              BlocBuilder<BankingServiceBloc, ApiResponseState>(
+                  builder: (context, state) {
+                if (state.status == Status.completed) {
+                  return loadBankingService(state.data);
+                } else {
+                  return Container();
+                }
+              }),
+            ],
           ),
-          BlocBuilder<BankingServiceBloc, ApiResponseState>(
-              builder: (context, state) {
-            if (state.status == Status.completed) {
-              return loadBankingService(state.data);
-            } else {
-              return Container();
-            }
-          }),
+
+          //////
           loadEventView(),
+
           BannerView(type: BannerType.WithOutType),
+
           //category bloc builder
           Padding(
             padding: const EdgeInsets.only(left: padding),
@@ -265,9 +279,9 @@ class _HomePageState extends State<HomePage> {
       padding: const EdgeInsets.all(8.0),
       child: Container(
         decoration: BoxDecoration(
-          color: Palette.primaryColor,
-          // borderRadius: const BorderRadius.all(Radius.circular(15)),
-          // border: Border.all(width: 0.2, color: Palette.black),
+          color: Palette.white,
+          borderRadius: const BorderRadius.all(Radius.circular(15)),
+          border: Border.all(width: 0.2, color: Palette.black),
         ),
         height: 100,
         child: ListView.builder(
