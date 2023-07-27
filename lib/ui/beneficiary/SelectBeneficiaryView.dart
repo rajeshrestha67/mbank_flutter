@@ -121,6 +121,12 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
 
 
   }
+  onAddBeneficiary(List<BeneficiaryResponseDetails> data) {
+    setState(() {
+      beneficiaryResponseDetails=data;
+
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -147,7 +153,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
         setState(() {
           Navigator.of(context).push(MaterialPageRoute(
               builder: (context) => AddBeneficiaryView(
-                    beneficiaryResponseDetails: beneficiaryResponseDetails,
+              addedBeneficiaryDetail: onAddBeneficiary,
                   )));
         });
       },

@@ -7,6 +7,7 @@ import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryBloc.dart';
+import 'package:mbank_app_flutter/ui/beneficiary/model/BeneficiaryModel.dart';
 
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
@@ -20,9 +21,9 @@ import '../custom/customButton/CustomProceedButton.dart';
 import 'bloc/BeneficiaryEvent.dart';
 
 class AddBeneficiaryView extends StatefulWidget {
-  final List<BeneficiaryResponseDetails> beneficiaryResponseDetails;
+  final Function(List<BeneficiaryResponseDetails>) addedBeneficiaryDetail;
 
-  const AddBeneficiaryView({Key? key, required this.beneficiaryResponseDetails})
+  const AddBeneficiaryView({Key? key,  required this.addedBeneficiaryDetail})
       : super(key: key);
 
   @override
@@ -51,18 +52,18 @@ class _AddBeneficiaryViewState extends State<AddBeneficiaryView> {
                       beneficiaryRepository:
                           context.read<BeneficiaryRepository>())),
             ],
-            child: AddUpdateBeneficiaryPage(
-                beneficiaryResponseDetails: widget.beneficiaryResponseDetails),
+            child: AddUpdateBeneficiaryPage(addedBeneficiaryDetail: widget.addedBeneficiaryDetail,),
           )),
     );
   }
 }
 
 class AddUpdateBeneficiaryPage extends StatefulWidget {
-  final List<BeneficiaryResponseDetails> beneficiaryResponseDetails;
+  final Function(List<BeneficiaryResponseDetails>) addedBeneficiaryDetail;
+
 
   const AddUpdateBeneficiaryPage(
-      {Key? key, required this.beneficiaryResponseDetails})
+      {Key? key,  required this.addedBeneficiaryDetail})
       : super(key: key);
 
   @override
@@ -85,9 +86,15 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   String accountNumberText = '';
   String nameText = '';
   String branchName = 'Select Branch';
-  late BeneficiaryResponseDetails beneficiaryDetails;
-  
+
+  //object for add api
+
+  //branch
   late BankBranchResponseDetails bankBranchResponseDetails;
+
+
+
+  List<BeneficiaryResponseDetails> beneficiaryResponseDetails=[];
 
   bool nameValidation(String name) {
     if (name.isEmpty) {
@@ -115,7 +122,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    beneficiaryDetails = widget.beneficiaryResponseDetails[0];
+
   }
 
   @override
@@ -164,16 +171,18 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
                           onPressed: () {
                             Navigator.of(context).pop();
                             setState(() {
-                              BeneficiaryResponse beneficiaryResponse= state.data;
-                              List<BeneficiaryResponseDetails> beneficiaryDetails=beneficiaryResponse.details!;
-                              beneficiaryDetails
-                                  .add(BeneficiaryResponseDetails(
-                                name: nameText,
-                                accountNumber: accountNumberText,
-                                bankBranchName: branchName,
-                                bankName:bankBranchResponseDetails.bank
-
-                              ));
+                              addBeneficiary(state.data);
+                              print('success');
+                              // BeneficiaryResponse beneficiaryResponse= state.data;
+                              // List<BeneficiaryResponseDetails> beneficiaryDetails=beneficiaryResponse.details!;
+                              // beneficiaryDetails
+                              //     .add(BeneficiaryResponseDetails(
+                              //   name: nameText,
+                              //   accountNumber: accountNumberText,
+                              //   bankBranchName: branchName,
+                              //   bankName:bankBranchResponseDetails.bank
+                              //
+                              // ));
                               nameController.clear();
                               accountNumberController.clear();
                             });
@@ -367,9 +376,13 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
               if (branchName == "Select Branch") {
                 Toastutils.showToast("Branch not selected");
               } else {
+                BeneficiaryResponseDetails beneficiaryDetail=BeneficiaryResponseDetails(
+                  name: nameController.text,accountNumber: accountNumberController.text,bankBranchId: bankBranchResponseDetails.id
+                );
+
                 context
                     .read<AddBeneficiaryBloc>()
-                    .add(AddBeneficiary(beneficiaryDetails));
+                    .add(AddBeneficiary(beneficiaryDetail));
 
 
               }
@@ -389,6 +402,13 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
     },
 
     );
+  }
+
+  void addBeneficiary(BeneficiaryResponse data) {
+    beneficiaryResponseDetails=data.details!;
+    widget.addedBeneficiaryDetail(beneficiaryResponseDetails);
+
+
   }
 
 
