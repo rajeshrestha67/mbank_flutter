@@ -36,7 +36,7 @@ class Strings {
   static const String signInConsent =
       "I hereby declare to accept the given policies";
 
-  static const String fontFamily = "Louis";
+  static const String fontFamily = "Poppins";
 
   // static const String fontFamily = "OpenSans";
   static const String showQr = "Show QR";
@@ -168,4 +168,6 @@ class Strings {
   static String loginWithBiometrics = "Login with biometrics";
 
   static String quickPayments = "Quick Payments";
+
+  static String viewAll="View All";
 }

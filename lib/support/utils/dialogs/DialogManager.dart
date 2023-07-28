@@ -201,8 +201,8 @@ class DialogManager {
   }
 
   static void showInfoDialogWithAction({
-    String title = "Error",
-    String description = "Some thing went wrong",
+    String title = "Title",
+    String description = "Some message",
     required VoidCallback callback,
   }) {
     Get.dialog(Dialog(
@@ -212,7 +212,7 @@ class DialogManager {
           mainAxisSize: MainAxisSize.min,
           children: [
             Image.asset(
-              "assets/icons/ic_error.png",
+              "assets/icons/ic_info.png",
               height: 50,
               width: 50,
               color: Palette.errorColor,
@@ -234,6 +234,68 @@ class DialogManager {
             TextButton(
               onPressed: callback,
               child: const Text("ok"),
+            )
+          ],
+        ),
+      ),
+    ));
+  }
+
+  static void showWarningDialog({
+    String title = "Title",
+    String description = "Some message",
+    required VoidCallback callback,
+  }) {
+    Get.dialog(Dialog(
+      child: Padding(
+        padding: const EdgeInsets.all(padding),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              "assets/icons/ic_info.png",
+              height: 50,
+              width: 50,
+              color: Palette.errorColor,
+            ),
+            const SizedBox(
+              height: margin,
+            ),
+            Text(
+              title ?? '',
+              style: Get.textTheme.headlineSmall,
+            ),
+            const SizedBox(
+              height: margin,
+            ),
+            Text(
+              description ?? '',
+              style: Get.textTheme.bodyMedium,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: () {
+                    Get.back();
+                  },
+                  child: const Text(
+                    "Cancel",
+                    style: TextStyle(
+                        color: Palette.red,
+                        fontSize: smallTextSize,
+                        fontFamily: Strings.fontFamily),
+                  ),
+                ),
+                TextButton(
+                  /*  onPressed: () {
+                    callback;
+                    //Get.back();
+                  },*/
+                  onPressed: callback,
+                  child: const Text("ok"),
+                ),
+              ],
             )
           ],
         ),

@@ -3,17 +3,18 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
 
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../support/utils/extensions/AppLog.dart';
+import '../bankBranch/SelectBranchView.dart';
 import '../beneficiary/SelectBeneficiaryView.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
 import '../topUp/MobileTopUpView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
-import '../bankBranch/SelectBranchView.dart';
 
 class FundTransferView extends StatefulWidget {
   const FundTransferView({Key? key}) : super(key: key);
@@ -25,10 +26,9 @@ class FundTransferView extends StatefulWidget {
 class _FundTransferViewState extends State<FundTransferView> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       body: SafeArea(
         child: FundTransferPage(),
-
       ),
     );
   }
@@ -69,35 +69,18 @@ class _FundTransferPageState extends State<FundTransferPage> {
   TextEditingController amountController = TextEditingController();
   TextEditingController remarksController = TextEditingController();
 
+  BeneficiaryResponseDetails? selectedBeneficiary;
+
   late BankBranchResponseDetails bankBranchResponseDetails;
 
   //branch selected from on click in branch field
   branchSelected(BankBranchResponseDetails data) {
     setState(() {
-      bankBranchResponseDetails=data;
-      branchName = bankBranchResponseDetails.name??"";
-
+      bankBranchResponseDetails = data;
+      branchName = bankBranchResponseDetails.name ?? "";
     });
   }
 
-  // data received from beneficiary view
-  _accountHolderName(String data) {
-    accountHolderName = data;
-    accountHolderController.text = accountHolderName;
-    isSelectBranch = true;
-  }
-
-  _accountNumber(String data) {
-    accountNumber = data;
-    accountNumberController.text = accountNumber;
-  }
-
-  _selectedBranch(String data) {
-    isSelectBranch = true;
-    branchName = data;
-  }
-
-  // data received from beneficiary view
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -136,9 +119,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -151,9 +132,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
                   informationIcon(),
                 ],
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Row(
@@ -170,18 +149,12 @@ class _FundTransferPageState extends State<FundTransferPage> {
               ),
               selectBranchField(),
               accountHolderNameField(),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               amountField(),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               remarksField(),
               proceedButton(),
-              const SizedBox(
-                height: 20,
-              )
+              const SizedBox(height: 20)
             ],
           ),
         ),
@@ -365,10 +338,9 @@ class _FundTransferPageState extends State<FundTransferPage> {
           setState(() {
             Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => SelectBranchView(
-                  bankBranchDetails: branchSelected,
-                )));
+                      bankBranchDetails: branchSelected,
+                    )));
           });
-
         },
         child: Padding(
           padding: const EdgeInsets.all(halfMargin),
@@ -421,19 +393,24 @@ class _FundTransferPageState extends State<FundTransferPage> {
     );
   }
 
-  //Field
+  void onBeneficiarySelected(BeneficiaryResponseDetails beneficiary) {
+    setState(() {
+      selectedBeneficiary = beneficiary;
+      if (selectedBeneficiary != null) {
+        accountNumberController.text = selectedBeneficiary!.accountNumber!;
+        accountHolderController.text = selectedBeneficiary!.name!;
+      }
+    });
+  }
 
   //Icons on click//
   Widget selectBeneficiaryIcon() {
     return GestureDetector(
       onTap: () {
         Navigator.of(context).push(MaterialPageRoute(
-            builder:
-                (context) =>
-                    SelectBeneficiaryView(
-                  onAccountHolderName: _accountHolderName,
-                  onAccountNumber: _accountNumber,
-                  onBranch: _selectedBranch,)));
+            builder: (context) => SelectBeneficiaryView(
+                  beneficiaryCallback: onBeneficiarySelected,
+                )));
       },
       child: const Icon(
         Icons.account_circle,

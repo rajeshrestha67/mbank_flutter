@@ -48,8 +48,12 @@ class NetworkService {
     }
   }
 
-  Future<dynamic> post(String endpointUrl, Map<String, dynamic>? params,
-  Map<String, dynamic>? headers, Map<String, dynamic>? bodyParams,) async {
+  Future<dynamic> post(
+    String endpointUrl,
+    Map<String, dynamic>? params,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? bodyParams,
+  ) async {
     if (headers != null) {
       dioNetworkService.options.headers = headers;
     }
@@ -65,6 +69,7 @@ class NetworkService {
       throw AppException(error);
     }
   }
+
   // Future<dynamic> post1(String endpointUrl, Map<String, String> params,
   //     Object? bodyParams) async {
   //   try {

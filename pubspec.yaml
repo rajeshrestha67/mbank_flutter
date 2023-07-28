@@ -146,3 +146,10 @@ flutter:
         - asset: fonts/opensans_regular.ttf
         - asset: fonts/opensans_medium.ttf
         - asset: fonts/opensans_light.ttf
+
+    - family: Poppins
+      fonts:
+        - asset: fonts/poppins_bold.ttf
+        - asset: fonts/poppins_regular.ttf
+        - asset: fonts/poppins_medium.ttf
+        - asset: fonts/poppins_light.ttf

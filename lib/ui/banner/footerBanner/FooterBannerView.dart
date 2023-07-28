@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FooterBannerResponse.dart';
+import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../network/base/ApiResponseState.dart';
@@ -66,23 +67,26 @@ class _FooterBannerViewState extends State<FooterBannerView> {
 
   Widget loadFooterBanner(List<FooterBannerDetail> bannerDetailList) {
     return Padding(
-      padding: EdgeInsets.all(padding),
+      padding: const EdgeInsets.all(padding),
       child: SizedBox(
         height: 130,
         width: MediaQuery.of(context).size.width,
-        child: CarouselSlider(
-            options: CarouselOptions(
-              autoPlay: true,
-              autoPlayInterval: const Duration(seconds: 3),
-              autoPlayAnimationDuration: const Duration(milliseconds: 1500),
-              enlargeCenterPage: true,
-              viewportFraction: 1,
-              aspectRatio: 1.0,
-            ),
-            carouselController: CarouselController(),
-            items: bannerDetailList
-                .map((item) => FooterBannerItemView(detail: item))
-                .toList()),
+        child: Container(
+          decoration: shadowEffect(),
+          child: CarouselSlider(
+              options: CarouselOptions(
+                autoPlay: true,
+                autoPlayInterval: const Duration(seconds: 3),
+                autoPlayAnimationDuration: const Duration(milliseconds: 1500),
+                enlargeCenterPage: true,
+                viewportFraction: 1,
+                aspectRatio: 1.0,
+              ),
+              carouselController: CarouselController(),
+              items: bannerDetailList
+                  .map((item) => FooterBannerItemView(detail: item))
+                  .toList()),
+        ),
       ),
     );
   }

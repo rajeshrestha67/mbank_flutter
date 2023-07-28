@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BannerResponse.dart';
 import 'package:mbank_app_flutter/ui/banner/BannerItemView.dart';
+import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
 import '../../configs/Dimens.dart';
 import '../../network/base/ApiResponseState.dart';
@@ -70,24 +71,26 @@ class _BannerViewState extends State<BannerView> {
 
   Widget loadBanner(List<Detail> bannerDetailList) {
     return Padding(
-      padding: const EdgeInsets.all(padding),
+      padding: const EdgeInsets.all(halfPadding),
       child: SizedBox(
-        height: 130,
-        width: MediaQuery.of(context).size.width,
-        child: CarouselSlider(
-            options: CarouselOptions(
-              autoPlay: true,
-              autoPlayInterval: const Duration(seconds: 3),
-              autoPlayAnimationDuration: const Duration(milliseconds: 1500),
-              enlargeCenterPage: true,
-              viewportFraction: 1,
-              aspectRatio: 1.0,
-            ),
-            carouselController: CarouselController(),
-            items: bannerDetailList
-                .map((item) => BannerItemView(detail: item))
-                .toList()),
-      ),
+          height: 130,
+          width: MediaQuery.of(context).size.width,
+          child: Container(
+            decoration: shadowEffect(),
+            child: CarouselSlider(
+                options: CarouselOptions(
+                  autoPlay: true,
+                  autoPlayInterval: const Duration(seconds: 3),
+                  autoPlayAnimationDuration: const Duration(milliseconds: 1500),
+                  enlargeCenterPage: true,
+                  viewportFraction: 1,
+                  aspectRatio: 1.0,
+                ),
+                carouselController: CarouselController(),
+                items: bannerDetailList
+                    .map((item) => BannerItemView(detail: item))
+                    .toList()),
+          )),
     );
   }
 }

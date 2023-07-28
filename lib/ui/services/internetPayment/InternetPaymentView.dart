@@ -56,7 +56,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
                     const SizedBox(width: margin),
                     Text(
                       widget.services.service ?? '',
-                      style: getMediumHeadingStyle(),
+                      style: mediumHeadingStyle(Palette.textColor),
                     ),
                     const Spacer(),
                     Image.asset(
@@ -74,7 +74,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
                   children: [
                     Text(
                       'Provide username to fetch details and pay respective amount.',
-                      style: regularTextStyleColorblack(),
+                      style: regularTextStyle(Palette.textColor),
                     ),
                     const SizedBox(
                       height: padding,

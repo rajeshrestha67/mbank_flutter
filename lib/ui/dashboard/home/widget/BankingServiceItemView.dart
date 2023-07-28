@@ -18,7 +18,7 @@ class BankingServiceItemView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       child: SizedBox(
-        width: 100,
+        width: 110,
         child: Column(
           children: [
             Card(
@@ -41,6 +41,7 @@ class BankingServiceItemView extends StatelessWidget {
               padding: const EdgeInsets.all(3),
               child: Text(
                 bankingServiceDetail.name ?? '',
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                     fontFamily: Strings.fontFamily,
                     fontSize: regularTextSize,

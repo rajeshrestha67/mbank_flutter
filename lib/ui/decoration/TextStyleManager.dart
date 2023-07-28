@@ -1,63 +1,65 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../../../configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 
-import '../../configs/Palette.dart';
+import '../../../configs/Dimens.dart';
 
-FontWeight regularText = FontWeight.w600;
-FontWeight boldText = FontWeight.w900;
+const FontWeight regularText = FontWeight.w500;
+const FontWeight mediumFontWeight = FontWeight.w700;
+const FontWeight boldText = FontWeight.w900;
 
-TextStyle regularTextStyleColorWhite() {
-  return const TextStyle(
-      color: Palette.white,
-      fontFamily: Strings.fontFamily,
-      fontWeight: FontWeight.w600);
-}
-
-TextStyle regularTextStyleColorblack() {
+/*
+TextStyle regularTextStyle() {
   return const TextStyle(
       color: Palette.textColor,
       fontFamily: Strings.fontFamily,
-      fontWeight: FontWeight.w600);
+      fontWeight: regularText);
+}*/
+
+TextStyle regularTextStyle(Color textColor) {
+  return TextStyle(
+      color: textColor,
+      fontFamily: Strings.fontFamily,
+      fontSize: regularTextSize,
+      fontWeight: regularText);
 }
 
-TextStyle getMediumHeadingStyle() {
-  return const TextStyle(
-      color: Palette.white,
+TextStyle smallTextStyle(Color textColor) {
+  return TextStyle(
+      color: textColor,
       fontFamily: Strings.fontFamily,
-      fontWeight: FontWeight.w600,
+      fontSize: smallTextSize,
+      fontWeight: regularText);
+}
+
+TextStyle mediumTextStyle(Color textColor) {
+  return TextStyle(
+      color: textColor,
+      fontFamily: Strings.fontFamily,
+      fontSize: mediumTextSize,
+      fontWeight: mediumFontWeight);
+}
+
+TextStyle mediumHeadingStyle(Color textColor) {
+  return TextStyle(
+      color: textColor,
+      fontFamily: Strings.fontFamily,
+      fontWeight: regularText,
       fontSize: mediumHeadingSize);
 }
 
-TextStyle getMediumHeadingStyleBlack() {
-  return const TextStyle(
-      color: Palette.black,
-      fontFamily: Strings.fontFamily,
-      fontWeight: FontWeight.w600,
-      fontSize: mediumHeadingSize);
-}
-
-TextStyle getLargeHeadingStyleBlack() {
-  return const TextStyle(
-      color: Palette.black,
+TextStyle largeHeadingStyle(Color textColor) {
+  return TextStyle(
+      color: textColor,
       fontFamily: Strings.fontFamily,
       fontWeight: FontWeight.w900,
       fontSize: largeTextSize);
 }
 
-/*TextStyle getMediumFontStyle(Color textColor) {
-  Color txtColor = Palette.white;
-  return const TextStyle(
+TextStyle toolbarStyle(Color textColor) {
+  return TextStyle(
       color: textColor,
       fontFamily: Strings.fontFamily,
-      fontWeight: FontWeight.w800);
-}*/
-
-TextStyle toolbarStyleWhite() {
-  return const TextStyle(
-      color: Palette.white,
-      fontFamily: Strings.fontFamily,
-      fontWeight: FontWeight.w600,
+      fontWeight: regularText,
       fontSize: toolbarTextSize);
 }

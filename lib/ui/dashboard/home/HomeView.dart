@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/banner/footerBanner/FooterBannerView.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/CategoryServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
@@ -24,7 +25,6 @@ import '../../../support/ConfigConstants/AppConstants.dart';
 import '../../../support/utils/managers/ImageManager.dart';
 import '../../banner/BannerView.dart';
 import '../../categoryServices/serviceList/CategoryServiceListView.dart';
-import '../../decoration/Styles.dart';
 import '../../decoration/TextStyleManager.dart';
 import '../../topUp/MobileTopUpView.dart';
 
@@ -126,7 +126,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ),
-             // const SizedBox(height: 50),
+              // const SizedBox(height: 50),
               BlocBuilder<BankingServiceBloc, ApiResponseState>(
                   builder: (context, state) {
                 if (state.status == Status.completed) {
@@ -145,14 +145,18 @@ class _HomePageState extends State<HomePage> {
 
           //category bloc builder
           Padding(
-            padding: const EdgeInsets.only(left: padding),
-            child: Align(
-              alignment: Alignment.topLeft,
-              child: Text(
+            padding: const EdgeInsets.only(left: padding, right: padding),
+            child: Row(children: [
+              Text(
                 Strings.quickPayments,
-                style: getMediumHeadingStyleBlack(),
+                style: mediumHeadingStyle(Palette.textColor),
               ),
-            ),
+              Spacer(),
+              Text(
+                Strings.viewAll,
+                style: smallTextStyle(Palette.accentColor),
+              ),
+            ]),
           ),
           BlocBuilder<CategoryBloc, ApiResponseState>(
               builder: (context, state) {
@@ -162,6 +166,8 @@ class _HomePageState extends State<HomePage> {
               return Container();
             }
           }),
+          FooterBannerView(type: BannerType.WithOutType),
+          Container(height: 100)
         ],
       ),
     );
@@ -239,21 +245,22 @@ class _HomePageState extends State<HomePage> {
           width: padding,
         ),
         Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
               Strings.welcome,
               style: TextStyle(
-                  color: Palette.white,
-                  fontFamily: Strings.fontFamily,
-                  fontWeight: FontWeight.w600),
+                color: Palette.white,
+                fontFamily: Strings.fontFamily,
+              ),
             ),
             userDetail.fullName != null
                 ? Text(
                     userDetail.fullName ?? '',
                     style: const TextStyle(
-                        color: Palette.white,
-                        fontFamily: Strings.fontFamily,
-                        fontWeight: FontWeight.w600),
+                      color: Palette.white,
+                      fontFamily: Strings.fontFamily,
+                    ),
                   )
                 : const Text(''),
           ],
@@ -276,20 +283,28 @@ class _HomePageState extends State<HomePage> {
   Widget loadBankingService(List<BankingServiceDetails> data) {
     List<BankingServiceDetails> activeService = data;
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
       child: Container(
-        decoration: BoxDecoration(
-          color: Palette.white,
-          borderRadius: const BorderRadius.all(Radius.circular(15)),
-          border: Border.all(width: 0.2, color: Palette.black),
-        ),
-        height: 100,
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: activeService.length,
-          itemBuilder: (BuildContext context, int index) =>
-              BankingServiceItemView(
-                  bankingServiceDetail: activeService[index]),
+        decoration: const BoxDecoration(
+            color: Palette.white,
+            borderRadius: BorderRadius.all(Radius.circular(15)),
+            boxShadow: [
+              BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 10,
+                  blurStyle: BlurStyle.normal,
+                  spreadRadius: 5),
+            ]),
+        height: 110,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: activeService.length,
+            itemBuilder: (BuildContext context, int index) =>
+                BankingServiceItemView(
+                    bankingServiceDetail: activeService[index]),
+          ),
         ),
       ),
     );
@@ -301,9 +316,10 @@ class _HomePageState extends State<HomePage> {
     return Padding(
       padding: const EdgeInsets.only(
         top: padding,
+        left: halfPadding,
+        right: halfPadding,
       ),
       child: Container(
-        decoration: getRoundEdgesTopLeftRightOnly(),
         child: GridView.count(
           crossAxisCount: 4,
           shrinkWrap: true,

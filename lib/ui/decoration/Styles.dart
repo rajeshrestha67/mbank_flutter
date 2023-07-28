@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
 
@@ -91,4 +92,18 @@ buttonBgWithPrimaryColor() {
       minimumSize: const Size.fromHeight(50),
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(15))));
+}
+
+BoxDecoration shadowEffect() {
+  return const BoxDecoration(
+    borderRadius: BorderRadius.all(Radius.circular(cardRadius)),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black12,
+        blurRadius: 10,
+        blurStyle: BlurStyle.normal,
+        spreadRadius: 5,
+      ),
+    ],
+  );
 }

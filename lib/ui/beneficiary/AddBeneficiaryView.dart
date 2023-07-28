@@ -7,7 +7,6 @@ import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryBloc.dart';
-import 'package:mbank_app_flutter/ui/beneficiary/model/BeneficiaryModel.dart';
 
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
@@ -22,8 +21,10 @@ import 'bloc/BeneficiaryEvent.dart';
 
 class AddBeneficiaryView extends StatefulWidget {
   final Function(List<BeneficiaryResponseDetails>) addedBeneficiaryDetail;
+  final BeneficiaryResponseDetails? beneficiaryDetail;
 
-  const AddBeneficiaryView({Key? key,  required this.addedBeneficiaryDetail})
+  const AddBeneficiaryView(
+      {Key? key, required this.addedBeneficiaryDetail, this.beneficiaryDetail})
       : super(key: key);
 
   @override
@@ -31,7 +32,6 @@ class AddBeneficiaryView extends StatefulWidget {
 }
 
 class _AddBeneficiaryViewState extends State<AddBeneficiaryView> {
-
   @override
   void initState() {
     super.initState();
@@ -52,7 +52,9 @@ class _AddBeneficiaryViewState extends State<AddBeneficiaryView> {
                       beneficiaryRepository:
                           context.read<BeneficiaryRepository>())),
             ],
-            child: AddUpdateBeneficiaryPage(addedBeneficiaryDetail: widget.addedBeneficiaryDetail,),
+            child: AddUpdateBeneficiaryPage(
+              addedBeneficiaryDetail: widget.addedBeneficiaryDetail,
+            ),
           )),
     );
   }
@@ -61,9 +63,8 @@ class _AddBeneficiaryViewState extends State<AddBeneficiaryView> {
 class AddUpdateBeneficiaryPage extends StatefulWidget {
   final Function(List<BeneficiaryResponseDetails>) addedBeneficiaryDetail;
 
-
   const AddUpdateBeneficiaryPage(
-      {Key? key,  required this.addedBeneficiaryDetail})
+      {Key? key, required this.addedBeneficiaryDetail})
       : super(key: key);
 
   @override
@@ -92,9 +93,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   //branch
   late BankBranchResponseDetails bankBranchResponseDetails;
 
-
-
-  List<BeneficiaryResponseDetails> beneficiaryResponseDetails=[];
+  List<BeneficiaryResponseDetails> beneficiaryResponseDetails = [];
 
   bool nameValidation(String name) {
     if (name.isEmpty) {
@@ -107,7 +106,6 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
       return true;
     }
   }
-  
 
   bool accountNumberValidation(String accountNumber) {
     if (accountNumber.isEmpty) {
@@ -122,81 +120,77 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<AddBeneficiaryBloc,ApiResponseState>(
-      listener: (context,state){
+    return BlocListener<AddBeneficiaryBloc, ApiResponseState>(
+      listener: (context, state) {
         switch (state.status) {
           case Status.loading:
-            LoadingDialog.show(context,
-                key: const ObjectKey("Adding.."));
+            LoadingDialog.show(context, key: const ObjectKey("Adding.."));
             break;
           case Status.completed:
             LoadingDialog.hide(context);
             showDialog(
                 context: context,
                 builder: (context) => Padding(
-                  padding: const EdgeInsets.all(15.0),
-                  child: AlertDialog(
-                    insetPadding: EdgeInsets.zero,
-                    shape: const RoundedRectangleBorder(
-                        borderRadius:
-                        BorderRadius.all(Radius.circular(8))),
-                    title: const Text(
-                      "Beneficiary Added/Updated",
-                      style: TextStyle(
-                          fontSize: mediumTextSize,
-                          fontFamily: Strings.fontFamily,
-                          fontWeight: FontWeight.bold),
-                    ),
-                    content: Builder(builder: (context) {
-                      var width =
-                          MediaQuery.of(context).size.width;
+                      padding: const EdgeInsets.all(15.0),
+                      child: AlertDialog(
+                        insetPadding: EdgeInsets.zero,
+                        shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(8))),
+                        title: const Text(
+                          "Beneficiary Added/Updated",
+                          style: TextStyle(
+                              fontSize: mediumTextSize,
+                              fontFamily: Strings.fontFamily,
+                              fontWeight: FontWeight.bold),
+                        ),
+                        content: Builder(builder: (context) {
+                          var width = MediaQuery.of(context).size.width;
 
-                      return SizedBox(
-                          width: width,
-                          child: const Text(
-                            'Beneficiary Added/Updated Successfully',
-                            style: TextStyle(
-                                fontSize: smallTextSize,
-                                fontFamily: Strings.fontFamily,
-                                fontWeight: FontWeight.normal),
-                          ));
-                    }),
-                    actions: [
-                      TextButton(
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                            setState(() {
-                              addBeneficiary(state.data);
-                              print('success');
-                              // BeneficiaryResponse beneficiaryResponse= state.data;
-                              // List<BeneficiaryResponseDetails> beneficiaryDetails=beneficiaryResponse.details!;
-                              // beneficiaryDetails
-                              //     .add(BeneficiaryResponseDetails(
-                              //   name: nameText,
-                              //   accountNumber: accountNumberText,
-                              //   bankBranchName: branchName,
-                              //   bankName:bankBranchResponseDetails.bank
-                              //
-                              // ));
-                              nameController.clear();
-                              accountNumberController.clear();
-                            });
-                          },
-                          child: Text(
-                            Strings.ok,
-                            style: const TextStyle(
-                                fontSize: smallTextSize,
-                                fontFamily: Strings.fontFamily,
-                                fontWeight: FontWeight.normal),
-                          ))
-                    ],
-                  ),
-                ));
+                          return SizedBox(
+                              width: width,
+                              child: const Text(
+                                'Beneficiary Added/Updated Successfully',
+                                style: TextStyle(
+                                    fontSize: smallTextSize,
+                                    fontFamily: Strings.fontFamily,
+                                    fontWeight: FontWeight.normal),
+                              ));
+                        }),
+                        actions: [
+                          TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                                setState(() {
+                                  addBeneficiary(state.data);
+                                  print('success');
+                                  // BeneficiaryResponse beneficiaryResponse= state.data;
+                                  // List<BeneficiaryResponseDetails> beneficiaryDetails=beneficiaryResponse.details!;
+                                  // beneficiaryDetails
+                                  //     .add(BeneficiaryResponseDetails(
+                                  //   name: nameText,
+                                  //   accountNumber: accountNumberText,
+                                  //   bankBranchName: branchName,
+                                  //   bankName:bankBranchResponseDetails.bank
+                                  //
+                                  // ));
+                                  nameController.clear();
+                                  accountNumberController.clear();
+                                });
+                              },
+                              child: Text(
+                                Strings.ok,
+                                style: const TextStyle(
+                                    fontSize: smallTextSize,
+                                    fontFamily: Strings.fontFamily,
+                                    fontWeight: FontWeight.normal),
+                              ))
+                        ],
+                      ),
+                    ));
             break;
 
           case Status.error:
@@ -210,18 +204,17 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
         }
       },
       child: SafeArea(
-            child: Container(
-              color: Palette.getBackgroundColorWithOpacity(),
-              child: Column(
-                children: [
-                  const AppToolbarView(
-                    titleName: Strings.addBeneficiary,
-                  ),
-                  mainView(),
-                ],
+        child: Container(
+          color: Palette.getBackgroundColorWithOpacity(),
+          child: Column(
+            children: [
+              const AppToolbarView(
+                titleName: Strings.addBeneficiary,
               ),
-            ),
-
+              mainView(),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -359,57 +352,53 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
 
   branchSelected(BankBranchResponseDetails data) {
     setState(() {
-      bankBranchResponseDetails=data;
-      branchName = bankBranchResponseDetails.name??"";
+      bankBranchResponseDetails = data;
+      branchName = bankBranchResponseDetails.name ?? "";
     });
   }
 
-  Widget submitButton(){
-    return BlocBuilder<AddBeneficiaryBloc,ApiResponseState>(builder: (context,state){
-      return GestureDetector(
-        onTap: () {
-          setState(() {
-            nameHolderError = !nameValidation(nameController.text.toString());
-            accountNumberError = !accountNumberValidation(accountNumberController.text.toString());
+  Widget submitButton() {
+    return BlocBuilder<AddBeneficiaryBloc, ApiResponseState>(
+      builder: (context, state) {
+        return GestureDetector(
+          onTap: () {
+            setState(() {
+              nameHolderError = !nameValidation(nameController.text.toString());
+              accountNumberError = !accountNumberValidation(
+                  accountNumberController.text.toString());
 
-            if (!nameHolderError && !accountNumberError) {
-              if (branchName == "Select Branch") {
-                Toastutils.showToast("Branch not selected");
+              if (!nameHolderError && !accountNumberError) {
+                if (branchName == "Select Branch") {
+                  Toastutils.showToast("Branch not selected");
+                } else {
+                  BeneficiaryResponseDetails beneficiaryDetail =
+                      BeneficiaryResponseDetails(
+                          name: nameController.text,
+                          accountNumber: accountNumberController.text,
+                          bankBranchId: bankBranchResponseDetails.id);
+
+                  context
+                      .read<AddBeneficiaryBloc>()
+                      .add(AddBeneficiary(beneficiaryDetail));
+                }
               } else {
-                BeneficiaryResponseDetails beneficiaryDetail=BeneficiaryResponseDetails(
-                  name: nameController.text,accountNumber: accountNumberController.text,bankBranchId: bankBranchResponseDetails.id
-                );
-
-                context
-                    .read<AddBeneficiaryBloc>()
-                    .add(AddBeneficiary(beneficiaryDetail));
-
-
+                print('invalid');
               }
-
-            } else {
-              print('invalid');
-            }
-          });
-        },
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: CustomProceedButton(
-            titleName: Strings.submit,
+            });
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: CustomProceedButton(
+              titleName: Strings.submit,
+            ),
           ),
-        ),
-      );
-    },
-
+        );
+      },
     );
   }
 
   void addBeneficiary(BeneficiaryResponse data) {
-    beneficiaryResponseDetails=data.details!;
+    beneficiaryResponseDetails = data.details!;
     widget.addedBeneficiaryDetail(beneficiaryResponseDetails);
-
-
   }
-
-
 }

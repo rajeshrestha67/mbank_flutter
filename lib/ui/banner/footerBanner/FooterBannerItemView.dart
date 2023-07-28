@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FooterBannerResponse.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
@@ -24,9 +25,12 @@ class FooterBannerItemView extends StatelessWidget {
 
   Widget loadBanner(String url) {
     return GestureDetector(
-      child: Image.network(
-        url,
-        fit: BoxFit.fill,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(cardRadius),
+        child: Image.network(
+          url,
+          fit: BoxFit.fill,
+        ),
       ),
       onTap: () {
         Toastutils.showToast("show banner details");

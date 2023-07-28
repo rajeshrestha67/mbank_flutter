@@ -26,46 +26,36 @@ class UserAccountItem extends StatelessWidget {
           children: [
             Text(
               accountDetail.accountType ?? '',
-              style: regularTextStyleColorblack(),
+              style: regularTextStyle(Palette.textColor),
             ),
             Text(
               accountDetail.accountNumber ?? '',
-              style: regularTextStyleColorblack(),
+              style: regularTextStyle(Palette.textColor),
             ),
             const SizedBox(height: halfMargin),
             Row(
               children: [
                 Text(
                   Strings.currency + (accountDetail.availableBalance ?? ""),
-                  style: const TextStyle(
-                      color: Palette.textColor,
-                      fontSize: largeTextSize,
-                      fontWeight: FontWeight.w900,
-                      fontFamily: Strings.fontFamily),
+                  style: mediumTextStyle(Palette.green),
                 ),
-                /*Image.asset(
-                  "assets/icon/ic_eye_on.png",
+                const SizedBox(width: 5),
+                Image.asset(
+                  "assets/icons/ic_eye_on.png",
                   height: 30,
                   width: 30,
-                )*/
+                  color: Palette.iconColor,
+                ),
                 const Spacer(),
                 Column(
                   children: [
-                    const Text(
+                    Text(
                       Strings.interest,
-                      style: TextStyle(
-                          color: Palette.textColor,
-                          fontSize: regularTextSize,
-                          fontWeight: FontWeight.w600,
-                          fontFamily: Strings.fontFamily),
+                      style: regularTextStyle(Palette.textColor),
                     ),
                     Text(
                       Strings.currency + (accountDetail.accruedInterest ?? ""),
-                      style: const TextStyle(
-                          color: Palette.textColor,
-                          fontSize: regularTextSize,
-                          fontWeight: FontWeight.w600,
-                          fontFamily: Strings.fontFamily),
+                      style: regularTextStyle(Palette.textColor),
                     ),
                   ],
                 )

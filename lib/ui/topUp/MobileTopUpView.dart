@@ -326,7 +326,6 @@ class _TopupPageState extends State<TopupPage> {
                             fillColor: Palette.editTextBgColor,
                             labelStyle: TextStyle(
                                 fontFamily: Strings.fontFamily,
-
                                 color: mobileNumberFocusNode.hasFocus
                                     ? (mobileNumberError
                                         ? Palette.editTextErrorColor
@@ -524,7 +523,6 @@ class _TopupPageState extends State<TopupPage> {
                     color: Palette.primaryColor,
                     fontSize: 12,
                     fontFamily: Strings.fontFamily,
-
                     fontWeight: FontWeight.normal),
               ),
             )
@@ -542,7 +540,6 @@ class _TopupPageState extends State<TopupPage> {
               color: Palette.disclaimerColor,
               fontSize: 10,
               fontFamily: Strings.fontFamily,
-
               fontWeight: FontWeight.normal)),
     );
   }
@@ -575,9 +572,8 @@ class _TopupPageState extends State<TopupPage> {
             Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => PaymentAuthenticationView(
-                          onDataSave: mPinReceived,
-                        )));
+                    builder: (context) =>
+                        PaymentAuthenticationView(onDataSave: mPinReceived)));
           }
         },
         child: Container(
@@ -595,7 +591,6 @@ class _TopupPageState extends State<TopupPage> {
                   color: Palette.white,
                   fontSize: 18,
                   fontFamily: Strings.fontFamily,
-
                   fontWeight: FontWeight.normal),
             ),
           ),
@@ -616,9 +611,7 @@ class _TopupPageState extends State<TopupPage> {
             Text(
               Strings.recentTransactions,
               style: TextStyle(
-                  fontFamily: Strings.fontFamily,
-
-                  color: Palette.primaryColor),
+                  fontFamily: Strings.fontFamily, color: Palette.primaryColor),
             ),
             Divider(
               color: Colors.black,
@@ -673,8 +666,8 @@ class _TopupPageState extends State<TopupPage> {
       topUpResponse.message.toString(),
       style: const TextStyle(
           fontFamily: Strings.fontFamily,
-
-          color: Palette.primaryColor, fontSize: 25),
+          color: Palette.primaryColor,
+          fontSize: 25),
     );
   }
 
@@ -744,7 +737,6 @@ class _TopupPageState extends State<TopupPage> {
                             : Palette.textColor,
                         fontSize: 14,
                         fontFamily: Strings.fontFamily,
-
                         fontWeight: FontWeight.normal),
                   ),
                 ),

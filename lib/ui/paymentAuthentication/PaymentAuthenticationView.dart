@@ -124,7 +124,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                 const SizedBox(width: 20),
                 Text(
                   Strings.confirmTransaction,
-                  style: toolbarStyleWhite(),
+                  style: toolbarStyle(Palette.white),
                 ),
               ],
             ),
@@ -185,7 +185,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
               const SizedBox(height: 20),
               Text(
                 Strings.enterMpin,
-                style: getMediumHeadingStyleBlack(),
+                style: mediumHeadingStyle(Palette.textColor),
               ),
               const SizedBox(height: 40),
               mPinInputField(),
@@ -277,7 +277,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                 },
                 child: Text(
                   Strings.back,
-                  style: regularTextStyleColorblack(),
+                  style: regularTextStyle(Palette.textColor),
                 )),
           ),
           const SizedBox(
@@ -771,7 +771,7 @@ class KeyPadView extends StatelessWidget {
           child: Center(
             child: Text(
               num,
-              style: getLargeHeadingStyleBlack(),
+              style: largeHeadingStyle(Palette.black),
             ),
           ),
         ),

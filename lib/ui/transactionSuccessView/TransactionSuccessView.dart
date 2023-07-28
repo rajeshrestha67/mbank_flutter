@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
@@ -27,87 +26,87 @@ class TransactionSuccessView extends StatelessWidget {
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     return SafeArea(
-        child: Scaffold(
-          body: Container(
-            color: Palette.getBackgroundColorWithOpacity(),
-            width: width,
-            child: Column(
-              children: [
-                const SizedBox(height: 32),
-                const Text(
-                  Strings.paymentSuccessful,
-                  style: TextStyle(
-                      color: Palette.textColor,
-                      fontFamily: Strings.fontFamily,
-                      fontWeight: FontWeight.w900,
-                      fontSize: largeTextSize),
-                ),
-                Image.asset(
-                  "assets/images/img_tran_success.png",
-                  height: 150,
-                  width: 150,
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(margin),
-                    child: Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(padding),
-                        child: Column(
-                          children: [
-                            //message
-                            Text(
-                              message,
-                              textAlign: TextAlign.center,
-                              style: regularTextStyleColorblack(),
-                            ),
-                            const SizedBox(height: margin),
-                            Container(
-                              height: 1,
-                              width: MediaQuery.of(context).size.width,
-                              color: Palette.liteGrey,
-                            ),
+      child: Scaffold(
+        body: Container(
+          color: Palette.getBackgroundColorWithOpacity(),
+          width: width,
+          child: Column(
+            children: [
+              const SizedBox(height: 32),
+              const Text(
+                Strings.paymentSuccessful,
+                style: TextStyle(
+                    color: Palette.textColor,
+                    fontFamily: Strings.fontFamily,
+                    fontWeight: FontWeight.w900,
+                    fontSize: largeTextSize),
+              ),
+              Image.asset(
+                "assets/images/img_tran_success.png",
+                height: 150,
+                width: 150,
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(margin),
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(padding),
+                      child: Column(
+                        children: [
+                          //message
+                          Text(
+                            message,
+                            textAlign: TextAlign.center,
+                            style: regularTextStyle(Palette.textColor),
+                          ),
+                          const SizedBox(height: margin),
+                          Container(
+                            height: 1,
+                            width: MediaQuery.of(context).size.width,
+                            color: Palette.liteGrey,
+                          ),
 
-                            const SizedBox(height: margin),
+                          const SizedBox(height: margin),
 
-                            //detail
+                          //detail
 
-                            Text(
-                              Strings.transactionDetails,
-                              style: getMediumHeadingStyleBlack(),
+                          Text(
+                            Strings.transactionDetails,
+                            style: mediumHeadingStyle(Palette.textColor),
+                          ),
+                          const SizedBox(height: margin),
+                          Expanded(
+                            child: ListView.builder(
+                              shrinkWrap: true,
+                              itemCount: data.length,
+                              itemBuilder: (BuildContext context, int index) {
+                                String key = data.keys.elementAt(index);
+                                return TransactionDataItem(
+                                    title: key, detail: "${data[key]}");
+                              },
                             ),
-                            const SizedBox(height: margin),
-                            Expanded(
-                              child: ListView.builder(
-                                shrinkWrap: true,
-                                itemCount: data.length,
-                                itemBuilder: (BuildContext context, int index) {
-                                  String key = data.keys.elementAt(index);
-                                  return TransactionDataItem(
-                                      title: key, detail: "${data[key]}");
-                                },
-                              ),
-                            ),
-                            const SizedBox(height: margin),
-                            downloadPdfView()
-                          ],
-                        ),
+                          ),
+                          const SizedBox(height: margin),
+                          downloadPdfView()
+                        ],
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: margin),
-                TextButton(
-                  onPressed: () {
-                    Utils().goToDashboard(context);
-                  },
-                  child: const Text('Go to Dashboard'),
-                ),
-                const SizedBox(height: 50),
-              ],
-            ),
+              ),
+              const SizedBox(height: margin),
+              TextButton(
+                onPressed: () {
+                  Utils().goToDashboard(context);
+                },
+                child: const Text('Go to Dashboard'),
+              ),
+              const SizedBox(height: 50),
+            ],
           ),
         ),
+      ),
     );
   }
 }
