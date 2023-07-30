@@ -286,7 +286,11 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   void onBeneficiaryEventSelected(
       String event, BeneficiaryResponseDetails beneficiaryItem) {
     if (event == "edit") {
-      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>AddBeneficiaryView(addedBeneficiaryDetail: onAddBeneficiary,edit:true,editBeneficiaryItem:beneficiaryItem)));
+      if(beneficiaryItem!=null){
+        Navigator.of(context).push(MaterialPageRoute(builder: (context)=>AddBeneficiaryView(addedBeneficiaryDetail: onAddBeneficiary,edit:true,editBeneficiaryItem:beneficiaryItem)));
+      }else{
+
+      }
 
       //
     } else if (event == "delete") {

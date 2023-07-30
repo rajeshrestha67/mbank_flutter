@@ -94,7 +94,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   String accountNumberErrorMsg = "";
 
   //add Beneficiary View Data
-  late BeneficiaryResponseDetails _chosenValue;
+  late BeneficiaryResponseDetails beneficiaryEditDetails;
   String accountNumberText = '';
   String nameText = '';
   String? branchName = 'Select Branch';
@@ -103,10 +103,13 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
 
   //branch
   late BankBranchResponseDetails bankBranchResponseDetails;
+  late List<BankBranchResponseDetails> bankBranchList;
 
 
 
   List<BeneficiaryResponseDetails> beneficiaryResponseDetails=[];
+
+
 
   bool nameValidation(String name) {
     if (name.isEmpty) {
@@ -135,9 +138,10 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
     // TODO: implement initState
     super.initState();
     if(widget.editBeneficiaryItem!=null){
-      nameController.text=widget.editBeneficiaryItem!.name.toString();
-      accountNumberController.text=widget.editBeneficiaryItem!.accountNumber.toString();
-      branchName=widget.editBeneficiaryItem!.bankBranchName;
+      beneficiaryEditDetails=widget.editBeneficiaryItem!;
+      nameController.text=beneficiaryEditDetails!.name.toString();
+      accountNumberController.text=beneficiaryEditDetails!.accountNumber.toString();
+      branchName=beneficiaryEditDetails!.bankBranchName.toString();
 
     }
 
@@ -482,10 +486,21 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
                   name: nameController.text,accountNumber: accountNumberController.text,bankBranchId: bankBranchResponseDetails.id
                 );
 
+
                 if(widget.edit){
-                  context
-                      .read<UpdatedBeneficiaryBloc>()
-                      .add(UpdateBeneficiary(beneficiaryDetail));
+                  beneficiaryEditDetails.name!=nameController.text;
+                  beneficiaryEditDetails.accountNumber!=accountNumberController.text;
+                  beneficiaryEditDetails.bankBranchId!=bankBranchResponseDetails.id;
+                  for (BankBranchResponseDetails branchDetail in bankBranchList) {
+                    if (branchDetail.id == beneficiaryEditDetails.bankBranchId) {
+                      context
+                          .read<UpdatedBeneficiaryBloc>()
+                          .add(UpdateBeneficiary(beneficiaryEditDetails));
+                      break;
+                    }
+                  }
+
+
                 }else{
                   context
                       .read<AddBeneficiaryBloc>()
