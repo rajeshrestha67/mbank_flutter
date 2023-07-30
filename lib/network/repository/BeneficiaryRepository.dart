@@ -35,6 +35,18 @@ class BeneficiaryRepository {
       return ApiResult.failure(error: e);
     }
   }
+  Future<ApiResult<BeneficiaryResponse>> updateBeneficiary(Map<String, dynamic> beneficiaryDetails) async {
+    var clientId={
+      'client':AppConstants.clientId
+    };
+    try {
+      final response =
+      await networkService.post(ApiConstants.updatedBeneficiary,null,clientId,beneficiaryDetails);
+      return ApiResult.success(data: BeneficiaryResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
 
   Future<ApiResult<BeneficiaryResponse>> deleteBeneficiary(Map<String, dynamic> beneficiaryId) async {
     var clientId={

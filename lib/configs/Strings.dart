@@ -156,6 +156,7 @@ class Strings {
 
   static String ok = "OK";
   static String submit = "Submit";
+  static String update = "Update";
   static String realTimeBankTransfer = "Real Time Bank Transfer";
   static String internalFundTransfer = "Internal Fund Transfer";
   static String favouriteAccount = "Favourite Account";

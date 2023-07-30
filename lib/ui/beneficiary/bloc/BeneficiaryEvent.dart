@@ -23,15 +23,20 @@ class AddBeneficiary extends BeneficiaryEvent{
   List<Object?> get props => [];
 
 }
-// class UpdateBeneficiary extends BeneficiaryEvent{
-//   @override
-//   List<Object?> get props => [];
-//
-// }
+
 class DeleteBeneficiary extends BeneficiaryEvent{
   int id;
   DeleteBeneficiary(this.id);
 
   @override
   List<Object?> get props => [];
+}
+class UpdateBeneficiary extends BeneficiaryEvent{
+  BeneficiaryResponseDetails beneficiaryDetails;
+
+  UpdateBeneficiary( this.beneficiaryDetails);
+
+  @override
+  List<Object?> get props => [];
+
 }
