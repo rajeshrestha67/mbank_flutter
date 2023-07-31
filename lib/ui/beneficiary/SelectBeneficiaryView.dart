@@ -14,6 +14,7 @@ import 'package:mbank_app_flutter/ui/beneficiary/widget/BeneficiaryListItem.dart
 import '../../configs/Palette.dart';
 import '../../network/ErrorHandler.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
+import '../../support/utils/extensions/AppLog.dart';
 import '../custom/appToolbar/AppToolbar.dart';
 import 'bloc/BeneficiaryBloc.dart';
 import 'bloc/BeneficiaryEvent.dart';
@@ -87,7 +88,6 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   late List<BeneficiaryResponseDetails> beneficiaryResponseDetailsList;
   late List<BeneficiaryResponseDetails> addBeneficiaryList;
   late BeneficiaryResponseDetails selectedBeneficiary;
-  late BeneficiaryResponseDetails deleteBeneficiary;
 
   @override
   void initState() {
@@ -225,17 +225,19 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
       listener: (context, state) {
         if (state.status == Status.loading) {
           LoadingDialog.show(context,
-              key: ObjectKey("deleting beneficiary. Please wait..."));
+              key: ObjectKey(Strings.deleteBeneficiaryMsg));
         } else if (state.status == Status.completed) {
-          Toastutils.showToast("beneficiary deleted.");
+          Toastutils.showToast(Strings.beneficiaryDeleted);
           LoadingDialog.hide(context);
           setState(() {
-            beneficiaryResponseDetailsList.remove(deleteBeneficiary);
-            //beneficiaryResponseDetailsList = state.data;
+            if (state.data != null) {
+              beneficiaryResponseDetailsList.clear();
+              beneficiaryResponseDetailsList.addAll(state.data);
+            }
           });
         } else if (state.status == Status.error) {
           DialogManager.showErrorDialog(
-              title: "Error", description: "Unable to delete beneficiary");
+              title: "Error", description: Strings.unableToDeleteBeneficiary);
         } else {}
       },
       child: Expanded(
@@ -281,26 +283,16 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
       //
     } else if (event == "delete") {
       if (beneficiaryItem.id != null) {
-        /* DialogManager.showWarningDialog(
-            title: "Delete Beneficiary?",
-            description:
-                "Beneficiary will be deleted, Do you want to delete it?",
-            context: context,
+        DialogManager.showWarningDialog(
+            title: Strings.deleteBeneficiaryTitle,
+            description: Strings.deleteBeneficaryWarning,
             callback: () {
               AppLog.i(tag, "deleting beneficiary");
-              setState(() {
-                context
-                    .read<DeleteBeneficiaryBloc>()
-                    .add(DeleteBeneficiary(beneficiaryItem.id!));
-              });
-
-              //Navigator.pop(context);
-            });*/
-
-        deleteBeneficiary = beneficiaryItem;
-        context
-            .read<DeleteBeneficiaryBloc>()
-            .add(DeleteBeneficiary(beneficiaryItem.id!));
+              context
+                  .read<DeleteBeneficiaryBloc>()
+                  .add(DeleteBeneficiary(beneficiaryItem.id!));
+              DialogManager.closeDialog();
+            });
       }
     }
   }

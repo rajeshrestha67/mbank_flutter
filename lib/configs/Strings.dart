@@ -170,5 +170,15 @@ class Strings {
 
   static String quickPayments = "Quick Payments";
 
-  static String viewAll="View All";
+  static String viewAll = "View All";
+
+  static String deleteBeneficiaryMsg = "deleting beneficiary. Please wait...";
+
+  static String beneficiaryDeleted = "beneficiary deleted.";
+
+  static String unableToDeleteBeneficiary = "Unable to delete beneficiary";
+
+  static String deleteBeneficaryWarning="Beneficiary will be deleted, Do you want to delete it?";
+
+  static String deleteBeneficiaryTitle="Delete Beneficiary?";
 }
