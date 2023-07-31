@@ -149,7 +149,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
           padding: const EdgeInsets.all(8.0),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
-            children: const [
+            children:  [
               Icon(
                 Icons.search_outlined,
                 color: Palette.primaryColor,

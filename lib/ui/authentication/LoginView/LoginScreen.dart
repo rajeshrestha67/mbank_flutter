@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
+import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
@@ -29,7 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Palette.loginBgColor,
+        backgroundColor: Palette.primaryColor,
         body: MultiRepositoryProvider(
           providers: [
             RepositoryProvider<AuthRepository>(
@@ -91,17 +92,25 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     width = MediaQuery.of(context).size.width;
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          loginInputView(context),
-          BannerView(
-            type: BannerType.WithType,
-            bannerService: BannerService.LoginScreenImage,
-          ),
-        ],
+    double height = MediaQuery.of(context).size.height;
+    return Stack(children: [
+      Container(
+        height: height,
+        width: width,
+        decoration: linearGradient(),
       ),
-    );
+      SingleChildScrollView(
+        child: Column(
+          children: [
+            loginInputView(context),
+            BannerView(
+              type: BannerType.WithType,
+              bannerService: BannerService.LoginScreenImage,
+            ),
+          ],
+        ),
+      ),
+    ]);
   }
 
   Widget loginInputView(BuildContext context) {
@@ -144,12 +153,22 @@ class _LoginPageState extends State<LoginPage> {
   Widget loginForm() {
     return Column(
       children: [
-        Image(
-          height: 120,
-          width: width,
-          image: AssetImage(
-              '${AssetsManager.getAssetFilePath()}img_bank_banner.png'),
+        const SizedBox(height: 20),
+        Container(
+          decoration: roundEdges(Palette.white),
+          margin: const EdgeInsets.only(top: margin),
+          child: Padding(
+            padding:
+                const EdgeInsets.only(left: halfPadding, right: halfPadding),
+            child: Image(
+              height: 100,
+              width: width,
+              image: AssetImage(
+                  '${AssetsManager.getAssetFilePath()}img_bank_banner.png'),
+            ),
+          ),
         ),
+        const SizedBox(height: margin),
         const Text(
           Strings.enterYourCredentialsBelowToLogin,
           style: TextStyle(
@@ -160,8 +179,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         Card(
           shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(12))),
-          margin: const EdgeInsets.all(margin),
+              borderRadius: BorderRadius.all(Radius.circular(cardRadius))),
           child: Padding(
             padding: const EdgeInsets.all(doublePadding),
             child: Column(

@@ -15,6 +15,27 @@ BoxDecoration getRoundEdgesBottom() {
   );
 }
 
+BoxDecoration roundEdges(Color color) {
+  double bottomCornerRadius = cardRadius;
+  return BoxDecoration(
+    borderRadius: BorderRadius.all(
+      Radius.circular(bottomCornerRadius),
+    ),
+    color: color,
+  );
+}
+
+BoxDecoration bankBannerDecoration(Color color) {
+  double bottomCornerRadius = 30;
+  return BoxDecoration(
+    borderRadius: BorderRadius.only(
+      bottomLeft: Radius.circular(bottomCornerRadius),
+      bottomRight: Radius.circular(bottomCornerRadius),
+    ),
+    color: color,
+  );
+}
+
 BoxDecoration getRoundEdgesTopLeftRightOnly() {
   double bottomCornerRadius = 20;
   return BoxDecoration(
@@ -35,7 +56,7 @@ BoxDecoration getCircularEdgeWhiteBg() {
 }
 
 BoxDecoration getbackgroundWithPrimaryColor() {
-  return const BoxDecoration(
+  return BoxDecoration(
     color: Palette.primaryColor,
   );
 }
@@ -105,5 +126,15 @@ BoxDecoration shadowEffect() {
         spreadRadius: 5,
       ),
     ],
+  );
+}
+
+BoxDecoration linearGradient() {
+  return BoxDecoration(
+    gradient: LinearGradient(
+      colors: [Palette.primaryColor, Palette.secondaryColor],
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+    ),
   );
 }

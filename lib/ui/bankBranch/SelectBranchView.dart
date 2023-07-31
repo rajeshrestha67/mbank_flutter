@@ -4,7 +4,6 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
-import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BankBranchRepository.dart';
 import 'package:mbank_app_flutter/ui/bankBranch/bloc/BankBranchBloc.dart';
@@ -114,7 +113,7 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
           padding: const EdgeInsets.all(8.0),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
-            children: const [
+            children:  [
               Icon(
                 Icons.search_outlined,
                 color: Palette.primaryColor,

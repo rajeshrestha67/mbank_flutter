@@ -1,13 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../../../configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 
-import '../../../support/utils/SharedPreferenceManager.dart';
+import '../../../configs/Dimens.dart';
 
 class SignUpView extends StatefulWidget {
   const SignUpView({Key? key}) : super(key: key);
@@ -93,7 +91,7 @@ class _SignUpViewState extends State<SignUpView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                           Text(
                             Strings.organizationName,
                             style: TextStyle(
                                 fontSize: largeTextSize,
@@ -119,7 +117,7 @@ class _SignUpViewState extends State<SignUpView> {
                                     child: Text(Strings.register),
                                   ),
                                   style: OutlinedButton.styleFrom(
-                                      side: const BorderSide(
+                                      side:  BorderSide(
                                           color: Palette.primaryColor,
                                           width: 1.0,
                                           style: BorderStyle.solid),

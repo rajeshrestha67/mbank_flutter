@@ -34,7 +34,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
           child: Column(
             children: [
               Container(
-                decoration: const BoxDecoration(
+                decoration:  BoxDecoration(
                     color: Palette.primaryColor,
                     borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(cardRadius),

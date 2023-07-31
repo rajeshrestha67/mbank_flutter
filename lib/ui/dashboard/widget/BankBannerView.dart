@@ -25,7 +25,7 @@ class BankBannerView extends StatelessWidget {
 
 Widget bannerParentView() {
   return Row(
-    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Padding(
         padding: const EdgeInsets.all(8.0),
@@ -37,9 +37,12 @@ Widget bannerParentView() {
         ),
       ),
       Expanded(
-        child: Image.asset(
-          '${AssetsManager.getAssetFilePath()}img_bank_banner.png',
-          height: bankBannerHeight,
+        child: Container(
+          decoration: bankBannerDecoration(Palette.white),
+          child: Image.asset(
+            '${AssetsManager.getAssetFilePath()}img_bank_banner.png',
+            height: bankBannerHeight,
+          ),
         ),
       ),
       Padding(

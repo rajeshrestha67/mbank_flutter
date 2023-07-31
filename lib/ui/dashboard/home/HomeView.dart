@@ -98,7 +98,7 @@ class _HomePageState extends State<HomePage> {
                 child: Container(
                   height: 320,
                   margin: EdgeInsets.zero,
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                     color: Palette.primaryColor,
                     borderRadius: BorderRadius.only(
                         bottomLeft: Radius.circular(cardRadius),
@@ -214,7 +214,7 @@ class _HomePageState extends State<HomePage> {
             child: SmoothPageIndicator(
               controller: controller,
               count: pages.length,
-              effect: const ExpandingDotsEffect(
+              effect:  ExpandingDotsEffect(
                   dotHeight: 7,
                   dotWidth: 7,
                   activeDotColor: Palette.accentColor),

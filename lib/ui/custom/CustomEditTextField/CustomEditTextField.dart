@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
@@ -12,7 +11,6 @@ class CustomEditTextField extends StatefulWidget {
   final bool isPassword;
   final String hintText;
   final Function(String) inputData;
-
 
   final String errorMsg;
 
@@ -34,7 +32,7 @@ class CustomEditTextField extends StatefulWidget {
 class _CustomEditTextFieldState extends State<CustomEditTextField> {
   String textValue = '';
   final TextEditingController textEditingController = TextEditingController();
-  bool isValidation=false;
+  bool isValidation = false;
 
   @override
   void initState() {
@@ -54,24 +52,25 @@ class _CustomEditTextFieldState extends State<CustomEditTextField> {
           child: TextField(
             controller: textEditingController,
             obscureText: widget.isPassword,
-            style: TextStyle(fontFamily: Strings.fontFamily,
+            style: TextStyle(
+              fontFamily: Strings.fontFamily,
             ),
-            onChanged: (value){
+            onChanged: (value) {
               setState(() {
-                isValidation=false;
-                textValue=textEditingController.text.toString();
+                isValidation = false;
+                textValue = textEditingController.text.toString();
                 widget.inputData(textValue);
-                if(textValue.isNotEmpty){
-                  isValidation=true;
-                }else{
+                if (textValue.isNotEmpty) {
+                  isValidation = true;
+                } else {
                   isValidation;
                 }
               });
             },
             decoration: InputDecoration(
-              border: const OutlineInputBorder(
+              border: OutlineInputBorder(
                   borderSide: BorderSide(color: Palette.primaryColor)),
-              focusedBorder: const OutlineInputBorder(
+              focusedBorder: OutlineInputBorder(
                 borderSide: BorderSide(color: Palette.primaryColor),
               ),
               contentPadding: const EdgeInsets.symmetric(
@@ -80,14 +79,18 @@ class _CustomEditTextFieldState extends State<CustomEditTextField> {
               ),
               labelText: widget.labelName,
               errorMaxLines: 2,
-              errorStyle: const TextStyle(height: 0.1,fontSize:8,                    fontFamily: Strings.fontFamily,
-
+              errorStyle: const TextStyle(
+                height: 0.1,
+                fontSize: 8,
+                fontFamily: Strings.fontFamily,
               ),
-              errorText: isValidation ? null:widget.errorMsg ,
+              errorText: isValidation ? null : widget.errorMsg,
               isDense: true,
-              labelStyle:
-                  const TextStyle(fontSize: 12, color: Palette.primaryColor,                    fontFamily: Strings.fontFamily,
-                  ),
+              labelStyle: TextStyle(
+                fontSize: 12,
+                color: Palette.primaryColor,
+                fontFamily: Strings.fontFamily,
+              ),
               hintText: widget.hintText,
               hintStyle: const TextStyle(
                 fontSize: 12,

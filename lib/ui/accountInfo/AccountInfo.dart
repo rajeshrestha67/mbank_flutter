@@ -103,7 +103,7 @@ class _AccountInfoViewState extends State<AccountInfoView>
                         color: Palette.primaryColor,
                         width: 1.5,
                       )),
-                  child: const Center(
+                  child:  Center(
                     child: Icon(
                       Icons.add,
                       color: Palette.primaryColor,
@@ -141,7 +141,7 @@ class _AccountInfoViewState extends State<AccountInfoView>
             Container(
               height: 60,
               width: double.maxFinite,
-              decoration: const BoxDecoration(
+              decoration:  BoxDecoration(
                 color: Palette.primaryColor,
                 borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(12),
@@ -243,7 +243,7 @@ class _AccountInfoViewState extends State<AccountInfoView>
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children:  [
-                const Icon(
+                 Icon(
                   Icons.account_circle_outlined,
                   size: 30,
                   color: Palette.primaryColor,
@@ -279,7 +279,7 @@ class _AccountInfoViewState extends State<AccountInfoView>
                     ],
                   ),
                 ),
-                const Icon(
+                 Icon(
                   Icons.keyboard_arrow_down_outlined,
                   size: 30,
                   color: Palette.primaryColor,

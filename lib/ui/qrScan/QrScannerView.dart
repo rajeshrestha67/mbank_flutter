@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-
-
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
@@ -141,7 +139,7 @@ class _QrScannerViewState extends State<QrScannerView> {
                     Container(
                       height: 40,
                       margin: const EdgeInsets.all(20),
-                      decoration: const BoxDecoration(
+                      decoration:  BoxDecoration(
                           color: Palette.primaryColor,
                           borderRadius: BorderRadius.all(Radius.circular(12))),
                       child: const Center(

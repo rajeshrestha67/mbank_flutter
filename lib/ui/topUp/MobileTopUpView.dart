@@ -391,7 +391,7 @@ class _TopupPageState extends State<TopupPage> {
                 child: Container(
                   height: 48,
                   width: 45,
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                       color: Palette.primaryColor,
                       borderRadius: BorderRadius.all(Radius.circular(8))),
                   child: Center(
@@ -516,10 +516,10 @@ class _TopupPageState extends State<TopupPage> {
               ,
             ),
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding:  EdgeInsets.all(8.0),
               child: Text(
                 serviceName,
-                style: const TextStyle(
+                style:  TextStyle(
                     color: Palette.primaryColor,
                     fontSize: 12,
                     fontFamily: Strings.fontFamily,
@@ -580,7 +580,7 @@ class _TopupPageState extends State<TopupPage> {
           margin: const EdgeInsets.only(
               top: 10.0, right: 10.0, left: 10.0, bottom: 30.0),
           height: 45,
-          decoration: const BoxDecoration(
+          decoration:  BoxDecoration(
             color: Palette.primaryColor,
             borderRadius: BorderRadius.all(Radius.circular(15)),
           ),
@@ -607,7 +607,7 @@ class _TopupPageState extends State<TopupPage> {
         margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children:  [
             Text(
               Strings.recentTransactions,
               style: TextStyle(
@@ -664,7 +664,7 @@ class _TopupPageState extends State<TopupPage> {
   Widget topUpSuccess(TopUpResponse topUpResponse) {
     return Text(
       topUpResponse.message.toString(),
-      style: const TextStyle(
+      style:  TextStyle(
           fontFamily: Strings.fontFamily,
           color: Palette.primaryColor,
           fontSize: 25),

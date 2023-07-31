@@ -1,10 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
-import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingInstance.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/pojo/OnBoardingData.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -70,7 +67,7 @@ class _OnBoardingView extends State<OnBoardingView> {
               SmoothPageIndicator(
                 controller: controller,
                 count: pages.length,
-                effect: const ExpandingDotsEffect(
+                effect:  ExpandingDotsEffect(
                     dotHeight: 10,
                     dotWidth: 10,
                     activeDotColor: Palette.accentColor
@@ -81,7 +78,7 @@ class _OnBoardingView extends State<OnBoardingView> {
                 height: 20,
               ),
               GestureDetector(
-                  child: const Text(
+                  child:  Text(
                     'Skip',
                     style: TextStyle(
                         color: Palette.primaryColor,

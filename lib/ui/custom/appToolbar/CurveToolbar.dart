@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../configs/Palette.dart';
@@ -16,7 +15,7 @@ class _CurveToolBarState extends State<CurveToolBar> {
   Widget build(BuildContext context) {
     return Container(
       height: 100,
-      decoration: const BoxDecoration(
+      decoration:  BoxDecoration(
           color: Palette.primaryColor,
           borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(12),

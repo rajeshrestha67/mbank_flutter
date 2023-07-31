@@ -6,7 +6,7 @@ import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/RouteGenerator.dart';
 
-import 'configs/Strings.dart';
+import 'configs/Palette.dart';
 
 void mainCommon(FlavorConfig flavorConfig) {
   configureFlavorData(flavorConfig);
@@ -27,6 +27,7 @@ void configureFlavorData(FlavorConfig flavorConfig) {
   AppConstants.clientSecret = flavorConfig.clientSecret;
   AppConstants.clientId = flavorConfig.clientId;
   AppConstants.assetDir = flavorConfig.assetDir;
-
- // Palette.primaryColor = flavorConfig.primaryColor;
+  Palette.primaryColor = flavorConfig.primaryColor;
+  Palette.secondaryColor = flavorConfig.secondaryColor;
+  Palette.accentColor = flavorConfig.accentColor;
 }

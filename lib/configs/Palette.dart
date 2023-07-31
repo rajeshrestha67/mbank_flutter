@@ -2,9 +2,9 @@ import 'package:flutter/cupertino.dart';
 
 class Palette {
   // static const Color primaryColor = Color(0xFF00863E);
-  static const Color primaryColor = Color(0xFF07b66c);
-  static const Color secondaryColor = Color(0xFF07b66c);
-  static const Color accentColor = Color(0xFFe44c14);
+  static  Color primaryColor = Color(0xFF07b66c);
+  static  Color secondaryColor = Color(0xFF07b66c);
+  static  Color accentColor = Color(0xFFe44c14);
   static const Color backgroundColor = Color(0xFFefefed);
 
   static const Color white = Color(0xFFFFFFFF);
@@ -32,7 +32,7 @@ class Palette {
   static const Color success = Color(0xFF008000);
   static const Color failed = Color(0xFFFF0000);
   static const Color red = Color(0xFFFF0000);
-  static const Color loginBgColor = Color(0xFF07b66c);
+  static Color loginBgColor = primaryColor;
   static const Color errorColor = Color(0xFFFE6E75);
   static const Color infoColor = Color(0xFF49BFE9);
   static const Color verifiedColor = Color(0xFF07b66c);

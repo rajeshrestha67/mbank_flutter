@@ -19,7 +19,7 @@ class _CustomProceedButtonState extends State<CustomProceedButton> {
       child: Container(
         height: 50,
         width: MediaQuery.of(context).size.width,
-        decoration: const BoxDecoration(
+        decoration:  BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(12)),
           color: Palette.primaryColor
         ),

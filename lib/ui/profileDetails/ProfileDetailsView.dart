@@ -92,7 +92,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                         color: Palette.primaryColor,
                         width: 1.5,
                       )),
-                  child: const Center(
+                  child:  Center(
                     child: Icon(
                       Icons.add,
                       color: Palette.primaryColor,
@@ -130,7 +130,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
             ),
             Container(
               height: 60,
-              decoration: const BoxDecoration(
+              decoration:  BoxDecoration(
                   color: Palette.primaryColor,
                   borderRadius: BorderRadius.only(
                       bottomRight: Radius.circular(12),
@@ -250,7 +250,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Expanded(
+                     Expanded(
                       flex: 1,
                       child: SizedBox(
                           child: Icon(
@@ -288,7 +288,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                         ],
                       ),
                     ),
-                    const Expanded(
+                     Expanded(
                       flex: 1,
                       child: Icon(
                         Icons.keyboard_arrow_down_outlined,
@@ -357,7 +357,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                 left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
             child: Row(
               children: [
-                const Expanded(
+                 Expanded(
                   flex: 1,
                   child: SizedBox(
                       child: Icon(
@@ -395,7 +395,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                     ],
                   ),
                 ),
-                const Expanded(
+                 Expanded(
                   flex: 1,
                   child: Icon(
                     Icons.chevron_right,
@@ -792,7 +792,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                           border: Border.all(
                                               color: Palette.primaryColor,
                                               width: 1)),
-                                      child: const Icon(
+                                      child:  Icon(
                                         Icons.call,
                                         color: Palette.primaryColor,
                                         size: 10,
@@ -828,7 +828,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                               border: Border.all(
                                                   color: Palette.primaryColor,
                                                   width: 1)),
-                                          child: const Icon(
+                                          child:  Icon(
                                             Icons.location_on,
                                             color: Palette.primaryColor,
                                             size: 10,
@@ -872,7 +872,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                               border: Border.all(
                                                   color: Palette.primaryColor,
                                                   width: 1)),
-                                          child: const Icon(
+                                          child:  Icon(
                                             Icons.web,
                                             color: Palette.primaryColor,
                                             size: 10,
@@ -909,7 +909,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                               border: Border.all(
                                                   color: Palette.primaryColor,
                                                   width: 1)),
-                                          child: const Icon(
+                                          child:  Icon(
                                             Icons.web,
                                             color: Palette.primaryColor,
                                             size: 10,

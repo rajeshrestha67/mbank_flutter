@@ -1,15 +1,12 @@
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginScreen.dart';
-import 'package:mbank_app_flutter/ui/authentication/signUpView/SignUpView.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
-import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountRepository.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../configs/Dimens.dart';
 import '../../configs/Strings.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -29,7 +26,7 @@ class _SplashScreenState extends State<SplashScreen> {
       child: SafeArea(
         child: Container(
           color: Palette.white,
-          child: Column(children: const <Widget>[
+          child: Column(children:  <Widget>[
             Expanded(
               child: Image(
                 height: 250,

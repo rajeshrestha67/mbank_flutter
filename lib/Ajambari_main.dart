@@ -14,8 +14,9 @@ void main() {
     clientSecret: ApiConstants.isProductionMode ? clientSecret : UatCreds.clientSecret,
     baseUrl: ApiConstants.isProductionMode ? baseUrl : UatCreds.baseUrl,
     assetDir: 'ajambari',
-    primaryColor: const Color(0xFF07b66c),
-  );
+    primaryColor: const Color(0xFF054ca4),
+    secondaryColor: const Color(0xFF076eee),
+    accentColor: const Color(0xFFe24048),  );
 
   mainCommon(ajambariConfig);
 }

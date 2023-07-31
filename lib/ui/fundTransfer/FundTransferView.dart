@@ -483,7 +483,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
                   beneficiaryCallback: onBeneficiarySelected,
                 )));
       },
-      child: const Icon(
+      child:  Icon(
         Icons.account_circle,
         color: Palette.primaryColor,
         size: 30,

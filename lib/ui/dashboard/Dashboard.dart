@@ -361,7 +361,7 @@ class _DashboardState extends State<Dashboard> {
                                 child: Container(
                                   height: 30,
                                   width: 100,
-                                  decoration: const BoxDecoration(
+                                  decoration:  BoxDecoration(
                                       color: Palette.primaryColor,
                                       borderRadius: BorderRadius.all(
                                           Radius.circular(8.0))),
@@ -453,7 +453,7 @@ class _DashboardState extends State<Dashboard> {
                     width: 2,
                   ),
                 ),
-                child: const Center(
+                child:  Center(
                     child: Text(
                   Strings.logout,
                   style: TextStyle(

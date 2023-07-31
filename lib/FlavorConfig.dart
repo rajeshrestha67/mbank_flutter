@@ -8,6 +8,8 @@ class FlavorConfig {
   String baseUrl;
   String assetDir;
   Color primaryColor;
+  Color secondaryColor;
+  Color accentColor;
 
   FlavorConfig({
     required this.clientId,
@@ -15,5 +17,7 @@ class FlavorConfig {
     required this.baseUrl,
     required this.assetDir,
     required this.primaryColor,
+    required this.secondaryColor,
+    required this.accentColor,
   });
 }

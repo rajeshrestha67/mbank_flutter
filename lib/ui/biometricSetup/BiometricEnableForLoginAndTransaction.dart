@@ -157,7 +157,7 @@ class _BiometricEnableForLoginAndTransactionState
                 child: Container(
                   height: 40,
                   width: double.infinity,
-                  decoration: const BoxDecoration(
+                  decoration:  BoxDecoration(
                       color: Palette.primaryColor,
                       borderRadius: BorderRadius.all(Radius.circular(12))),
                   child: const Center(

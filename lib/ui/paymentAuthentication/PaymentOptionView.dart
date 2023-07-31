@@ -76,7 +76,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                               child: Container(
                                 width: 100,
                                 height: 100,
-                                decoration: const BoxDecoration(
+                                decoration:  BoxDecoration(
                                     color: Palette.primaryColor,
                                     shape: BoxShape.circle),
                                 child: Center(
@@ -153,7 +153,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
       },
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: const [
+        children:  [
           Center(
               child: Icon(
             Icons.dialpad,
