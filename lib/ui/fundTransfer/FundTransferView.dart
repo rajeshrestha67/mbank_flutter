@@ -13,8 +13,9 @@ import '../../support/utils/extensions/AppLog.dart';
 import '../bankBranch/SelectBranchView.dart';
 import '../beneficiary/SelectBeneficiaryView.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
-import '../topUp/MobileTopUpView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
+
+const String tag = "FundTransferView";
 
 class FundTransferView extends StatefulWidget {
   const FundTransferView({Key? key}) : super(key: key);

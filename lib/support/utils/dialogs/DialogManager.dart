@@ -244,6 +244,7 @@ class DialogManager {
   static void showWarningDialog({
     String title = "Title",
     String description = "Some message",
+    required BuildContext context,
     required VoidCallback callback,
   }) {
     Get.dialog(Dialog(
@@ -263,7 +264,7 @@ class DialogManager {
             ),
             Text(
               title ?? '',
-              style: Get.textTheme.headlineSmall,
+              style: Get.textTheme.titleSmall,
             ),
             const SizedBox(
               height: margin,
@@ -288,11 +289,11 @@ class DialogManager {
                   ),
                 ),
                 TextButton(
-                  /*  onPressed: () {
+                  onPressed: () {
                     callback;
                     //Get.back();
-                  },*/
-                  onPressed: callback,
+                  },
+                  // onPressed: callback,
                   child: const Text("ok"),
                 ),
               ],

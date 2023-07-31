@@ -8,7 +8,6 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
-import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/AddBeneficiaryView.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/widget/BeneficiaryListItem.dart';
 
@@ -19,11 +18,15 @@ import '../custom/appToolbar/AppToolbar.dart';
 import 'bloc/BeneficiaryBloc.dart';
 import 'bloc/BeneficiaryEvent.dart';
 
+const String tag = "SelectBeneficiaryView";
+
 class SelectBeneficiaryView extends StatefulWidget {
   final Function(BeneficiaryResponseDetails) beneficiaryCallback;
 
-  const SelectBeneficiaryView({Key? key, required this.beneficiaryCallback, })
-      : super(key: key);
+  const SelectBeneficiaryView({
+    Key? key,
+    required this.beneficiaryCallback,
+  }) : super(key: key);
 
   @override
   State<SelectBeneficiaryView> createState() => _SelectBeneficiaryViewState();
@@ -55,16 +58,14 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
               ),
             ),
           ],
-          child: BeneficiaryPage(
-            beneficiaryCallback: widget.beneficiaryCallback
-          )),
+          child:
+              BeneficiaryPage(beneficiaryCallback: widget.beneficiaryCallback)),
     );
   }
 }
 
 class BeneficiaryPage extends StatefulWidget {
   final Function(BeneficiaryResponseDetails) beneficiaryCallback;
-
 
   const BeneficiaryPage({
     Key? key,
@@ -76,7 +77,6 @@ class BeneficiaryPage extends StatefulWidget {
 }
 
 class _BeneficiaryPageState extends State<BeneficiaryPage> {
-
   bool showBeneficiaryView = true;
   bool addBeneficiaryView = false;
   bool addFloatingActionButton = true;
@@ -87,21 +87,17 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   late List<BeneficiaryResponseDetails> beneficiaryResponseDetailsList;
   late List<BeneficiaryResponseDetails> addBeneficiaryList;
   late BeneficiaryResponseDetails selectedBeneficiary;
+  late BeneficiaryResponseDetails deleteBeneficiary;
 
   @override
   void initState() {
     super.initState();
-
   }
-
-
 
   onAddBeneficiary(List<BeneficiaryResponseDetails> data) {
     setState(() {
-      for(BeneficiaryResponseDetails beneficiaryResponseDetails in data){
-        beneficiaryResponseDetailsList.add(beneficiaryResponseDetails);
-
-      }
+      beneficiaryResponseDetailsList.clear();
+      beneficiaryResponseDetailsList.addAll(data);
     });
   }
 
@@ -128,7 +124,8 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
         setState(() {
           Navigator.of(context).push(MaterialPageRoute(
               builder: (context) => AddBeneficiaryView(
-              addedBeneficiaryDetail: onAddBeneficiary,edit: false,
+                    addedBeneficiaryDetail: onAddBeneficiary,
+                    edit: false,
                   )));
         });
       },
@@ -192,7 +189,6 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
       padding: const EdgeInsets.all(halfMargin),
       child: SizedBox(
         height: MediaQuery.of(context).size.height * 0.8,
-
         child: Card(
           shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(halfMargin))),
@@ -231,27 +227,12 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
           LoadingDialog.show(context,
               key: ObjectKey("deleting beneficiary. Please wait..."));
         } else if (state.status == Status.completed) {
-
-            Toastutils.showToast("beneficiary deleted.");
-            LoadingDialog.hide(context);
-            BeneficiaryResponse beneficiaryResponse=state.data;
-            List<BeneficiaryResponseDetails> removeList=beneficiaryResponse.details!;
-            if(beneficiaryResponse.details!=null){
-              setState(() {
-              for(BeneficiaryResponseDetails beneficiaryResponseDetails in removeList){
-                beneficiaryResponseDetailsList.remove(beneficiaryResponseDetails);
-
-              }
-              });
-            }
-
-
-
-
-          //
-          // AppLog.i("select beneficiary",
-          //     "list : ${beneficiaryResponseDetailsList.length}");
-
+          Toastutils.showToast("beneficiary deleted.");
+          LoadingDialog.hide(context);
+          setState(() {
+            beneficiaryResponseDetailsList.remove(deleteBeneficiary);
+            //beneficiaryResponseDetailsList = state.data;
+          });
         } else if (state.status == Status.error) {
           DialogManager.showErrorDialog(
               title: "Error", description: "Unable to delete beneficiary");
@@ -286,30 +267,37 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   void onBeneficiaryEventSelected(
       String event, BeneficiaryResponseDetails beneficiaryItem) {
     if (event == "edit") {
-      if(beneficiaryItem!=null){
-        Navigator.of(context).push(MaterialPageRoute(builder: (context)=>AddBeneficiaryView(addedBeneficiaryDetail: onAddBeneficiary,edit:true,editBeneficiaryItem:beneficiaryItem)));
-      }else{
-
-      }
+      if (beneficiaryItem != null) {
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (context) => AddBeneficiaryView(
+                addedBeneficiaryDetail: onAddBeneficiary,
+                edit: true,
+                editBeneficiaryItem: beneficiaryItem)));
+      } else {}
 
       //
     } else if (event == "delete") {
       if (beneficiaryItem.id != null) {
-        DialogManager.showWarningDialog(
+        /* DialogManager.showWarningDialog(
             title: "Delete Beneficiary?",
             description:
                 "Beneficiary will be deleted, Do you want to delete it?",
+            context: context,
             callback: () {
+              AppLog.i(tag, "deleting beneficiary");
               setState(() {
                 context
                     .read<DeleteBeneficiaryBloc>()
                     .add(DeleteBeneficiary(beneficiaryItem.id!));
               });
-              Navigator.pop(context);
 
+              //Navigator.pop(context);
+            });*/
 
-            });
-
+        deleteBeneficiary = beneficiaryItem;
+        context
+            .read<DeleteBeneficiaryBloc>()
+            .add(DeleteBeneficiary(beneficiaryItem.id!));
       }
     }
   }
