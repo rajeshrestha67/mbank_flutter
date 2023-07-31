@@ -37,7 +37,7 @@ class NetworkService {
     }
     try {
       final response =
-          await dioNetworkService.get(endpointUrl, queryParameters: params);
+          await dioNetworkService.get(endpointUrl, queryParameters: params,);
       return handleResponse(response);
     } on DioException catch (error) {
       String errorBody = "${error.response}";

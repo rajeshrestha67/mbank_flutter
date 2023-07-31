@@ -14,6 +14,11 @@ class ApiConstants {
   static String updatedBeneficiary = "api/editcustomerbeneficiary";
   static String deleteBeneficiary = "api/deletecustomerbeneficiary";
   static String bankBranches = "get/bankbranches";
+  static String accountValidation = "/api/account/validation";
+  static String requestOtp = "/api/otp/request";
+  static String fundTransferPay = "/api/fundtransfer";
+
+
 }
 
 class UatCreds {

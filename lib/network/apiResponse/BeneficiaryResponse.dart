@@ -1,10 +1,5 @@
 import 'BeneficiaryResponseDetails.dart';
 
-/// status : "SUCCESS"
-/// code : "M0000"
-/// message : "Success"
-/// details : [{"id":16603,"name":"barkha","accountNumber":"001qqwee","bankName":"Sadasya Sewa Saving & Credit Co-operative Ltd.","bankBranchName":"KOTESHWOR","branchCode":"001","bankId":13,"bankBranchId":45,"beneficiaryFlag":false},{"id":16647,"name":"ggg","accountNumber":"001ggg","bankName":"Sadasya Sewa Saving & Credit Co-operative Ltd.","bankBranchName":"KOTESHWOR","branchCode":"001","bankId":13,"bankBranchId":45,"beneficiaryFlag":false}]
-/// detail : null
 
 class BeneficiaryResponse {
   BeneficiaryResponse({
@@ -68,13 +63,4 @@ BeneficiaryResponse copyWith({  String? status,
 
 }
 
-/// id : 16603
-/// name : "barkha"
-/// accountNumber : "001qqwee"
-/// bankName : "Sadasya Sewa Saving & Credit Co-operative Ltd."
-/// bankBranchName : "KOTESHWOR"
-/// branchCode : "001"
-/// bankId : 13
-/// bankBranchId : 45
-/// beneficiaryFlag : false
 

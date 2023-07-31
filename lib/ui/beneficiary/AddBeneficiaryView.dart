@@ -138,11 +138,11 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    if(widget.editBeneficiaryItem!=null){
-      beneficiaryEditDetails=widget.editBeneficiaryItem!;
-      nameController.text=beneficiaryEditDetails!.name.toString();
-      accountNumberController.text=beneficiaryEditDetails!.accountNumber.toString();
-      branchName=beneficiaryEditDetails!.bankBranchName.toString();
+    if (widget.editBeneficiaryItem != null) {
+      beneficiaryEditDetails = widget.editBeneficiaryItem!;
+      nameController.text = beneficiaryEditDetails.name.toString();
+      accountNumberController.text = beneficiaryEditDetails.accountNumber.toString();
+      branchName = beneficiaryEditDetails.bankBranchName.toString();
 
     }
 
@@ -489,8 +489,8 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
                 if(widget.edit){
 
                   beneficiaryDetail=BeneficiaryResponseDetails(
-                    name: nameController.text,
-                    accountNumber: accountNumberController.text,
+                    name: nameText,
+                    accountNumber: accountNumberText,
                     bankBranchId: bankBranchResponseDetails.id,
                     id: beneficiaryEditDetails.id,
                     bankName: beneficiaryEditDetails.bankName,

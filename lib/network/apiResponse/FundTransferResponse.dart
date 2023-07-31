@@ -1,10 +1,5 @@
 import 'FundTransferResponseDetails.dart';
 
-/// status : "SUCCESS"
-/// code : "M0000"
-/// message : "Your fund transfer of NPR 222.0 to a/c No. qqwee was successful as of Wed Jul 19 16:25:43 NPT 2023 Thank you.-Sadasya Sewa Saving & Credit Co-operative Ltd."
-/// details : null
-/// detail : {"transactionIdentifier":"903941143070366"}
 
 class FundTransferResponse {
   FundTransferResponse({
@@ -63,5 +58,4 @@ FundTransferResponse copyWith({  String? status,
 
 }
 
-/// transactionIdentifier : "903941143070366"
 

@@ -252,10 +252,13 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                     beneficiaryEvent: onBeneficiaryEventSelected,
                   ),
                   onTap: () {
-                    selectedBeneficiary = beneficiaryResponseDetailsList[index];
-                    widget.beneficiaryCallback(selectedBeneficiary);
-                    //finish the view
-                    Navigator.of(context).pop();
+                    setState(() {
+                      selectedBeneficiary = beneficiaryResponseDetailsList[index];
+                      widget.beneficiaryCallback(selectedBeneficiary);
+                      //finish the view
+                      Navigator.of(context).pop();
+                    });
+
                   },
                 );
               }),

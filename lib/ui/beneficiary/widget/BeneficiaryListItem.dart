@@ -148,7 +148,8 @@ class _BeneficiaryListItemViewState extends State<BeneficiaryListItemView> {
                       ),
                       const SizedBox(height: 5),
                       Text(
-                        widget.beneficiaryItem.accountNumber ?? "",
+                        widget.beneficiaryItem.accountNumber?.substring(3) ?? "",
+                        // widget.beneficiaryItem.accountNumber ?? "".substring(3),
                         style: const TextStyle(
                             fontSize: regularTextSize,
                             fontFamily: Strings.fontFamily,

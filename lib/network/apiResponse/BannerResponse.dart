@@ -1,6 +1,4 @@
-// To parse this JSON data, do
-//
-//     final bannerResponse = bannerResponseFromJson(jsonString);
+
 
 import 'dart:convert';
 

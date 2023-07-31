@@ -101,7 +101,7 @@ class AppTextFieldState extends State<AppTextField> {
             border: OutlineInputBorder(
               borderSide: BorderSide(color: getBorderColor(), width: 1),
             ),
-            contentPadding: const EdgeInsets.only(left: 10, right: 10),
+            contentPadding: const EdgeInsets.only(left: 12, right: 16,top: 16),
             errorText: widget.hasError ? widget.errorText : null,
           ),
         ),
