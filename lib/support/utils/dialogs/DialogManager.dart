@@ -244,7 +244,6 @@ class DialogManager {
   static void showWarningDialog({
     String title = "Title",
     String description = "Some message",
-    required BuildContext context,
     required VoidCallback callback,
   }) {
     Get.dialog(Dialog(
@@ -278,7 +277,7 @@ class DialogManager {
               children: [
                 TextButton(
                   onPressed: () {
-                    Get.back();
+                    closeDialog();
                   },
                   child: const Text(
                     "Cancel",
@@ -289,11 +288,7 @@ class DialogManager {
                   ),
                 ),
                 TextButton(
-                  onPressed: () {
-                    callback;
-                    //Get.back();
-                  },
-                  // onPressed: callback,
+                  onPressed: callback,
                   child: const Text("ok"),
                 ),
               ],
@@ -346,5 +341,13 @@ class DialogManager {
         ),
       ),
     ));
+  }
+
+  static void closeDialog() {
+    if (Get.isDialogOpen != null) {
+      if (Get.isDialogOpen!) {
+        Get.back();
+      }
+    }
   }
 }
