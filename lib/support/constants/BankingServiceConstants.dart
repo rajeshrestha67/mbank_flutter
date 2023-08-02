@@ -7,6 +7,7 @@ enum BankingServiceConstants {
   cardless_transfer,
   remittance,
   fund_transfer_dashboard,
+  fund_transfer,
   downloaded_pdf,
   change_mpin,
   suggestion_box,

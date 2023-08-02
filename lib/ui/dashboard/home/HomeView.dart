@@ -29,6 +29,7 @@ import '../../../support/utils/managers/ImageManager.dart';
 import '../../banner/BannerView.dart';
 import '../../categoryServices/serviceList/CategoryServiceListView.dart';
 import '../../decoration/TextStyleManager.dart';
+import '../../immediateService/ImmediateServiceScreen.dart';
 import '../../topUp/MobileTopUpView.dart';
 
 class HomeView extends StatefulWidget {
@@ -436,27 +437,32 @@ class _HomePageState extends State<HomePage> {
     BankingServiceConstants bankingServiceConstants =
         BankingServiceConstants.values.byName(bankingService.uniqueIdentifier!);
 
+    debugPrint(" constants name:: ${bankingServiceConstants.name}");
+    debugPrint("service constants: $bankingServiceConstants");
+    Widget view;
+
     switch (bankingServiceConstants) {
       case BankingServiceConstants.cardless_transfer:
         //startActivity(new Intent(getContext(), OTPRequestActivity.class));
+        view = const ImmediateServiceScreen();
         break;
 
       case BankingServiceConstants.bank_transfer:
         //startActivity(new Intent(getContext(), SendMoneyActivity.class));
-        Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return SendMoneyView();
-        }));
+        view = const SendMoneyView();
         break;
       case BankingServiceConstants.load_fund:
         //startActivity(new Intent(getContext(), LoadFundActivity.class));
+        view = const ImmediateServiceScreen();
         break;
       case BankingServiceConstants.load_wallet:
         //startActivity(new Intent(getContext(), LoadWalletActivity.class));
-
+        view = const ImmediateServiceScreen();
         break;
 
       case BankingServiceConstants.credit_card:
         // startActivity(new Intent(getContext(), CreditCardActivity.class));
+        view = const ImmediateServiceScreen();
         break;
       case BankingServiceConstants.qr_payment:
         /* Log.d("PERMISSION_MANAGER", String.valueOf(ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA)));
@@ -467,38 +473,46 @@ class _HomePageState extends State<HomePage> {
         } else {
           requestCameraPermission();
         }*/
+        view = const ImmediateServiceScreen();
         break;
       case BankingServiceConstants.remittance:
         /*Intent intent = new Intent(getContext(), RemittanceActivity.class);
         startActivity(intent);*/
+        view = const ImmediateServiceScreen();
         break;
       case BankingServiceConstants.fund_transfer_dashboard:
-        Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return const FundTransferView();
-        }));
+        view = const FundTransferView();
         break;
 
       case BankingServiceConstants.change_mpin:
         // startActivity(new Intent(getContext(), ChangePinnActivity.class));
+        view = const ImmediateServiceScreen();
         break;
 
       case BankingServiceConstants.downloaded_pdf:
         // startActivity(new Intent(getContext(), DownloadActivity.class));
+        view = const ImmediateServiceScreen();
         break;
 
       case BankingServiceConstants.suggestion_box:
         // startActivity(new Intent(getContext(), SuggestionboxActivity.class).putExtra("name", "Suggestion Box"));
+        view = const ImmediateServiceScreen();
         break;
 
       case BankingServiceConstants.coop_transfer:
         /* startActivity(new Intent(getActivity(), ConnectIPSActivity.class)
             .putExtra("isCoop", "true")
             .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));*/
+        view = const ImmediateServiceScreen();
         break;
       default:
         /*ComingSoonDialogue comingSoonDialogue = new ComingSoonDialogue();
         comingSoonDialogue.show(getChildFragmentManager(), "");*/
+        view = const ImmediateServiceScreen();
         break;
     }
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      return view;
+    }));
   }
 }
