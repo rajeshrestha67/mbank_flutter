@@ -1,5 +1,3 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dart';
@@ -38,7 +36,6 @@ class CategoryServiceView extends StatelessWidget {
 
     debugPrint("service constants name:: ${serviceConstants.name}");
     debugPrint("service constants: $serviceConstants");
-    debugPrint("service enum: ${CategoryServiceConstants.arrownet_topup}");
 
     switch (serviceConstants) {
       case CategoryServiceConstants.arrownet_topup:
