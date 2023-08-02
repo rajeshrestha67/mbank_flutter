@@ -27,3 +27,12 @@ class BannerType {
   static String WithOutType = "WithOutType";
   static String footer = "footer";
 }
+
+class ProfileTypes {
+  static String CustomerProfile = "CustomerProfile";
+  static String WalletProfile = "WalletProfile";
+  static String BankTransferProfile = "BankTransferProfile";
+  static String QRProfile = "QRProfile";
+
+}
+

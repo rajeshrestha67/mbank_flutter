@@ -4,7 +4,6 @@ import 'package:mbank_app_flutter/network/apiResponse/FundTransferValidationResp
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 
 import '../../support/exceptions/AppException.dart';
-import '../apiResponse/RequestOtpResponse.dart';
 import '../base/ApiResult.dart';
 
 class FundTransferRepository{

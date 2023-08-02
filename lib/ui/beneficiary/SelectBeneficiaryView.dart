@@ -168,7 +168,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                           TextStyle(fontSize: 12, color: Palette.primaryColor),
                       contentPadding: EdgeInsets.zero,
                       isDense: true,
-                      hintStyle: TextStyle(
+                      hintStyle: const TextStyle(
                         fontSize: 12,
                         color: Colors.grey,
                         fontFamily: Strings.fontFamily,

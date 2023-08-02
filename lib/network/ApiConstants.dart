@@ -17,6 +17,7 @@ class ApiConstants {
   static String accountValidation = "/api/account/validation";
   static String requestOtp = "/api/otp/request";
   static String fundTransferPay = "/api/fundtransfer";
+  static String amountLimit = "/api/limit";
 
 
 }

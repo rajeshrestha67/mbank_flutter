@@ -670,7 +670,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
     if (authenticated) {
       if (mPin != null) {
         widget.onDataSave(mPin);
-        Navigator.pop(context);
+        Navigator.of(context).pop();
         print(mPin);
       }
 

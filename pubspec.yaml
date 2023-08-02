@@ -30,6 +30,7 @@ dependencies:
   local_auth: ^2.1.6
   qr_code_scanner: ^1.0.1
   image_picker: ^1.0.0
+  percent_indicator: ^4.0.1
 
 
 

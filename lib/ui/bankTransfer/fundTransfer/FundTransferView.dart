@@ -5,15 +5,24 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
+import 'package:mbank_app_flutter/network/apiResponse/LimitResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/LimitResponseDetail.dart';
+import 'package:mbank_app_flutter/network/repository/AmountLimitRepository.dart';
 import 'package:mbank_app_flutter/network/repository/FundTransferRepository.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/amountLimit/AccountLimitView.dart';
+import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitBloc.dart';
+import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitEvent.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
+import 'package:mbank_app_flutter/ui/successView/SuccessView.dart';
 
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../network/base/ApiResponseState.dart';
 import '../../../support/utils/dialogs/DialogManager.dart';
+import '../../../support/utils/dialogs/LoadingDialog.dart';
 import '../../../support/utils/extensions/AppLog.dart';
 import '../../bankBranch/SelectBranchView.dart';
 import '../../beneficiary/SelectBeneficiaryView.dart';
@@ -34,22 +43,32 @@ class FundTransferView extends StatefulWidget {
 class _FundTransferViewState extends State<FundTransferView> {
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return Scaffold(
       body: SafeArea(
         child: MultiRepositoryProvider(
             providers: [
-              RepositoryProvider(create: (context)=>FundTransferRepository()),
+              RepositoryProvider(create: (context) => FundTransferRepository()),
+              RepositoryProvider(create: (context) => AmountLimitRepository()),
             ],
+            child: MultiBlocProvider(providers: [
+              BlocProvider<ValidationBloc>(
+                  create: (context) => FundTransferBloc(
+                      fundTransferRepository:
+                          context.read<FundTransferRepository>())),
 
-            child: MultiBlocProvider(
-                providers: [
-                  BlocProvider<ValidationBloc>(create: (context)=>FundTransferBloc(fundTransferRepository: context.read<FundTransferRepository>())),
-
-                  // BlocProvider<RequestOtpBloc>(create: (context)=>FundTransferBloc(fundTransferRepository: context.read<FundTransferRepository>()))
-                  BlocProvider<PaymentBloc>(create: (context)=>FundTransferBloc(fundTransferRepository: context.read<FundTransferRepository>()))
-                ],
-
-                child: FundTransferPage())),
+              // BlocProvider<RequestOtpBloc>(create: (context)=>FundTransferBloc(fundTransferRepository: context.read<FundTransferRepository>()))
+              BlocProvider<PaymentBloc>(
+                  create: (context) => FundTransferBloc(
+                      fundTransferRepository:
+                          context.read<FundTransferRepository>())), 
+              
+              BlocProvider<AmountLimitBloc>(
+                  create: (context) => AmountLimitBloc(
+                      amountLimitRepository:
+                          context.read<AmountLimitRepository>())),
+              
+              
+            ], child: FundTransferPage())),
       ),
     );
   }
@@ -63,6 +82,7 @@ class FundTransferPage extends StatefulWidget {
 }
 
 class _FundTransferPageState extends State<FundTransferPage> {
+  //BranchField show hide
   bool isSelectBranch = false;
 
   //account selected
@@ -79,6 +99,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
   String nameErrorMsg = "";
   String accountNumberErrorMsg = "";
 
+  //String for input value
   String branchName = 'Select Branch';
   String accountHolderName = '';
   String accountNumber = '';
@@ -86,14 +107,20 @@ class _FundTransferPageState extends State<FundTransferPage> {
   String remarksValue = '';
   String otpReceived = '';
 
+  // Text Controller
   TextEditingController accountNumberController = TextEditingController();
   TextEditingController accountHolderController = TextEditingController();
   TextEditingController amountController = TextEditingController();
   TextEditingController remarksController = TextEditingController();
 
+  //Object data from Beneficiary
   late BeneficiaryResponseDetails selectedBeneficiary;
 
+  //Object data from branch Selected
   late BankBranchResponseDetails bankBranchResponseDetails;
+
+  //object of account limit
+  late LimitResponseDetail limitResponseDetail;
 
   //branch selected from on click in branch field
   branchSelected(BankBranchResponseDetails data) {
@@ -101,53 +128,73 @@ class _FundTransferPageState extends State<FundTransferPage> {
       bankBranchResponseDetails = data;
       branchName = bankBranchResponseDetails.name ?? "";
     });
-  } void mPinReceived(String data) {
-    AppLog.i(tag, "mPin on callback: $data");
+  }
 
-    context.read<PaymentBloc>().add(FundTransferPayment(selectedAccount.accountNumber.toString(),bankBranchResponseDetails.branchCode!+accountNumber,
-        bankBranchResponseDetails.id!,accountHolderName,amountValue,data,remarksValue,otpReceived));
+  void mPinReceived(String data) {
+    AppLog.i(tag, "mPin on callback: $data");
+    if(selectedBeneficiary!=null){
+      context.read<PaymentBloc>().add(FundTransferPayment(
+          selectedAccount.accountNumber.toString(),
+          selectedBeneficiary.accountNumber!,
+          selectedBeneficiary.bankBranchId!,
+          selectedBeneficiary.name!,
+          amountValue,
+          data,
+          remarksValue,
+          otpReceived));
+    }else{
+      context.read<PaymentBloc>().add(FundTransferPayment(
+          selectedAccount.accountNumber.toString(),
+          bankBranchResponseDetails.branchCode! + accountNumber,
+          bankBranchResponseDetails.id!,
+          accountHolderName,
+          amountValue,
+          data,
+          remarksValue,
+          otpReceived));
+    }
 
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: MediaQuery.of(context).size.height,
-      width: MediaQuery.of(context).size.width,
-      color: Palette.getBackgroundColorWithOpacity(),
-      child: Column(
-        children: [
-          const AppToolbarView(
-            titleName: Strings.fundTransfer,
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-              BlocListener<PaymentBloc,ApiResponseState>(
-                listener: (context, state) {
-                  if (state.status == Status.loading) {
-                  } else if (state.status == Status.completed) {
-                    Toastutils.showToast("Payment success.");
-                    // String amountText = amountValue;
-                    // int amount = int.parse(amountText);
-
-                  } else if (state.status == Status.error) {
-                    DialogManager.showErrorDialog(
-                        title: "Error", description: "InValid data");
-                  } else {}
-                },
-
-                child:  mainFundTransferView(),
-
-              ),
-
-                ],
+        height: MediaQuery.of(context).size.height,
+        width: MediaQuery.of(context).size.width,
+        color: Palette.getBackgroundColorWithOpacity(),
+        child: Column(
+          children: [
+            const AppToolbarView(
+              titleName: Strings.fundTransfer,
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    BlocListener<PaymentBloc, ApiResponseState>(
+                      listener: (context, state) {
+                        if (state.status == Status.loading) {
+                          LoadingDialog.show(context,
+                              key: const ObjectKey("requesting Payment.."));
+                        } else if (state.status == Status.completed) {
+                          LoadingDialog.hide(context);
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=>SuccessView()));
+                          Toastutils.showToast("Payment success.");
+                          // String amountText = amountValue;
+                          // int amount = int.parse(amountText);
+                        } else if (state.status == Status.error) {
+                          DialogManager.showErrorDialog(
+                              title: "Error", description: "InValid data");
+                        } else {}
+                      },
+                      child: mainFundTransferView(),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
     );
   }
 
@@ -167,33 +214,9 @@ class _FundTransferPageState extends State<FundTransferPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 20),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: SizedBox(
-                      height: 100,
-                      child: accountSelectView(),
-                    ),
-                  ),
-                  informationIcon(),
-                ],
-              ),
+              accountAndLimitView(),
               const SizedBox(height: 10),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Flexible(
-                      child: SizedBox(
-                          width: MediaQuery.of(context).size.width,
-                          child: accountNumberField()),
-                    ),
-                    selectBeneficiaryIcon(),
-                  ],
-                ),
-              ),
+              accountAndBeneficiaryView(),
               selectBranchField(),
               accountHolderNameField(),
               const SizedBox(height: 10),
@@ -212,55 +235,58 @@ class _FundTransferPageState extends State<FundTransferPage> {
   //proceed Button
   Widget proceedButton() {
     return BlocListener<ValidationBloc, ApiResponseState>(
-      listener: (context, state) {
-        if (state.status == Status.loading) {
-
-        } else if (state.status == Status.completed) {
-          Toastutils.showToast("validation success.");
-          // String amountText = amountValue;
-          // int amount = int.parse(amountText);
-          Navigator.push(context, MaterialPageRoute(builder: (context) =>
-                      PaymentAuthenticationView(onDataSave: mPinReceived)));
-
-
-
-
-        } else if (state.status == Status.error) {
-          DialogManager.showErrorDialog(
-              title: "Error", description: "InValid data");
-        } else {}
-      },
-      child: GestureDetector(
-        onTap: () {
-          setState(() {
-            accountHolderError =
-                !nameValidation(accountHolderController.text.toString());
-            accountNumberError =
-                !accountNumberValidation(accountNumberController.text.toString());
-            amountError = !amountValidation(amountController.text.toString());
-            remarksError = !remarksValidation(remarksController.text.toString());
-
-            // if(branchName=="Select Branch"){
-            if (!accountHolderError &&
-                !accountNumberError &&
-                !amountError &&
-                !remarksError) {
-              if (branchName == "Select Branch") {
-                Toastutils.showToast("Branch not selected");
-              } else {
-                context.read<ValidationBloc>().add(FundTransferValidation(accountNumber,accountHolderName,bankBranchResponseDetails.bankId!,bankBranchResponseDetails.id!));
-                // Toastutils.showToast('success');
-              }
-            } else {
-              Toastutils.showToast('failed');
-            }
-            // }
-          });
+        listener: (context, state) {
+          if (state.status == Status.loading) {
+          } else if (state.status == Status.completed) {
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        PaymentAuthenticationView(onDataSave: mPinReceived)));
+          } else if (state.status == Status.error) {
+            DialogManager.showErrorDialog(
+                title: "Error", description: "InValid data");
+          } else {}
         },
-        child: const CustomProceedButton(
-          titleName: Strings.fundTransfer,
+        child: GestureDetector(
+          onTap: () {
+            setState(() {
+              //error
+              accountHolderError = !nameValidation(accountHolderController.text.toString());
+              accountNumberError = !accountNumberValidation(accountNumberController.text.toString());
+              amountError = !amountValidation(amountController.text.toString());
+              remarksError = !remarksValidation(remarksController.text.toString());
+              if (!accountHolderError && !accountNumberError && !amountError && !remarksError) {
+
+                if (branchName == "Select Branch") {
+                  Toastutils.showToast("Branch not selected");
+                }
+                else {
+                  if(selectedBeneficiary!=null){
+                    context.read<ValidationBloc>().add(FundTransferValidation(
+                        selectedBeneficiary.accountNumber!.replaceFirst(selectedBeneficiary.branchCode!, ""),
+                        selectedBeneficiary.name!,
+                        selectedBeneficiary.bankId!,
+                        selectedBeneficiary.bankBranchId!));
+                  }else{
+                    context.read<ValidationBloc>().add(FundTransferValidation(
+                        accountNumber,
+                        accountHolderName,
+                        bankBranchResponseDetails.bankId!,
+                        bankBranchResponseDetails.id!));
+                  }
+
+                }
+              } else {
+                Toastutils.showToast('failed');
+              }
+
+            });
+          },
+          child: const CustomProceedButton(
+            titleName: Strings.fundTransfer,
+          ),
         ),
-      ),
     );
   }
 
@@ -302,16 +328,44 @@ class _FundTransferPageState extends State<FundTransferPage> {
     }
   }
 
+  Widget accountAndLimitView() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        accountSelectView(),
+        informationIcon(),
+      ],
+    );
+  }
+
+  Widget accountAndBeneficiaryView() {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          accountNumberField(),
+          selectBeneficiaryIcon(),
+        ],
+      ),
+    );
+  }
+
   //select Account View
   Widget accountSelectView() {
-    return AccountSpinnerView(
-      onAccountSelected: (AccountDetail accountDetails) {
-        AppLog.i(tag, "on account selected: ${accountDetails.mainCode}");
-        //setState(() {
-        selectedAccount = accountDetails;
-        selectedAccountError = false;
-        //});
-      },
+    return Flexible(
+      child: SizedBox(
+        height: 100,
+        child: AccountSpinnerView(
+          onAccountSelected: (AccountDetail accountDetails) {
+            AppLog.i(tag, "on account selected: ${accountDetails.mainCode}");
+            //setState(() {
+            selectedAccount = accountDetails;
+            selectedAccountError = false;
+            //});
+          },
+        ),
+      ),
     );
   }
 
@@ -337,24 +391,29 @@ class _FundTransferPageState extends State<FundTransferPage> {
   }
 
   Widget accountNumberField() {
-    return AppTextField(
-      label: Strings.destinationAccountNumber,
-      keyboardType: TextInputType.text,
-      maxLines: 1,
-      controller: accountNumberController,
-      hasError: accountNumberError,
-      errorText: accountNumberError ? "Empty account Account Number" : "",
-      onChanged: (value) {
-        setState(() {
-          accountNumberError = false;
-          accountNumber = value;
-          if (accountNumber.isNotEmpty) {
-            isSelectBranch = true;
-          } else if (accountNumber.isEmpty) {
-            isSelectBranch = false;
-          }
-        });
-      },
+    return Flexible(
+      child: SizedBox(
+        width: MediaQuery.of(context).size.width,
+        child: AppTextField(
+          label: Strings.destinationAccountNumber,
+          keyboardType: TextInputType.text,
+          maxLines: 1,
+          controller: accountNumberController,
+          hasError: accountNumberError,
+          errorText: accountNumberError ? "Empty account Account Number" : "",
+          onChanged: (value) {
+            setState(() {
+              accountNumberError = false;
+              accountNumber = value;
+              if (accountNumber.isNotEmpty) {
+                isSelectBranch = true;
+              } else if (accountNumber.isEmpty) {
+                isSelectBranch = false;
+              }
+            });
+          },
+        ),
+      ),
     );
   }
 
@@ -465,10 +524,11 @@ class _FundTransferPageState extends State<FundTransferPage> {
     setState(() {
       if (beneficiary != null) {
         selectedBeneficiary = beneficiary;
-        isSelectBranch=true;
-        accountNumberController.text = selectedBeneficiary.accountNumber.toString().substring(3);
+        isSelectBranch = true;
+        accountNumberController.text =
+            selectedBeneficiary.accountNumber.toString().substring(3);
         accountHolderController.text = selectedBeneficiary.name.toString();
-        branchName=selectedBeneficiary.bankBranchName.toString();
+        branchName = selectedBeneficiary.bankBranchName.toString();
       }
     });
   }
@@ -482,19 +542,49 @@ class _FundTransferPageState extends State<FundTransferPage> {
                   beneficiaryCallback: onBeneficiarySelected,
                 )));
       },
-      child:  Icon(
+      child: Icon(
         Icons.account_circle,
         color: Palette.primaryColor,
         size: 30,
       ),
     );
   }
+  void showLimitDialog(BuildContext context, LimitResponse data) {
+    limitResponseDetail=data.detail!;
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return  AccountLimitView(limitResponseDetail: limitResponseDetail);
+      },
+    );
+  }
 
   Widget informationIcon() {
-    return const Icon(
-      Icons.info_outline_rounded,
-      size: 30,
-      color: Palette.black,
+    return BlocListener<AmountLimitBloc,ApiResponseState>(
+      listener: (context, state) {
+        if (state.status == Status.loading) {
+        } else if (state.status == Status.completed) {
+          if(state.data!=null){
+            showLimitDialog(context,state.data);
+
+          }
+
+        } else if (state.status == Status.error) {
+          DialogManager.showErrorDialog(
+              title: "Error", description: "InValid data");
+        } else {}
+      },
+      child: GestureDetector(
+        onTap: () {
+          context.read<AmountLimitBloc>().add(AmountLimitRequest(ProfileTypes.CustomerProfile,selectedAccount.accountNumber!));
+        },
+        child: const Icon(
+          Icons.info_outline_rounded,
+          size: 30,
+          color: Palette.black,
+        ),
+      ),
     );
   }
 // Icons on Click

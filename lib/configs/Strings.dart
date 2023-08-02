@@ -171,6 +171,7 @@ class Strings {
   static String quickPayments = "Quick Payments";
 
   static String viewAll = "View All";
+  static String rs = "Rs ";
 
   static String deleteBeneficiaryMsg = "deleting beneficiary. Please wait...";
 
@@ -181,4 +182,12 @@ class Strings {
   static String deleteBeneficaryWarning="Beneficiary will be deleted, Do you want to delete it?";
 
   static String deleteBeneficiaryTitle="Delete Beneficiary?";
+  static String transactionLimit="Transaction Limit";
+  static String maxAmountPerTransaction="Maximum amount per Transaction";
+  static String transactionCountForToday="Transaction Count For Today(NPR)";
+  static String transactionAmountForToday="Transaction Amount For Today(NPR)";
+  static String remainingDailyAmountLimit="Remaining Daily Amount Limit";
+  static String forThisMonth="For this Month";
+  static String transactionAmountForThisMonth="Transaction Amount For This Month(NPR)";
+  static String remainingMonthlyAmountLimit="Remaining Monthly Amount Limit";
 }
