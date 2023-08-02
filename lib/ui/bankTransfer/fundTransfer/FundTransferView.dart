@@ -9,18 +9,17 @@ import 'package:mbank_app_flutter/network/repository/FundTransferRepository.dart
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
-import 'package:mbank_app_flutter/ui/fundTransfer/bloc/FundTransferBloc.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
 
-import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
-import '../../network/base/ApiResponseState.dart';
-import '../../support/utils/dialogs/DialogManager.dart';
-import '../../support/utils/dialogs/LoadingDialog.dart';
-import '../../support/utils/extensions/AppLog.dart';
-import '../bankBranch/SelectBranchView.dart';
-import '../beneficiary/SelectBeneficiaryView.dart';
-import '../custom/CustomEditTextField/AppTextField.dart';
-import '../widgets/accounts/AccountSpinnerView.dart';
+import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
+import '../../../network/base/ApiResponseState.dart';
+import '../../../support/utils/dialogs/DialogManager.dart';
+import '../../../support/utils/extensions/AppLog.dart';
+import '../../bankBranch/SelectBranchView.dart';
+import '../../beneficiary/SelectBeneficiaryView.dart';
+import '../../custom/CustomEditTextField/AppTextField.dart';
+import '../../widgets/accounts/AccountSpinnerView.dart';
+import 'bloc/FundTransferBloc.dart';
 import 'bloc/FundTransferEvent.dart';
 
 const String tag = "FundTransferView";

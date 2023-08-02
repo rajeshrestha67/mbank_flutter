@@ -16,12 +16,12 @@ TextStyle regularTextStyle() {
       fontWeight: regularText);
 }*/
 
-TextStyle regularTextStyle(Color textColor) {
+TextStyle regularTextStyle(Color textColor, bool isBold) {
   return TextStyle(
       color: textColor,
       fontFamily: Strings.fontFamily,
       fontSize: regularTextSize,
-      fontWeight: regularText);
+      fontWeight: (isBold)? boldText: regularText);
 }
 
 TextStyle smallTextStyle(Color textColor) {

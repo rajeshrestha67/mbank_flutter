@@ -74,7 +74,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
                   children: [
                     Text(
                       'Provide username to fetch details and pay respective amount.',
-                      style: regularTextStyle(Palette.textColor),
+                      style: regularTextStyle(Palette.textColor,false),
                     ),
                     const SizedBox(
                       height: padding,

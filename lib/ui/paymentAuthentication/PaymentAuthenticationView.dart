@@ -277,7 +277,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                 },
                 child: Text(
                   Strings.back,
-                  style: regularTextStyle(Palette.textColor),
+                  style: regularTextStyle(Palette.textColor,false),
                 )),
           ),
           const SizedBox(

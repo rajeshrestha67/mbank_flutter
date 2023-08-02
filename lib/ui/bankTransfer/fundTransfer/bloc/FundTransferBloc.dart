@@ -5,11 +5,11 @@ import 'package:mbank_app_flutter/network/apiResponse/FundTransferPayResponse.da
 import 'package:mbank_app_flutter/network/apiResponse/FundTransferValidationResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/FundTransferRepository.dart';
-import 'package:mbank_app_flutter/ui/fundTransfer/bloc/FundTransferEvent.dart';
 
-import '../../../network/apiResponse/RequestOtpResponse.dart';
-import '../../../network/base/ApiResult.dart';
-import '../../../support/exceptions/AppException.dart';
+import '../../../../network/base/ApiResult.dart';
+import '../../../../support/exceptions/AppException.dart';
+import 'FundTransferEvent.dart';
+
 
 mixin ValidationBloc on Bloc<FundTransferEvent, ApiResponseState> {}
 // mixin RequestOtpBloc on Bloc<FundTransferEvent, ApiResponseState> {}

@@ -58,7 +58,7 @@ class TransactionSuccessView extends StatelessWidget {
                           Text(
                             message,
                             textAlign: TextAlign.center,
-                            style: regularTextStyle(Palette.textColor),
+                            style: regularTextStyle(Palette.textColor,false),
                           ),
                           const SizedBox(height: margin),
                           Container(

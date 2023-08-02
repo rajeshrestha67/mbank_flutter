@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
-import 'package:mbank_app_flutter/ui/fundTransfer/FundTransferView.dart';
+import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 
 import '../../configs/Palette.dart';
 import '../favorites/FavoritesView.dart';
 import '../statementInfo/StatementView.dart';
 import 'SendMoneyModel.dart';
+import 'fundTransfer/FundTransferView.dart';
 
 class SendMoneyView extends StatefulWidget {
   const SendMoneyView({Key? key}) : super(key: key);
@@ -18,7 +19,7 @@ class SendMoneyView extends StatefulWidget {
 
 class _SendMoneyViewState extends State<SendMoneyView> {
   bool lastLine = true;
-  List<SendMoneyModel> sendMoneyModel = [
+  List<SendMoneyModel> sendMoneyModelList = [
     SendMoneyModel(
         image: 'assets/icons/ic_send_money.png',
         title: Strings.realTimeBankTransfer,
@@ -32,12 +33,12 @@ class _SendMoneyViewState extends State<SendMoneyView> {
         title: Strings.favouriteAccount,
         description: Strings.favouriteAccountDescription),
   ];
+
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -82,10 +83,12 @@ class _SendMoneyViewState extends State<SendMoneyView> {
                       ),
                       ListView.builder(
                           shrinkWrap: true,
-                          itemCount: sendMoneyModel.length,
+                          itemCount: sendMoneyModelList.length,
                           itemBuilder: (BuildContext context, int index) {
+                            SendMoneyModel sendMoneyModel =
+                                sendMoneyModelList[index];
                             return GestureDetector(
-                              onTap: (){
+                              onTap: () {
                                 _nextPageView(index, context);
                               },
                               child: Padding(
@@ -95,52 +98,53 @@ class _SendMoneyViewState extends State<SendMoneyView> {
                                     children: [
                                       Row(
                                         children: [
-                                          const Padding(
-                                            padding: EdgeInsets.all(8.0),
-                                            child: Icon(
-                                              Icons.send,
-                                              size: 30,
+                                          Padding(
+                                            padding: const EdgeInsets.all(
+                                                halfPadding),
+                                            child: Image.asset(
+                                              sendMoneyModel.image,
+                                              height: 30,
+                                              width: 30,
+                                              color: Palette.primaryColor,
                                             ),
                                           ),
                                           Expanded(
                                             child: Padding(
-                                              padding: const EdgeInsets.all(8.0),
+                                              padding: const EdgeInsets.all(
+                                                  halfPadding),
                                               child: Column(
                                                 crossAxisAlignment:
-                                                CrossAxisAlignment.start,
+                                                    CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    sendMoneyModel[index].title,
-                                                    style: const TextStyle(
-                                                        fontSize: smallTextSize,
-                                                        fontWeight:
-                                                        FontWeight.bold),
+                                                    sendMoneyModel.title,
+                                                    style: regularTextStyle(
+                                                        Palette.textColor,
+                                                        true),
                                                   ),
                                                   const SizedBox(
                                                     height: 5,
                                                   ),
                                                   Text(
-                                                    sendMoneyModel[index]
-                                                        .description,
-                                                    style: const TextStyle(
-                                                        fontSize: smallTextSize,
-                                                        fontWeight:
-                                                        FontWeight.normal),
+                                                    sendMoneyModel.description,
+                                                    style: regularTextStyle(
+                                                        Palette.textColor,
+                                                        false),
                                                   ),
                                                 ],
                                               ),
                                             ),
                                           ),
-                                          const Padding(
+                                          Padding(
                                             padding: EdgeInsets.all(8.0),
                                             child: Icon(
                                               Icons.arrow_forward_ios_outlined,
                                               size: 15,
+                                              color: Palette.primaryColor,
                                             ),
                                           ),
                                         ],
                                       ),
-
                                     ],
                                   ),
                                 ),
@@ -161,18 +165,17 @@ class _SendMoneyViewState extends State<SendMoneyView> {
     );
   }
 
-   _nextPageView(int index, BuildContext context) {
-
+  _nextPageView(int index, BuildContext context) {
     Widget viewPage;
-    switch(index){
+    switch (index) {
       case 0:
-        viewPage=const StatementInfoView();
+        viewPage = const StatementInfoView();
         break;
       case 1:
-        viewPage=const FundTransferView();
+        viewPage = const FundTransferView();
         break;
       case 2:
-        viewPage=const FavoritesView();
+        viewPage = const FavoritesView();
         break;
       default:
         viewPage = const StatementInfoView();
@@ -182,4 +185,3 @@ class _SendMoneyViewState extends State<SendMoneyView> {
     }));
   }
 }
-

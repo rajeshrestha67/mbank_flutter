@@ -1,21 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/ui/bankTransfer/SendMoneyView.dart';
-import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Strings.dart';
-import 'package:mbank_app_flutter/ui/accountInfo/AccountInfo.dart';
+import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/balanceInfo/BalanceInquiry.dart';
-import 'package:mbank_app_flutter/ui/chequeRequest/ChequeRequestView.dart';
+import 'package:mbank_app_flutter/ui/bankTransfer/SendMoneyView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/bank/model/BankingDetails.dart';
-import 'package:mbank_app_flutter/ui/fundTransfer/FundTransferView.dart';
 import 'package:mbank_app_flutter/ui/loanInfo/LoanInfoView.dart';
 import 'package:mbank_app_flutter/ui/profileDetails/ProfileDetailsView.dart';
-import 'package:mbank_app_flutter/ui/requestRemit/RquestRemitView.dart';
 import 'package:mbank_app_flutter/ui/statementInfo/StatementView.dart';
-import 'package:mbank_app_flutter/ui/topUp/MobileTopUpView.dart';
 
+import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
+import '../../bankTransfer/fundTransfer/FundTransferView.dart';
 import '../../decoration/Styles.dart';
-
-import '../../paymentAuthentication/PaymentOptionView.dart';
 import '../../qrScan/QrScannerView.dart';
 import '../widget/BankBannerView.dart';
 

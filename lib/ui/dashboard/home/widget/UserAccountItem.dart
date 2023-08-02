@@ -26,11 +26,11 @@ class UserAccountItem extends StatelessWidget {
           children: [
             Text(
               accountDetail.accountType ?? '',
-              style: regularTextStyle(Palette.textColor),
+              style: regularTextStyle(Palette.textColor,false),
             ),
             Text(
               accountDetail.accountNumber ?? '',
-              style: regularTextStyle(Palette.textColor),
+              style: regularTextStyle(Palette.textColor,false),
             ),
             const SizedBox(height: halfMargin),
             Row(
@@ -51,11 +51,11 @@ class UserAccountItem extends StatelessWidget {
                   children: [
                     Text(
                       Strings.interest,
-                      style: regularTextStyle(Palette.textColor),
+                      style: regularTextStyle(Palette.textColor,false),
                     ),
                     Text(
                       Strings.currency + (accountDetail.accruedInterest ?? ""),
-                      style: regularTextStyle(Palette.textColor),
+                      style: regularTextStyle(Palette.textColor,false),
                     ),
                   ],
                 )
