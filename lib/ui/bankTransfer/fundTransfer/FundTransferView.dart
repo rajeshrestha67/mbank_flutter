@@ -209,7 +209,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
                           default:
                             LoadingDialog.hide(context);
                         }
-                      },
+                       },
                       child: mainFundTransferView(),
                     ),
                   ],
