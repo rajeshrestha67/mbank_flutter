@@ -203,6 +203,8 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                     return beneficiaryList(state.data);
                   } else if (state.status == Status.error) {
                     ErrorHandler.handleError(state.exception);
+                    LoadingDialog.hide(context);
+                    Toastutils.showToast(state.exception.message);
                     return Container();
                   } else {
                     return Container();
@@ -238,6 +240,9 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
         } else if (state.status == Status.error) {
           DialogManager.showErrorDialog(
               title: "Error", description: Strings.unableToDeleteBeneficiary);
+          LoadingDialog.hide(context);
+          Toastutils.showToast(state.exception.message);
+          ErrorHandler.handleError(state.exception);
         } else {}
       },
       child: Expanded(

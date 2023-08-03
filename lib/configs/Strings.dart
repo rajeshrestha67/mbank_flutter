@@ -72,6 +72,7 @@ class Strings {
   static const String accountNumberInvisible = "XXXX XXXX XXXX XXXX";
   static const String balanceInvisible = "XXXX.XX";
   static const String star = "*";
+  static const String done = "Done";
 
   static const String welcome = "Welcome";
   static const String currency = "NPR.";
@@ -176,6 +177,8 @@ class Strings {
   static String deleteBeneficiaryMsg = "deleting beneficiary. Please wait...";
 
   static String beneficiaryDeleted = "beneficiary deleted.";
+  static String transactions = " Transactions";
+  static String outOf = " out of ";
 
   static String unableToDeleteBeneficiary = "Unable to delete beneficiary";
 
@@ -185,9 +188,11 @@ class Strings {
   static String transactionLimit="Transaction Limit";
   static String maxAmountPerTransaction="Maximum amount per Transaction";
   static String transactionCountForToday="Transaction Count For Today(NPR)";
+  static String remainingCountLimit="Remaining Count Limit ";
+
   static String transactionAmountForToday="Transaction Amount For Today(NPR)";
-  static String remainingDailyAmountLimit="Remaining Daily Amount Limit";
+  static String remainingDailyAmountLimit="Remaining Daily Amount Limit ";
   static String forThisMonth="For this Month";
   static String transactionAmountForThisMonth="Transaction Amount For This Month(NPR)";
-  static String remainingMonthlyAmountLimit="Remaining Monthly Amount Limit";
+  static String remainingMonthlyAmountLimit="Remaining Monthly Amount Limit ";
 }

@@ -19,6 +19,7 @@ import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dar
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
 import 'package:mbank_app_flutter/ui/successView/SuccessView.dart';
 
+import '../../../network/ErrorHandler.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../network/base/ApiResponseState.dart';
 import '../../../support/utils/dialogs/DialogManager.dart';
@@ -185,7 +186,12 @@ class _FundTransferPageState extends State<FundTransferPage> {
                         } else if (state.status == Status.error) {
                           DialogManager.showErrorDialog(
                               title: "Error", description: "InValid data");
-                        } else {}
+                          LoadingDialog.hide(context);
+                          Toastutils.showToast(state.exception.message);
+                          ErrorHandler.handleError(state.exception);
+                        } else {
+
+                        }
                       },
                       child: mainFundTransferView(),
                     ),
@@ -246,7 +252,12 @@ class _FundTransferPageState extends State<FundTransferPage> {
           } else if (state.status == Status.error) {
             DialogManager.showErrorDialog(
                 title: "Error", description: "InValid data");
-          } else {}
+            LoadingDialog.hide(context);
+            Toastutils.showToast(state.exception.message);
+            ErrorHandler.handleError(state.exception);
+          } else {
+
+          }
         },
         child: GestureDetector(
           onTap: () {
@@ -573,7 +584,12 @@ class _FundTransferPageState extends State<FundTransferPage> {
         } else if (state.status == Status.error) {
           DialogManager.showErrorDialog(
               title: "Error", description: "InValid data");
-        } else {}
+          LoadingDialog.hide(context);
+          Toastutils.showToast(state.exception.message);
+          ErrorHandler.handleError(state.exception);
+        } else {
+
+        }
       },
       child: GestureDetector(
         onTap: () {
