@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
+import 'package:mbank_app_flutter/network/apiResponse/FundTransferPayResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LimitResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LimitResponseDetail.dart';
 import 'package:mbank_app_flutter/network/repository/AmountLimitRepository.dart';
@@ -28,6 +29,7 @@ import '../../../support/utils/extensions/AppLog.dart';
 import '../../bankBranch/SelectBranchView.dart';
 import '../../beneficiary/SelectBeneficiaryView.dart';
 import '../../custom/CustomEditTextField/AppTextField.dart';
+import '../../transactionSuccessView/TransactionSuccessView.dart';
 import '../../widgets/accounts/AccountSpinnerView.dart';
 import 'bloc/FundTransferBloc.dart';
 import 'bloc/FundTransferEvent.dart';
@@ -174,23 +176,38 @@ class _FundTransferPageState extends State<FundTransferPage> {
                   children: [
                     BlocListener<PaymentBloc, ApiResponseState>(
                       listener: (context, state) {
-                        if (state.status == Status.loading) {
-                          LoadingDialog.show(context,
-                              key: const ObjectKey("requesting Payment.."));
-                        } else if (state.status == Status.completed) {
-                          LoadingDialog.hide(context);
-                          Navigator.push(context, MaterialPageRoute(builder: (context)=>SuccessView()));
-                          Toastutils.showToast("Payment success.");
-                          // String amountText = amountValue;
-                          // int amount = int.parse(amountText);
-                        } else if (state.status == Status.error) {
-                          DialogManager.showErrorDialog(
-                              title: "Error", description: "InValid data");
-                          LoadingDialog.hide(context);
-                          Toastutils.showToast(state.exception.message);
-                          ErrorHandler.handleError(state.exception);
-                        } else {
+                        switch (state.status) {
+                          case Status.loading:
+                            LoadingDialog.show(context,
+                                key: const ObjectKey("requesting topup.."));
+                            break;
+                          case Status.completed:
+                            LoadingDialog.hide(context);
+                            Navigator.push(context, MaterialPageRoute(builder: (context) {
+                              FundTransferPayResponse responseData = state.data;
+                              String message = responseData.message ?? "";
+                              String transId = responseData.detail!.transactionIdentifier ?? "";
 
+                              Map<String, String> data = {
+                                "Service :": "Fund Transfer Payment",
+                                "Transaction Id :": transId
+                              };
+                              return TransactionSuccessView(
+                                data: data,
+                                transactionId: transId,
+                                message: message,
+                              );
+                            }));
+                            break;
+
+                          case Status.error:
+                            LoadingDialog.hide(context);
+                            Toastutils.showToast(state.exception.message);
+                            ErrorHandler.handleError(state.exception);
+                            break;
+
+                          default:
+                            LoadingDialog.hide(context);
                         }
                       },
                       child: mainFundTransferView(),
