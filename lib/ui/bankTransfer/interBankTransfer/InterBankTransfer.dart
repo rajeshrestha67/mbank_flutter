@@ -34,6 +34,8 @@ class _InterBankTransferState extends State<InterBankTransfer> {
       TextEditingController();
   TextEditingController amountController = TextEditingController();
 
+  int amountTappedIndex = -1;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -137,7 +139,16 @@ class _InterBankTransferState extends State<InterBankTransfer> {
           itemCount: amountList.length,
           scrollDirection: Axis.horizontal,
           itemBuilder: (context, index) {
-            return AmountChip(amount: amountList[index]);
+            return AmountChip(
+              amount: amountList[index],
+              index: index,
+              tappedIndex: amountTappedIndex,
+              onTap: (index) {
+                setState(() {
+                  amountTappedIndex = index;
+                });
+              },
+            );
           }),
     );
   }

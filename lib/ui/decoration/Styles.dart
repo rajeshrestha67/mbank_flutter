@@ -23,6 +23,15 @@ BoxDecoration border(Color color) {
       border: Border.all(color: color, width: borderWidth));
 }
 
+BoxDecoration borderWithColor(Color color) {
+  return BoxDecoration(
+    borderRadius: const BorderRadius.all(
+      Radius.circular(editTextRadius),
+    ),
+    color: color,
+  );
+}
+
 BoxDecoration roundEdges(Color color) {
   double bottomCornerRadius = cardRadius;
   return BoxDecoration(
