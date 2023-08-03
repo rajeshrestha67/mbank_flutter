@@ -110,7 +110,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
             color: Palette.getBackgroundColorWithOpacity(),
             child: Column(
               children: [
-                const AppToolbarView(titleName: Strings.selectBeneficiary),
+                AppToolbarView(titleName: Strings.selectBeneficiary),
                 beneficiaryListView()
               ],
             ),

@@ -15,6 +15,14 @@ BoxDecoration getRoundEdgesBottom() {
   );
 }
 
+BoxDecoration border(Color color) {
+  return BoxDecoration(
+      borderRadius: const BorderRadius.all(
+        Radius.circular(editTextRadius),
+      ),
+      border: Border.all(color: color, width: borderWidth));
+}
+
 BoxDecoration roundEdges(Color color) {
   double bottomCornerRadius = cardRadius;
   return BoxDecoration(
@@ -75,7 +83,7 @@ InputDecoration inputDecoration(String label, bool hasError, String errorText) {
           color: hasError
               ? Palette.editTextErrorColor
               : Palette.editTextStrokeColor,
-          width: 0.6),
+          width: borderWidth),
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(10.0),
@@ -83,7 +91,7 @@ InputDecoration inputDecoration(String label, bool hasError, String errorText) {
           color: hasError
               ? Palette.editTextErrorColor
               : Palette.editTextStrokeColor,
-          width: 0.6),
+          width: borderWidth),
     ),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(10.0),
@@ -91,7 +99,7 @@ InputDecoration inputDecoration(String label, bool hasError, String errorText) {
           color: hasError
               ? Palette.editTextErrorColor
               : Palette.editTextStrokeColor,
-          width: 0.6),
+          width: borderWidth),
     ),
     /*errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10.0),

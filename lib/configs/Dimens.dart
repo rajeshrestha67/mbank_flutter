@@ -22,11 +22,12 @@ const double bankBannerHeight = 56;
 const double categoryItemHeight = 76;
 
 const double cardRadius = 15;
-const double editTextRadius = 5;
+const double editTextRadius = 15;
 const double containerRadius = 6;
 
 const double mediumHeadingSize = 18;
 
 const double toolbarTextSize = 18;
 const double nav_back_icon_size = 20;
+const double borderWidth = 0.6;
 

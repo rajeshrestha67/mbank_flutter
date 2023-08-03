@@ -199,7 +199,7 @@ class _TopupPageState extends State<TopupPage> {
         color: Palette.getBackgroundColorWithOpacity(),
         child: Column(
           children: [
-            const AppToolbarView(titleName: Strings.topUp),
+            AppToolbarView(titleName: Strings.topUp),
             mobileTopUpMainView(),
           ],
         ),
