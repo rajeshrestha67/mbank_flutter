@@ -163,7 +163,7 @@ void _goToPage(int length, BuildContext context) {
       page = const FundTransferView();
       break;
     case 6:
-      page =   SendMoneyView();
+      page =   const SendMoneyView();
       break;
     default:
       page = const BankView(); // default item when no matching category found

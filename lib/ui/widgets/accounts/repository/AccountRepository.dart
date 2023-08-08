@@ -29,7 +29,7 @@ class AccountRepository {
       Map<String, dynamic> params) async {
     try {
       final response =
-          await networkService.get(ApiConstants.customerdetails, params, null);
+          await networkService.get(ApiConstants.customerDetails, params, null);
 
       CustomerDetailResponse customerDetailResponse =
           CustomerDetailResponse.fromJson(response);

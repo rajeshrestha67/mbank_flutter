@@ -1,7 +1,22 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+
+import '../../network/ErrorHandler.dart';
+import '../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
+import '../../network/base/ApiResponseState.dart';
+import '../../support/utils/ToastUtils.dart';
+import '../../support/utils/dialogs/LoadingDialog.dart';
+import '../widgets/accounts/bloc/AccountBloc.dart';
+import '../widgets/accounts/bloc/AccountEvent.dart';
+import '../widgets/accounts/repository/AccountRepository.dart';
+
 
 
 class AccountInfoView extends StatefulWidget {
@@ -13,7 +28,44 @@ class AccountInfoView extends StatefulWidget {
 
 class _AccountInfoViewState extends State<AccountInfoView>
     with TickerProviderStateMixin {
-   TabController? _tabController;
+
+
+
+   @override
+  Widget build(BuildContext context) {
+    return MultiRepositoryProvider(
+        providers: [
+          RepositoryProvider<AccountRepository>(
+              create: (context) => AccountRepository())
+        ],
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider<AccountBloc>(
+                create: (context) => AccountBloc(
+                    accountRepository: context.read<AccountRepository>())
+                //   ..add(FetchAccount()))
+                  ..add(FetchCustomerDetails()))
+          ],
+          child: const AccountInfoViewPage(),
+        ));
+  }
+
+
+
+}
+
+class AccountInfoViewPage extends StatefulWidget {
+  const AccountInfoViewPage({Key? key}) : super(key: key);
+
+  @override
+  State<AccountInfoViewPage> createState() => _AccountInfoViewPageState();
+}
+
+class _AccountInfoViewPageState extends State<AccountInfoViewPage>
+    with TickerProviderStateMixin {
+  TabController? _tabController;
+  String? imageFile="";
+  late CustomerDetails customerDetails;
 
   @override
   void initState() {
@@ -27,6 +79,18 @@ class _AccountInfoViewState extends State<AccountInfoView>
     super.dispose();
   }
 
+  getProfileImage() async {
+    try {
+      final pickedImage = await ImagePicker().pickImage(source: ImageSource.gallery);
+      if (pickedImage != null) {
+        setState(() {
+          imageFile = pickedImage.path;
+        });
+      }
+    } catch (e) {
+      print("Error in getProfileImage: $e");
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -45,21 +109,44 @@ class _AccountInfoViewState extends State<AccountInfoView>
       ),
     );
   }
-
   Widget mainProfileView() {
-    return SizedBox(
+    return BlocListener<AccountBloc, ApiResponseState>(
+      listener: (context, state) {
+        switch (state.status) {
+          case Status.loading:
+            LoadingDialog.show(context,
+                key: const ObjectKey("requesting AccountInfo.."));
+            break;
+          case Status.completed:
+            LoadingDialog.hide(context);
+            CustomerDetailResponse customerDetailResponse=state.data;
+            customerDetails=customerDetailResponse.details!;
+
+            break;
+
+          case Status.error:
+            LoadingDialog.hide(context);
+            Toastutils.showToast(state.exception.message);
+            ErrorHandler.handleError(state.exception);
+            break;
+
+          default:
+            LoadingDialog.hide(context);
+        }
+      },
       child: Column(
         children: [
           profileDetailView(),
           configureTabLayout(),
         ],
+
       ),
     );
   }
 
   Widget profileDetailView() {
     return Padding(
-      padding: const EdgeInsets.all(5.0),
+      padding:  const EdgeInsets.all(5.0),
       child: Container(
         width: double.maxFinite,
         decoration: const BoxDecoration(
@@ -81,33 +168,42 @@ class _AccountInfoViewState extends State<AccountInfoView>
                   border: Border.all(color: Palette.primaryColor, width: 1),
                   shape: BoxShape.circle,
                 ),
-                child: const Padding(
-                  padding: EdgeInsets.all(3.0),
-                  child: CircleAvatar(
-                    radius: 50, // Adjusted radius value
-                    backgroundImage:
-                    AssetImage('assets/images/profile_img.jpeg'),
-                  ),
+                child: CircleAvatar(
+                  radius: 50,
+                  backgroundImage: AssetImage(imageFile??"assets/images/profile_img.jpeg"),
                 ),
               ),
               Positioned(
                 left: 70,
                 top: 70,
-                child: Container(
-                  width: 20,
-                  height: 20,
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(8)),
-                      color: Palette.white,
-                      border: Border.all(
-                        color: Palette.primaryColor,
-                        width: 1.5,
-                      )),
-                  child:  Center(
-                    child: Icon(
-                      Icons.add,
-                      color: Palette.primaryColor,
-                      size: 15,
+                child: GestureDetector(
+                  onTap: () {
+                    print("onTap triggered");
+                    setState(() async {
+                      print("Calling getProfileImage");
+                      await getProfileImage();
+                      print("getProfileImage completed");
+                    });
+                  },
+
+                  child: AbsorbPointer(
+                    child: Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.all(Radius.circular(8)),
+                          color: Palette.white,
+                          border: Border.all(
+                            color: Palette.primaryColor,
+                            width: 1.5,
+                          )),
+                      child:  Center(
+                        child: Icon(
+                          Icons.add,
+                          color: Palette.primaryColor,
+                          size: 15,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -116,9 +212,9 @@ class _AccountInfoViewState extends State<AccountInfoView>
             const SizedBox(
               height: 10,
             ),
-            const Text(
-              Strings.customerNameTest,
-              style: TextStyle(
+             Text(
+              customerDetails.fullName!,
+              style: const TextStyle(
                 color: Palette.textColor,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -127,9 +223,9 @@ class _AccountInfoViewState extends State<AccountInfoView>
             const SizedBox(
               height: 10,
             ),
-            const Text(
-              Strings.customerNumberTest,
-              style: TextStyle(
+             Text(
+              customerDetails.mobileNumber,
+              style: const TextStyle(
                 color: Palette.textColor,
                 fontSize: 14,
                 fontWeight: FontWeight.normal,
@@ -143,7 +239,7 @@ class _AccountInfoViewState extends State<AccountInfoView>
               width: double.maxFinite,
               decoration:  BoxDecoration(
                 color: Palette.primaryColor,
-                borderRadius: BorderRadius.only(
+                borderRadius: const BorderRadius.only(
                   bottomLeft: Radius.circular(12),
                   bottomRight: Radius.circular(12),
                 ),
@@ -243,7 +339,7 @@ class _AccountInfoViewState extends State<AccountInfoView>
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children:  [
-                 Icon(
+                Icon(
                   Icons.account_circle_outlined,
                   size: 30,
                   color: Palette.primaryColor,
@@ -279,7 +375,7 @@ class _AccountInfoViewState extends State<AccountInfoView>
                     ],
                   ),
                 ),
-                 Icon(
+                Icon(
                   Icons.keyboard_arrow_down_outlined,
                   size: 30,
                   color: Palette.primaryColor,
@@ -308,4 +404,6 @@ class _AccountInfoViewState extends State<AccountInfoView>
       ),
     );
   }
+
 }
+

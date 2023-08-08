@@ -4,7 +4,7 @@ class ApiConstants {
   static String bannerImage = "get/bannerimage";
   static String footerImage = "get/footerimages";
   static String oAuthUrl = "oauth/token";
-  static String customerdetails = "api/customerdetails";
+  static String customerDetails = "api/customerdetails";
   static String category = "api/category";
   static String bankingServices = "/appServiceManagement/appServices/bank/app";
   static String accounts = "api/accounts";

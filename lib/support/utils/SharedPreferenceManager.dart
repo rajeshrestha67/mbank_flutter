@@ -7,6 +7,8 @@ class SharedPreferenceManager {
   static const String isWalkthroughShown = "isWalkthroughShown";
   static const String isFingerprintEnroll = "isFingerprintEnroll";
   static const String fingerPrintDialog = "finger_print_dialog";
+  static const String expandableLayout = "finger_print_dialog";
+
 
   static const String fingerPrintEnablePaymentClicked =
       "finger_print_enable_payment_clicked";
@@ -54,7 +56,6 @@ class SharedPreferenceManager {
   static getFingerPrintDialog() async {
     return (await prefs).getBool(fingerPrintDialog) ?? false;
   }
-
   //FingerPrintDialogAtFirstLogin
 
 //FingerPrintEnableForPayment
@@ -126,4 +127,13 @@ class SharedPreferenceManager {
       return null;
     }
   }
+
+  static setExpandableLayoutHideShowView(bool expandableLayoutView) async {
+    (await prefs).setBool(expandableLayout, expandableLayoutView);
+  }
+
+  static getExpandableLayoutHideShowView() async {
+    return (await prefs).getBool(expandableLayout) ?? false;
+  }
+
 }

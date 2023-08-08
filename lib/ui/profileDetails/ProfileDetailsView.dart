@@ -1,47 +1,171 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
+import '../../network/ErrorHandler.dart';
+import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
+import '../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
+import '../../network/base/ApiResponseState.dart';
+import '../../network/repository/HomeRepository.dart';
+
+import '../../support/utils/SharedPreferenceManager.dart';
 import '../custom/appToolbar/AppToolbar.dart';
+import '../dashboard/home/bloc/HomeBloc.dart';
+import '../dashboard/home/bloc/HomeEvent.dart';
 
 class ProfileDetailsView extends StatefulWidget {
   final String titleName;
-  const ProfileDetailsView({Key? key, required this.titleName}) : super(key: key);
+
+  const ProfileDetailsView({Key? key, required this.titleName})
+      : super(key: key);
 
   @override
   State<ProfileDetailsView> createState() => _ProfileDetailsViewState();
 }
 
-class _ProfileDetailsViewState extends State<ProfileDetailsView>
-    with TickerProviderStateMixin {
+class _ProfileDetailsViewState extends State<ProfileDetailsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: SafeArea(
-        child: Container(
-          color: Palette.primaryColor.withOpacity(0.1),
-          child: Column(
-            children: [
-               AppToolbarView(titleName: widget.titleName),
-              mainProfileView(),
+        child: MultiRepositoryProvider(
+            providers: [
+              RepositoryProvider<HomeRepository>(
+                create: (context) => HomeRepository(),
+              ),
             ],
-          ),
-        ),
+            child: MultiBlocProvider(
+              providers: [
+                BlocProvider<CustomerDetailBloc>(
+                    create: (context) => HomeBloc(
+                          homeRepository: context.read<HomeRepository>(),
+                        )..add(FetchUserDetail())),
+              ],
+              child: ProfileDetailsViewPage(
+                titleName: widget.titleName,
+              ),
+            )),
       ),
     );
   }
+}
 
-  Widget mainProfileView() {
+
+
+
+class ProfileDetailsViewPage extends StatefulWidget {
+  final String titleName;
+
+  const ProfileDetailsViewPage({Key? key, required this.titleName})
+      : super(key: key);
+
+  @override
+  State<ProfileDetailsViewPage> createState() => _ProfileDetailsViewPageState();
+}
+
+class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
+    with TickerProviderStateMixin {
+
+  File? imageFile;
+
+  bool isPersonalDetail = false;
+  bool isMoreExpandable = true;
+  bool isLessExpandable = false;
+  bool isEmail = false;
+
+
+  String username = "";
+  String mobileNumber = "";
+  String address = "";
+  String email = "";
+
+  late CustomerDetails customerDetails;
+
+   late List<AccountDetail> accountDetails;
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    setState(() {
+      SharedPreferenceManager.setExpandableLayoutHideShowView(true);
+    });
+  }
+
+  void getExpandableView() async {
+    bool isExpandableView =
+        await SharedPreferenceManager.getExpandableLayoutHideShowView();
+    setState(() {
+      if (isExpandableView) {
+        isPersonalDetail = false;
+        isMoreExpandable = true;
+        isLessExpandable = false;
+        SharedPreferenceManager.setExpandableLayoutHideShowView(false);
+      } else {
+        isPersonalDetail = true;
+        isMoreExpandable = false;
+        isLessExpandable = true;
+        SharedPreferenceManager.setExpandableLayoutHideShowView(true);
+        isPersonalDetail = true;
+        isMoreExpandable = false;
+        isLessExpandable = true;
+        username = customerDetails.fullName.toString();
+        mobileNumber = customerDetails.mobileNumber.toString();
+        address = customerDetails.addressOne.toString();
+        if (customerDetails.email != null) {
+          email = customerDetails.fullName.toString();
+        } else {
+          isEmail = false;
+        }
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Palette.primaryColor.withOpacity(0.1),
+      child: Column(
+        children: [
+          AppToolbarView(titleName: widget.titleName),
+          BlocBuilder<CustomerDetailBloc, ApiResponseState>(
+            builder: (context, state) {
+              if (state.status == Status.loading) {
+                return const CircularProgressIndicator();
+              } else if (state.status == Status.completed) {
+                return mainProfileView(state.data);
+              } else if (state.status == Status.error) {
+                ErrorHandler.handleError(state.exception);
+                return Container();
+              } else {
+                return Container();
+              }
+            },
+          ),
+        ],
+      ),
+      // ),
+    );
+  }
+
+  Widget mainProfileView(CustomerDetails userDetails) {
+    customerDetails = userDetails;
     return Expanded(
       child: SingleChildScrollView(
         child: Column(
           children: [
             profileDetailsView(),
+
             tabLayoutView(),
           ],
         ),
       ),
+      // ),
     );
   }
 
@@ -82,21 +206,26 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
               Positioned(
                 left: 70,
                 top: 70,
-                child: Container(
-                  width: 20,
-                  height: 20,
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(8)),
-                      color: Palette.white,
-                      border: Border.all(
+                child: GestureDetector(
+                  onTap: () {
+                  },
+                  child: Container(
+                    width: 20,
+                    height: 20,
+                    decoration: BoxDecoration(
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(8)),
+                        color: Palette.white,
+                        border: Border.all(
+                          color: Palette.primaryColor,
+                          width: 1.5,
+                        )),
+                    child: Center(
+                      child: Icon(
+                        Icons.add,
                         color: Palette.primaryColor,
-                        width: 1.5,
-                      )),
-                  child:  Center(
-                    child: Icon(
-                      Icons.add,
-                      color: Palette.primaryColor,
-                      size: 15,
+                        size: 15,
+                      ),
                     ),
                   ),
                 ),
@@ -105,34 +234,38 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
             const SizedBox(
               height: 10,
             ),
-            const SizedBox(
-              child: Text(
-                Strings.customerNameTest,
-                style: TextStyle(
-                    color: Palette.textColor,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold),
-              ),
+            Column(
+              children: [
+                SizedBox(
+                  child: Text(
+                    customerDetails.fullName!,
+                    style: const TextStyle(
+                        color: Palette.textColor,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                SizedBox(
+                    child: Text(
+                      customerDetails.mobileNumber,
+                  style: const TextStyle(
+                      color: Palette.textColor,
+                      fontSize: 14,
+                      fontWeight: FontWeight.normal),
+                )),
+              ],
             ),
-            const SizedBox(
-              height: 10,
-            ),
-            const SizedBox(
-                child: Text(
-              Strings.customerNumberTest,
-              style: TextStyle(
-                  color: Palette.textColor,
-                  fontSize: 14,
-                  fontWeight: FontWeight.normal),
-            )),
             const SizedBox(
               height: 10,
             ),
             Container(
               height: 60,
-              decoration:  BoxDecoration(
+              decoration: BoxDecoration(
                   color: Palette.primaryColor,
-                  borderRadius: BorderRadius.only(
+                  borderRadius: const BorderRadius.only(
                       bottomRight: Radius.circular(12),
                       bottomLeft: Radius.circular(12))),
               child: Center(
@@ -177,7 +310,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
   }
 
   Widget configureTabLayout() {
-    TabController _tabController = TabController(length: 3, vsync: this);
+    TabController tabController = TabController(length: 3, vsync: this);
     return Padding(
       padding: const EdgeInsets.only(top: 10.0, left: 20.0, right: 20.0),
       child: Column(
@@ -188,7 +321,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
             child: Align(
               alignment: Alignment.center,
               child: TabBar(
-                controller: _tabController,
+                controller: tabController,
                 labelColor: Palette.textColor,
                 isScrollable: false,
                 labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
@@ -216,7 +349,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
           Expanded(
             child: SizedBox(
               child: TabBarView(
-                controller: _tabController,
+                controller: tabController,
                 children: [
                   generalInfo(),
                   accountList(),
@@ -242,103 +375,137 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
           ),
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(
-                    left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                     Expanded(
-                      flex: 1,
-                      child: SizedBox(
-                          child: Icon(
-                        Icons.account_circle_outlined,
-                        size: 30,
-                        color: Palette.primaryColor,
-                      )),
-                    ),
-                    const SizedBox(
-                      width: 10,
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
-                          Text(
-                            Strings.personalDetails,
-                            style: TextStyle(
-                                fontSize: 15, fontWeight: FontWeight.normal),
-                          ),
-                          SizedBox(
-                            height: 5,
-                          ),
-                          Text(
-                            'Phone Number, Name, Address etc. ',
-                            style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.normal,
-                                color: Palette.grey),
-                            maxLines: 4,
-                          )
-                        ],
-                      ),
-                    ),
-                     Expanded(
-                      flex: 1,
-                      child: Icon(
-                        Icons.keyboard_arrow_down_outlined,
-                        size: 30,
-                        color: Palette.primaryColor,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                    color: Palette.grey.withOpacity(0.2),
-                    borderRadius: const BorderRadius.only(
-                        bottomRight: Radius.circular(12),
-                        bottomLeft: Radius.circular(12))),
+              GestureDetector(
+                onTap: () {
+                  getExpandableView();
+                },
                 child: Padding(
                   padding: const EdgeInsets.only(
                       left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.max,
-                    children: const [
-                      Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Text(
-                          Strings.name + Strings.customerNameTest,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: SizedBox(
+                            child: Icon(
+                          Icons.account_circle_outlined,
+                          size: 30,
+                          color: Palette.primaryColor,
+                        )),
+                      ),
+                      const SizedBox(
+                        width: 10,
+                      ),
+                      Expanded(
+                        flex: 3,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: const [
+                            Text(
+                              Strings.personalDetails,
+                              style: TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.normal),
+                            ),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            Text(
+                              'Phone Number, Name, Address etc. ',
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.normal,
+                                  color: Palette.grey),
+                              maxLines: 4,
+                            )
+                          ],
                         ),
                       ),
-                      SizedBox(
-                        height: 5,
-                      ),
-                      Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Text(
-                          Strings.address + Strings.addressTest,
+                      Visibility(
+                        visible: isMoreExpandable,
+                        child: Expanded(
+                          flex: 1,
+                          child: Icon(
+                            Icons.keyboard_arrow_right_outlined,
+                            size: 30,
+                            color: Palette.primaryColor,
+                          ),
                         ),
                       ),
-                      SizedBox(
-                        height: 5,
-                      ),
-                      Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Text(
-                          Strings.phoneNo + Strings.customerNumberTest,
+                      Visibility(
+                        visible: isLessExpandable,
+                        child: Expanded(
+                          flex: 1,
+                          child: Icon(
+                            Icons.keyboard_arrow_down_outlined,
+                            size: 30,
+                            color: Palette.primaryColor,
+                          ),
                         ),
                       ),
                     ],
+                  ),
+                ),
+              ),
+              Visibility(
+                visible: isPersonalDetail,
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                      color: Palette.grey.withOpacity(0.2),
+                      borderRadius: const BorderRadius.only(
+                          bottomRight: Radius.circular(12),
+                          bottomLeft: Radius.circular(12))),
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                        left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            Strings.name + username,
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            Strings.address + address,
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            Strings.phoneNo + mobileNumber,
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        Visibility(
+                          visible: isEmail,
+                          child: Padding(
+                            padding:const EdgeInsets.all(8.0),
+                            child: Text(
+                              Strings.email + email,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               )
@@ -357,7 +524,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                 left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
             child: Row(
               children: [
-                 Expanded(
+                Expanded(
                   flex: 1,
                   child: SizedBox(
                       child: Icon(
@@ -395,7 +562,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                     ],
                   ),
                 ),
-                 Expanded(
+                Expanded(
                   flex: 1,
                   child: Icon(
                     Icons.chevron_right,
@@ -412,8 +579,9 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
   }
 
   Widget accountList() {
+      accountDetails=customerDetails.accountDetail!;
     return ListView.builder(
-        itemCount: 2,
+        itemCount: accountDetails.length,
         itemBuilder: (BuildContext context, int index) {
           return Container(
             margin: const EdgeInsets.only(top: 20, bottom: 10),
@@ -428,26 +596,26 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                 const SizedBox(
                   height: 5,
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(top: 8.0, left: 15, right: 15),
+                 Padding(
+                  padding:const EdgeInsets.only(top: 8.0, left: 15, right: 15),
                   child: Text(
-                    Strings.primaryAccount,
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    accountDetails[index].primary.toString().toLowerCase()=="true"?"Primary Account" : "Secondary Account",
+                    style:const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(top: 8.0, left: 15, right: 15),
+                 Padding(
+                  padding: const EdgeInsets.only(top: 8.0, left: 15, right: 15),
                   child: Text(
-                    Strings.accountNo + Strings.demoAccountNo,
-                    style: TextStyle(color: Palette.grey, fontSize: 12),
+                    Strings.accountNo + accountDetails[index].accountNumber.toString(),
+                    style:const TextStyle(color: Palette.grey, fontSize: 12),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(
+                 Padding(
+                  padding:const EdgeInsets.only(
                       top: 8.0, left: 15, right: 15, bottom: 8.0),
                   child: Text(
-                    Strings.branch + Strings.demoBranch,
-                    style: TextStyle(color: Palette.grey, fontSize: 12),
+                    Strings.branch +  accountDetails[index].branchCode.toString(),
+                    style:const TextStyle(color: Palette.grey, fontSize: 12),
                   ),
                 ),
                 Container(
@@ -482,20 +650,20 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
-                                      children: const [
-                                        Text(
+                                      children:  [
+                                        const Text(
                                           Strings.accountType,
                                           style: TextStyle(
                                               color: Palette.grey,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
-                                        SizedBox(
+                                        const  SizedBox(
                                           height: 5,
                                         ),
                                         Text(
-                                          'SAVING',
-                                          style: TextStyle(
+                                            accountDetails[index].accountType.toString(),
+                                          style:const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -522,20 +690,20 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
-                                      children: const [
-                                        Text(
+                                      children:  [
+                                        const Text(
                                           Strings.accruedInterest,
                                           style: TextStyle(
                                               color: Palette.grey,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 5,
                                         ),
                                         Text(
-                                          Strings.npr + '145',
-                                          style: TextStyle(
+                                          Strings.npr + accountDetails[index].accruedInterest.toString(),
+                                          style:const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -562,20 +730,20 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
-                                      children: const [
-                                        Text(
+                                      children:  [
+                                        const Text(
                                           Strings.actualBalance,
                                           style: TextStyle(
                                               color: Palette.grey,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 5,
                                         ),
                                         Text(
-                                          Strings.npr + ' 99900',
-                                          style: TextStyle(
+                                          Strings.npr +accountDetails[index].actualBalance.toString(),
+                                          style:const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -608,20 +776,20 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
-                                      children: const [
-                                        Text(
+                                      children:  [
+                                        const Text(
                                           Strings.clientCode,
                                           style: TextStyle(
                                               color: Palette.grey,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 5,
                                         ),
                                         Text(
-                                          '1234',
-                                          style: TextStyle(
+                                          accountDetails[index].clientCode.toString(),
+                                          style:const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -656,20 +824,20 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
-                                      children: const [
-                                        Text(
+                                      children:  [
+                                        const Text(
                                           Strings.interestRate,
                                           style: TextStyle(
                                               color: Palette.grey,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 5,
                                         ),
                                         Text(
-                                          '8%',
-                                          style: TextStyle(
+                                          accountDetails[index].interestRate.toString(),
+                                          style:const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -696,20 +864,20 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
-                                      children: const [
-                                        Text(
+                                      children:  [
+                                        const Text(
                                           Strings.availableBalance,
                                           style: TextStyle(
                                               color: Palette.grey,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 5,
                                         ),
                                         Text(
-                                          Strings.npr + ' 999900',
-                                          style: TextStyle(
+                                          Strings.npr + accountDetails[index].availableBalance.toString(),
+                                          style:const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -792,7 +960,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                           border: Border.all(
                                               color: Palette.primaryColor,
                                               width: 1)),
-                                      child:  Icon(
+                                      child: Icon(
                                         Icons.call,
                                         color: Palette.primaryColor,
                                         size: 10,
@@ -802,7 +970,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                   ),
                                   const Flexible(
                                     child: Text(
-                                      Strings.customerNumberTest + '/01453679',
+                                      '${Strings.customerNumberTest}/01453679',
                                       style: TextStyle(
                                           color: Palette.grey,
                                           fontSize: 12,
@@ -823,12 +991,13 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                           width: 20,
                                           decoration: BoxDecoration(
                                               color: Palette.white,
-                                              borderRadius: const BorderRadius.all(
-                                                  Radius.circular(6)),
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(6)),
                                               border: Border.all(
                                                   color: Palette.primaryColor,
                                                   width: 1)),
-                                          child:  Icon(
+                                          child: Icon(
                                             Icons.location_on,
                                             color: Palette.primaryColor,
                                             size: 10,
@@ -848,7 +1017,6 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                 ],
                               ),
                             ),
-
                           ],
                         ),
                       ),
@@ -867,12 +1035,13 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                           width: 20,
                                           decoration: BoxDecoration(
                                               color: Palette.white,
-                                              borderRadius: const BorderRadius.all(
-                                                  Radius.circular(6)),
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(6)),
                                               border: Border.all(
                                                   color: Palette.primaryColor,
                                                   width: 1)),
-                                          child:  Icon(
+                                          child: Icon(
                                             Icons.web,
                                             color: Palette.primaryColor,
                                             size: 10,
@@ -882,7 +1051,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                   ),
                                   const Flexible(
                                     child: Text(
-                                      Strings.customerNumberTest + '/01453679',
+                                      '${Strings.customerNumberTest}/01453679',
                                       maxLines: 3,
                                       style: TextStyle(
                                           color: Palette.grey,
@@ -904,12 +1073,13 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                           width: 20,
                                           decoration: BoxDecoration(
                                               color: Palette.white,
-                                              borderRadius: const BorderRadius.all(
-                                                  Radius.circular(6)),
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(6)),
                                               border: Border.all(
                                                   color: Palette.primaryColor,
                                                   width: 1)),
-                                          child:  Icon(
+                                          child: Icon(
                                             Icons.web,
                                             color: Palette.primaryColor,
                                             size: 10,
@@ -917,9 +1087,9 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
                                   const SizedBox(
                                     width: 8,
                                   ),
-                                  Flexible(
-                                    child: const Text(
-                                      Strings.customerNumberTest + '/01453679',
+                                  const Flexible(
+                                    child: Text(
+                                      '${Strings.customerNumberTest}/01453679',
                                       style: TextStyle(
                                           color: Palette.grey,
                                           fontSize: 12,
@@ -942,5 +1112,4 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView>
       ],
     );
   }
-
 }
