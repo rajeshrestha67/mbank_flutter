@@ -485,7 +485,8 @@ class _HomePageState extends State<HomePage> {
         break;
 
       case BankingServiceConstants.change_mpin:
-        // startActivity(new Intent(getContext(), ChangePinnActivity.class));
+        // startActivity(new Intent(getContext(), ChangePinnActivity.cla
+      // ss));
         view = const ImmediateServiceScreen();
         break;
 

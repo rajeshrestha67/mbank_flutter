@@ -32,7 +32,8 @@ class AppTextField extends StatefulWidget {
     this.hasError = false,
     this.keyboardType = TextInputType.text,
     this.obscureText = false,
-    this.isEnabled = true, required this.maxLines,
+    this.isEnabled = true,
+    required this.maxLines,
   }) : super(key: key);
 
   @override
@@ -40,8 +41,9 @@ class AppTextField extends StatefulWidget {
 }
 
 class AppTextFieldState extends State<AppTextField> {
-  Color currentBorderColor = Colors.amber;
+  Color currentBorderColor = Palette.borderColor;
   FocusNode focusNode = FocusNode();
+  double width = 0.6;
 
   @override
   void initState() {
@@ -93,15 +95,19 @@ class AppTextFieldState extends State<AppTextField> {
                     : Palette.hintTextColor,
                 fontSize: smallTextSize),
             enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: getBorderColor(), width: 1),
+              borderSide: BorderSide(color: getBorderColor(), width: width),
+              borderRadius: BorderRadius.circular(editTextRadius),
             ),
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: getBorderColor(), width: 1),
+              borderSide: BorderSide(color: getBorderColor(), width: width),
+              borderRadius: BorderRadius.circular(editTextRadius),
             ),
             border: OutlineInputBorder(
-              borderSide: BorderSide(color: getBorderColor(), width: 1),
+              borderSide: BorderSide(color: getBorderColor(), width: width),
+              borderRadius: BorderRadius.circular(editTextRadius),
             ),
-            contentPadding: const EdgeInsets.only(left: 12, right: 16,top: 16),
+            contentPadding: const EdgeInsets.only(
+                left: padding, right: padding, top: padding),
             errorText: widget.hasError ? widget.errorText : null,
           ),
         ),
@@ -118,9 +124,9 @@ class AppTextFieldState extends State<AppTextField> {
   getBorderColor() {
     if (focusNode.hasFocus) {
       //return Palette.primaryColor;
-      return Palette.textFieldEditColor;
+      return Palette.borderColor;
     } else {
-      return Palette.editTextStrokeColor;
+      return Palette.borderColor;
     }
   }
 }

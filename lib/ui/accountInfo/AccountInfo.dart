@@ -101,7 +101,7 @@ class _AccountInfoViewPageState extends State<AccountInfoViewPage>
           ),
           child: Column(
             children: [
-              const AppToolbarView(titleName: Strings.profile),
+              AppToolbarView(titleName: Strings.profile),
               mainProfileView(),
             ],
           ),

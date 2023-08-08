@@ -6,9 +6,7 @@ import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
-import 'package:mbank_app_flutter/ui/beneficiary/SelectBeneficiaryView.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryBloc.dart';
-import 'package:mbank_app_flutter/ui/beneficiary/model/BeneficiaryModel.dart';
 
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
@@ -238,7 +236,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
                 child: Expanded(
                   child: Column(
                     children: [
-                      const AppToolbarView(
+                      AppToolbarView(
                         titleName: Strings.addBeneficiary,
                       ),
                       Expanded(child: SingleChildScrollView(child: mainView())),

@@ -40,6 +40,9 @@ class Palette {
   static const Color disclaimerColor = Color(0xFF008000);
   static const Color ltGrey = Color(0xFFd3d3d3);
 
+  static const Color borderColor = Color(0xFF8A8A8A);
+
+
   static Color getBackgroundColorWithOpacity() {
     return Palette.primaryColor.withOpacity(0.2);
   }

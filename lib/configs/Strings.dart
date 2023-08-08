@@ -183,9 +183,19 @@ class Strings {
 
   static String unableToDeleteBeneficiary = "Unable to delete beneficiary";
 
-  static String deleteBeneficaryWarning="Beneficiary will be deleted, Do you want to delete it?";
+  static String deleteBeneficaryWarning =
+      "Beneficiary will be deleted, Do you want to delete it?";
 
-  static String deleteBeneficiaryTitle="Delete Beneficiary?";
+  static String deleteBeneficiaryTitle = "Delete Beneficiary?";
+
+  static String destinationAccountNumberError =
+      "Destination account number invalid";
+
+  static String accountHoldersNameErrorMsg="Account holders name is Empty";
+
+  static String selectBank="Select Bank";
+
+  static String amountEmptyMsg="Amount cannot be empty";
   static String transactionLimit="Transaction Limit";
   static String maxAmountPerTransaction="Maximum amount per Transaction";
   static String transactionCountForToday="Transaction Count For Today(NPR)";
