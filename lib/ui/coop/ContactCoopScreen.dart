@@ -25,7 +25,7 @@ class CoopContactScreen extends StatelessWidget {
         ],
         child: MultiBlocProvider(
           providers: [
-            BlocProvider<CoopContactBloc>(
+            BlocProvider<GetCoopContactBloc>(
               create: (context) => CoopContactBloc(
                 coopRepository: context.read<CoopRepository>(),
               )..add(CoopContactFetchEvent()),

@@ -16,7 +16,7 @@ class ContactCoopView extends StatelessWidget {
       body: Center(
         child: Container(
           color: Colors.indigo,
-          child: BlocBuilder<CoopContactBloc, ApiResponseState>(
+          child: BlocBuilder<GetCoopContactBloc, ApiResponseState>(
             builder: (context, state) {
               switch (state.status) {
                 case Status.loading:

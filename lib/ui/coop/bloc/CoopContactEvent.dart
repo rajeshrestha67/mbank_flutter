@@ -10,3 +10,8 @@ class CoopContactFetchEvent extends CoopContactEvent{
   @override
   List<Object?> get props => [];
 }
+
+class CoopContactDetailEvent extends CoopContactEvent{
+  @override
+  List<Object?> get props => [];
+}

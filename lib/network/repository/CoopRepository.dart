@@ -4,6 +4,8 @@ import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 
 import '../../support/exceptions/AppException.dart';
+import '../ApiConstants.dart';
+import '../apiResponse/CoopContactResponse.dart';
 
 class CoopRepository {
   NetworkService networkService = NetworkService();
@@ -23,4 +25,17 @@ class CoopRepository {
       return ApiResult.failure(error: e);
     }
   }
+
+
+  Future<ApiResult<CoopContactResponse>> coopContactDetails(
+      Map<String, dynamic> params) async {
+    try {
+      final response =
+      await networkService.get(ApiConstants.coopContactDetail, params,null );
+      return ApiResult.success(data: CoopContactResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
+
 }

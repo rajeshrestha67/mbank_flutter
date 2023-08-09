@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CoopContactResponse.dart';
+import 'package:mbank_app_flutter/network/repository/CoopRepository.dart';
+import 'package:mbank_app_flutter/ui/coop/bloc/CoopContactEvent.dart';
 
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
@@ -12,6 +15,7 @@ import '../../network/base/ApiResponseState.dart';
 import '../../network/repository/HomeRepository.dart';
 
 import '../../support/utils/SharedPreferenceManager.dart';
+import '../coop/bloc/CoopContactBloc.dart';
 import '../custom/appToolbar/AppToolbar.dart';
 import '../dashboard/home/bloc/HomeBloc.dart';
 import '../dashboard/home/bloc/HomeEvent.dart';
@@ -37,6 +41,10 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView> {
               RepositoryProvider<HomeRepository>(
                 create: (context) => HomeRepository(),
               ),
+              RepositoryProvider<CoopRepository>(
+                create: (context) => CoopRepository(),
+              ),
+
             ],
             child: MultiBlocProvider(
               providers: [
@@ -44,6 +52,10 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView> {
                     create: (context) => HomeBloc(
                           homeRepository: context.read<HomeRepository>(),
                         )..add(FetchUserDetail())),
+                BlocProvider<CoopContactDetailBloc>(
+                    create: (context) => CoopContactBloc(
+                      coopRepository: context.read<CoopRepository>(),
+                    )..add(CoopContactDetailEvent())),
               ],
               child: ProfileDetailsViewPage(
                 titleName: widget.titleName,
@@ -76,12 +88,14 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
   bool isMoreExpandable = true;
   bool isLessExpandable = false;
   bool isEmail = false;
+  bool isWeb = false;
 
 
   String username = "";
   String mobileNumber = "";
   String address = "";
   String email = "";
+  String webLink = "";
 
   late CustomerDetails customerDetails;
 
@@ -118,7 +132,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
         mobileNumber = customerDetails.mobileNumber.toString();
         address = customerDetails.addressOne.toString();
         if (customerDetails.email != null) {
-          email = customerDetails.fullName.toString();
+          email = customerDetails.email.toString();
         } else {
           isEmail = false;
         }
@@ -353,7 +367,21 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                 children: [
                   generalInfo(),
                   accountList(),
-                  contactUsView(),
+                  BlocBuilder<CoopContactDetailBloc, ApiResponseState>(
+                    builder: (context, state) {
+                      if (state.status == Status.loading) {
+                        return const CircularProgressIndicator();
+                      } else if (state.status == Status.completed) {
+                        return contactUsView(state.data);
+                      } else if (state.status == Status.error) {
+                        ErrorHandler.handleError(state.exception);
+                        return Container();
+                      } else {
+                        return Container();
+                      }
+                    },
+                  ),
+
                 ],
               ),
             ),
@@ -899,7 +927,12 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
         });
   }
 
-  Widget contactUsView() {
+  Widget contactUsView(CoopContactResponse contactResponse) {
+    if (contactResponse.detail?.email != null) {
+      webLink = contactResponse.detail!.web.toString();
+    } else {
+      isEmail = false;
+    }
     return Column(
       children: [
         Container(
@@ -968,9 +1001,9 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                   const SizedBox(
                                     width: 8,
                                   ),
-                                  const Flexible(
+                                   Flexible(
                                     child: Text(
-                                      '${Strings.customerNumberTest}/01453679',
+                                      contactResponse.detail?.contactNumber??"",
                                       style: TextStyle(
                                           color: Palette.grey,
                                           fontSize: 12,
@@ -1005,9 +1038,10 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                   const SizedBox(
                                     width: 8,
                                   ),
-                                  const Flexible(
+                                   Flexible(
                                     child: Text(
-                                      'Ranjana marg, newroad',
+                                        contactResponse.detail?.address??"",
+
                                       style: TextStyle(
                                           color: Palette.grey,
                                           fontSize: 12,
@@ -1042,16 +1076,17 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                                   color: Palette.primaryColor,
                                                   width: 1)),
                                           child: Icon(
-                                            Icons.web,
+                                            Icons.email_outlined,
                                             color: Palette.primaryColor,
                                             size: 10,
                                           ))),
                                   const SizedBox(
                                     width: 8,
                                   ),
-                                  const Flexible(
+                                   Flexible(
                                     child: Text(
-                                      '${Strings.customerNumberTest}/01453679',
+                                      contactResponse.detail?.email??"",
+
                                       maxLines: 3,
                                       style: TextStyle(
                                           color: Palette.grey,
@@ -1062,41 +1097,46 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                 ],
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                  top: 10.0, left: 5, right: 5),
-                              child: Row(
-                                children: [
-                                  Center(
-                                      child: Container(
-                                          height: 20,
-                                          width: 20,
-                                          decoration: BoxDecoration(
-                                              color: Palette.white,
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(6)),
-                                              border: Border.all(
-                                                  color: Palette.primaryColor,
-                                                  width: 1)),
-                                          child: Icon(
-                                            Icons.web,
-                                            color: Palette.primaryColor,
-                                            size: 10,
-                                          ))),
-                                  const SizedBox(
-                                    width: 8,
-                                  ),
-                                  const Flexible(
-                                    child: Text(
-                                      '${Strings.customerNumberTest}/01453679',
-                                      style: TextStyle(
-                                          color: Palette.grey,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.normal),
+                            Visibility(
+                              visible: isWeb,
+                              child: Padding(
+                                padding: const EdgeInsets.only(
+                                    top: 10.0, left: 5, right: 5),
+                                child: Row(
+                                  children: [
+                                    Center(
+                                        child: Container(
+                                            height: 20,
+                                            width: 20,
+                                            decoration: BoxDecoration(
+                                                color: Palette.white,
+                                                borderRadius:
+                                                    const BorderRadius.all(
+                                                        Radius.circular(6)),
+                                                border: Border.all(
+                                                    color: Palette.primaryColor,
+                                                    width: 1)),
+                                            child: Icon(
+                                              Icons.web,
+                                              color: Palette.primaryColor,
+                                              size: 10,
+                                            ))),
+                                    const SizedBox(
+                                      width: 8,
                                     ),
-                                  ),
-                                ],
+                                    Flexible(
+                                        child: Text(
+                                          webLink,
+
+                                          style: const TextStyle(
+                                              color: Palette.grey,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.normal),
+                                        ),
+                                    ),
+
+                                  ],
+                                ),
                               ),
                             ),
                           ],
