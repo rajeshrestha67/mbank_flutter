@@ -56,6 +56,8 @@ class Strings {
 
   static const String accountInfo = "Account Info...";
   static const String statement = "Statement";
+  static const String miniStatement = "Mini Statement";
+  static const String fullStatement = "Full Statement";
   static const String favorites = "Favorites";
   static const String discountCalculator = "Discount Calculator";
   static const String emiCalculator = "EMI Calculator";

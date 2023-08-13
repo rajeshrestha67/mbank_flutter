@@ -107,7 +107,6 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
     // TODO: implement initState
     super.initState();
     setState(() {
-      SharedPreferenceManager.setExpandableLayoutHideShowView(true);
     });
   }
 
@@ -169,6 +168,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
 
   Widget mainProfileView(CustomerDetails userDetails) {
     customerDetails = userDetails;
+    SharedPreferenceManager.setExpandableLayoutHideShowView(true);
+
     return Expanded(
       child: SingleChildScrollView(
         child: Column(
@@ -707,7 +708,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                   children: [
                                     Center(
                                         child: Image.asset(
-                                      'assets/icons/Ic_interest_rate.png',
+                                      'assets/icons/ic_accrued_interest.png',
                                       height: 20,
                                       width: 20,
                                       color: Palette.primaryColor,
@@ -747,7 +748,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                   children: [
                                     Center(
                                         child: Image.asset(
-                                      'assets/icons/Ic_interest_rate.png',
+                                      'assets/icons/ic_actual_balance.png',
                                       height: 20,
                                       width: 20,
                                       color: Palette.primaryColor,
@@ -793,7 +794,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                   children: [
                                     Center(
                                         child: Image.asset(
-                                      'assets/icons/Ic_interest_rate.png',
+                                      'assets/icons/ic_client_code.png',
                                       height: 20,
                                       width: 20,
                                       color: Palette.primaryColor,
@@ -881,7 +882,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                   children: [
                                     Center(
                                         child: Image.asset(
-                                      'assets/icons/Ic_interest_rate.png',
+                                      'assets/icons/ic_available_balance.png',
                                       height: 20,
                                       width: 20,
                                       color: Palette.primaryColor,
@@ -1086,7 +1087,6 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                    Flexible(
                                     child: Text(
                                       contactResponse.detail?.email??"",
-
                                       maxLines: 3,
                                       style: TextStyle(
                                           color: Palette.grey,
@@ -1100,7 +1100,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                             Visibility(
                               visible: isWeb,
                               child: Padding(
-                                padding: const EdgeInsets.only(
+                                padding:  const EdgeInsets.only(
                                     top: 10.0, left: 5, right: 5),
                                 child: Row(
                                   children: [
@@ -1116,11 +1116,17 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                                 border: Border.all(
                                                     color: Palette.primaryColor,
                                                     width: 1)),
-                                            child: Icon(
-                                              Icons.web,
-                                              color: Palette.primaryColor,
-                                              size: 10,
-                                            ))),
+                                            child:
+                                             Center(
+                                               child: Image.asset(
+                                                 'assets/icons/ic_globe.png',
+                                                 height: 10,
+                                                 width: 10,
+                                                 color: Palette.primaryColor,),
+                                             )
+
+                                        
+                                        )),
                                     const SizedBox(
                                       width: 8,
                                     ),
