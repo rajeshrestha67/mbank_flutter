@@ -31,6 +31,9 @@ dependencies:
   qr_code_scanner: ^1.0.1
   image_picker: ^1.0.0
   percent_indicator: ^4.0.1
+  image_cropper: ^1.4.1
+  http_parser: ^4.0.2
+
 
 
 

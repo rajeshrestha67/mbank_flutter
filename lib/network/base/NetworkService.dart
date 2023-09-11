@@ -1,13 +1,19 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
-import 'package:dio/dio.dart';
+import 'package:http_parser/http_parser.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/network/apiResponse/ProfileImageResponse.dart';
 import 'package:mbank_app_flutter/network/errorResponse/ResponseError.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/Utils.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 
+import 'package:dio/dio.dart';
+import 'package:image_picker/image_picker.dart';
 import '../errorResponse/OAuthError.dart';
 import 'interceptors/authorization_interceptor.dart';
 import 'interceptors/logger_interceptor.dart';
@@ -36,8 +42,10 @@ class NetworkService {
       dioNetworkService.options.headers = headers;
     }
     try {
-      final response =
-          await dioNetworkService.get(endpointUrl, queryParameters: params,);
+      final response = await dioNetworkService.get(
+        endpointUrl,
+        queryParameters: params,
+      );
       return handleResponse(response);
     } on DioException catch (error) {
       String errorBody = "${error.response}";
@@ -70,20 +78,63 @@ class NetworkService {
     }
   }
 
-  // Future<dynamic> post1(String endpointUrl, Map<String, String> params,
-  //     Object? bodyParams) async {
-  //   try {
-  //     final response = await dioNetworkService.post(endpointUrl,
-  //         queryParameters: params, data: bodyParams);
-  //     return handleResponse(response);
-  //   } on DioException catch (error) {
-  //     String errorBody = "${error.response}";
-  //     AppLog.e(tag, "error string; $errorBody");
-  //     handleError(errorBody);
-  //   } on Exception catch (error) {
-  //     throw AppException(error);
-  //   }
-  // }
+  Future<dynamic> postMultiPart(String endpointUrl,  File image,) async {
+    try {
+      var formData = FormData.fromMap({
+        'image': await MultipartFile.fromFile(image.path, filename: 'image'),
+      });
+      final response = await Dio().post(
+        endpointUrl,
+        data: formData,
+      );
+      if (response.statusCode == 200) {
+
+      } else if(response.statusCode == 200) {
+        //BotToast is a package for toasts available on pub.dev
+
+        Toastutils.showToast('Validation Error Occurs');
+
+        return false;
+      }
+    } on DioError catch (error) {
+    } catch (_) {
+      throw 'Something Went Wrong';
+    }
+
+  }
+// Future<dynamic> postMultiPart(String endpointUrl, Map<String, dynamic>? headers, File image,) async {
+//     try {
+//       if (headers != null) {
+//         dioNetworkService.options.headers = headers;
+//       }
+//
+//       AppLog.i(tag, image.path);
+//       String fileName = image.path.split('/').last;
+//       FormData formData = FormData.fromMap({
+//         "image": await MultipartFile.fromFile(
+//           image.path,
+//           filename: fileName,
+//           // Important: Specify the filename for the uploaded file
+//           contentType:
+//               MediaType('image/*', 'png'), // Set the content type of the file
+//         ),
+//       });
+//
+//       Response response = await dioNetworkService.post(
+//         endpointUrl,
+//         data: formData,
+//       );
+//
+//       return handleResponse(response.data); // Assuming handleResponse takes response data
+//     } catch (e) {
+//       print("Error: $e"); // Print any error that occurs
+//       return null; // Return null or an appropriate value in case of an error
+//     }
+//   }
+
+
+
+
 
   dynamic handleResponse(Response response) {
     switch (response.statusCode) {

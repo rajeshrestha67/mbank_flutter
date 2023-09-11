@@ -79,6 +79,8 @@ class Strings {
 
   static const String welcome = "Welcome";
   static const String currency = "NPR.";
+  static const String uploadFromGallery = "Upload from Gallery";
+  static const String uploadFromCamera = "Upload from Camera";
 
   static const String interest = "Interest";
   static const String accountList = "Account List";
