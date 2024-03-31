@@ -54,7 +54,7 @@ dependencies:
   get: ^4.6.5
   shared_preferences: ^2.1.1
   http_interceptor: ^1.0.2
-  cached_network_image: ^3.2.3
+  cached_network_image: ^3.3.0
   #  dropdownfield: ^1.0.3
   floor: ^1.4.2
   floor_annotation: ^1.0.0

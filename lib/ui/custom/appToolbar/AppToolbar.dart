@@ -4,7 +4,7 @@ import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
 
-class AppToolbarView extends StatefulWidget with PreferredSizeWidget {
+class AppToolbarView extends StatefulWidget implements PreferredSizeWidget {
   final String? titleName;
 
   AppToolbarView(
