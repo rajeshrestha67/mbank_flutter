@@ -117,11 +117,11 @@ class _SignUpViewState extends State<SignUpView> {
                                     child: Text(Strings.register),
                                   ),
                                   style: OutlinedButton.styleFrom(
+                                      foregroundColor: Palette.primaryColor,
                                       side:  BorderSide(
                                           color: Palette.primaryColor,
                                           width: 1.0,
                                           style: BorderStyle.solid),
-                                      primary: Palette.primaryColor,
                                       shape: const RoundedRectangleBorder(
                                           borderRadius: BorderRadius.all(
                                               Radius.circular(10)))),
@@ -136,8 +136,8 @@ class _SignUpViewState extends State<SignUpView> {
                                 child: TextButton(
                                   child: const Text(Strings.login),
                                   style: TextButton.styleFrom(
+                                      foregroundColor: Palette.white,
                                       backgroundColor: Palette.primaryColor,
-                                      primary: Palette.white,
                                       padding: const EdgeInsets.all(12.0),
                                       shape: const RoundedRectangleBorder(
                                           borderRadius: BorderRadius.all(

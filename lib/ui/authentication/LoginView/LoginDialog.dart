@@ -250,8 +250,8 @@ class _LoginDialogViewState extends State<LoginDialogView> {
         return TextButton(
           child: const Text(Strings.login),
           style: TextButton.styleFrom(
+              foregroundColor: Palette.white,
               backgroundColor: Palette.primaryColor,
-              primary: Palette.white,
               minimumSize: const Size.fromHeight(50),
               shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(15)))),
