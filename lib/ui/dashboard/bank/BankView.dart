@@ -99,6 +99,12 @@ class _BankViewState extends State<BankView> {
                     bottom: 65,
                   ),
                   child: Container(
+                    padding: const EdgeInsets.only(
+                      left: padding,
+                      top: padding,
+                      right: padding,
+                      bottom: 65,
+                    ),
                     height: double.infinity,
                     decoration: getCircularEdgeWhiteBg(context),
                     child: bankingDetailGridView(context),
@@ -119,29 +125,27 @@ class _BankViewState extends State<BankView> {
     }
     return GridView.count(
       crossAxisCount: 3,
-      mainAxisSpacing: 20,
       crossAxisSpacing: 10,
       children: List.generate(details.length, (index) {
         return GestureDetector(
           onTap: () {
             _goToPage(index, context);
           },
+
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const SizedBox(
-                height: 10,
-              ),
+
               Flexible(
                 child: CircleAvatar(
-                  radius: 35,
+                  radius: 25,
                   backgroundColor: Palette.primaryColor.withOpacity(0.1),
                   child: Center(
                     child: Image.asset(
                       details[index].image,
                       fit: BoxFit.cover,
-                      width: 45,
-                      height: 45,
+                      width: 35,
+                      height: 35,
                       // color: Palette.primaryColor,
                       color: Theme.of(context).iconTheme.color,
                     ),
@@ -149,7 +153,7 @@ class _BankViewState extends State<BankView> {
                 ),
               ),
               const SizedBox(
-                height: 5,
+                height: 4,
               ),
               Text(
                 details[index].name,

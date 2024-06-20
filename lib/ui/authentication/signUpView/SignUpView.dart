@@ -134,18 +134,21 @@ class _SignUpViewState extends State<SignUpView> {
                               ),
                               const SizedBox(width: 16),
                               Expanded(
-                                child: TextButton(
-                                  style: TextButton.styleFrom(
-                                      foregroundColor: Palette.white,
-                                      backgroundColor: Palette.primaryColor,
-                                      padding: const EdgeInsets.all(12.0),
-                                      shape: const RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)))),
-                                  onPressed: () {
-                                    Navigator.pushNamed(context, RouteConstants.loginViewRedesign);
-                                  },
-                                  child: Text(AppLocalizations.of(context)!.login),
+                                child: Hero(
+                                  tag: 'button',
+                                  child: TextButton(
+                                    style: TextButton.styleFrom(
+                                        foregroundColor: Palette.white,
+                                        backgroundColor: Palette.primaryColor,
+                                        padding: const EdgeInsets.all(12.0),
+                                        shape: const RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(10)))),
+                                    onPressed: () {
+                                      Navigator.pushNamed(context, RouteConstants.loginViewRedesign);
+                                    },
+                                    child: Text(AppLocalizations.of(context)!.login),
+                                  ),
                                 ),
                               )
                             ],

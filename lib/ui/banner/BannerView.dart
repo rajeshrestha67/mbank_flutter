@@ -71,7 +71,7 @@ class _BannerViewState extends State<BannerView> {
 
   Widget loadBanner(List<Detail> bannerDetailList) {
     return Padding(
-      padding: const EdgeInsets.all(halfPadding),
+      padding: const EdgeInsets.all(padding),
       child: SizedBox(
           height: 130,
           width: MediaQuery.of(context).size.width,

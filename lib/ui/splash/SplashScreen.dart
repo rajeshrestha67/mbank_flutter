@@ -25,7 +25,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Container(
           color: Palette.white,
           child: Column(children: <Widget>[
-            Expanded(
+            const Expanded(
               child: Image(
                 height: 250,
                 width: 250,
@@ -33,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.all(50.0),
+              padding: const EdgeInsets.all(50.0),
               child: Text(
                 "mBank Smart banking",
                 style: TextStyle(
@@ -55,8 +55,8 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     Timer(
       const Duration(seconds: 2),
-      () => {
-        navigate(),
+      () {
+        navigate();
       },
     );
   }

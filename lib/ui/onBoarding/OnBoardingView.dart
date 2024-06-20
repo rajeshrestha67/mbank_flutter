@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
@@ -67,27 +69,29 @@ class _OnBoardingView extends State<OnBoardingView> {
               SmoothPageIndicator(
                 controller: controller,
                 count: pages.length,
-                effect:  ExpandingDotsEffect(
+                effect: ExpandingDotsEffect(
                     dotHeight: 10,
                     dotWidth: 10,
                     activeDotColor: Palette.accentColor
                     // strokeWidth: 5,
                     ),
               ),
-              const SizedBox(
-                height: 20,
-              ),
-              GestureDetector(
-                  child:  Text(
+              const SizedBox(height: 20),
+              Hero(
+                tag: 'button',
+                child: GestureDetector(
+                  child: Text(
                     'Skip',
                     style: TextStyle(
                         color: Palette.primaryColor,
                         fontWeight: FontWeight.bold),
-                  ),
+                  ).animate().fade(duration: 500.ms),
                   onTap: () {
                     SharedPreferenceManager.setWalkthroughShown(true);
                     Navigator.pushNamed(context, RouteConstants.signUpView);
-                  })
+                  },
+                ),
+              )
             ],
           ),
         ),

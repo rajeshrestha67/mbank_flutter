@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/pojo/OnBoardingData.dart';
 
@@ -12,33 +13,36 @@ class OnBoardingInstance extends StatelessWidget {
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
     return Material(
-        child: Column(
-      children: <Widget>[
-        Stack(
-          children: [
-            Opacity(
-              opacity: 0.3,
-              child: Container(
-                height: height * 0.5,
-                color: Palette.primaryColor,
+      child: Column(
+        children: <Widget>[
+          Stack(
+            children: [
+              Opacity(
+                opacity: 0.3,
+                child: Container(
+                  height: height * 0.5,
+                  color: Palette.primaryColor,
+                ),
               ),
-            ),
-            Center(
-              child: Image.asset(
-                onBoardingData.image,
-                height: height * 0.5,
+              Center(
+                child: Image.asset(
+                  onBoardingData.image,
+                  height: height * 0.5,
+                ).animate().scale(duration: 1000.ms),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        Text(
-          onBoardingData.title,
-          style: const TextStyle(fontWeight: FontWeight.w900),
-        ),
-        const Padding(padding: EdgeInsets.all(16)),
-        Text(onBoardingData.description),
-      ],
-    ));
+            ],
+          ),
+          const SizedBox(height: 20),
+          Text(
+            onBoardingData.title,
+            style: const TextStyle(fontWeight: FontWeight.w900),
+          ).animate().slideX(begin: -2, duration: 900.ms),
+          const Padding(padding: EdgeInsets.all(16)),
+          Text(onBoardingData.description)
+              .animate()
+              .slideX(begin: 5, duration: 1000.ms),
+        ],
+      ),
+    );
   }
 }
