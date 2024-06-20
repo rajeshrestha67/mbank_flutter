@@ -28,6 +28,8 @@ import '../paymentAuthentication/PaymentAuthenticationView.dart';
 import 'bloc/TopUpBloc.dart';
 import 'bloc/TopUpEvent.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 const String tag = "MobileTopupView";
 
 class MobileTopupView extends StatefulWidget {
@@ -35,6 +37,7 @@ class MobileTopupView extends StatefulWidget {
   final CustomerDetails customerDetails;
 
   const MobileTopupView(
+      // {Key? key, required this.categoryDetails})
       {Key? key, required this.categoryDetails, required this.customerDetails})
       : super(key: key);
 
@@ -199,7 +202,7 @@ class _TopupPageState extends State<TopupPage> {
         color: Palette.getBackgroundColorWithOpacity(),
         child: Column(
           children: [
-            AppToolbarView(titleName: Strings.topUp),
+            AppToolbarView(titleName: AppLocalizations.of(context)!.topUp),
             mobileTopUpMainView(),
           ],
         ),
@@ -212,7 +215,7 @@ class _TopupPageState extends State<TopupPage> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            inputFieldLayout(),
+            inputFieldLayout(context),
             recentTransactionView(),
           ],
         ),
@@ -220,20 +223,23 @@ class _TopupPageState extends State<TopupPage> {
     );
   }
 
-  Widget inputFieldLayout() {
+  Widget inputFieldLayout(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(10.0),
       child: Container(
         margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
         width: double.infinity,
-        decoration: const BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(15)),
-            color: Palette.white),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(15)),
+          // color: Palette.white
+          color: Theme.of(context).colorScheme.primary,
+        ),
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.all(10.0),
-              child: SizedBox(
+              child: Container(
+                color: Theme.of(context).colorScheme.secondary,
                 height: 100,
                 child: AccountSpinnerView(
                   onAccountSelected: (AccountDetail accountDetails) {
@@ -278,7 +284,7 @@ class _TopupPageState extends State<TopupPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          //const Text(Strings.mobileNumber),
+          //const Text(AppLocalizations.of(context)!.mobileNumber),
           const SizedBox(height: 5),
           //Textfield and contact access icon
           Row(
@@ -286,95 +292,85 @@ class _TopupPageState extends State<TopupPage> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Expanded(
-                child: Container(
-                  // height: 50.0,
-                  /*decoration: BoxDecoration(
-                    border: Border.all(
-                      color: Colors.black,
-                      width: 0.1,
-                    ),
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),*/
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          focusNode: mobileNumberFocusNode,
-                          controller: mobileNumberTextController,
-                          keyboardType: TextInputType.number,
-                          textInputAction: TextInputAction.next,
-                          onChanged: (value) {
-                            mobileNumberError = false;
-                            setState(() {
-                              mobileNumber = value;
-                              serviceIcon = "";
-                              serviceName = "";
-                              if (value.isNotEmpty) {
-                                showServicesTypes = value.length > 3;
-                                mobileNumberTypes(value);
-                              } else {
-                                showServicesTypes = false;
-                              }
-                            });
-                          },
-                          onTap: () {
-                            requestFocus();
-                          },
-                          decoration: InputDecoration(
-                            labelText: Strings.mobileNumber,
-                            filled: true,
-                            fillColor: Palette.editTextBgColor,
-                            labelStyle: TextStyle(
-                                fontFamily: Strings.fontFamily,
-                                color: mobileNumberFocusNode.hasFocus
-                                    ? (mobileNumberError
-                                        ? Palette.editTextErrorColor
-                                        : Palette.hintTextColor)
-                                    : Palette.hintTextColor,
-                                fontSize: smallTextSize),
-                            border: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                  color: getBorderColor(), width: 0.6),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide:
-                                  BorderSide(color: getBorderColor(), width: 1),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide:
-                                  BorderSide(color: getBorderColor(), width: 1),
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              vertical: 10.0,
-                              horizontal: 10.0,
-                            ),
-                            errorText: mobileNumberError
-                                ? "Invalid mobile number"
-                                : null,
-                            /*suffixIcon: GestureDetector(
-                              child: Image.asset(
-                                'assets/icons/ic_phonebook.png',
-                                width: 10,
-                                height: 10,
-                                color: Palette.primaryColor,
-                              ),
-                              onTap: () {
-                                Toastutils.showToast("contact book clicked");
-                              },
-                            ),*/
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        focusNode: mobileNumberFocusNode,
+                        controller: mobileNumberTextController,
+                        keyboardType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) {
+                          mobileNumberError = false;
+                          setState(() {
+                            mobileNumber = value;
+                            serviceIcon = "";
+                            serviceName = "";
+                            if (value.isNotEmpty) {
+                              showServicesTypes = value.length > 3;
+                              mobileNumberTypes(value);
+                            } else {
+                              showServicesTypes = false;
+                            }
+                          });
+                        },
+                        onTap: () {
+                          requestFocus();
+                        },
+                        decoration: InputDecoration(
+                          labelText: AppLocalizations.of(context)!.mobileNumber,
+                          filled: true,
+                          // fillColor: Palette.editTextBgColor,
+                          labelStyle: TextStyle(
+                              fontFamily: Strings.fontFamily,
+                              color: mobileNumberFocusNode.hasFocus
+                                  ? (mobileNumberError
+                                      ? Palette.editTextErrorColor
+                                      : Palette.hintTextColor)
+                                  : Palette.hintTextColor,
+                              fontSize: smallTextSize),
+                          border: OutlineInputBorder(
+                            borderSide:
+                                BorderSide(color: getBorderColor(), width: 0.6),
                           ),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide:
+                                BorderSide(color: getBorderColor(), width: 1),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide:
+                                BorderSide(color: getBorderColor(), width: 1),
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 10.0,
+                            horizontal: 10.0,
+                          ),
+                          errorText: mobileNumberError
+                              ? "Invalid mobile number"
+                              : null,
+                          /*suffixIcon: GestureDetector(
+                            child: Image.asset(
+                              'assets/icons/ic_phonebook.png',
+                              width: 10,
+                              height: 10,
+                              color: Palette.primaryColor,
+                            ),
+                            onTap: () {
+                              Toastutils.showToast("contact book clicked");
+                            },
+                          ),*/
                         ),
                       ),
-                      /*Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Image.asset('assets/icons/ic_phonebook.png',
-                            fit: BoxFit.contain,
-                            width: 40,
-                            height: 40,
-                            color: Palette.primaryColor),
-                      ),*/
-                    ],
-                  ),
+                    ),
+                    /*Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Image.asset('assets/icons/ic_phonebook.png',
+                          fit: BoxFit.contain,
+                          width: 40,
+                          height: 40,
+                          color: Palette.primaryColor),
+                    ),*/
+                  ],
                 ),
               ),
               const SizedBox(width: 5),
@@ -391,15 +387,16 @@ class _TopupPageState extends State<TopupPage> {
                 child: Container(
                   height: 48,
                   width: 45,
-                  decoration:  BoxDecoration(
+                  decoration: BoxDecoration(
                       color: Palette.primaryColor,
-                      borderRadius: BorderRadius.all(Radius.circular(8))),
+                      borderRadius: const BorderRadius.all(Radius.circular(8))),
                   child: Center(
-                    child: Image.asset('assets/icons/ic_smart_phone.png',
+                    child: Image.asset('assets/icons/ic_phone.png',
                         fit: BoxFit.fill,
-                        width: 25,
-                        height: 25,
-                        color: Palette.white),
+                        width: 36,
+                        height: 36,
+                        color: Palette.white,
+                    ),
                   ),
                 ),
               ),
@@ -429,7 +426,7 @@ class _TopupPageState extends State<TopupPage> {
     amountController.selection = TextSelection(
         baseOffset: topUpAmount.length, extentOffset: topUpAmount.length);
     return AppTextField(
-        label: Strings.amount,
+        label: AppLocalizations.of(context)!.amount,
         controller: amountController,
         maxLines: 1,
         keyboardType: TextInputType.number,
@@ -500,12 +497,13 @@ class _TopupPageState extends State<TopupPage> {
               height: 35,
               width: 35,
               decoration: BoxDecoration(
-                  color: Palette.white,
+                  // color: Palette.white,
                   borderRadius: const BorderRadius.all(Radius.circular(6)),
                   boxShadow: [
                     BoxShadow(
                         spreadRadius: 1,
-                        color: Palette.boxShadowColor.withOpacity(0.2))
+                        color: Palette.boxShadowColor.withOpacity(0.2),
+                    )
                   ]),
               child: ImageManager().loadNetworkImage(serviceIcon, 35, 35)
 
@@ -516,11 +514,11 @@ class _TopupPageState extends State<TopupPage> {
               ,
             ),
             Padding(
-              padding:  EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(8.0),
               child: Text(
                 serviceName,
-                style:  TextStyle(
-                    color: Palette.primaryColor,
+                style: TextStyle(
+                    // color: Palette.primaryColor,
                     fontSize: 12,
                     fontFamily: Strings.fontFamily,
                     fontWeight: FontWeight.normal),
@@ -533,11 +531,11 @@ class _TopupPageState extends State<TopupPage> {
   }
 
   Widget disclaimerContactText() {
-    return const Padding(
-      padding: EdgeInsets.all(10.0),
-      child: Text(Strings.disclaimerContactList,
-          style: TextStyle(
-              color: Palette.disclaimerColor,
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Text(AppLocalizations.of(context)!.disclaimerContactList,
+          style: const TextStyle(
+              // color: Palette.disclaimerColor,
               fontSize: 10,
               fontFamily: Strings.fontFamily,
               fontWeight: FontWeight.normal)),
@@ -553,7 +551,7 @@ class _TopupPageState extends State<TopupPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             //amountField
-            //const Text(Strings.amount),
+            //const Text(AppLocalizations.of(context)!.amount),
             const SizedBox(height: 5),
             amountTextField(),
             const SizedBox(height: 5),
@@ -580,15 +578,15 @@ class _TopupPageState extends State<TopupPage> {
           margin: const EdgeInsets.only(
               top: 10.0, right: 10.0, left: 10.0, bottom: 30.0),
           height: 45,
-          decoration:  BoxDecoration(
-            color: Palette.primaryColor,
-            borderRadius: BorderRadius.all(Radius.circular(15)),
+          decoration: BoxDecoration(
+            color: Palette.white,
+            borderRadius: const BorderRadius.all(Radius.circular(15)),
           ),
-          child: const Center(
+          child: Center(
             child: Text(
-              Strings.next,
-              style: TextStyle(
-                  color: Palette.white,
+              AppLocalizations.of(context)!.next,
+              style: const TextStyle(
+                  color: Palette.black,
                   fontSize: 18,
                   fontFamily: Strings.fontFamily,
                   fontWeight: FontWeight.normal),
@@ -607,13 +605,13 @@ class _TopupPageState extends State<TopupPage> {
         margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children:  [
+          children: [
             Text(
-              Strings.recentTransactions,
+              AppLocalizations.of(context)!.recentTransactions,
               style: TextStyle(
-                  fontFamily: Strings.fontFamily, color: Palette.primaryColor),
+                  fontFamily: Strings.fontFamily),
             ),
-            Divider(
+            const Divider(
               color: Colors.black,
             )
           ],
@@ -664,7 +662,7 @@ class _TopupPageState extends State<TopupPage> {
   Widget topUpSuccess(TopUpResponse topUpResponse) {
     return Text(
       topUpResponse.message.toString(),
-      style:  TextStyle(
+      style: TextStyle(
           fontFamily: Strings.fontFamily,
           color: Palette.primaryColor,
           fontSize: 25),
@@ -723,7 +721,7 @@ class _TopupPageState extends State<TopupPage> {
                 width: 100,
                 decoration: BoxDecoration(
                     color: topUpAmountSelectedIndex == index
-                        ? Palette.primaryColor
+                        ? Palette.orange
                         : Palette.white,
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
                     border:

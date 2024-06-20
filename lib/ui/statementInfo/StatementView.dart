@@ -5,6 +5,8 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/statementInfo/miniStatement/MiniStatementView.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 class StatementInfoView extends StatefulWidget {
   const StatementInfoView({Key? key}) : super(key: key);
 
@@ -43,92 +45,78 @@ class _StatementInfoViewPageState extends State<StatementInfoViewPage> {
     );
   }
 
-
   Widget dataView() {
+    final List<Map<String, dynamic>> items = [
+      {
+        'title': AppLocalizations.of(context)!.miniStatement,
+        "icons": Image.asset(
+          'assets/icons/ic_mini_statement.png',
+          height: 30,
+          width: 30,
+          color: Palette.primaryColor,
+        ),
+        'destination': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const MiniStatementView(),
+            ),
+          );
+        }
+      },
+      {
+        'title': AppLocalizations.of(context)!.fullStatement,
+        "icons": Image.asset(
+          'assets/icons/ic_full_statement.png',
+          height: 30,
+          width: 30,
+          color: Palette.primaryColor,
+        ),
+        'destination': null,
+      },
+    ];
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       mainAxisSize: MainAxisSize.max,
       children: [
-        GestureDetector(
-          onTap: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context)=>MiniStatementView()));
-          },
-          child: Container(
-            decoration: BoxDecoration(
-              color: Palette.liteGrey,
-              borderRadius: BorderRadius.all(Radius.circular(halfMargin))
-            ),
-            margin: const EdgeInsets.all(halfMargin),
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CircleAvatar(
-                  radius: 35,
-                  backgroundColor: Palette.white,
-                      child: Center(
-                          child: Image.asset(
-                        'assets/icons/ic_mini_statement.png',
-                        height: 30,
-                        width: 30,
-                        color: Palette.primaryColor,
-                      )),
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    const Center(
-                        child: Text(
-                      Strings.miniStatement,
-                      style: TextStyle(fontFamily: Strings.fontFamily,fontSize: regularTextSize),
-                      textAlign: TextAlign.center,
-                    ))
-                  ],
+        for (var item in items)
+          GestureDetector(
+            onTap: item['destination'],
+            child: Container(
+              decoration: const BoxDecoration(
+                  color: Palette.liteGrey,
+                  borderRadius: BorderRadius.all(Radius.circular(halfMargin))),
+              margin: const EdgeInsets.all(halfMargin),
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CircleAvatar(
+                        radius: 35,
+                        // backgroundColor: Palette.white,
+                        backgroundColor: Palette.primaryColor.withOpacity(0.1),
+                        child: Center(child: item['icons']),
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Center(
+                          child: Text(
+                        item['title'],
+                        style: const TextStyle(
+                            fontFamily: Strings.fontFamily,
+                            fontSize: regularTextSize),
+                        textAlign: TextAlign.center,
+                      ))
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        Container(
-          decoration: BoxDecoration(
-            color: Palette.liteGrey,
-            borderRadius: BorderRadius.all(Radius.circular(halfMargin))
-          ),
-          margin: const EdgeInsets.all(halfMargin),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircleAvatar(
-                radius: 35,
-                backgroundColor: Palette.white,
-                    child: Center(
-                        child: Image.asset(
-                          'assets/icons/ic_full_statement.png',
-                      height: 30,
-                      width: 30,
-                      color: Palette.primaryColor,
-                    )),
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  const Center(
-                      child: Text(
-                    Strings.fullStatement,
-                    style: TextStyle(fontFamily: Strings.fontFamily,fontSize: regularTextSize),
-                    textAlign: TextAlign.center,
-                  ))
-                ],
-              ),
-            ),
-          ),
-        ),
-
       ],
     );
   }

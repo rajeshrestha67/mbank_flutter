@@ -26,7 +26,7 @@ class _ScanAndPayViewState extends State<ScanAndPayView> {
                 children: [
                   Container(
                     height: 80,
-                    decoration: getRoundEdgesBottom(),
+                    decoration: getRoundEdgesBottom(context),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(
@@ -37,7 +37,7 @@ class _ScanAndPayViewState extends State<ScanAndPayView> {
                     ),
                     child: Container(
                       height: double.infinity,
-                      decoration: getCircularEdgeWhiteBg(),
+                      decoration: getCircularEdgeWhiteBg(context),
                     ),
                   )
                 ],

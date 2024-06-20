@@ -3,6 +3,7 @@ import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/
 import 'package:mbank_app_flutter/ui/categoryServices/widget/ServiceItemView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../configs/Palette.dart';
 import '../../../network/apiResponse/CategoryResponse.dart';
 import '../CategoryServiceView.dart';
@@ -29,7 +30,7 @@ class CategoryServiceListView extends StatelessWidget {
               const SizedBox(height: margin),
               Padding(
                 padding: const EdgeInsets.only(left: 12, right: 12),
-                child: searchServiceField(),
+                child: searchServiceField(context),
               ),
               const SizedBox(height: halfMargin),
               Expanded(
@@ -65,15 +66,15 @@ class CategoryServiceListView extends StatelessWidget {
         }));
   }
 
-  Widget searchServiceField() {
+  Widget searchServiceField(BuildContext context) {
     return TextField(
         //controller: searchFieldController,
         decoration: InputDecoration(
       filled: true,
       fillColor: Palette.editTextBgColor,
       prefixIcon: const Icon(Icons.search),
-      hintText: Strings.searchForServicesOrCategory,
-      hintStyle: TextStyle(
+      hintText: AppLocalizations.of(context)!.searchForServicesOrCategory,
+      hintStyle: const TextStyle(
         color: Palette.hintTextColor,
         fontFamily: Strings.fontFamily,
       ),

@@ -1,10 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
-import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/coop/bloc/CoopContactBloc.dart';
 
 class ContactCoopView extends StatelessWidget {
@@ -21,14 +19,14 @@ class ContactCoopView extends StatelessWidget {
               switch (state.status) {
                 case Status.loading:
                   //show loading screen
-                  return CircularProgressIndicator();
+                  return const CircularProgressIndicator();
 
                 case Status.completed:
-                  print("coop detail: " + jsonEncode(state.data));
-                  return Text("Hurray! got data");
+                  print("coop detail: ${jsonEncode(state.data)}");
+                  return const Text("Hurray! got data");
 
                 case Status.error:
-                  return Text("Oops! " + state.message);
+                  return Text("Oops! ${state.message}");
                 default:
                   return Container();
               }

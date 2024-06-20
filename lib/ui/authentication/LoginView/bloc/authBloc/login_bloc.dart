@@ -40,6 +40,7 @@ class LoginBloc extends Bloc<LoginEvent, ApiResponseState> {
       try {
         //final response = await authRepository.oAuth(paramsArgs);
         ApiResult<OAuth> apiResult = await authRepository.oAuth(paramsArgs);
+
         apiResult.when(success: (OAuth oauth) async {
           SharedPreferenceManager.setOAuth(oauth);
           SharedPreferenceManager.setMpin(event.password);

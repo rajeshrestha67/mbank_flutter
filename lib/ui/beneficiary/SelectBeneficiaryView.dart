@@ -11,6 +11,8 @@ import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/AddBeneficiaryView.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/widget/BeneficiaryListItem.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import '../../configs/Palette.dart';
 import '../../network/ErrorHandler.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
@@ -110,7 +112,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
             color: Palette.getBackgroundColorWithOpacity(),
             child: Column(
               children: [
-                AppToolbarView(titleName: Strings.selectBeneficiary),
+                AppToolbarView(titleName: AppLocalizations.of(context)!.selectBeneficiary),
                 beneficiaryListView()
               ],
             ),
@@ -144,7 +146,8 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
         height: 35,
         decoration: const BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(12)),
-            color: Palette.liteGrey),
+            // color: Palette.liteGrey,
+        ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Row(
@@ -155,7 +158,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                 color: Palette.primaryColor,
                 size: 20,
               ),
-              SizedBox(
+              const SizedBox(
                 width: 10,
               ),
               Expanded(
@@ -174,7 +177,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                         fontFamily: Strings.fontFamily,
                         fontWeight: FontWeight.w300,
                       ),
-                      hintText: Strings.searchNameAndAccount),
+                      hintText: AppLocalizations.of(context)!.searchNameAndAccount),
                 ),
               )
             ],
@@ -195,21 +198,29 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
           child: Column(
             children: [
               searchView(),
-              BlocBuilder<GetBeneficiaryBloc, ApiResponseState>(
-                builder: (context, state) {
-                  if (state.status == Status.loading) {
-                    return const CircularProgressIndicator();
-                  } else if (state.status == Status.completed) {
-                    return beneficiaryList(state.data);
-                  } else if (state.status == Status.error) {
-                    ErrorHandler.handleError(state.exception);
-                    LoadingDialog.hide(context);
-                    Toastutils.showToast(state.exception.message);
-                    return Container();
-                  } else {
-                    return Container();
-                  }
-                },
+              Expanded(
+                child: Builder(
+                  builder: (context) {
+                    return BlocBuilder<GetBeneficiaryBloc, ApiResponseState>(
+                      builder: (context, state) {
+                        if (state.status == Status.loading) {
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        } else if (state.status == Status.completed) {
+                          return beneficiaryList(state.data);
+                        } else if (state.status == Status.error) {
+                          ErrorHandler.handleError(state.exception);
+                          LoadingDialog.hide(context);
+                          Toastutils.showToast(state.exception.message);
+                          return Container();
+                        } else {
+                          return Container();
+                        }
+                      },
+                    );
+                  },
+                ),
               ),
               const SizedBox(
                 height: 20,
@@ -221,15 +232,16 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
     );
   }
 
+
   Widget beneficiaryList(BeneficiaryResponse data) {
     beneficiaryResponseDetailsList = data.details!;
     return BlocListener<DeleteBeneficiaryBloc, ApiResponseState>(
       listener: (context, state) {
         if (state.status == Status.loading) {
           LoadingDialog.show(context,
-              key: ObjectKey(Strings.deleteBeneficiaryMsg));
+              key: ObjectKey(AppLocalizations.of(context)!.deleteBeneficiaryMsg));
         } else if (state.status == Status.completed) {
-          Toastutils.showToast(Strings.beneficiaryDeleted);
+          Toastutils.showToast(AppLocalizations.of(context)!.beneficiaryDeleted);
           LoadingDialog.hide(context);
           setState(() {
             if (state.data != null) {
@@ -239,7 +251,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
           });
         } else if (state.status == Status.error) {
           DialogManager.showErrorDialog(
-              title: "Error", description: Strings.unableToDeleteBeneficiary);
+              title: "Error", description: AppLocalizations.of(context)!.unableToDeleteBeneficiary);
           LoadingDialog.hide(context);
           Toastutils.showToast(state.exception.message);
           ErrorHandler.handleError(state.exception);
@@ -289,7 +301,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
     } else if (event == "delete") {
       if (beneficiaryItem.id != null) {
         DialogManager.showWarningDialog(
-            title: Strings.deleteBeneficiaryTitle,
+            title: AppLocalizations.of(context)!.deleteBeneficiaryTitle,
             description: Strings.deleteBeneficaryWarning,
             callback: () {
               AppLog.i(tag, "deleting beneficiary");

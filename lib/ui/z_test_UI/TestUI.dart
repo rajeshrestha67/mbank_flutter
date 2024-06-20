@@ -12,7 +12,10 @@ class TestUI extends StatelessWidget {
     width = MediaQuery.of(context).size.width;
     return SafeArea(
       child: Scaffold(
-        body: Container(),
+        appBar: AppBar(),
+        body: Center(
+          child: Text("text"),
+        ),
       ),
     );
   }

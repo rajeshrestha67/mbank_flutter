@@ -1,14 +1,17 @@
-import 'package:flutter/cupertino.dart';
-import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FavoritesView extends StatelessWidget {
   const FavoritesView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Text(Strings.favorites),
+    return Scaffold(
+      appBar: AppBar(),
+      body: Center(
+        child: Text(AppLocalizations.of(context)!.favorites),
 
+      ),
     );
   }
 }

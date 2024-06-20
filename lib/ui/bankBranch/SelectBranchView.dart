@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
@@ -68,47 +70,47 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child:Container(
-          child:  Column(
-            children: [
-              const DefaultToolBar(titleName: "Select Branch",),
-              const SizedBox(
-                height: 10,
-              ),
-              searchView(),
-              const SizedBox(
-                height: 10,
-              ),
-              BlocBuilder<BankBranchBloc,ApiResponseState>(
-                builder: (context, state){
-                  if (state.status == Status.loading) {
-                    return const CircularProgressIndicator();
-                  } else if (state.status == Status.completed) {
-                    return mainView(state.data);
-                  } else if (state.status == Status.error) {
-                    ErrorHandler.handleError(state.exception);
-                    return Container();
-                  } else {
-                    return Container();
-                  }
-                },
-              ),
-            ],
-          ),
+        child:Column(
+          children: [
+            const DefaultToolBar(titleName: "Select Branch",),
+            const SizedBox(
+              height: 10,
+            ),
+            searchView(context),
+            const SizedBox(
+              height: 10,
+            ),
+            BlocBuilder<BankBranchBloc,ApiResponseState>(
+              builder: (context, state){
+                if (state.status == Status.loading) {
+                  return const CircularProgressIndicator();
+                } else if (state.status == Status.completed) {
+                  return mainView(state.data);
+                } else if (state.status == Status.error) {
+                  ErrorHandler.handleError(state.exception);
+                  return Container();
+                } else {
+                  return Container();
+                }
+              },
+            ),
+          ],
         )
       ),
     );
   }
 
-  Widget searchView() {
+  Widget searchView(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Container(
         margin: const EdgeInsets.all(10.0),
         height: 50,
-        decoration: const BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(12)),
-            color: Palette.liteGrey),
+        decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(12)),
+            // color: Palette.liteGrey,
+            color: Theme.of(context).colorScheme.secondary,
+        ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Row(
@@ -119,7 +121,7 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
                 color: Palette.primaryColor,
                 size: 20,
               ),
-              SizedBox(
+              const SizedBox(
                 width: 10,
               ),
               Expanded(
@@ -132,13 +134,13 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
                       TextStyle(fontSize: 12, color: Palette.primaryColor),
                       contentPadding: EdgeInsets.zero,
                       isDense: true,
-                      hintStyle: TextStyle(
+                      hintStyle: const TextStyle(
                         fontSize: 12,
-                        color: Colors.grey,
+                        // color: Colors.grey,
                         fontFamily: "OpenSans",
                         fontWeight: FontWeight.w300,
                       ),
-                      hintText: Strings.search),
+                      hintText: AppLocalizations.of(context)!.search),
                 ),
               )
             ],
@@ -165,13 +167,14 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
                 });
               },
               child: Card(
-                color: Palette.liteGrey,
+                // color: Palette.liteGrey,
+                color: Theme.of(context).colorScheme.secondary,
                 child: Padding(
                   padding: const EdgeInsets.all(halfMargin),
                   child: Center(
                     child: Text(
                       bankBranchResponseDetails[index].name?? "",
-                      style: TextStyle(fontSize: regularTextSize),
+                      style: const TextStyle(fontSize: regularTextSize),
                     ),
                   ),
                 ),
