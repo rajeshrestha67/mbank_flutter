@@ -1,8 +1,6 @@
 
 import 'dart:io';
 
-import 'package:image_picker/image_picker.dart';
-
 import '../../support/exceptions/AppException.dart';
 import '../ApiConstants.dart';
 import '../apiResponse/ProfileImageResponse.dart';

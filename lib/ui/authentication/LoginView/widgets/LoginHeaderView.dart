@@ -1,7 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Palette.dart';
-
 
 class LoginHeaderView extends StatefulWidget {
   const LoginHeaderView({Key? key}) : super(key: key);

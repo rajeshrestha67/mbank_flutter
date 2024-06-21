@@ -31,7 +31,7 @@ class CoopContactScreen extends StatelessWidget {
               )..add(CoopContactFetchEvent()),
             )
           ],
-          child: ContactCoopView(),
+          child: const ContactCoopView(),
         ),
       ),
     );

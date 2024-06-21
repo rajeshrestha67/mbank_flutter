@@ -32,6 +32,5 @@ class TransactionDataItem extends StatelessWidget {
         )
       ],
     );
-    ;
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/login_view_redesign.dart';
 import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/coop/ContactCoopScreen.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
@@ -42,6 +43,9 @@ class RouteGenerator {
       case RouteConstants.loginView:
         return MaterialPageRoute(builder: (_) => const LoginScreen());
 
+      case RouteConstants.loginViewRedesign:
+        return MaterialPageRoute(builder: (_) => const LoginScreenRedesign());
+
       case RouteConstants.dashboard:
         return MaterialPageRoute(builder: (_) => const Dashboard());
 
@@ -60,9 +64,9 @@ class RouteGenerator {
     return MaterialPageRoute(builder: (_) {
       return Scaffold(
         appBar: AppBar(
-          title: Text('Error'),
+          title: const Text('Error'),
         ),
-        body: Center(
+        body: const Center(
           child: Text('Error'),
         ),
       );

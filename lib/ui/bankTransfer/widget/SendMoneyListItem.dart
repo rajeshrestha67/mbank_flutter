@@ -13,6 +13,9 @@ class SendMoneyListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    final textColor = Theme.of(context).textTheme.bodySmall!.color;
+
     return Padding(
       padding: const EdgeInsets.all(halfPadding),
       child: Column(
@@ -36,14 +39,14 @@ class SendMoneyListItem extends StatelessWidget {
                     children: [
                       Text(
                         sendMoneyModel.title,
-                        style: regularTextStyle(Palette.textColor, true),
+                        style: regularTextStyle(textColor!,true),
                       ),
                       const SizedBox(
                         height: 5,
                       ),
                       Text(
                         sendMoneyModel.description,
-                        style: regularTextStyle(Palette.textColor, false),
+                        style: regularTextStyle(textColor,false),
                       ),
                     ],
                   ),

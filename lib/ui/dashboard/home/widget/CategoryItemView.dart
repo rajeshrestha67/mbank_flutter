@@ -14,7 +14,9 @@ class CategoryItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+
+    final textColor = Theme.of(context).textTheme.bodySmall!.color;
+    return SizedBox(
       height: 76,
       width: 76,
       child: Column(
@@ -23,14 +25,16 @@ class CategoryItemView extends StatelessWidget {
             AppConstants.baseUrl + (categoryDetails.imageUrl ?? ''),
             height: 40,
             width: 40,
-            color: Palette.primaryColor,
+            // color: Palette.primaryColor,
+            color: Theme.of(context).iconTheme.color,
           ),
           const SizedBox(
             height: 4,
           ),
           Text(
             categoryDetails.name ?? '',
-            style: smallTextStyle(Palette.textColor),
+            // style: smallTextStyle(Palette.textColor),
+            style: smallTextStyle(textColor!),
           )
         ],
       ),

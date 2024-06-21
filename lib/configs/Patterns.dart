@@ -1,6 +1,3 @@
-import 'package:flutter/cupertino.dart';
-
-
 class Patterns{
   static const String mobile=r'(^[9]([8|6|7][0|1]|[8|7][2|4|5]|[8][6|8])[0-9]{7}$)';
 

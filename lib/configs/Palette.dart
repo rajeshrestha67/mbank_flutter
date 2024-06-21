@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 class Palette {
   // static const Color primaryColor = Color(0xFF00863E);
@@ -37,13 +37,21 @@ class Palette {
   static const Color infoColor = Color(0xFF49BFE9);
   static const Color verifiedColor = Color(0xFF07b66c);
   static const Color green = Color(0xFF008000);
+  static const Color orange = Color(0xFFFFA500);
   static const Color disclaimerColor = Color(0xFF008000);
   static const Color ltGrey = Color(0xFFd3d3d3);
 
   static const Color borderColor = Color(0xFF8A8A8A);
 
 
+  static const Color iconBackground = Color(0xFFF9F7FD);
+
+
   static Color getBackgroundColorWithOpacity() {
     return Palette.primaryColor.withOpacity(0.2);
   }
+  // static Color getBackgroundColorWithOpacityPurple() {
+  //   return Colors.purple.withOpacity(0.2);
+  // }
+
 }

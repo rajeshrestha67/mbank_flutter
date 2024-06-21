@@ -2,18 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:http_parser/http_parser.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
-import 'package:mbank_app_flutter/network/apiResponse/ProfileImageResponse.dart';
 import 'package:mbank_app_flutter/network/errorResponse/ResponseError.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
-import 'package:mbank_app_flutter/support/utils/Utils.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 
 import 'package:dio/dio.dart';
-import 'package:image_picker/image_picker.dart';
 import '../errorResponse/OAuthError.dart';
 import 'interceptors/authorization_interceptor.dart';
 import 'interceptors/logger_interceptor.dart';
@@ -66,8 +62,8 @@ class NetworkService {
       dioNetworkService.options.headers = headers;
     }
     try {
-      final response = await dioNetworkService.post(endpointUrl,
-          queryParameters: params, data: bodyParams);
+      final response = await dioNetworkService.post(endpointUrl, queryParameters: params, data: bodyParams);
+
       return handleResponse(response);
     } on DioException catch (error) {
       String errorBody = "${error.response}";

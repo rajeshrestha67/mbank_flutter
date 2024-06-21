@@ -124,9 +124,11 @@ class _BeneficiaryListItemViewState extends State<BeneficiaryListItemView> {
     return Padding(
       padding: const EdgeInsets.all(halfMargin),
       child: Container(
-        decoration: const BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(containerRadius)),
-            color: Palette.liteGrey),
+        decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(containerRadius)),
+            // color: Palette.liteGrey,
+            color: Theme.of(context).colorScheme.secondary,
+        ),
         child: Padding(
           padding: const EdgeInsets.all(halfMargin),
           child: Row(
@@ -189,7 +191,8 @@ class _BeneficiaryListItemViewState extends State<BeneficiaryListItemView> {
                       child: const Icon(
                         Icons.edit,
                         size: 25,
-                      )),
+                      ),
+                  ),
                   const SizedBox(width: 10),
                   GestureDetector(
                       onTap: () {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionPojo.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../configs/Strings.dart';
 
 class RecentTransaction extends StatelessWidget {
@@ -14,25 +14,21 @@ class RecentTransaction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<String> dataList = [
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
-      "dfdfdfdffdf",
+      "Recent Transactions",
+      "Recent Transactions",
+      "Recent Transactions",
+      "Recent Transactions",
+      "Recent Transactions",
+      "Recent Transactions",
+      "Recent Transactions",
+      "Recent Transactions",
+      "Recent Transactions",
+
     ];
     return Expanded(
       child: Column(
         children: [
-          Text(Strings.recentTransactions),
+          Text(AppLocalizations.of(context)!.recentTransactions),
           //recentTransactionList(),
           Expanded(
             child: ListView.builder(

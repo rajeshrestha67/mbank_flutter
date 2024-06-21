@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 import '../../../../configs/Dimens.dart';
 import '../../../../configs/Strings.dart';
 import '../../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class UserAccountItem extends StatelessWidget {
   final AccountDetail accountDetail;
@@ -14,8 +15,9 @@ class UserAccountItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textColor = Theme.of(context).textTheme.bodySmall!.color;
     return Card(
-      color: Palette.white,
+      // color: Palette.white,
       elevation: 6,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
       child: Padding(
@@ -26,18 +28,18 @@ class UserAccountItem extends StatelessWidget {
           children: [
             Text(
               accountDetail.accountType ?? '',
-              style: regularTextStyle(Palette.textColor,false),
+              style: regularTextStyle(textColor!,false),
             ),
             Text(
               accountDetail.accountNumber ?? '',
-              style: regularTextStyle(Palette.textColor,false),
+              style: regularTextStyle(textColor!,false),
             ),
             const SizedBox(height: halfMargin),
             Row(
               children: [
                 Text(
-                  Strings.currency + (accountDetail.availableBalance ?? ""),
-                  style: mediumTextStyle(Palette.green),
+                  AppLocalizations.of(context)!.currency + (accountDetail.availableBalance ?? ""),
+                  style: mediumTextStyle(Palette.orange),
                 ),
                 const SizedBox(width: 5),
                 Image.asset(
@@ -45,17 +47,18 @@ class UserAccountItem extends StatelessWidget {
                   height: 30,
                   width: 30,
                   color: Palette.iconColor,
+                  // color: Theme.of(context).colorScheme.onBackground,
                 ),
                 const Spacer(),
                 Column(
                   children: [
                     Text(
-                      Strings.interest,
-                      style: regularTextStyle(Palette.textColor,false),
+                      AppLocalizations.of(context)!.interest,
+                      style: regularTextStyle(textColor,false),
                     ),
                     Text(
-                      Strings.currency + (accountDetail.accruedInterest ?? ""),
-                      style: regularTextStyle(Palette.textColor,false),
+                      AppLocalizations.of(context)!.currency + (accountDetail.accruedInterest ?? ""),
+                      style: regularTextStyle(textColor,false),
                     ),
                   ],
                 )

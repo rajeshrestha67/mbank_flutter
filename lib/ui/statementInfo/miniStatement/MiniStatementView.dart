@@ -1,9 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
-import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
 class MiniStatementView extends StatefulWidget {
   const MiniStatementView({Key? key}) : super(key: key);

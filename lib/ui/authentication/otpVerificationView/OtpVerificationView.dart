@@ -1,9 +1,7 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../../../configs/Dimens.dart';
-import 'package:mbank_app_flutter/configs/Strings.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../configs/Palette.dart';
 import '../../../support/utils/AssetsManager.dart';
 
@@ -34,7 +32,7 @@ class OtpVerificationView extends StatelessWidget {
   Widget codeInputView(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(padding),
-      child: Container(
+      child: SizedBox(
         width: MediaQuery.of(context).size.width,
         child: Card(
           shape: const RoundedRectangleBorder(
@@ -53,27 +51,27 @@ class OtpVerificationView extends StatelessWidget {
                 const SizedBox(
                   height: margin,
                 ),
-                const Text(
-                  Strings.verifyYourNumber,
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.verifyYourNumber,
+                  style: const TextStyle(
                     color: Palette.black,
                     fontSize: regularTextSize,
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.all(padding),
+                Padding(
+                  padding: const EdgeInsets.all(padding),
                   child: Text(
-                    Strings.enterVerificationCodeMsg,
+                    AppLocalizations.of(context)!.enterVerificationCodeMsg,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Palette.black,
                       fontSize: regularTextSize,
                     ),
                   ),
                 ),
-                const Text(
-                  Strings.verificationCode,
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.verificationCode,
+                  style: const TextStyle(
                     color: Palette.green,
                     fontSize: regularTextSize,
                   ),
@@ -81,7 +79,7 @@ class OtpVerificationView extends StatelessWidget {
                 const SizedBox(height: margin),
                 otpCodeField(),
                 const SizedBox(height: margin),
-                verifyButton(),
+                verifyButton(context),
               ],
             ),
           ),
@@ -108,12 +106,8 @@ class OtpVerificationView extends StatelessWidget {
     );
   }
 
-  Widget verifyButton() {
+  Widget verifyButton(BuildContext context) {
     return TextButton(
-      child: const Text(
-        Strings.verify,
-        style: TextStyle(color: Palette.white),
-      ),
       style: TextButton.styleFrom(
           backgroundColor: Palette.green,
           // primary: Palette.white,
@@ -123,28 +117,32 @@ class OtpVerificationView extends StatelessWidget {
                 BorderRadius.all(Radius.circular(buttonCornerRadius)),
           )),
       onPressed: () {},
+      child: Text(
+        AppLocalizations.of(context)!.verify,
+        style: const TextStyle(color: Palette.white),
+      ),
     );
   }
 }
 
 Widget resendOtpView(BuildContext context) {
   return Padding(
-    padding: EdgeInsets.all(padding),
+    padding: const EdgeInsets.all(padding),
     child: Column(
-      children: const [
-        SizedBox(height: margin),
+      children: [
+        const SizedBox(height: margin),
         Text(
-          Strings.resend_sms_info,
+          AppLocalizations.of(context)!.resend_sms_info,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             color: Palette.black,
             fontSize: regularTextSize,
           ),
         ),
-        SizedBox(height: margin),
+        const SizedBox(height: margin),
         Text(
-          Strings.resend_verification_pin,
-          style: TextStyle(
+          AppLocalizations.of(context)!.resend_verification_pin,
+          style: const TextStyle(
             color: Palette.green,
             fontSize: mediumTextSize,
           ),

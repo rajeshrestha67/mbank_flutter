@@ -18,10 +18,11 @@ const double buttonCornerRadius = 15;
 
 const double txtFieldCornerRadius = 30; //textfield
 
-const double bankBannerHeight = 56;
+const double bankBannerHeight = 46;
 const double categoryItemHeight = 76;
 
 const double cardRadius = 15;
+const double loginCardRadius = 100;
 const double editTextRadius = 15;
 const double containerRadius = 6;
 

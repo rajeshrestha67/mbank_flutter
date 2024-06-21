@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../configs/Dimens.dart';
 
 class SignUpView extends StatefulWidget {
@@ -39,7 +39,7 @@ class _SignUpViewState extends State<SignUpView> {
               child: Padding(
                 padding: const EdgeInsets.only(left: 16),
                 child: Container(
-                    padding: EdgeInsets.all(10),
+                    padding: const EdgeInsets.all(10),
                     margin: const EdgeInsets.symmetric(vertical: 30),
                     height: 80,
                     width: 80,
@@ -59,7 +59,7 @@ class _SignUpViewState extends State<SignUpView> {
             Align(
               alignment: Alignment.topRight,
               child: Container(
-                  padding: EdgeInsets.fromLTRB(15, 0, 15, 0),
+                  padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
                   margin: const EdgeInsets.symmetric(vertical: 30),
                   decoration: const BoxDecoration(
                     color: Palette.white,
@@ -92,7 +92,7 @@ class _SignUpViewState extends State<SignUpView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                            Text(
-                            Strings.organizationName,
+                             AppLocalizations.of(context)!.organizationName,
                             style: TextStyle(
                                 fontSize: largeTextSize,
                                 fontWeight: FontWeight.bold,
@@ -112,10 +112,6 @@ class _SignUpViewState extends State<SignUpView> {
                             children: [
                               Expanded(
                                 child: OutlinedButton(
-                                  child: const Padding(
-                                    padding: EdgeInsets.all(12.0),
-                                    child: Text(Strings.register),
-                                  ),
                                   style: OutlinedButton.styleFrom(
                                       foregroundColor: Palette.primaryColor,
                                       side:  BorderSide(
@@ -129,22 +125,29 @@ class _SignUpViewState extends State<SignUpView> {
                                     Toastutils.showToast(
                                         'Register button clicked');
                                   },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(12.0),
+                                    child: Text(AppLocalizations.of(context)!.register),
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 16),
                               Expanded(
-                                child: TextButton(
-                                  child: const Text(Strings.login),
-                                  style: TextButton.styleFrom(
-                                      foregroundColor: Palette.white,
-                                      backgroundColor: Palette.primaryColor,
-                                      padding: const EdgeInsets.all(12.0),
-                                      shape: const RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)))),
-                                  onPressed: () {
-                                    Navigator.pushNamed(context, RouteConstants.loginView);
-                                  },
+                                child: Hero(
+                                  tag: 'button',
+                                  child: TextButton(
+                                    style: TextButton.styleFrom(
+                                        foregroundColor: Palette.white,
+                                        backgroundColor: Palette.primaryColor,
+                                        padding: const EdgeInsets.all(12.0),
+                                        shape: const RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(10)))),
+                                    onPressed: () {
+                                      Navigator.pushNamed(context, RouteConstants.loginViewRedesign);
+                                    },
+                                    child: Text(AppLocalizations.of(context)!.login),
+                                  ),
                                 ),
                               )
                             ],

@@ -12,6 +12,8 @@ import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'bloc/AccountBloc.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 typedef OnAccountSelected = void Function(AccountDetail accountDetails);
 
 class AccountSpinnerView extends StatefulWidget {
@@ -91,10 +93,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
     }
     return Container(
       height: 90,
-      margin: const EdgeInsets.only(top: 10.0),
-      decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(15)),
-          border: Border.all(width: 0.2, color: Palette.black)),
+      margin: const EdgeInsets.symmetric(vertical: 10.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -113,7 +112,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                       child: Text(
                         item,
                         style: const TextStyle(
-                            color: Palette.black,
+                            // color: Palette.black,
                             fontSize: mediumTextSize,
                             fontFamily: Strings.fontFamily,
 
@@ -150,7 +149,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                         ? Strings.balanceInvisible
                         : "${Strings.currency} ${selectedAccount.availableBalance!}",
                     style: const TextStyle(
-                        color: Palette.black,
+                        // color: Palette.black,
                         fontSize: mediumTextSize,
                         fontFamily: Strings.fontFamily,
 
@@ -171,12 +170,12 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
             ),
             Container(
               color: Palette.primaryColor,
-              child: const Center(
+              child: Center(
                 child: Padding(
-                  padding: EdgeInsets.only(left: 10.0, right: 10.0),
+                  padding: const EdgeInsets.only(left: 10.0, right: 10.0),
                   child: Text(
-                    Strings.primary,
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.primary,
+                    style: const TextStyle(
                         color: Palette.white,
                         fontSize: regularTextSize,
                         fontFamily: Strings.fontFamily,

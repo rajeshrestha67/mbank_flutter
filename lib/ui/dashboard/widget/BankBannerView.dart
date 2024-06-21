@@ -1,10 +1,13 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/support/RouteGenerator.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
+import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
+import '../../../support/RouteContants.dart';
 
 class BankBannerView extends StatelessWidget {
   const BankBannerView({Key? key}) : super(key: key);
@@ -12,45 +15,55 @@ class BankBannerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
-    return Container(
+    return SizedBox(
       height: 70,
       width: width,
       child: Container(
-        decoration: getbackgroundWithPrimaryColor(),
-        child: bannerParentView(),
+        // decoration: getBackgroundWithPrimaryColor(context),
+        child: bannerParentView(context),
       ),
     );
   }
 }
 
-Widget bannerParentView() {
+Widget bannerParentView(BuildContext context) {
   return Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Image.asset(
-          '${AssetsManager.getIconDir()}ic_menu.png',
-          height: 32,
-          width: 32,
-          color: Palette.white,
+      IconButton(
+        icon: Icon(
+          context.read<ThemeBloc>().state == ThemeMode.dark
+              ? Icons.nights_stay
+              : Icons.wb_sunny,
         ),
+        color: Colors.white,
+        onPressed: () {
+          bool isDarkMode = context.read<ThemeBloc>().state == ThemeMode.dark;
+          context.read<ThemeBloc>().add(
+            ThemeChanged(!isDarkMode),
+          );
+          Future.delayed(const Duration(milliseconds: 90), () {
+            Navigator.pushNamed(context, RouteConstants.loginViewRedesign);
+          });
+        },
+
       ),
       Expanded(
         child: Container(
-          decoration: bankBannerDecoration(Palette.white),
+          decoration: bankBannerDecoration(),
           child: Image.asset(
             '${AssetsManager.getAssetFilePath()}img_bank_banner.png',
             height: bankBannerHeight,
+            color: Colors.white,
           ),
         ),
       ),
       Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 12),
         child: Image.asset(
-          '${AssetsManager.getIconDir()}ic_bell.png',
-          height: 32,
-          width: 32,
+          '${AssetsManager.getIconDir()}ic_bell_notification.png',
+          height: 24,
+          width: 24,
           color: Palette.white,
         ),
       ),

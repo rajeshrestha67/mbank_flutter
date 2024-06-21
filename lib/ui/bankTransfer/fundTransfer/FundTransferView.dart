@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FundTransferPayResponse.dart';
@@ -19,6 +18,7 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
 
+import '../../../configs/Strings.dart';
 import '../../../network/ErrorHandler.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../network/base/ApiResponseState.dart';
@@ -32,6 +32,8 @@ import '../../transactionSuccessView/TransactionSuccessView.dart';
 import '../../widgets/accounts/AccountSpinnerView.dart';
 import 'bloc/FundTransferBloc.dart';
 import 'bloc/FundTransferEvent.dart';
+
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 const String tag = "FundTransferView";
 
@@ -68,7 +70,7 @@ class _FundTransferViewState extends State<FundTransferView> {
                   create: (context) => AmountLimitBloc(
                       amountLimitRepository:
                           context.read<AmountLimitRepository>())),
-            ], child: FundTransferPage())),
+            ], child: const FundTransferPage())),
       ),
     );
   }
@@ -158,7 +160,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppToolbarView(titleName: Strings.fundTransfer),
+      appBar: AppToolbarView(titleName: AppLocalizations.of(context)!.fundTransfer),
       body: Container(
         height: MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
@@ -224,7 +226,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Card(
-        color: Palette.white,
+        // color: Palette.white,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(
             Radius.circular(12),
@@ -311,8 +313,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
             }
           });
         },
-        child: const CustomProceedButton(
-          titleName: Strings.fundTransfer,
+        child: CustomProceedButton(
+          titleName: AppLocalizations.of(context)!.fundTransfer,
         ),
       ),
     );
@@ -402,7 +404,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     return Padding(
       padding: const EdgeInsets.all(halfMargin),
       child: AppTextField(
-        label: Strings.accountHolderName,
+        label: AppLocalizations.of(context)!.accountHolderName,
         keyboardType: TextInputType.text,
         maxLines: 1,
         controller: accountHolderController,
@@ -423,7 +425,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
       child: SizedBox(
         width: MediaQuery.of(context).size.width,
         child: AppTextField(
-          label: Strings.destinationAccountNumber,
+          label: AppLocalizations.of(context)!.destinationAccountNumber,
           keyboardType: TextInputType.text,
           maxLines: 1,
           controller: accountNumberController,
@@ -449,7 +451,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     return Padding(
       padding: const EdgeInsets.all(halfMargin),
       child: AppTextField(
-        label: Strings.remarks,
+        label: AppLocalizations.of(context)!.remarks,
         maxLines: 4,
         keyboardType: TextInputType.text,
         controller: remarksController,
@@ -469,7 +471,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     return Padding(
       padding: const EdgeInsets.all(halfMargin),
       child: AppTextField(
-        label: Strings.amount,
+        label: AppLocalizations.of(context)!.amount,
         keyboardType: TextInputType.number,
         controller: amountController,
         hasError: amountError,
@@ -492,7 +494,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
         onTap: () {
           setState(() {
             Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => SelectBranchView(
+              builder: (context) => SelectBranchView(
                       bankBranchDetails: branchSelected,
                     )));
           });
@@ -613,7 +615,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
         child: const Icon(
           Icons.info_outline_rounded,
           size: 30,
-          color: Palette.black,
+          // color: Palette.black,
         ),
       ),
     );
