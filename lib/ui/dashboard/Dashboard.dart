@@ -11,7 +11,7 @@ import 'package:mbank_app_flutter/ui/dashboard/home/HomeView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/MoreView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/scanAndPay/ScanAndpayView.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 import '../biometricSetup/BiometricSetupPromptDialog.dart';
 import '../profileDetails/ProfileDetailsView.dart';
@@ -200,83 +200,51 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
-  Widget bottomNavBarStyle2(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-          extendBody: true,
-          drawer: Drawer(
-            child: sideNavBarView(),
-          ),
-          body: PersistentTabView(
-            context,
-            controller: _controller,
-            screens: buildScreens(),
-            items: _navBarsItems(),
-            confineInSafeArea: true,
-            backgroundColor: Colors.white,
-            // Default is Colors.white.
-            handleAndroidBackButtonPress: true,
-            // Default is true.
-            resizeToAvoidBottomInset: true,
-            // This needs to be true if you want to move up the screen when keyboard appears. Default is true.
-            stateManagement: true,
-            // Default is true.
-            hideNavigationBarWhenKeyboardShows: true,
-            // Recommended to set 'resizeToAvoidBottomInset' as true while using this argument. Default is true.
-            decoration: NavBarDecoration(
-              borderRadius: BorderRadius.circular(10.0),
-              colorBehindNavBar: Colors.white,
-            ),
-            popAllScreensOnTapOfSelectedTab: true,
-            popActionScreens: PopActionScreensType.all,
-            itemAnimationProperties: ItemAnimationProperties(
-              // Navigation Bar's items animation properties.
-              duration: Duration(milliseconds: 200),
-              curve: Curves.ease,
-            ),
-            screenTransitionAnimation: ScreenTransitionAnimation(
-              // Screen transition animation on change of selected tab.
-              animateTabTransition: true,
-              curve: Curves.ease,
-              duration: Duration(milliseconds: 200),
-            ),
-            navBarStyle: NavBarStyle
-                .style6, // Choose the nav bar style with this property.
-          )),
-    );
-  }
-
-  List<PersistentBottomNavBarItem> _navBarsItems() {
+  List<PersistentTabConfig> _navBarsItems() {
     return [
-      PersistentBottomNavBarItem(
-        icon: const ImageIcon(AssetImage('assets/icons/ic_nav_home.png')),
-        title: (Strings.home),
-        activeColorPrimary: Palette.primaryColor,
-        inactiveColorPrimary: Palette.grey,
+      PersistentTabConfig(
+        screen: const HomeView(),
+        item: ItemConfig(
+          icon: const ImageIcon(AssetImage('assets/icons/ic_nav_home.png')),
+          title: (Strings.home),
+        ),
       ),
-      PersistentBottomNavBarItem(
-        icon: const ImageIcon(AssetImage('assets/icons/ic_nav_banking.png')),
-        title: (Strings.bank),
-        activeColorPrimary: Palette.primaryColor,
-        inactiveColorPrimary: Palette.grey,
+      PersistentTabConfig(
+        screen: const BankView(),
+        item: ItemConfig(
+          icon: const ImageIcon(AssetImage('assets/icons/ic_nav_banking.png')),
+          title: (Strings.bank),
+        ),
       ),
-      PersistentBottomNavBarItem(
-        icon: const ImageIcon(AssetImage('assets/icons/ic_scan_and_pay.png')),
-        title: (Strings.scanAndPay),
-        activeColorPrimary: Palette.primaryColor,
-        inactiveColorPrimary: Palette.grey,
+      PersistentTabConfig(
+        screen: const ScanAndPayView(),
+        item: ItemConfig(
+          icon: const ImageIcon(AssetImage('assets/icons/ic_scan_and_pay.png')),
+          title: (Strings.scanAndPay),
+        ),
       ),
-      PersistentBottomNavBarItem(
-        icon: const ImageIcon(AssetImage('assets/icons/ic_nav_recent.png')),
-        title: (Strings.recent),
-        activeColorPrimary: Palette.primaryColor,
-        inactiveColorPrimary: Palette.grey,
+      PersistentTabConfig(
+        screen: const RecentView(),
+        item: ItemConfig(
+          icon: const ImageIcon(AssetImage('assets/icons/ic_nav_recent.png')),
+          title: (Strings.recent),
+        ),
       ),
-      PersistentBottomNavBarItem(
-        icon: const ImageIcon(AssetImage('assets/icons/ic_nav_favourite.png')),
-        title: (Strings.more),
-        activeColorPrimary: Palette.primaryColor,
-        inactiveColorPrimary: Palette.grey,
+      PersistentTabConfig(
+        screen: const RecentView(),
+        item: ItemConfig(
+          icon:
+              const ImageIcon(AssetImage('assets/icons/ic_nav_favourite.png')),
+          title: (Strings.more),
+        ),
+      ),
+      PersistentTabConfig(
+        screen: const More(),
+        item: ItemConfig(
+          icon:
+              const ImageIcon(AssetImage('assets/icons/ic_nav_favourite.png')),
+          title: (Strings.more),
+        ),
       ),
     ];
   }
@@ -341,7 +309,8 @@ class _DashboardState extends State<Dashboard> {
                               ),
                               const Text(
                                 '9861155515',
-                                style: TextStyle(color: Palette.textColor,
+                                style: TextStyle(
+                                  color: Palette.textColor,
                                   fontFamily: Strings.fontFamily,
                                 ),
                               ),
@@ -361,7 +330,7 @@ class _DashboardState extends State<Dashboard> {
                                 child: Container(
                                   height: 30,
                                   width: 100,
-                                  decoration:  BoxDecoration(
+                                  decoration: BoxDecoration(
                                       color: Palette.primaryColor,
                                       borderRadius: BorderRadius.all(
                                           Radius.circular(8.0))),
@@ -374,7 +343,6 @@ class _DashboardState extends State<Dashboard> {
                                         style: TextStyle(
                                           color: Palette.white,
                                           fontFamily: Strings.fontFamily,
-
                                         ),
                                       ),
                                       Icon(
@@ -413,7 +381,6 @@ class _DashboardState extends State<Dashboard> {
                                   color: Palette.textColor,
                                   fontSize: 14,
                                   fontFamily: Strings.fontFamily,
-
                                   fontWeight: FontWeight.normal),
                             ),
                             SizedBox(
@@ -425,7 +392,6 @@ class _DashboardState extends State<Dashboard> {
                                   color: Palette.textColor,
                                   fontSize: 20,
                                   fontFamily: Strings.fontFamily,
-
                                   fontWeight: FontWeight.bold),
                             ),
                           ],
@@ -453,14 +419,13 @@ class _DashboardState extends State<Dashboard> {
                     width: 2,
                   ),
                 ),
-                child:  Center(
+                child: Center(
                     child: Text(
                   Strings.logout,
                   style: TextStyle(
                       color: Palette.primaryColor,
                       fontSize: 15,
                       fontFamily: Strings.fontFamily,
-
                       fontWeight: FontWeight.normal),
                 )),
               ),
@@ -474,7 +439,6 @@ class _DashboardState extends State<Dashboard> {
                       color: Palette.textColor,
                       fontSize: 12,
                       fontFamily: Strings.fontFamily,
-
                       fontWeight: FontWeight.normal),
                 ),
               ),
@@ -504,7 +468,6 @@ class _DashboardState extends State<Dashboard> {
                       color: Palette.textColor,
                       fontSize: 14,
                       fontFamily: Strings.fontFamily,
-
                       fontWeight: FontWeight.normal),
                 ),
               )),

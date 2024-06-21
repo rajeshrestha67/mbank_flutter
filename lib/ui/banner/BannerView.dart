@@ -1,4 +1,4 @@
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BannerResponse.dart';
@@ -86,7 +86,7 @@ class _BannerViewState extends State<BannerView> {
                   viewportFraction: 1,
                   aspectRatio: 1.0,
                 ),
-                carouselController: CarouselController(),
+                //carouselController: CarouselController(),
                 items: bannerDetailList
                     .map((item) => BannerItemView(detail: item))
                     .toList()),
