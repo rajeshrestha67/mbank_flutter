@@ -9,7 +9,6 @@ import 'package:mbank_app_flutter/ui/dashboard/bank/BankView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/homeReDesign/home_view_redeisgn.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/MoreView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../biometricSetup/BiometricSetupPromptDialog.dart';
@@ -60,9 +59,6 @@ class _DashboardState extends State<Dashboard> {
   int selectedIndex = 0;
   int counter = 0;
   String saveMpin = '';
-
-  final PersistentTabController _controller =
-      PersistentTabController(initialIndex: 0);
 
   @override
   void initState() {
