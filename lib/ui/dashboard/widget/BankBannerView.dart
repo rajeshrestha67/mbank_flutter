@@ -1,13 +1,13 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/support/RouteGenerator.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
-import 'package:mbank_app_flutter/theme/themeController.dart';
+import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
+import '../../../support/RouteContants.dart';
 
 class BankBannerView extends StatelessWidget {
   const BankBannerView({Key? key}) : super(key: key);
@@ -20,36 +20,33 @@ class BankBannerView extends StatelessWidget {
       width: width,
       child: Container(
         // decoration: getBackgroundWithPrimaryColor(context),
-        child: bannerParentView(),
+        child: bannerParentView(context),
       ),
     );
   }
 }
 
-Widget bannerParentView() {
-  final ThemeController themeController = Get.find();
+Widget bannerParentView(BuildContext context) {
   return Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       IconButton(
-        icon: Obx(() {
-          return themeController.themeMode.value == ThemeMode.dark
-              ? const Icon(
-            Icons.sunny,
-            color: Colors.white,
-          )
-              : const Icon(
-            Icons.nightlight,
-            color: Colors.white,
-          );
-        }),
+        icon: Icon(
+          context.read<ThemeBloc>().state == ThemeMode.dark
+              ? Icons.nights_stay
+              : Icons.wb_sunny,
+        ),
+        color: Colors.white,
         onPressed: () {
-          // Toggle theme mode when the icon is pressed
-          themeController.themeMode.value =
-          themeController.themeMode.value == ThemeMode.dark
-              ? ThemeMode.light
-              : ThemeMode.dark;
+          bool isDarkMode = context.read<ThemeBloc>().state == ThemeMode.dark;
+          context.read<ThemeBloc>().add(
+            ThemeChanged(!isDarkMode),
+          );
+          Future.delayed(const Duration(milliseconds: 90), () {
+            Navigator.pushNamed(context, RouteConstants.loginViewRedesign);
+          });
         },
+
       ),
       Expanded(
         child: Container(
@@ -62,7 +59,7 @@ Widget bannerParentView() {
         ),
       ),
       Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12.0,vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 12),
         child: Image.asset(
           '${AssetsManager.getIconDir()}ic_bell_notification.png',
           height: 24,

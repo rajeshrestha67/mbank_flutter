@@ -7,6 +7,5 @@ abstract class BankBranchEvent{
 
 }
 class BankBranchRequest extends BankBranchEvent{
-  @override
   List<Object?> get props => [];
 }

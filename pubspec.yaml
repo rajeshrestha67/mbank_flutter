@@ -64,7 +64,6 @@ dependencies:
   freezed: ^2.5.2
   dropdown_button2: ^2.1.4
   horizontal_list: ^0.0.7
-  animations: ^2.0.7
   flutter_localizations:
     sdk: flutter
   intl: ^0.18.1

@@ -1,7 +1,5 @@
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:mbank_app_flutter/configs/Strings.dart';
-import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';

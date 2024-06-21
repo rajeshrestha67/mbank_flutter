@@ -51,7 +51,7 @@ class BankingServiceItemView extends StatelessWidget {
                 fontFamily: Strings.fontFamily,
                 fontSize: regularTextSize,
                 fontWeight: FontWeight.w300,
-                color: Theme.of(context).textTheme.bodyText1!.color,
+                color: Theme.of(context).textTheme.bodySmall!.color,
                 // color: currentTheme == lightTheme? Colors.black: Colors.white
               ),
               // style: smallTextStyle(Palette.toastTextColor),

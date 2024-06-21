@@ -2,7 +2,6 @@
 
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
-import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 
 import '../apiResponse/BankBranchResponse.dart';

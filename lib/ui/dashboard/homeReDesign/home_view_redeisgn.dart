@@ -21,6 +21,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
+import '../../../l10n/localizatoinBloc/localization_bloc.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
 import '../../categoryServices/serviceList/CategoryServiceListView.dart';
@@ -127,6 +128,7 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
             loadEventView(),
+
             const SizedBox(height: 12,),
             Stack(
               alignment: Alignment.centerRight,
@@ -246,7 +248,7 @@ class _HomePageState extends State<HomePage> {
   Widget loadBankingService(
       List<BankingServiceDetails> data, BuildContext context) {
     List<BankingServiceDetails> activeService = data;
-    final textColor = Theme.of(context).textTheme.headline2!.color;
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Padding(
       padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
       child: Column(
@@ -415,7 +417,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget quickPaymentView(BuildContext context) {
-    final textColor = Theme.of(context).textTheme.headline2!.color;
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Container(
       color: Theme.of(context).colorScheme.onBackground,
       child: Column(
@@ -428,6 +430,20 @@ class _HomePageState extends State<HomePage> {
                   AppLocalizations.of(context)!.quickPayments,
                   // style: mediumHeadingStyle(Palette.textColor),
                   style: mediumHeadingStyle(textColor!),
+                ),
+                const Spacer(),
+                GestureDetector(
+                  onTap: (){
+                    bool isEnglish = context.read<LocalizationBloc>().state == const Locale('en');
+                    context.read<LocalizationBloc>().add(
+                      LocalizationChanged(!isEnglish),
+                    );
+                  },
+                  child: Text(
+                    context.read<LocalizationBloc>().state == const Locale('en')
+                        ?  AppLocalizations.of(context)!.changeToNepali
+                        :  AppLocalizations.of(context)!.changeToEnglish,
+                  ),
                 ),
               ],
             ),
@@ -508,7 +524,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget viewMoreIcon() {
-    final textColor = Theme.of(context).textTheme.bodyText1!.color;
+    final textColor = Theme.of(context).textTheme.bodySmall!.color;
     return SizedBox(
       height: 76,
       width: 76,

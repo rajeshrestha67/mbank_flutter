@@ -17,10 +17,9 @@ ThemeData lightTheme = ThemeData(
     // color: Colors.purple,
 
   ),
-  textTheme: TextTheme(
-    bodyText1: const TextStyle(color: Colors.black),
-    headline2: const TextStyle(color: Palette.textColor),
-    // bodyText2: TextStyle(color: Palette.primaryColor),
+  textTheme: const TextTheme(
+    bodySmall: TextStyle(color: Colors.black),
+    bodyLarge: TextStyle(color: Palette.textColor),
   ),
   shadowColor: Colors.black54,
   bottomAppBarTheme: const BottomAppBarTheme(
@@ -45,9 +44,8 @@ ThemeData darkTheme = ThemeData(
     color:  Color(0xff40F1D1),
   ),
   textTheme: const TextTheme(
-    bodyText1: TextStyle(color: Color(0xffE2DFD0)),
-    headline2: TextStyle(color: Colors.white70),
-    // bodyText2: TextStyle(color: Colors.white70),
+    bodySmall: TextStyle(color: Color(0xffE2DFD0)),
+    bodyLarge: TextStyle(color: Colors.white70),
   ),
   shadowColor: Colors.white54,
   bottomAppBarTheme: BottomAppBarTheme(

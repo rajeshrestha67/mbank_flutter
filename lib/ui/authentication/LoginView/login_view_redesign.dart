@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
@@ -181,7 +180,7 @@ class _LoginViewRedesignState extends State<LoginViewRedesign> {
 
   Widget loginForm(BuildContext context) {
     // final LocaleController localeController = Get.find();
-    final textColor = Theme.of(context).textTheme.headline2!.color;
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
 
     return Column(
       children: [
@@ -209,6 +208,7 @@ class _LoginViewRedesignState extends State<LoginViewRedesign> {
                       AppLocalizations.of(context)!.login,
                       style: loginTextStyle(textColor!),
                     ),
+                    
                     //register text field
                     GestureDetector(
                       onTap: () {

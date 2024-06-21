@@ -15,7 +15,7 @@ class CategoryItemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    final textColor = Theme.of(context).textTheme.bodyText1!.color;
+    final textColor = Theme.of(context).textTheme.bodySmall!.color;
     return SizedBox(
       height: 76,
       width: 76,

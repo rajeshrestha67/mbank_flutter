@@ -95,7 +95,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = Theme.of(context).textTheme.headline2!.color;
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
 
     return SingleChildScrollView(
       child: Column(

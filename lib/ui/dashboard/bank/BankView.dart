@@ -161,7 +161,7 @@ class _BankViewState extends State<BankView> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   // color: Palette.textColor,
-                  color: Theme.of(context).textTheme.bodyText1!.color,
+                  color: Theme.of(context).textTheme.bodySmall!.color,
                   fontSize: smallTextSize,
                   fontFamily: Strings.fontFamily,
                   fontWeight: FontWeight.normal,

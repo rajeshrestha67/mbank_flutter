@@ -14,7 +14,7 @@ class SendMoneyListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    final textColor = Theme.of(context).textTheme.bodyText1!.color;
+    final textColor = Theme.of(context).textTheme.bodySmall!.color;
 
     return Padding(
       padding: const EdgeInsets.all(halfPadding),

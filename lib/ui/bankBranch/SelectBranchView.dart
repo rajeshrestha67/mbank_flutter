@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -12,7 +11,6 @@ import 'package:mbank_app_flutter/ui/bankBranch/bloc/BankBranchBloc.dart';
 import 'package:mbank_app_flutter/ui/bankBranch/bloc/BankBranchEvent.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/DefaultToolBar.dart';
 
-import '../../configs/Strings.dart';
 import '../../network/ErrorHandler.dart';
 
 

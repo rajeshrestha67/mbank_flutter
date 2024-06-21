@@ -8,7 +8,6 @@ import '../../../configs/Strings.dart';
 import '../../../network/ErrorHandler.dart';
 import '../../../network/base/ApiResponseState.dart';
 import '../../../network/repository/AuthRepository.dart';
-import '../../../network/repository/BankBannerRepository.dart';
 import '../../../support/utils/AssetsManager.dart';
 import '../../../support/utils/dialogs/LoadingDialog.dart';
 import 'bloc/authBloc/login_bloc.dart';

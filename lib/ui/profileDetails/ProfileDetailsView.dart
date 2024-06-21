@@ -321,7 +321,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                       customerDetails.fullName!,
                       style: TextStyle(
                           // color: Palette.textColor,
-                          color: Theme.of(context).textTheme.bodyText1!.color,
+                          color: Theme.of(context).textTheme.bodySmall!.color,
                           fontSize: 18,
                           fontWeight: FontWeight.bold),
                     ),
@@ -334,7 +334,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                     customerDetails.mobileNumber,
                     style: TextStyle(
                         // color: Palette.textColor,
-                        color: Theme.of(context).textTheme.bodyText1!.color,
+                        color: Theme.of(context).textTheme.bodySmall!.color,
                         fontSize: 14,
                         fontWeight: FontWeight.normal),
                   )),
@@ -375,7 +375,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                             // style: TextStyle(fontSize: 12),
                             style: TextStyle(
                               color:
-                                  Theme.of(context).textTheme.bodyText1!.color,
+                                  Theme.of(context).textTheme.bodySmall!.color,
                               fontSize: 12,
                             ),
                           ),
@@ -417,7 +417,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
               child: TabBar(
                 controller: tabController,
                 // labelColor: Palette.textColor,
-                labelColor: Theme.of(context).textTheme.bodyText1!.color,
+                labelColor: Theme.of(context).textTheme.bodySmall!.color,
                 isScrollable: false,
                 labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
                 // indicatorColor: Palette.primaryColor,
@@ -425,7 +425,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                 indicatorSize: TabBarIndicatorSize.label,
                 // unselectedLabelColor: Palette.grey,
                 unselectedLabelColor:
-                    Theme.of(context).textTheme.headline2!.color,
+                    Theme.of(context).textTheme.bodyLarge!.color,
                 labelStyle: const TextStyle(fontSize: 12),
                 tabs: [
                   Tab(
@@ -544,7 +544,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                 // color: Palette.grey,
                                 color: Theme.of(context)
                                     .textTheme
-                                    .bodyText1!
+                                    .bodySmall!
                                     .color,
                               ),
                               maxLines: 4,
@@ -698,7 +698,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.normal,
-                          color: Theme.of(context).textTheme.bodyText1!.color,
+                          color: Theme.of(context).textTheme.bodySmall!.color,
                         ),
                         maxLines: 4,
                       )
@@ -759,7 +759,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                         accountDetails[index].accountNumber.toString(),
                     style: TextStyle(
                         // color: Palette.grey,
-                        color: Theme.of(context).textTheme.bodyText1!.color,
+                        color: Theme.of(context).textTheme.bodySmall!.color,
                         fontSize: 12),
                   ),
                 ),
@@ -771,7 +771,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                         accountDetails[index].branchCode.toString(),
                     style: TextStyle(
                         // color: Palette.grey,
-                        color: Theme.of(context).textTheme.bodyText1!.color,
+                        color: Theme.of(context).textTheme.bodySmall!.color,
                         fontSize: 12),
                   ),
                 ),
@@ -816,7 +816,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                               // color: Palette.grey,
                                               color: Theme.of(context)
                                                   .textTheme
-                                                  .bodyText1!
+                                                  .bodySmall!
                                                   .color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
@@ -864,7 +864,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                               // color: Palette.grey,
                                               color: Theme.of(context)
                                                   .textTheme
-                                                  .bodyText1!
+                                                  .bodySmall!
                                                   .color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
@@ -912,7 +912,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                               // color: Palette.grey,
                                               color: Theme.of(context)
                                                   .textTheme
-                                                  .bodyText1!
+                                                  .bodySmall!
                                                   .color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
@@ -966,7 +966,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                               // color: Palette.grey,
                                               color: Theme.of(context)
                                                   .textTheme
-                                                  .bodyText1!
+                                                  .bodySmall!
                                                   .color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
@@ -1021,7 +1021,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                               // color: Palette.grey,
                                               color: Theme.of(context)
                                                   .textTheme
-                                                  .bodyText1!
+                                                  .bodySmall!
                                                   .color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
@@ -1068,7 +1068,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                               // color: Palette.grey,
                                               color: Theme.of(context)
                                                   .textTheme
-                                                  .bodyText1!
+                                                  .bodySmall!
                                                   .color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
@@ -1339,7 +1339,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
             child: Text(
               'Photo Gallery',
               style: TextStyle(
-                color: Theme.of(context).textTheme.bodyText1!.color,
+                color: Theme.of(context).textTheme.bodySmall!.color,
               ),
             ),
             onPressed: () {
@@ -1353,7 +1353,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
             child: Text(
               'Camera',
               style: TextStyle(
-                color: Theme.of(context).textTheme.bodyText1!.color,
+                color: Theme.of(context).textTheme.bodySmall!.color,
               ),
             ),
             onPressed: () {

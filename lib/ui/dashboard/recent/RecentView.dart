@@ -133,7 +133,7 @@ class _RecentViewState extends State<RecentView> {
                                             style: TextStyle(
                                               color: Theme.of(context)
                                                   .textTheme
-                                                  .bodyText1!
+                                                  .bodySmall!
                                                   .color,
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal,
@@ -149,7 +149,7 @@ class _RecentViewState extends State<RecentView> {
                                             style: TextStyle(
                                                 color: Theme.of(context)
                                                     .textTheme
-                                                    .bodyText1!
+                                                    .bodySmall!
                                                     .color,
                                                 fontSize: 12,
                                                 fontFamily: Strings.fontFamily,
@@ -164,7 +164,7 @@ class _RecentViewState extends State<RecentView> {
                                             style: TextStyle(
                                                 color: Theme.of(context)
                                                     .textTheme
-                                                    .bodyText1!
+                                                    .bodySmall!
                                                     .color,
                                                 fontSize: 12,
                                                 fontFamily: Strings.fontFamily,

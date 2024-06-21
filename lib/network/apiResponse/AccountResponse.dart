@@ -1,5 +1,3 @@
-import 'package:floor/floor.dart';
-
 class AccountResponse {
   AccountResponse({
     String? status,

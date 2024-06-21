@@ -16,7 +16,7 @@ class CategoryItemView extends StatelessWidget {
     String? title = categoryDetails.name;
     // String? capitalizedTitle= title?.capitalize();
     String? capitalizedTitle=  title?.split(' ').map((word) => word.capitalize()).join(' ');
-    final textColor = Theme.of(context).textTheme.bodyText1!.color;
+    final textColor = Theme.of(context).textTheme.bodySmall!.color;
     return Column(
       children: [
         Container(

@@ -1,8 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
-import 'package:mbank_app_flutter/theme/themeController.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
@@ -28,32 +25,11 @@ class BankBannerView extends StatelessWidget {
 }
 
 Widget bannerParentView(BuildContext context) {
-  final ThemeController themeController = Get.find();
   return Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Padding(
         padding: const EdgeInsets.all(8.0),
-        // child: IconButton(
-        //   icon: Obx(() {
-        //     return themeController.themeMode.value == ThemeMode.dark
-        //         ? const Icon(
-        //       Icons.sunny,
-        //       color: Colors.white,
-        //     )
-        //         : const Icon(
-        //       Icons.nightlight,
-        //       color: Colors.white,
-        //     );
-        //   }),
-        //   onPressed: () {
-        //     // Toggle theme mode when the icon is pressed
-        //     themeController.themeMode.value =
-        //     themeController.themeMode.value == ThemeMode.dark
-        //         ? ThemeMode.light
-        //         : ThemeMode.dark;
-        //   },
-        // ),
         child: GestureDetector(
           onTap: () {
             Navigator.of(context)

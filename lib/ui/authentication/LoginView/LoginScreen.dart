@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
@@ -14,7 +13,6 @@ import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
-import '../../../localeController.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
 import '../../../support/RouteContants.dart';
 import '../../../support/utils/AssetsManager.dart';
@@ -162,7 +160,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget loginForm(BuildContext context) {
 
     // final LocaleController localeController = Get.find();
-    final textColor = Theme.of(context).textTheme.headline2!.color;
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
 
     return Column(
       children: [

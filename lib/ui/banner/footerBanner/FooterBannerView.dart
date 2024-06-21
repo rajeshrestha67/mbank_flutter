@@ -67,7 +67,7 @@ class _FooterBannerViewState extends State<FooterBannerView> {
   }
 
   Widget loadFooterBanner(List<FooterBannerDetail> bannerDetailList) {
-    final textColor = Theme.of(context).textTheme.headline2!.color;
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Container(
       color: Theme.of(context).colorScheme.onBackground,
       child: Padding(

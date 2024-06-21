@@ -108,7 +108,7 @@ class _MoreState extends State<More> {
                                       style: TextStyle(
                                           color: Theme.of(context)
                                               .textTheme
-                                              .bodyText1!
+                                              .bodySmall!
                                               .color,
                                           fontSize: 12,
                                           fontFamily: Strings.fontFamily,
@@ -152,7 +152,7 @@ class _MoreState extends State<More> {
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .textTheme
-                                            .bodyText1!
+                                            .bodySmall!
                                             .color,
                                         fontSize: 12,
                                         fontFamily: Strings.fontFamily,
@@ -193,7 +193,7 @@ class _MoreState extends State<More> {
                                     style: TextStyle(
                                       color: Theme.of(context)
                                           .textTheme
-                                          .bodyText1!
+                                          .bodySmall!
                                           .color,
                                       fontSize: 12,
                                       fontFamily: Strings.fontFamily,
