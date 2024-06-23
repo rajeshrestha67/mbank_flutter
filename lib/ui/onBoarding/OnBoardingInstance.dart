@@ -28,7 +28,7 @@ class OnBoardingInstance extends StatelessWidget {
                 child: Image.asset(
                   onBoardingData.image,
                   height: height * 0.5,
-                ).animate().scale(duration: 1000.ms),
+                )/*.animate().scale(duration: 1000.ms)*/,
               ),
             ],
           ),
