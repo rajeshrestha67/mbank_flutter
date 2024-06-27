@@ -183,6 +183,15 @@
   "transactionCountForToday": "आजको लेनदेन गणना (NPR)",
   "remainingCountLimit": "बाँकी गणना सीमा",
 
+  "dailyAmount": "दैनिक रकम",
+  "monthlyAmount": "मासिक रकम",
+  "available": "उपलब्ध छ",
+  "used": "प्रयोग गरियो",
+  "transactionPerDay": "प्रति दिन लेनदेन",
+
+  "currency": "रु",
+
+
   "transactionAmountForToday": "आजको लागि लेनदेन रकम (NPR)",
   "remainingDailyAmountLimit": "बाँकी दैनिक रकम सीमा",
   "forThisMonth": "यस महिनाको लागि",

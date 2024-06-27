@@ -30,6 +30,13 @@ TextStyle regularTextStyleWithOutColor( bool isBold) {
       fontWeight: (isBold)? boldText: regularText);
 }
 
+TextStyle regularTextStyleWithOutColorAndLargerText( bool isBold) {
+  return TextStyle(
+      fontFamily: Strings.fontFamily,
+      fontSize: mediumTextSize,
+      fontWeight: (isBold)? boldText: regularText);
+}
+
 TextStyle smallTextStyle(Color textColor) {
   return TextStyle(
       color: textColor,
@@ -76,5 +83,13 @@ TextStyle loginTextStyle(Color textColor) {
       fontFamily: 'louis',
       fontWeight: mediumFontWeight,
       fontSize: largeTextSize);
+}
+
+TextStyle mediumTextStyleForHeading(Color textColor) {
+  return TextStyle(
+      color: textColor,
+      fontFamily: Strings.fontFamily,
+      fontWeight: mediumFontWeight,
+      fontSize: regularTextSize);
 }
 

@@ -50,7 +50,7 @@ Widget bannerParentView(BuildContext context) {
         ),
       ),
       Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12.0,vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 12),
         child: Image.asset(
           '${AssetsManager.getIconDir()}ic_bell_notification.png',
           height: 24,

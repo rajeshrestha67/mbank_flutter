@@ -13,7 +13,7 @@ class TestUI extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(),
-        body: Center(
+        body: const Center(
           child: Text("text"),
         ),
       ),

@@ -24,7 +24,7 @@ class AppTextField extends StatefulWidget {
 
   const AppTextField({
     Key? key,
-    required this.label,
+    this.label = '',
     required this.controller,
     required this.onChanged,
     required this.errorText,

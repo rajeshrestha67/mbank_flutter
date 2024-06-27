@@ -177,14 +177,16 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
   Widget build(BuildContext context) {
     return Container(
       color: Palette.primaryColor.withOpacity(0.1),
-      child: Expanded(
-        child: Column(
-          children: [
-            AppToolbarView(titleName: widget.titleName),
-            BlocBuilder<CustomerDetailBloc, ApiResponseState>(
+      child: Column(
+        children: [
+          AppToolbarView(titleName: widget.titleName),
+          Expanded(
+            child: BlocBuilder<CustomerDetailBloc, ApiResponseState>(
               builder: (context, state) {
                 if (state.status == Status.loading) {
-                  return const CircularProgressIndicator();
+                  return const Center(
+                    child: CircularProgressIndicator(),
+                  );
                 } else if (state.status == Status.completed) {
                   return mainProfileView(state.data);
                 } else if (state.status == Status.error) {
@@ -195,11 +197,11 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                 }
               },
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-      // ),
     );
+
   }
 
   Widget mainProfileView(CustomerDetails userDetails) {
@@ -275,10 +277,13 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                   ),
                   child: const Padding(
                     padding: EdgeInsets.all(3.0),
-                    child: CircleAvatar(
-                      radius: 100,
-                      backgroundImage:
-                          AssetImage('assets/images/profile_img.jpeg'),
+                    child: Hero(
+                      tag: 'Profile',
+                      child: CircleAvatar(
+                        radius: 100,
+                        backgroundImage:
+                            AssetImage('assets/images/profile_img.jpeg'),
+                      ),
                     ),
                   ),
                 ),
@@ -1329,6 +1334,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
       ],
     );
   }
+
 
   Future showOptions() async {
     showCupertinoModalPopup(

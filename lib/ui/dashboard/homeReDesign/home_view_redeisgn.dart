@@ -208,7 +208,7 @@ class _HomePageState extends State<HomePage> {
             child: PageView.builder(
                 controller: controller,
                 clipBehavior: Clip.none,
-                itemBuilder: (_, index) {
+                itemBuilder: (context, index) {
                   // return pages[index];
                   return pages[index % pages.length];
                 }),
@@ -248,7 +248,6 @@ class _HomePageState extends State<HomePage> {
   Widget loadBankingService(
       List<BankingServiceDetails> data, BuildContext context) {
     List<BankingServiceDetails> activeService = data;
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Padding(
       padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
       child: Column(
@@ -438,6 +437,7 @@ class _HomePageState extends State<HomePage> {
                     context.read<LocalizationBloc>().add(
                       LocalizationChanged(!isEnglish),
                     );
+                    print(!isEnglish);
                   },
                   child: Text(
                     context.read<LocalizationBloc>().state == const Locale('en')

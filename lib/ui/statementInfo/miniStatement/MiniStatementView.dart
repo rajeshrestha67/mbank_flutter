@@ -21,7 +21,7 @@ class _MiniStatementViewState extends State<MiniStatementView> {
             AppToolbarView(
               titleName: Strings.miniStatement,
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             miniStatement(),
@@ -42,7 +42,7 @@ class _MiniStatementViewState extends State<MiniStatementView> {
             decoration: const BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(halfMargin))
             ),
-            child:Column(
+            child:const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text("Select Account",),

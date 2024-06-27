@@ -160,7 +160,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppToolbarView(titleName: AppLocalizations.of(context)!.fundTransfer),
+      appBar:
+          AppToolbarView(titleName: AppLocalizations.of(context)!.fundTransfer),
       body: Container(
         height: MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
@@ -494,7 +495,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
         onTap: () {
           setState(() {
             Navigator.of(context).push(MaterialPageRoute(
-              builder: (context) => SelectBranchView(
+                builder: (context) => SelectBranchView(
                       bankBranchDetails: branchSelected,
                     )));
           });
@@ -567,10 +568,16 @@ class _FundTransferPageState extends State<FundTransferPage> {
   Widget selectBeneficiaryIcon() {
     return GestureDetector(
       onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(
-            builder: (context) => SelectBeneficiaryView(
-                  beneficiaryCallback: onBeneficiarySelected,
-                )));
+        WidgetsBinding.instance.addPostFrameCallback((_){
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => SelectBeneficiaryView(
+                beneficiaryCallback: onBeneficiarySelected,
+              ),
+            ),
+          );
+        });
+
       },
       child: Icon(
         Icons.account_circle,
@@ -609,8 +616,10 @@ class _FundTransferPageState extends State<FundTransferPage> {
       },
       child: GestureDetector(
         onTap: () {
-          context.read<AmountLimitBloc>().add(AmountLimitRequest(
-              ProfileTypes.CustomerProfile, selectedAccount.accountNumber!));
+          context.read<AmountLimitBloc>().add(
+                AmountLimitRequest(ProfileTypes.CustomerProfile,
+                    selectedAccount.accountNumber!),
+              );
         },
         child: const Icon(
           Icons.info_outline_rounded,
