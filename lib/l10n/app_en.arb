@@ -183,6 +183,14 @@
   "transactionCountForToday": "Transaction Count For Today(NPR)",
   "remainingCountLimit": "Remaining Count Limit",
 
+  "dailyAmount": "Daily Amount",
+  "monthlyAmount": "Monthly Amount",
+  "available": "Available",
+  "used": "Used",
+  "transactionPerDay": "Transaction Per Day",
+
+  "currency": "NPR",
+
   "transactionAmountForToday": "Transaction Amount For Today(NPR)",
   "remainingDailyAmountLimit": "Remaining Daily Amount Limit",
   "forThisMonth": "For this Month",

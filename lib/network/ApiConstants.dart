@@ -20,6 +20,7 @@ class ApiConstants {
   static String amountLimit = "/api/limit";
   static String coopContactDetail = "/appcontactdetail/get/{client_id}";
   static String profileImageUpload = "/api/profilePicture/upload";
+  static String myLimit = "api/limit";
 
 
 }

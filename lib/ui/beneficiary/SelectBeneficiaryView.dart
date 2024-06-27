@@ -37,11 +37,6 @@ class SelectBeneficiaryView extends StatefulWidget {
 
 class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
@@ -52,9 +47,9 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
           providers: [
             BlocProvider<GetBeneficiaryBloc>(
                 create: (context) => BeneficiaryBloc(
-                      beneficiaryRepository:
-                          context.read<BeneficiaryRepository>(),
-                    )..add(BeneficiaryRequest())),
+                  beneficiaryRepository:
+                  context.read<BeneficiaryRepository>(),
+                )..add(BeneficiaryRequest())),
             BlocProvider<DeleteBeneficiaryBloc>(
               create: (context) => BeneficiaryBloc(
                 beneficiaryRepository: context.read<BeneficiaryRepository>(),
@@ -62,7 +57,7 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
             ),
           ],
           child:
-              BeneficiaryPage(beneficiaryCallback: widget.beneficiaryCallback)),
+          BeneficiaryPage(beneficiaryCallback: widget.beneficiaryCallback)),
     );
   }
 }
@@ -94,6 +89,8 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   @override
   void initState() {
     super.initState();
+    beneficiaryResponseDetailsList = [];
+    addBeneficiaryList = [];
   }
 
   onAddBeneficiary(List<BeneficiaryResponseDetails> data) {
@@ -123,13 +120,11 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   Widget floatingActionView() {
     return FloatingActionButton(
       onPressed: () {
-        setState(() {
-          Navigator.of(context).push(MaterialPageRoute(
-              builder: (context) => AddBeneficiaryView(
-                    addedBeneficiaryDetail: onAddBeneficiary,
-                    edit: false,
-                  )));
-        });
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (context) => AddBeneficiaryView(
+              addedBeneficiaryDetail: onAddBeneficiary,
+              edit: false,
+            )));
       },
       foregroundColor: Palette.white,
       child: const Icon(
@@ -139,49 +134,46 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   }
 
   Widget searchView() {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Container(
-        margin: const EdgeInsets.all(10.0),
-        height: 35,
-        decoration: const BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(12)),
-            // color: Palette.liteGrey,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children:  [
-              Icon(
-                Icons.search_outlined,
-                color: Palette.primaryColor,
-                size: 20,
+    return Container(
+      margin: const EdgeInsets.all(10.0),
+      height: 35,
+      decoration: const BoxDecoration(
+        borderRadius: BorderRadius.all(Radius.circular(12)),
+        // color: Palette.liteGrey,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children:  [
+            Icon(
+              Icons.search_outlined,
+              color: Palette.primaryColor,
+              size: 20,
+            ),
+            const SizedBox(
+              width: 10,
+            ),
+            Expanded(
+              child: TextField(
+                textAlign: TextAlign.start,
+                maxLines: 1,
+                decoration: InputDecoration(
+                    border: InputBorder.none,
+                    labelStyle:
+                    TextStyle(fontSize: 12, color: Palette.primaryColor),
+                    contentPadding: EdgeInsets.zero,
+                    isDense: true,
+                    hintStyle: const TextStyle(
+                      fontSize: 12,
+                      color: Colors.grey,
+                      fontFamily: Strings.fontFamily,
+                      fontWeight: FontWeight.w300,
+                    ),
+                    hintText: AppLocalizations.of(context)!.searchNameAndAccount),
               ),
-              const SizedBox(
-                width: 10,
-              ),
-              Expanded(
-                child: TextField(
-                  textAlign: TextAlign.start,
-                  maxLines: 1,
-                  decoration: InputDecoration(
-                      border: InputBorder.none,
-                      labelStyle:
-                          TextStyle(fontSize: 12, color: Palette.primaryColor),
-                      contentPadding: EdgeInsets.zero,
-                      isDense: true,
-                      hintStyle: const TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey,
-                        fontFamily: Strings.fontFamily,
-                        fontWeight: FontWeight.w300,
-                      ),
-                      hintText: AppLocalizations.of(context)!.searchNameAndAccount),
-                ),
-              )
-            ],
-          ),
+            )
+          ],
         ),
       ),
     );
@@ -189,7 +181,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
 
   Widget beneficiaryListView() {
     return Padding(
-      padding: const EdgeInsets.all(halfMargin),
+      padding: const EdgeInsets.all(halfPadding),
       child: SizedBox(
         height: MediaQuery.of(context).size.height * 0.8,
         child: Card(
@@ -199,26 +191,22 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
             children: [
               searchView(),
               Expanded(
-                child: Builder(
-                  builder: (context) {
-                    return BlocBuilder<GetBeneficiaryBloc, ApiResponseState>(
-                      builder: (context, state) {
-                        if (state.status == Status.loading) {
-                          return const Center(
-                            child: CircularProgressIndicator(),
-                          );
-                        } else if (state.status == Status.completed) {
-                          return beneficiaryList(state.data);
-                        } else if (state.status == Status.error) {
-                          ErrorHandler.handleError(state.exception);
-                          LoadingDialog.hide(context);
-                          Toastutils.showToast(state.exception.message);
-                          return Container();
-                        } else {
-                          return Container();
-                        }
-                      },
-                    );
+                child: BlocBuilder<GetBeneficiaryBloc, ApiResponseState>(
+                  builder: (context, state) {
+                    if (state.status == Status.loading) {
+                      return const Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    } else if (state.status == Status.completed) {
+                      return beneficiaryList(state.data);
+                    } else if (state.status == Status.error) {
+                      ErrorHandler.handleError(state.exception);
+                      LoadingDialog.hide(context);
+                      Toastutils.showToast(state.exception.message);
+                      return Container();
+                    } else {
+                      return Container();
+                    }
                   },
                 ),
               ),
@@ -231,7 +219,6 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
       ),
     );
   }
-
 
   Widget beneficiaryList(BeneficiaryResponse data) {
     beneficiaryResponseDetailsList = data.details!;
@@ -277,7 +264,6 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                       //finish the view
                       Navigator.of(context).pop();
                     });
-
                   },
                 );
               }),
@@ -289,15 +275,11 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   void onBeneficiaryEventSelected(
       String event, BeneficiaryResponseDetails beneficiaryItem) {
     if (event == "edit") {
-      if (beneficiaryItem != null) {
-        Navigator.of(context).push(MaterialPageRoute(
-            builder: (context) => AddBeneficiaryView(
-                addedBeneficiaryDetail: onAddBeneficiary,
-                edit: true,
-                editBeneficiaryItem: beneficiaryItem)));
-      } else {}
-
-      //
+      Navigator.of(context).push(MaterialPageRoute(
+          builder: (context) => AddBeneficiaryView(
+              addedBeneficiaryDetail: onAddBeneficiary,
+              edit: true,
+              editBeneficiaryItem: beneficiaryItem)));
     } else if (event == "delete") {
       if (beneficiaryItem.id != null) {
         DialogManager.showWarningDialog(

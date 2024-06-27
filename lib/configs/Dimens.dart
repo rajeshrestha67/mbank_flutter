@@ -32,3 +32,14 @@ const double toolbarTextSize = 18;
 const double nav_back_icon_size = 20;
 const double borderWidth = 0.6;
 
+
+// For More Page View
+
+const double largePadding = 56;
+const double mediumPadding = 26;
+const double smallPadding = 12;
+
+const double largeMargin = 32;
+const double mediumMarin = 16;
+const double smallMargin = 8;
+

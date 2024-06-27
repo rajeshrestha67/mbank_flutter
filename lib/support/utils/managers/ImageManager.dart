@@ -10,6 +10,7 @@ class ImageManager {
         height: 40,
         width: 40,
         child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
           child: url == ''
               ? Image.asset(
                   'assets/icons/ic_user_placeholder_colored.png',
@@ -27,7 +28,6 @@ class ImageManager {
                     ),
                   ),
                 ),
-          borderRadius: BorderRadius.circular(20),
         ));
   }
 
@@ -39,17 +39,17 @@ class ImageManager {
         radius: 23,
         child: CachedNetworkImage(
           imageUrl: url,
-          placeholder: (context, url) => CupertinoActivityIndicator(),
+          placeholder: (context, url) => const CupertinoActivityIndicator(),
           imageBuilder: (context, image) => CircleAvatar(
             backgroundImage: image,
             radius: 40,
           ),
           errorWidget: (context, url, error) => CircleAvatar(
             backgroundColor: Colors.grey,
+            radius: 40,
             child: Image.asset(
               'assets/icons/ic_user_placeholder_colored.png',
             ),
-            radius: 40,
           ),
         ),
       ),

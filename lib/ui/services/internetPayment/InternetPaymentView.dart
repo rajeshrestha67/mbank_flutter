@@ -36,7 +36,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
               Container(
                 decoration:  BoxDecoration(
                     color: Palette.primaryColor,
-                    borderRadius: BorderRadius.only(
+                    borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(cardRadius),
                         topRight: Radius.circular(cardRadius))),
                 child: Row(
@@ -80,7 +80,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
                       height: padding,
                     ),
                     usernameField(),
-                    SizedBox(
+                    const SizedBox(
                       height: doubleMargin,
                     ),
                     getDetailsBtn(),
@@ -104,7 +104,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
   Widget getDetailsBtn() {
     return TextButton(
       onPressed: () {},
-      child: Text(
+      child: const Text(
         Strings.getDetails,
       ),
       style: buttonBgWithPrimaryColor(),
@@ -114,7 +114,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
   Widget cancelBtn() {
     return TextButton(
       onPressed: () {},
-      child: Text(
+      child: const Text(
         Strings.cancel,
       ),
       //style: buttonBgWithPrimaryColor(),

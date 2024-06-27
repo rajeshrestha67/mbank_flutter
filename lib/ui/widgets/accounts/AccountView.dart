@@ -31,7 +31,7 @@ class AccountView extends StatelessWidget {
                 //..add(FetchAccount()))
                 ..add(FetchCustomerDetails()))
         ],
-        child: AccountSelectorView(),
+        child: const AccountSelectorView(),
       ),
     ));
   }

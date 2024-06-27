@@ -19,6 +19,7 @@ import '../../../support/utils/AssetsManager.dart';
 import '../../../support/utils/SharedPreferenceManager.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
+import '../../../theme/themeBloc/theme_bloc.dart';
 import '../../banner/BannerView.dart';
 import '../../widgets/reusableWidget/custom_text_field.dart';
 import 'bloc/authBloc/login_bloc.dart';
@@ -108,7 +109,26 @@ class _LoginViewRedesignState extends State<LoginViewRedesign> {
           ),
           SingleChildScrollView(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: IconButton(
+                    icon: Icon(
+                      context.read<ThemeBloc>().state == ThemeMode.dark
+                          ? Icons.nights_stay
+                          : Icons.wb_sunny,
+                    ),
+                    color: Colors.white,
+                    onPressed: () {
+                      bool isDarkMode = context.read<ThemeBloc>().state == ThemeMode.dark;
+                      context.read<ThemeBloc>().add(
+                        ThemeChanged(!isDarkMode),
+                      );
+                    },
+
+                  ),
+                ),
                 bankLogoView(),
                 loginInputView(context),
                 BannerView(
@@ -128,7 +148,7 @@ class _LoginViewRedesignState extends State<LoginViewRedesign> {
   Widget bankLogoView() {
     return Container(
       decoration: roundEdges(Palette.white),
-      margin: const EdgeInsets.symmetric(vertical: margin, horizontal: margin),
+      margin: const EdgeInsets.symmetric(vertical: halfMargin, horizontal: margin),
       child: Padding(
         padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
         child: Image(
@@ -208,7 +228,7 @@ class _LoginViewRedesignState extends State<LoginViewRedesign> {
                       AppLocalizations.of(context)!.login,
                       style: loginTextStyle(textColor!),
                     ),
-                    
+
                     //register text field
                     GestureDetector(
                       onTap: () {

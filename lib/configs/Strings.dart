@@ -201,11 +201,20 @@ class Strings {
 
   static String selectBank="Select Bank";
 
+  //  Need to localize this text(Localization)
+
   static String amountEmptyMsg="Amount cannot be empty";
   static String transactionLimit="Transaction Limit";
   static String maxAmountPerTransaction="Maximum amount per Transaction";
   static String transactionCountForToday="Transaction Count For Today(NPR)";
   static String remainingCountLimit="Remaining Count Limit ";
+
+  static String dailyAmount="Daily Amount ";
+  static String monthlyAmount="Monthly Amount ";
+  static String available="Available ";
+  static String used="Used";
+  static String transactionPerDay="Number of Transaction Per Day";
+
 
   static String transactionAmountForToday="Transaction Amount For Today(NPR)";
   static String remainingDailyAmountLimit="Remaining Daily Amount Limit ";

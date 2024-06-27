@@ -25,7 +25,6 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
-import '../../../localeController.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
 import '../../../support/utils/managers/ImageManager.dart';
@@ -247,7 +246,6 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget profileImageView(CustomerDetails userDetail) {
-    final LocaleController localeController = Get.find();
     return Row(
       children: [
         GestureDetector(
@@ -283,23 +281,6 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         const Spacer(),
-        GestureDetector(
-          onTap: () {
-            localeController.toggleLocale();
-            // Navigator.of(context);
-            // Navigator.pushNamed(context, RouteConstants.loginView);
-          },
-          child: Text(
-            localeController.locale.value == const Locale('en')
-                ? AppLocalizations.of(context)!.changeToNepali
-                : AppLocalizations.of(context)!.changeToEnglish,
-            style: const TextStyle(
-              fontSize: smallTextSize,
-              color: Palette.white,
-              fontFamily: Strings.fontFamily,
-            ),
-          ),
-        ),
         const Spacer(),
         GestureDetector(
           child: Image.asset(

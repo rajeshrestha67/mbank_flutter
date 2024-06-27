@@ -14,8 +14,6 @@ import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/theme/themeData.dart';
 import 'configs/Palette.dart';
 
-import 'localeController.dart';
-
 void mainCommon(FlavorConfig flavorConfig) {
   configureFlavorData(flavorConfig);
 

@@ -122,7 +122,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                             onTap: () {
                               _showCustomDialog(context);
                             },
-                            child: Text(
+                            child: const Text(
                               Strings.back,
                               style: TextStyle(
                                   color: Palette.textColor,
@@ -160,7 +160,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
             color: Palette.primaryColor,
             size: 20,
           )),
-          SizedBox(
+          const SizedBox(
             width: 10,
           ),
           Center(

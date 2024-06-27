@@ -10,7 +10,7 @@ ThemeData lightTheme = ThemeData(
     onBackground: Palette.white,
     onPrimaryContainer: Colors.white,
     surface: Colors.grey.shade200,
-    secondaryContainer: Palette.iconBackground,
+    onSecondaryContainer: Palette.iconBackground,
   ),
   iconTheme: IconThemeData(
     color: Palette.primaryColor,
@@ -37,7 +37,7 @@ ThemeData darkTheme = ThemeData(
     onBackground: Color(0xff261C2C),
     onPrimaryContainer: Color(0xff454545),
     surface: Colors.black45,
-    secondaryContainer: Colors.black54,
+    onSecondaryContainer: Colors.black54,
   ),
   iconTheme: const IconThemeData(
     // color:  Color(0xffECDBBA),

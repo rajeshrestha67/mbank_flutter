@@ -15,13 +15,10 @@ class BankBannerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
-    return SizedBox(
-      height: 70,
-      width: width,
-      child: Container(
-        // decoration: getBackgroundWithPrimaryColor(context),
-        child: bannerParentView(context),
-      ),
+    return Container(
+      padding: const EdgeInsets.only(top: 8),
+      // decoration: getBackgroundWithPrimaryColor(context),
+      child: bannerParentView(context),
     );
   }
 }
@@ -30,23 +27,8 @@ Widget bannerParentView(BuildContext context) {
   return Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      IconButton(
-        icon: Icon(
-          context.read<ThemeBloc>().state == ThemeMode.dark
-              ? Icons.nights_stay
-              : Icons.wb_sunny,
-        ),
-        color: Colors.white,
-        onPressed: () {
-          bool isDarkMode = context.read<ThemeBloc>().state == ThemeMode.dark;
-          context.read<ThemeBloc>().add(
-            ThemeChanged(!isDarkMode),
-          );
-          Future.delayed(const Duration(milliseconds: 90), () {
-            Navigator.pushNamed(context, RouteConstants.loginViewRedesign);
-          });
-        },
-
+      const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 12),
       ),
       Expanded(
         child: Container(
