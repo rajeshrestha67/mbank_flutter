@@ -15,50 +15,48 @@ class UserAccountItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = Theme.of(context).textTheme.bodySmall!.color;
-    return Card(
-      // color: Palette.white,
-      elevation: 6,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+    return Container(
+      color: Colors.transparent,
+      margin: const EdgeInsets.all(0),
+      padding: const EdgeInsets.all(0),
       child: Padding(
-        padding: const EdgeInsets.all(6.0),
+        padding: const EdgeInsets.all(8.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               accountDetail.accountType ?? '',
-              style: regularTextStyle(textColor!,false),
+              style: regularTextStyle(Palette.white, false),
             ),
             Text(
               accountDetail.accountNumber ?? '',
-              style: regularTextStyle(textColor!,false),
+              style: regularTextStyle(Palette.white ,false),
             ),
             const SizedBox(height: halfMargin),
             Row(
               children: [
                 Text(
                   AppLocalizations.of(context)!.currency + (accountDetail.availableBalance ?? ""),
-                  style: mediumTextStyle(Palette.orange),
+                  style: mediumTextStyle(Palette.white),
                 ),
                 const SizedBox(width: 5),
                 Image.asset(
                   "assets/icons/ic_eye_on.png",
                   height: 30,
                   width: 30,
-                  color: Palette.iconColor,
-                  // color: Theme.of(context).colorScheme.onBackground,
+                  color: Palette.white,
                 ),
                 const Spacer(),
                 Column(
                   children: [
                     Text(
                       AppLocalizations.of(context)!.interest,
-                      style: regularTextStyle(textColor,false),
+                      style: regularTextStyle(Palette.white,false),
                     ),
                     Text(
                       AppLocalizations.of(context)!.currency + (accountDetail.accruedInterest ?? ""),
-                      style: regularTextStyle(textColor,false),
+                      style: regularTextStyle(Palette.white,false),
                     ),
                   ],
                 )

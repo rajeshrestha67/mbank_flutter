@@ -38,7 +38,7 @@ Widget bannerParentView(BuildContext context) {
           child: SizedBox(
             height: 35,
             child: ImageManager().loadUserImage(
-                'https://imagesvc.meredithcorp.io/123v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F47%2F2021%2F06%2F14%2Fsiberian-husky-puppy-grass-146571433-2000.jpg'),
+                'https://mf.b37mrtl.ru/rbthmedia/images/2023.01/article/63c54448fa390f007f458924.jpg'),
           ),
         ),
       ),

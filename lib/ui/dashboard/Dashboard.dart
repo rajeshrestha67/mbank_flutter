@@ -6,7 +6,6 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/ui/dashboard/bank/BankView.dart';
-import 'package:mbank_app_flutter/ui/dashboard/homeReDesign/home_view_redeisgn.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/MoreView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
 
@@ -14,6 +13,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../biometricSetup/BiometricSetupPromptDialog.dart';
 import '../qrScan/QrScannerView.dart';
 import 'bank/model/BankingDetails.dart';
+import 'home/HomeView.dart';
 
 
 
@@ -109,8 +109,7 @@ class _DashboardState extends State<Dashboard> {
 
   List<Widget> buildScreens() {
     return [
-      // const HomeView(),
-      const ReDesignHomeView(),
+      const HomeView(),
       const BankView(),
       // const ScanAndPayView(),
       const RecentView(),

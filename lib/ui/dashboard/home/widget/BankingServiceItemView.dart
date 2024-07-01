@@ -19,24 +19,17 @@ class BankingServiceItemView extends StatelessWidget {
 
     return SizedBox(
       // color: Theme.of(context).colorScheme.primary,
-      width: 105,
+      width: 125,
       child: Column(
         children: [
-          Card(
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(
-                Radius.circular(10),
-              ),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: Image.network(
-                AppConstants.baseUrl + (bankingServiceDetail.imageUrl ?? ''),
-                height: 30,
-                width: 30,
-                // color: Palette.primaryColor,
-                color: Theme.of(context).iconTheme.color,
-              ),
+          Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: Image.network(
+              AppConstants.baseUrl + (bankingServiceDetail.imageUrl ?? ''),
+              height: 30,
+              width: 30,
+              // color: Palette.primaryColor,
+              color: Theme.of(context).iconTheme.color,
             ),
           ),
           const SizedBox(
@@ -50,8 +43,8 @@ class BankingServiceItemView extends StatelessWidget {
               style: TextStyle(
                 fontFamily: Strings.fontFamily,
                 fontSize: regularTextSize,
-                fontWeight: FontWeight.w300,
-                color: Theme.of(context).textTheme.bodySmall!.color,
+                fontWeight: FontWeight.w600,
+                color: Palette.primaryColor,
                 // color: currentTheme == lightTheme? Colors.black: Colors.white
               ),
               // style: smallTextStyle(Palette.toastTextColor),
