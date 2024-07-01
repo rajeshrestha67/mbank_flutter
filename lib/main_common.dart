@@ -8,7 +8,6 @@ import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/RouteGenerator.dart';
-import 'package:mbank_app_flutter/l10n/l10n.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/theme/themeData.dart';
@@ -48,7 +47,10 @@ class MyApp extends StatelessWidget {
                   GlobalWidgetsLocalizations.delegate,
                   GlobalCupertinoLocalizations.delegate,
                 ],
-                supportedLocales: L10n.all,
+                supportedLocales: const [
+                  Locale('en'),
+                  Locale('ne'),
+                ],
                 locale: localeState,
               );
             },

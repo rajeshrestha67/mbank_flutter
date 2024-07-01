@@ -26,7 +26,7 @@ class _ModeSettingViewState extends State<ModeSettingView> {
   void initState() {
     super.initState();
     isEnglish = context.read<LocalizationBloc>().state == const Locale('en');
-    selectedLanguage = !isEnglish ? 1 : 2;
+    selectedLanguage = isEnglish ? 1 : 2;
     isDarkMode = context.read<ThemeBloc>().state == ThemeMode.dark;
     selectedTheme = !isDarkMode ? 1 : 2;
   }
@@ -108,7 +108,7 @@ class _ModeSettingViewState extends State<ModeSettingView> {
                             ThemeChanged(!isDarkMode),
                           );
                           Future.delayed(const Duration(milliseconds: 90), () {
-                            Navigator.pushNamed(context, RouteConstants.loginViewRedesign);
+                            Navigator.pushNamed(context, RouteConstants.loginView);
                           });
 
                         });
@@ -131,7 +131,7 @@ class _ModeSettingViewState extends State<ModeSettingView> {
                             ThemeChanged(!isDarkMode),
                           );
                           Future.delayed(const Duration(milliseconds: 90), () {
-                            Navigator.pushNamed(context, RouteConstants.loginViewRedesign);
+                            Navigator.pushNamed(context, RouteConstants.loginView);
                           });
 
                         });

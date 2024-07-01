@@ -201,7 +201,6 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
         ],
       ),
     );
-
   }
 
   Widget mainProfileView(CustomerDetails userDetails) {
@@ -359,18 +358,20 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                 child: Center(
                   child: Container(
                     height: 40,
-                    decoration: const BoxDecoration(
-                        // color: Palette.white,
-                        borderRadius: BorderRadius.all(Radius.circular(8))),
+                    decoration: BoxDecoration(
+                      // color: Palette.white,
+                      color: Theme.of(context).colorScheme.secondary,
+                      borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    ),
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.qr_code_sharp,
                             size: 15,
-                            color: Colors.white,
+                            color: Theme.of(context).iconTheme.color,
                           ),
                           const SizedBox(
                             width: 4,
@@ -485,7 +486,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          margin: const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
+          margin:
+              const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
           decoration: BoxDecoration(
             // color: Palette.white,
             color: Theme.of(context).colorScheme.onPrimaryContainer,
@@ -733,7 +735,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
         itemCount: accountDetails.length,
         itemBuilder: (BuildContext context, int index) {
           return Container(
-            margin: const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
+            margin:
+                const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
             width: double.infinity,
             decoration: BoxDecoration(
                 // color: Palette.white,
@@ -754,7 +757,9 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                         ? "Primary Account"
                         : "Secondary Account",
                     style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.bold,color: Palette.black),
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Palette.black),
                   ),
                 ),
                 Padding(
@@ -834,8 +839,9 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                               .accountType
                                               .toString(),
                                           style: const TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.normal,),
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.normal,
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -1117,7 +1123,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
     return Column(
       children: [
         Container(
-          margin: const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
+          margin:
+              const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
           width: double.infinity,
           decoration: BoxDecoration(
               // color: Palette.white,
@@ -1334,7 +1341,6 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
       ],
     );
   }
-
 
   Future showOptions() async {
     showCupertinoModalPopup(

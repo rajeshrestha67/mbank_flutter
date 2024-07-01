@@ -140,6 +140,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                     color: Theme.of(context).primaryColor,
                     borderRadius: BorderRadius.circular(16),
                   ),
+
                 ),
                 iconStyleData: const IconStyleData(
                   iconEnabledColor: Colors.white,

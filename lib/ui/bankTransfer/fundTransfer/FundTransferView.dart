@@ -166,58 +166,54 @@ class _FundTransferPageState extends State<FundTransferPage> {
         height: MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
         color: Palette.getBackgroundColorWithOpacity(),
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    BlocListener<PaymentBloc, ApiResponseState>(
-                      listener: (context, state) {
-                        switch (state.status) {
-                          case Status.loading:
-                            LoadingDialog.show(context,
-                                key: const ObjectKey("requesting topup.."));
-                            break;
-                          case Status.completed:
-                            LoadingDialog.hide(context);
-                            Navigator.push(context,
-                                MaterialPageRoute(builder: (context) {
-                              FundTransferPayResponse responseData = state.data;
-                              String message = responseData.message ?? "";
-                              String transId =
-                                  responseData.detail!.transactionIdentifier ??
-                                      "";
+        child: Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                BlocListener<PaymentBloc, ApiResponseState>(
+                  listener: (context, state) {
+                    switch (state.status) {
+                      case Status.loading:
+                        LoadingDialog.show(context,
+                            key: const ObjectKey("requesting topup.."));
+                        break;
+                      case Status.completed:
+                        LoadingDialog.hide(context);
+                        Navigator.push(context,
+                            MaterialPageRoute(builder: (context) {
+                          FundTransferPayResponse responseData = state.data;
+                          String message = responseData.message ?? "";
+                          String transId =
+                              responseData.detail!.transactionIdentifier ??
+                                  "";
 
-                              Map<String, String> data = {
-                                "Service :": "Fund Transfer Payment",
-                                "Transaction Id :": transId
-                              };
-                              return TransactionSuccessView(
-                                data: data,
-                                transactionId: transId,
-                                message: message,
-                              );
-                            }));
-                            break;
+                          Map<String, String> data = {
+                            "Service :": "Fund Transfer Payment",
+                            "Transaction Id :": transId
+                          };
+                          return TransactionSuccessView(
+                            data: data,
+                            transactionId: transId,
+                            message: message,
+                          );
+                        }));
+                        break;
 
-                          case Status.error:
-                            LoadingDialog.hide(context);
-                            Toastutils.showToast(state.exception.message);
-                            ErrorHandler.handleError(state.exception);
-                            break;
+                      case Status.error:
+                        LoadingDialog.hide(context);
+                        Toastutils.showToast(state.exception.message);
+                        ErrorHandler.handleError(state.exception);
+                        break;
 
-                          default:
-                            LoadingDialog.hide(context);
-                        }
-                      },
-                      child: mainFundTransferView(),
-                    ),
-                  ],
+                      default:
+                        LoadingDialog.hide(context);
+                    }
+                  },
+                  child: mainFundTransferView(),
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

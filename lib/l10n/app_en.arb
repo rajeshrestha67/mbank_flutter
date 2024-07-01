@@ -29,6 +29,7 @@
   "remarks": "Remarks",
   "proceed": "Proceed",
 
+
   "home": "Home",
   "bank": "Bank",
   "payment": "Payment",
@@ -195,5 +196,9 @@
   "remainingDailyAmountLimit": "Remaining Daily Amount Limit",
   "forThisMonth": "For this Month",
   "transactionAmountForThisMonth": "Transaction Amount For This Month(NPR)",
-  "remainingMonthlyAmountLimit": "Remaining Monthly Amount Limit"
+  "remainingMonthlyAmountLimit": "Remaining Monthly Amount Limit",
+
+  "enterYourOldPin": "Enter your old pin",
+  "enterYourNewPin": "Enter your new pin",
+  "reTypeYourNewPin": "Re-type your new pin"
 }

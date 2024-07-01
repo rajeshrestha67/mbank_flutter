@@ -1,10 +1,14 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/l10n/localizatoinBloc/localization_bloc.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
 import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
@@ -24,7 +28,6 @@ import '../../widgets/reusableWidget/custom_text_field.dart';
 import 'bloc/authBloc/login_bloc.dart';
 
 class LoginScreen extends StatefulWidget {
-
   const LoginScreen({Key? key}) : super(key: key);
 
   @override
@@ -36,20 +39,22 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: Palette.primaryColor,
-        body: MultiRepositoryProvider(
-          providers: [
-            RepositoryProvider<AuthRepository>(
-                create: (context) => AuthRepository()),
-          ],
-          child: MultiBlocProvider(
+        body: SafeArea(
+          child: MultiRepositoryProvider(
             providers: [
-              BlocProvider<LoginBloc>(
-                create: (context) => LoginBloc(
-                  authRepository: context.read<AuthRepository>(),
-                ),
-              ),
+              RepositoryProvider<AuthRepository>(
+                  create: (context) => AuthRepository()),
             ],
-            child: const LoginPage(),
+            child: MultiBlocProvider(
+              providers: [
+                BlocProvider<LoginBloc>(
+                  create: (context) => LoginBloc(
+                    authRepository: context.read<AuthRepository>(),
+                  ),
+                ),
+              ],
+              child: const LoginPage(),
+            ),
           ),
         ));
   }
@@ -75,10 +80,9 @@ class _LoginPageState extends State<LoginPage> {
 
   bool loginWithBiometric = false;
 
-
   retriveLoginWithBiometrics() async {
     loginWithBiometric =
-    await SharedPreferenceManager.getFingerPrintLoginEnableClicked();
+        await SharedPreferenceManager.getFingerPrintLoginEnableClicked();
     setState(() {
       loginWithBiometric;
     });
@@ -109,6 +113,7 @@ class _LoginPageState extends State<LoginPage> {
       SingleChildScrollView(
         child: Column(
           children: [
+            actionButton(),
             loginInputView(context),
             BannerView(
               type: BannerType.WithType,
@@ -118,6 +123,45 @@ class _LoginPageState extends State<LoginPage> {
         ),
       ),
     ]);
+  }
+
+  Widget actionButton() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+          horizontal: padding, vertical: extraSmallPadding),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          GestureDetector(
+            onTap: (){
+              final isEnglish =
+                  context.read<LocalizationBloc>().state == const Locale('en');
+              context.read<LocalizationBloc>().add(LocalizationChanged(isEnglish));
+            },
+            child: Image(
+              height: 20,
+              image: AssetImage(
+                  '${AssetsManager.getIconDir()}ic_translate.png'),
+            ),
+          ),
+          const SizedBox(width: 10,),
+          IconButton(
+            icon: Icon(
+              context.read<ThemeBloc>().state == ThemeMode.dark
+                  ? Icons.nights_stay
+                  : Icons.wb_sunny_rounded,
+            ),
+            color: Colors.white,
+            onPressed: () {
+              final isDarkMode =
+                  context.read<ThemeBloc>().state == ThemeMode.dark;
+              context.read<ThemeBloc>().add(ThemeChanged(!isDarkMode));
+            },
+          ),
+
+        ],
+      ),
+    );
   }
 
   Widget loginInputView(BuildContext context) {
@@ -144,7 +188,8 @@ class _LoginPageState extends State<LoginPage> {
         }
       },
       child: Padding(
-        padding: const EdgeInsets.all(padding),
+        padding: const EdgeInsets.only(
+            bottom: padding, left: padding, right: padding),
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Column(
@@ -158,19 +203,15 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget loginForm(BuildContext context) {
-
-    // final LocaleController localeController = Get.find();
     final textColor = Theme.of(context).textTheme.bodyLarge!.color;
 
     return Column(
       children: [
-        const SizedBox(height: 20),
         Container(
           decoration: roundEdges(Palette.white),
-          margin: const EdgeInsets.only(top: margin),
           child: Padding(
             padding:
-            const EdgeInsets.only(left: halfPadding, right: halfPadding),
+                const EdgeInsets.only(left: halfPadding, right: halfPadding),
             child: Image(
               height: 100,
               width: width,
@@ -205,10 +246,12 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     //register text field
                     GestureDetector(
-                      onTap: (){
+                      onTap: () {
                         Navigator.pushNamed(context, RouteConstants.signUpView);
                       },
-                      child: Text(AppLocalizations.of(context)!.register,),
+                      child: Text(
+                        AppLocalizations.of(context)!.register,
+                      ),
                     ),
                   ],
                 ),
@@ -239,7 +282,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
 
                 Text(
-                    AppLocalizations.of(context)!.signInConsent,
+                  AppLocalizations.of(context)!.signInConsent,
                   style: const TextStyle(
                       fontSize: smallTextSize,
                       color: Palette.secondaryTextColor),
@@ -285,7 +328,9 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10,),
+                    const SizedBox(
+                      height: 10,
+                    ),
                   ],
                 )
               ],

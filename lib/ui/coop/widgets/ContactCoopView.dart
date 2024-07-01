@@ -1,9 +1,9 @@
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/ui/coop/bloc/CoopContactBloc.dart';
+import '../../custom/appToolbar/AppToolbar.dart';
 
 class ContactCoopView extends StatelessWidget {
   const ContactCoopView({Key? key}) : super(key: key);
@@ -11,9 +11,49 @@ class ContactCoopView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Container(
-          color: Colors.indigo,
+      body: Column(
+        children: [
+          AppToolbarView(titleName: 'Contact Chandragiri'),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(
+                left: 16.0, // Assuming padding is a defined constant
+                top: 16.0,
+                right: 16.0,
+                bottom: 65.0,
+              ),
+              child: Container(
+                height: MediaQuery.of(context).size.height,
+                child: BlocBuilder<GetCoopContactBloc, ApiResponseState>(
+                  builder: (context, state) {
+                    if (state.status == Status.loading) {
+                      return const Center(child: CircularProgressIndicator());
+                    } else if (state.status == Status.completed) {
+                      return const Center(
+                        child: Text("Hello World"),
+                      );
+                    } else if (state.status == Status.error) {  // Corrected the condition
+                      return const Center(
+                        child: Text("Something Went Wrong"),
+                      );
+                    }
+
+                    return Container(); // Fallback if no condition matches
+                  },
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+
+/*Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
           child: BlocBuilder<GetCoopContactBloc, ApiResponseState>(
             builder: (context, state) {
               switch (state.status) {
@@ -35,7 +75,7 @@ class ContactCoopView extends StatelessWidget {
         ),
       ),
     );
-  }
+  }*/
 
 /*@override
   Widget build(BuildContext context) {

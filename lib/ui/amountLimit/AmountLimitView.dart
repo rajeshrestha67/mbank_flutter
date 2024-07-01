@@ -22,6 +22,7 @@ import '../custom/appToolbar/AppToolbar.dart';
 import '../dashboard/home/bloc/HomeBloc.dart';
 import '../dashboard/home/bloc/HomeEvent.dart';
 import '../widgets/accounts/bloc/AccountBloc.dart';
+import '../widgets/accounts/bloc/AccountEvent.dart';
 import '../widgets/accounts/repository/AccountRepository.dart';
 import 'bloc/AmountLimitBloc.dart';
 import 'bloc/AmountLimitEvent.dart';
@@ -36,48 +37,42 @@ class AmountLimitView extends StatefulWidget {
 class _AmountLimitViewState extends State<AmountLimitView> {
   late LimitResponseDetail limitResponseDetail;
 
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   context.read<AmountLimitBloc>().add(
-  //     AmountLimitRequest(
-  //       ProfileTypes.CustomerProfile,
-  //       "001APPDEMOACCOUNT",
-  //     ),
-  //   );
-  // }
+  late AccountDetail selectedAccount;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: MultiRepositoryProvider(
-        providers: [
-          RepositoryProvider(create: (context) => AmountLimitRepository()),
-          RepositoryProvider<HomeRepository>(
-            create: (context) => HomeRepository(),
-          ),
-          RepositoryProvider<AccountRepository>(
-              create: (context) => AccountRepository()),
-        ],
-        child: MultiBlocProvider(
+      body: SafeArea(
+        child: MultiRepositoryProvider(
           providers: [
-            BlocProvider<AmountLimitBloc>(
-              create: (context) => AmountLimitBloc(
-                amountLimitRepository: context.read<AmountLimitRepository>(),
-              ),
+            RepositoryProvider(create: (context) => AmountLimitRepository()),
+            RepositoryProvider<HomeRepository>(
+              create: (context) => HomeRepository(),
             ),
-            BlocProvider<CustomerDetailBloc>(
-              create: (context) => HomeBloc(
-                homeRepository: context.read<HomeRepository>(),
-              )..add(FetchUserDetail()),
-            ),
-            BlocProvider<AccountBloc>(
-              create: (context) => AccountBloc(
-                accountRepository: context.read<AccountRepository>(),
-              ),
+            RepositoryProvider<AccountRepository>(
+              create: (context) => AccountRepository(),
             ),
           ],
-          child: _buildCustomerDetails(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<AmountLimitBloc>(
+                create: (context) => AmountLimitBloc(
+                  amountLimitRepository: context.read<AmountLimitRepository>(),
+                ),
+              ),
+              BlocProvider<CustomerDetailBloc>(
+                create: (context) => HomeBloc(
+                  homeRepository: context.read<HomeRepository>(),
+                )..add(FetchUserDetail()),
+              ),
+              BlocProvider<AccountBloc>(
+                create: (context) => AccountBloc(
+                    accountRepository: context.read<AccountRepository>())
+                  ..add(FetchCustomerDetails()),
+              ),
+            ],
+            child: _buildCustomerDetails(),
+          ),
         ),
       ),
     );
@@ -85,27 +80,42 @@ class _AmountLimitViewState extends State<AmountLimitView> {
 
   Widget _buildCustomerDetails() {
     return BlocBuilder<CustomerDetailBloc, ApiResponseState>(
-      builder: (context, state) {
-        if (state.status == Status.loading) {
+      builder: (context, customerState) {
+        if (customerState.status == Status.loading) {
           return const Center(child: CircularProgressIndicator());
-          // return Container();
-        } else if (state.status == Status.completed) {
-          return customerDetailsAccountNumber(state.data);
-        } else if (state.status == Status.error) {
-          return const Text("There is an error in fetching account details");
+        } else if (customerState.status == Status.completed) {
+          return BlocBuilder<AccountBloc, ApiResponseState>(
+            builder: (context, accountState) {
+              if (accountState.status == Status.loading) {
+                return const Center(child: CircularProgressIndicator());
+              } else if (accountState.status == Status.completed) {
+                return customerDetailsAccountNumber(
+                    customerState.data, accountState.data);
+              } else if (accountState.status == Status.error) {
+                return const Text("Error fetching account details");
+              } else {
+                return const SizedBox.shrink();
+              }
+            },
+          );
+        } else if (customerState.status == Status.error) {
+          return const Text("Error fetching customer details");
         } else {
-          return Container();
+          return const SizedBox.shrink();
         }
       },
     );
   }
 
-  Widget customerDetailsAccountNumber(CustomerDetails userDetails) {
-    final selectedAccount = userDetails.accountDetail![0].accountNumber;
+  Widget customerDetailsAccountNumber(
+      CustomerDetails userDetails, List<AccountDetail> accountDetailsList) {
+    selectedAccount = getPrimaryAccount(accountDetailsList);
+
     return BlocBuilder<AmountLimitBloc, ApiResponseState>(
       builder: (context, state) {
         if (state.status == Status.completed) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) {
               showAmountLimit(context, state.data);
             },
           );
@@ -119,51 +129,25 @@ class _AmountLimitViewState extends State<AmountLimitView> {
           });
         }
         return GestureDetector(
-          onTap: (){
+          onTap: () {
             context.read<AmountLimitBloc>().add(
-              AmountLimitRequest(
-                ProfileTypes.CustomerProfile,
-                selectedAccount!,
-              ),
-            );
+                  AmountLimitRequest(
+                    ProfileTypes.CustomerProfile,
+                    selectedAccount.accountNumber as String,
+                  ),
+                );
           },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 80.0),
-            child: Text("hello"),
+          child: const Center(
+            child: Text(
+              "Click Me",
+              style: TextStyle(fontSize: 55),
+            ),
           ),
         );
       },
     );
   }
 
-// Widget customerDetailsAccountNumber(List<AccountDetail> accountDetailsList) {
-//   final selectedAccount = getPrimaryAccount(accountDetailsList);
-//   return Container(
-//     height: 200,
-//     color: Colors.greenAccent,
-//     child: BlocBuilder<AmountLimitBloc, ApiResponseState>(
-//       builder: (context, state) {
-//         if (state.status == Status.completed) {
-//           if (state.data != null) {
-//             WidgetsBinding.instance.addPostFrameCallback((_) {
-//               showAmountLimit(context, state.data);
-//             });
-//           }
-//         } else if (state.status == Status.error) {
-//           WidgetsBinding.instance.addPostFrameCallback((_) {
-//             DialogManager.showErrorDialog(
-//                 title: "Error", description: "Invalid data");
-//             LoadingDialog.hide(context);
-//             Toastutils.showToast(state.exception.message);
-//             ErrorHandler.handleError(state.exception);
-//           });
-//         }
-//         return Container();
-//       }
-//     ),
-//   );
-// }
-//
   void showAmountLimit(BuildContext context, LimitResponse data) {
     limitResponseDetail = data.detail!;
 

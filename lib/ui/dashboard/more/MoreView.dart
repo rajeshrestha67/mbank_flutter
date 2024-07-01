@@ -4,11 +4,15 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/support/RouteTransition/route_transition.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/AmountLimitView.dart';
+import 'package:mbank_app_flutter/ui/change_mPin/change_mPin.dart';
+import 'package:mbank_app_flutter/ui/contact_mbank/contact_mbank.dart';
+import 'package:mbank_app_flutter/ui/coop/widgets/ContactCoopView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/widget/gesture_detector.dart';
 import 'package:mbank_app_flutter/ui/modeSetting/mode_setting.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../network/ErrorHandler.dart';
+import '../../../network/apiResponse/BeneficiaryResponseDetails.dart';
 import '../../../network/apiResponse/LimitResponse.dart';
 import '../../../network/apiResponse/LimitResponseDetail.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
@@ -17,11 +21,13 @@ import '../../../network/base/ApiResponseState.dart';
 import '../../../network/repository/AmountLimitRepository.dart';
 import '../../../network/repository/HomeRepository.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
+import '../../../support/RouteContants.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/dialogs/DialogManager.dart';
 import '../../../support/utils/dialogs/LoadingDialog.dart';
 import '../../amountLimit/bloc/AmountLimitBloc.dart';
 import '../../amountLimit/bloc/AmountLimitEvent.dart';
+import '../../beneficiary/SelectBeneficiaryView.dart';
 import '../../customContainerDesign/abstract_background_painter.dart';
 import '../../customContainerDesign/bottom_circular_clipper.dart';
 import '../../decoration/TextStyleManager.dart';
@@ -86,6 +92,14 @@ class MorePage extends StatefulWidget {
 class _MorePageState extends State<MorePage> {
   final color = Colors.grey.shade300;
 
+  bool isSelectBranch = false;
+  //Object data from Beneficiary
+  late BeneficiaryResponseDetails selectedBeneficiary;
+  // Text Controller
+  TextEditingController accountNumberController = TextEditingController();
+  TextEditingController accountHolderController = TextEditingController();
+  String branchName = 'Select Branch';
+
   late AccountDetail selectedAccount;
   late CustomerDetails customerDetails;
   late LimitResponseDetail limitResponseDetail;
@@ -136,47 +150,7 @@ class _MorePageState extends State<MorePage> {
             ),
             child: Column(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.only(
-                          top: largePadding, left: mediumPadding),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          RichText(
-                            text: TextSpan(
-                              style:
-                              regularTextStyle(Palette.primaryColor, false),
-                              children: <TextSpan>[
-                                TextSpan(
-                                    text: 'Luis Shrestha',
-                                    style:
-                                    regularTextStyleWithOutColorAndLargerText(
-                                        true)),
-                              ],
-                            ),
-                          ),
-                          RichText(
-                            text: TextSpan(
-                              text: 'Available Balance: ',
-                              style:
-                              regularTextStyle(Palette.primaryColor, false),
-                              children: <TextSpan>[
-                                TextSpan(
-                                    text: ' NPR. 99000',
-                                    style:
-                                    regularTextStyleWithOutColorAndLargerText(
-                                        true)),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                _buildCustomerInformation(),
                 const SizedBox(
                   height: 16,
                 ),
@@ -247,7 +221,13 @@ class _MorePageState extends State<MorePage> {
                   icon: Icons.person_add_alt_1,
                   title: "Add Beneficiary",
                   subTitle: 'Add Beneficiary to your account',
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.of(context).push(
+                      customPageRouteBuilder(
+                        SelectBeneficiaryView(beneficiaryCallback: onBeneficiarySelected,),
+                      ),
+                    );
+                  },
                   iconColor: Theme.of(context).iconTheme.color,
                   titleColor: Palette.black,
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
@@ -315,7 +295,7 @@ class _MorePageState extends State<MorePage> {
                   icon: Icons.fingerprint,
                   title: "Setup Biometric",
                   subTitle:
-                  'Setup your Fingerprint and face unlock while login',
+                      'Setup your Fingerprint and face unlock while login',
                   onTap: () {},
                   iconColor: Theme.of(context).iconTheme.color,
                   titleColor: Palette.black,
@@ -328,7 +308,10 @@ class _MorePageState extends State<MorePage> {
                   icon: Icons.change_circle_outlined,
                   title: "Change mPin",
                   subTitle: 'Change Your mPin',
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.of(context)
+                        .push(customPageRouteBuilder(const ChangeMPin()));
+                  },
                   iconColor: Theme.of(context).iconTheme.color,
                   titleColor: Palette.black,
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
@@ -341,7 +324,8 @@ class _MorePageState extends State<MorePage> {
                   title: "My limit",
                   subTitle: 'my limit',
                   onTap: () {
-                    Navigator.of(context).push(customPageRouteBuilder(const AmountLimitView()));
+                    Navigator.of(context)
+                        .push(customPageRouteBuilder(const AmountLimitView()));
                   },
                   iconColor: Theme.of(context).iconTheme.color,
                   titleColor: Palette.black,
@@ -385,10 +369,14 @@ class _MorePageState extends State<MorePage> {
                 CustomGestureDetector(
                   icon: Icons.settings_applications_rounded,
                   title: "Mode Settings",
-                  subTitle: 'Change to Dark Theme or Light Theme',
+                  subTitle:
+                      'change theme to dark/light and language to \nenglish/nepali',
                   onTap: () {
-                    Navigator.of(context)
-                        .push(customPageRouteBuilder(const ModeSettingView()));
+                    Navigator.of(context).push(
+                      customPageRouteBuilder(
+                        const ModeSettingView(),
+                      ),
+                    );
                   },
                   iconColor: Theme.of(context).iconTheme.color,
                   titleColor: Palette.black,
@@ -433,7 +421,13 @@ class _MorePageState extends State<MorePage> {
                   icon: Icons.phone,
                   title: "Contact Us",
                   subTitle: 'Contact Us via phone or email',
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.of(context).push(
+                      customPageRouteBuilder(
+                        ContactCoopView()
+                      ),
+                    );
+                  },
                   iconColor: Theme.of(context).iconTheme.color,
                   titleColor: Palette.black,
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
@@ -445,7 +439,13 @@ class _MorePageState extends State<MorePage> {
                   icon: Icons.perm_phone_msg_rounded,
                   title: "Contact mBank",
                   subTitle: 'Contact mBank Technology',
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.of(context).push(
+                      customPageRouteBuilder(
+                        const ContactMbank(),
+                      ),
+                    );
+                  },
                   iconColor: Theme.of(context).iconTheme.color,
                   titleColor: Palette.black,
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
@@ -481,7 +481,9 @@ class _MorePageState extends State<MorePage> {
                   icon: Icons.logout_rounded,
                   title: AppLocalizations.of(context)!.logout,
                   subTitle: 'Logout of This App',
-                  onTap: () {},
+                  onTap: () {
+                    _showLogoutDialog();
+                  },
                   iconColor: Theme.of(context).iconTheme.color,
                   titleColor: Palette.black,
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
@@ -494,4 +496,97 @@ class _MorePageState extends State<MorePage> {
     );
   }
 
+  Widget _buildCustomerInformation() {
+    return BlocBuilder<CustomerDetailBloc, ApiResponseState>(
+      builder: (context, state) {
+        if (state.status == Status.loading) {
+          return const Center(child: CircularProgressIndicator());
+          // return Container();
+        } else if (state.status == Status.completed) {
+          return personalInformation(state.data);
+        } else if (state.status == Status.error) {
+          return const Text("There is an error in fetching account details");
+        } else {
+          return Container();
+        }
+      },
+    );
+  }
+
+  Widget personalInformation(CustomerDetails userDetails) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Container(
+          padding:
+              const EdgeInsets.only(top: largePadding, left: mediumPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              RichText(
+                text: TextSpan(
+                  style: regularTextStyle(Palette.primaryColor, false),
+                  children: <TextSpan>[
+                    TextSpan(
+                        text: userDetails.fullName,
+                        // text: "Luis Shrestha",
+                        style: regularTextStyleWithOutColorAndLargerText(true)),
+                  ],
+                ),
+              ),
+              RichText(
+                text: TextSpan(
+                  text: "Available Balance",
+                  style: regularTextStyle(Palette.primaryColor, false),
+                  children: <TextSpan>[
+                    TextSpan(
+                        // text: ' NPR. 99000',
+                        text: userDetails.accountDetail![0].availableBalance,
+                        style: regularTextStyleWithOutColorAndLargerText(true)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  void onBeneficiarySelected(BeneficiaryResponseDetails beneficiary) {
+    setState(() {
+      selectedBeneficiary = beneficiary;
+      isSelectBranch = true;
+      accountNumberController.text =
+          selectedBeneficiary.accountNumber.toString().substring(3);
+      accountHolderController.text = selectedBeneficiary.name.toString();
+      branchName = selectedBeneficiary.bankBranchName.toString();
+        });
+  }
+
+  void _showLogoutDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Are you sure  want to Logout?'),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: const Text('OK'),
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.pushNamed(context, RouteConstants.loginView);
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
 }

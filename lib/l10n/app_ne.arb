@@ -196,5 +196,9 @@
   "remainingDailyAmountLimit": "बाँकी दैनिक रकम सीमा",
   "forThisMonth": "यस महिनाको लागि",
   "transactionAmountForThisMonth": "यस महिनाको लागि लेनदेन रकम (NPR)",
-  "remainingMonthlyAmountLimit": "बाँकी मासिक रकम सीमा"
+  "remainingMonthlyAmountLimit": "बाँकी मासिक रकम सीमा",
+
+  "enterYourOldPin": "आफ्नो पुरानो पिन प्रविष्ट गर्नुहोस्",
+    "enterYourNewPin": "आफ्नो नयाँ पिन प्रविष्ट गर्नुहोस्",
+    "reTypeYourNewPin": "आफ्नो नयाँ पिन पुन: टाइप गर्नुहोस्"
 }

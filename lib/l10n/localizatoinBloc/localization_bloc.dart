@@ -10,7 +10,7 @@ class LocalizationBloc extends Bloc<LocalizationEvent, Locale> {
 
   void _onLocalizationChanged(LocalizationChanged event, Emitter<Locale> emit) {
     emit(
-      event.isEnglish ? const Locale('en') : const Locale('ne'),
+      event.isEnglish ? const Locale('ne') : const Locale('en'),
     );
   }
 }

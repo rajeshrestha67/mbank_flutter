@@ -21,7 +21,6 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
-import '../../../l10n/localizatoinBloc/localization_bloc.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
 import '../../categoryServices/serviceList/CategoryServiceListView.dart';
@@ -99,7 +98,6 @@ class _HomePageState extends State<HomePage> {
       child: Container(
         // color: Colors.grey.shade200,
         color: Theme.of(context).colorScheme.surface,
-
         child: Column(
           children: [
             Stack(
@@ -128,8 +126,9 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
             loadEventView(),
-
-            const SizedBox(height: 12,),
+            const SizedBox(
+              height: 12,
+            ),
             Stack(
               alignment: Alignment.centerRight,
               children: [
@@ -138,7 +137,8 @@ class _HomePageState extends State<HomePage> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const QuickPayment()),
+                      MaterialPageRoute(
+                          builder: (context) => const QuickPayment()),
                     );
                   },
                   child: Container(
@@ -422,29 +422,15 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: padding, right: padding, top: 24),
+            padding:
+                const EdgeInsets.only(left: padding, right: padding, top: 24),
             child: Row(
               children: [
                 Text(
                   AppLocalizations.of(context)!.quickPayments,
-                  // style: mediumHeadingStyle(Palette.textColor),
                   style: mediumHeadingStyle(textColor!),
                 ),
                 const Spacer(),
-                GestureDetector(
-                  onTap: (){
-                    bool isEnglish = context.read<LocalizationBloc>().state == const Locale('en');
-                    context.read<LocalizationBloc>().add(
-                      LocalizationChanged(!isEnglish),
-                    );
-                    print(!isEnglish);
-                  },
-                  child: Text(
-                    context.read<LocalizationBloc>().state == const Locale('en')
-                        ?  AppLocalizations.of(context)!.changeToNepali
-                        :  AppLocalizations.of(context)!.changeToEnglish,
-                  ),
-                ),
               ],
             ),
           ),
@@ -498,18 +484,18 @@ class _HomePageState extends State<HomePage> {
                     List<Services> serviceList = categoryDetails.services!;
                     Navigator.push(context,
                         MaterialPageRoute(builder: (context) {
-                          return CategoryServiceListView(
-                              title: categoryDetails.name ?? '',
-                              serviceList: serviceList);
-                        }));
+                      return CategoryServiceListView(
+                          title: categoryDetails.name ?? '',
+                          serviceList: serviceList);
+                    }));
                   } else {
                     if (categoryDetails.services != null &&
                         categoryDetails.services!.isNotEmpty) {
                       Services services = categoryDetails.services![0];
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
-                            return CategoryServiceView(services: services);
-                          }));
+                        return CategoryServiceView(services: services);
+                      }));
                     }
                   }
 
