@@ -28,6 +28,7 @@ import '../../../support/utils/dialogs/LoadingDialog.dart';
 import '../../amountLimit/bloc/AmountLimitBloc.dart';
 import '../../amountLimit/bloc/AmountLimitEvent.dart';
 import '../../beneficiary/SelectBeneficiaryView.dart';
+import '../../coop/ContactCoopScreen.dart';
 import '../../customContainerDesign/abstract_background_painter.dart';
 import '../../customContainerDesign/bottom_circular_clipper.dart';
 import '../../decoration/TextStyleManager.dart';
@@ -93,8 +94,10 @@ class _MorePageState extends State<MorePage> {
   final color = Colors.grey.shade300;
 
   bool isSelectBranch = false;
+
   //Object data from Beneficiary
   late BeneficiaryResponseDetails selectedBeneficiary;
+
   // Text Controller
   TextEditingController accountNumberController = TextEditingController();
   TextEditingController accountHolderController = TextEditingController();
@@ -224,7 +227,9 @@ class _MorePageState extends State<MorePage> {
                   onTap: () {
                     Navigator.of(context).push(
                       customPageRouteBuilder(
-                        SelectBeneficiaryView(beneficiaryCallback: onBeneficiarySelected,),
+                        SelectBeneficiaryView(
+                          beneficiaryCallback: onBeneficiarySelected,
+                        ),
                       ),
                     );
                   },
@@ -423,9 +428,7 @@ class _MorePageState extends State<MorePage> {
                   subTitle: 'Contact Us via phone or email',
                   onTap: () {
                     Navigator.of(context).push(
-                      customPageRouteBuilder(
-                        ContactCoopView()
-                      ),
+                      customPageRouteBuilder(const CoopContactScreen()),
                     );
                   },
                   iconColor: Theme.of(context).iconTheme.color,
@@ -561,7 +564,7 @@ class _MorePageState extends State<MorePage> {
           selectedBeneficiary.accountNumber.toString().substring(3);
       accountHolderController.text = selectedBeneficiary.name.toString();
       branchName = selectedBeneficiary.bankBranchName.toString();
-        });
+    });
   }
 
   void _showLogoutDialog() {

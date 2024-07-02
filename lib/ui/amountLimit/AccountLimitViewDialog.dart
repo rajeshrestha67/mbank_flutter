@@ -6,17 +6,17 @@ import 'package:mbank_app_flutter/network/apiResponse/LimitResponseDetail.dart';
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
 
-class AccountLimitView extends StatefulWidget {
+class AccountLimitViewDialog extends StatefulWidget {
   final LimitResponseDetail limitResponseDetail;
 
-  const AccountLimitView({Key? key, required this.limitResponseDetail})
+  const AccountLimitViewDialog({Key? key, required this.limitResponseDetail})
       : super(key: key);
 
   @override
-  State<AccountLimitView> createState() => _AccountLimitViewState();
+  State<AccountLimitViewDialog> createState() => _AccountLimitViewDialogState();
 }
 
-class _AccountLimitViewState extends State<AccountLimitView> {
+class _AccountLimitViewDialogState extends State<AccountLimitViewDialog> {
   late LimitResponseDetail limitResponseDetail;
   late double amountLimit;
 

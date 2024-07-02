@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/pojo/OnBoardingData.dart';
+
+import '../../support/RouteContants.dart';
+import '../../support/utils/SharedPreferenceManager.dart';
 
 class OnBoardingInstance extends StatelessWidget {
   final OnBoardingData onBoardingData;
@@ -16,19 +20,21 @@ class OnBoardingInstance extends StatelessWidget {
       child: Column(
         children: <Widget>[
           Stack(
+            alignment: Alignment.topRight,
             children: [
               Opacity(
-                opacity: 0.3,
+                opacity: 0.6,
                 child: Container(
                   height: height * 0.5,
                   color: Palette.primaryColor,
                 ),
               ),
+
               Center(
                 child: Image.asset(
                   onBoardingData.image,
                   height: height * 0.5,
-                )/*.animate().scale(duration: 1000.ms)*/,
+                ) /*.animate().scale(duration: 1000.ms)*/,
               ),
             ],
           ),

@@ -11,7 +11,7 @@ import 'package:mbank_app_flutter/network/repository/AmountLimitRepository.dart'
 import 'package:mbank_app_flutter/network/repository/FundTransferRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
-import 'package:mbank_app_flutter/ui/amountLimit/AccountLimitView.dart';
+import 'package:mbank_app_flutter/ui/amountLimit/AccountLimitViewDialog.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitBloc.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitEvent.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
@@ -589,7 +589,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return AccountLimitView(limitResponseDetail: limitResponseDetail);
+        return AccountLimitViewDialog(limitResponseDetail: limitResponseDetail);
       },
     );
   }
