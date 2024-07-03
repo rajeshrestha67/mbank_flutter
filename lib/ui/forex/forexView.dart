@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/ForexResponse.dart';
-import 'package:mbank_app_flutter/network/apiResponse/ForexResponseDetails.dart';
 import 'package:mbank_app_flutter/network/repository/ForexRepository.dart';
 import 'package:mbank_app_flutter/ui/forex/bloc/forex_bloc.dart';
-
-import '../../configs/Palette.dart';
 import '../../network/base/ApiResponseState.dart';
 import '../custom/appToolbar/AppToolbar.dart';
 
