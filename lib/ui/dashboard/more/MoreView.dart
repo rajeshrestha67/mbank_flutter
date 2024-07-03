@@ -28,6 +28,7 @@ import '../../../support/utils/dialogs/LoadingDialog.dart';
 import '../../amountLimit/bloc/AmountLimitBloc.dart';
 import '../../amountLimit/bloc/AmountLimitEvent.dart';
 import '../../beneficiary/SelectBeneficiaryView.dart';
+import '../../biometricSetup/BiometricSetupView.dart';
 import '../../coop/ContactCoopScreen.dart';
 import '../../customContainerDesign/abstract_background_painter.dart';
 import '../../customContainerDesign/bottom_circular_clipper.dart';
@@ -301,7 +302,11 @@ class _MorePageState extends State<MorePage> {
                   title: "Setup Biometric",
                   subTitle:
                       'Setup your Fingerprint and face unlock while login',
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.of(context)
+                        .push(customPageRouteBuilder(const BiometricSetupView()));
+
+                  },
                   iconColor: Theme.of(context).iconTheme.color,
                   titleColor: Palette.black,
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,

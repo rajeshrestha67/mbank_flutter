@@ -62,7 +62,8 @@ class NetworkService {
       dioNetworkService.options.headers = headers;
     }
     try {
-      final response = await dioNetworkService.post(endpointUrl, queryParameters: params, data: bodyParams);
+      final response = await dioNetworkService.post(endpointUrl,
+          queryParameters: params, data: bodyParams);
 
       return handleResponse(response);
     } on DioException catch (error) {
@@ -74,7 +75,10 @@ class NetworkService {
     }
   }
 
-  Future<dynamic> postMultiPart(String endpointUrl,  File image,) async {
+  Future<dynamic> postMultiPart(
+    String endpointUrl,
+    File image,
+  ) async {
     try {
       var formData = FormData.fromMap({
         'image': await MultipartFile.fromFile(image.path, filename: 'image'),
@@ -84,8 +88,7 @@ class NetworkService {
         data: formData,
       );
       if (response.statusCode == 200) {
-
-      } else if(response.statusCode == 200) {
+      } else if (response.statusCode == 200) {
         //BotToast is a package for toasts available on pub.dev
 
         Toastutils.showToast('Validation Error Occurs');
@@ -96,8 +99,8 @@ class NetworkService {
     } catch (_) {
       throw 'Something Went Wrong';
     }
-
   }
+
 // Future<dynamic> postMultiPart(String endpointUrl, Map<String, dynamic>? headers, File image,) async {
 //     try {
 //       if (headers != null) {
@@ -127,10 +130,6 @@ class NetworkService {
 //       return null; // Return null or an appropriate value in case of an error
 //     }
 //   }
-
-
-
-
 
   dynamic handleResponse(Response response) {
     switch (response.statusCode) {
