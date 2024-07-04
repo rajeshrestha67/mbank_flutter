@@ -1,7 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/l10n/localizatoinBloc/localization_bloc.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
@@ -10,10 +8,13 @@ import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
+import 'package:mbank_app_flutter/ui/contact_mbank/contact_mbank.dart';
+import 'package:mbank_app_flutter/ui/coop/ContactCoopScreen.dart';
 import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/ui/forex/forexView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
@@ -48,9 +49,10 @@ class _LoginScreenState extends State<LoginScreen> {
             child: MultiBlocProvider(
               providers: [
                 BlocProvider<LoginBloc>(
-                  create: (context) => LoginBloc(
-                    authRepository: context.read<AuthRepository>(),
-                  ),
+                  create: (context) =>
+                      LoginBloc(
+                        authRepository: context.read<AuthRepository>(),
+                      ),
                 ),
               ],
               child: const LoginPage(),
@@ -80,9 +82,58 @@ class _LoginPageState extends State<LoginPage> {
 
   bool loginWithBiometric = false;
 
+  final List<Map<String, dynamic>> quickServiceCategoriesDetails = [
+    {
+      'icon': 'assets/icons/ic_product_and_services.png',
+      'title': 'Product',
+      'destination': null
+    },
+    {
+      'icon': 'assets/icons/ic_forex.png',
+      'title': 'Forex',
+      'destination': const ForexView(),
+    },
+    {
+      'icon': 'assets/icons/ic_branch.png',
+      'title': 'Branch',
+      'destination': null
+    },
+    {'icon': 'assets/icons/ic_map.png', 'title': 'Map', 'destination': null},
+    {
+      'icon': 'assets/icons/ic_phonebook.png',
+      'title': 'Contact Us',
+      'destination': const CoopContactScreen(),
+    },
+    {
+      'icon': 'assets/icons/ic_product_and_services.png',
+      'title': 'mBank',
+      'destination': const ContactMbank(),
+    },
+    {
+      'icon': 'assets/icons/ic_scan_and_pay.png',
+      'title': 'QR Merchant list',
+      'destination': null
+    },
+    {
+      'icon': 'assets/icons/ic_calendar.png',
+      'title': 'Calender',
+      'destination': null
+    },
+    {
+      'icon': 'assets/icons/ic_discount_calculator.png',
+      'title': 'Offer & Services',
+      'destination': null
+    },
+    {
+      'icon': 'assets/icons/ic_feedback.png',
+      'title': 'Feedback',
+      'destination': null
+    },
+  ];
+
   retriveLoginWithBiometrics() async {
     loginWithBiometric =
-        await SharedPreferenceManager.getFingerPrintLoginEnableClicked();
+    await SharedPreferenceManager.getFingerPrintLoginEnableClicked();
     setState(() {
       loginWithBiometric;
     });
@@ -102,27 +153,36 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    width = MediaQuery.of(context).size.width;
-    double height = MediaQuery.of(context).size.height;
-    return Stack(children: [
-      Container(
-        height: height,
-        width: width,
-        decoration: linearGradient(context),
-      ),
-      SingleChildScrollView(
-        child: Column(
-          children: [
-            actionButton(),
-            loginInputView(context),
-            BannerView(
-              type: BannerType.WithType,
-              bannerService: BannerService.LoginScreenImage,
-            ),
-          ],
+    width = MediaQuery
+        .of(context)
+        .size
+        .width;
+    double height = MediaQuery
+        .of(context)
+        .size
+        .height;
+    return Stack(
+      children: [
+        Container(
+          height: height,
+          width: width,
+          decoration: linearGradient(context),
         ),
-      ),
-    ]);
+        SingleChildScrollView(
+          child: Column(
+            children: [
+              actionButton(),
+              loginInputView(context),
+              quickServices(),
+              BannerView(
+                type: BannerType.WithType,
+                bannerService: BannerService.LoginScreenImage,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 
   Widget actionButton() {
@@ -133,39 +193,51 @@ class _LoginPageState extends State<LoginPage> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           GestureDetector(
-            onTap: (){
+            onTap: () {
               final isEnglish =
-                  context.read<LocalizationBloc>().state == const Locale('en');
-              context.read<LocalizationBloc>().add(LocalizationChanged(isEnglish));
+                  context
+                      .read<LocalizationBloc>()
+                      .state == const Locale('en');
+              context
+                  .read<LocalizationBloc>()
+                  .add(LocalizationChanged(isEnglish));
             },
             child: Image(
               height: 20,
-              image: AssetImage(
-                  '${AssetsManager.getIconDir()}ic_translate.png'),
+              image:
+              AssetImage('${AssetsManager.getIconDir()}ic_translate.png'),
             ),
           ),
-          const SizedBox(width: 10,),
+          const SizedBox(
+            width: 10,
+          ),
           IconButton(
             icon: Icon(
-              context.read<ThemeBloc>().state == ThemeMode.dark
+              context
+                  .read<ThemeBloc>()
+                  .state == ThemeMode.dark
                   ? Icons.nights_stay
                   : Icons.wb_sunny_rounded,
             ),
             color: Colors.white,
             onPressed: () {
               final isDarkMode =
-                  context.read<ThemeBloc>().state == ThemeMode.dark;
+                  context
+                      .read<ThemeBloc>()
+                      .state == ThemeMode.dark;
               context.read<ThemeBloc>().add(ThemeChanged(!isDarkMode));
             },
           ),
-
         ],
       ),
     );
   }
 
   Widget loginInputView(BuildContext context) {
-    width = MediaQuery.of(context).size.width;
+    width = MediaQuery
+        .of(context)
+        .size
+        .width;
     return BlocListener<LoginBloc, ApiResponseState>(
       listener: (context, state) {
         switch (state.status) {
@@ -203,7 +275,11 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget loginForm(BuildContext context) {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
+    final textColor = Theme
+        .of(context)
+        .textTheme
+        .bodyLarge!
+        .color;
 
     return Column(
       children: [
@@ -211,7 +287,7 @@ class _LoginPageState extends State<LoginPage> {
           decoration: roundEdges(Palette.white),
           child: Padding(
             padding:
-                const EdgeInsets.only(left: halfPadding, right: halfPadding),
+            const EdgeInsets.only(left: halfPadding, right: halfPadding),
             child: Image(
               height: 100,
               width: width,
@@ -359,6 +435,82 @@ class _LoginPageState extends State<LoginPage> {
           child: const Text(Strings.login),
         );
       },
+    );
+  }
+
+  Widget quickServices() {
+    return Padding(
+      padding: const EdgeInsets.all(padding),
+      child: Container(
+        decoration: roundEdges(Palette.white),
+        height: 140,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(padding),
+              child: Text(
+                "Quick Services",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              ),
+            ),
+            quickServicesCategories(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget quickServicesCategories() {
+    return SizedBox(
+      height: 70,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: quickServiceCategoriesDetails.length,
+        itemBuilder: (context, index) {
+          final category = quickServiceCategoriesDetails[index];
+          return GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context, MaterialPageRoute(builder: (context) => category['destination']),);
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: padding),
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 50,
+                    width: 60,
+                    child: Card(
+                      elevation: 3,
+                      color: Palette.white,
+                      child: Center(
+                        child: SizedBox(
+                          height: 32,
+                          child: category['icon'] != null
+                              ? Image.asset(
+                            category['icon'],
+                            color: Theme
+                                .of(context)
+                                .iconTheme
+                                .color,
+                          )
+                              : const Icon(Icons.error),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    category['title'],
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 
