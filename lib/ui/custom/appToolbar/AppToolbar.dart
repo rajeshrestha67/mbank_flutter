@@ -25,7 +25,7 @@ class _AppToolbarViewState extends State<AppToolbarView> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Container(
-        color: Palette.getBackgroundColorWithOpacity(),
+        // color: Palette.getBackgroundColorWithOpacity(),
         height: kToolbarHeight,
         child: Row(
           children: [
@@ -33,12 +33,12 @@ class _AppToolbarViewState extends State<AppToolbarView> {
               onTap: () {
                 Navigator.pop(context, true);
               },
-              child: SizedBox(
+              child: const SizedBox(
                 height: 48,
                 width: 48,
                 child: Icon(
                   Icons.arrow_back_ios_new,
-                  color: Palette.primaryColor,
+                  color: Palette.black,
                   size: 18,
                 ),
               ),
@@ -47,15 +47,16 @@ class _AppToolbarViewState extends State<AppToolbarView> {
               child: Center(
                 child: Text(
                   widget.titleName ?? '',
-                  style: const TextStyle(
-                      color: Palette.black,
+                  style: TextStyle(
+                      // color: Palette.black,
+                      color: Theme.of(context).textTheme.bodyLarge!.color,
                       fontSize: mediumTextSize,
                       fontFamily: Strings.fontFamily,
-                      fontWeight: FontWeight.normal),
+                      fontWeight: FontWeight.bold),
                 ),
               ),
             ),
-            const SizedBox(width: 48)
+            const SizedBox(width: 48),
           ],
         ),
       ),

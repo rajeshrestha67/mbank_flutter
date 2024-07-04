@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
@@ -9,10 +8,11 @@ import '../../../configs/Strings.dart';
 import '../../../network/ErrorHandler.dart';
 import '../../../network/base/ApiResponseState.dart';
 import '../../../network/repository/AuthRepository.dart';
-import '../../../network/repository/BankBannerRepository.dart';
 import '../../../support/utils/AssetsManager.dart';
 import '../../../support/utils/dialogs/LoadingDialog.dart';
 import 'bloc/authBloc/login_bloc.dart';
+
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LoginDialog extends StatefulWidget {
   const LoginDialog({Key? key}) : super(key: key);
@@ -65,7 +65,7 @@ class _LoginDialogViewState extends State<LoginDialogView> {
           case Status.loading:
             //show loading screen
             // const CircularProgressIndicator();
-            LoadingDialog.show(context, key: ObjectKey("Logging in"));
+            LoadingDialog.show(context, key: const ObjectKey("Logging in"));
             break;
           case Status.completed:
             LoadingDialog.hide(context);
@@ -109,17 +109,17 @@ class _LoginDialogViewState extends State<LoginDialogView> {
             ),
           ],
         ),
-        const Text(
-          Strings.enterYourCredentialsBelowToLogin,
-          style: TextStyle(fontSize: 12, color: Palette.textColor),
+        Text(
+          AppLocalizations.of(context)!.enterYourCredentialsBelowToLogin,
+          style: const TextStyle(fontSize: 12, color: Palette.textColor),
         ),
         Padding(
           padding: const EdgeInsets.all(padding),
           child: Column(
             children: [
-              const Text(
-                Strings.login,
-                style: TextStyle(
+              Text(
+                AppLocalizations.of(context)!.login,
+                style: const TextStyle(
                     color: Palette.textColor,
                     fontSize: largeTextSize,
                     fontFamily: 'Louis',
@@ -139,9 +139,9 @@ class _LoginDialogViewState extends State<LoginDialogView> {
                 ),
               ),
 
-              const Text(
-                Strings.signInConsent,
-                style: TextStyle(
+              Text(
+                AppLocalizations.of(context)!.signInConsent,
+                style: const TextStyle(
                     fontSize: smallTextSize, color: Palette.secondaryTextColor),
               ),
 
@@ -154,23 +154,23 @@ class _LoginDialogViewState extends State<LoginDialogView> {
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: const [
+                children: [
                   //forgot password
                   Text(
-                    Strings.forgotPassword,
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.forgotPassword,
+                    style: const TextStyle(
                         fontSize: smallTextSize,
                         color: Palette.secondaryTextColor),
                   ),
                   Text(
-                    Strings.loginHelp,
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.loginHelp,
+                    style: const TextStyle(
                         fontSize: smallTextSize,
                         color: Palette.secondaryTextColor),
                   ),
                   Text(
-                    Strings.faq,
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.faq,
+                    style: const TextStyle(
                         fontSize: smallTextSize,
                         color: Palette.secondaryTextColor),
                   ),
@@ -190,7 +190,7 @@ class _LoginDialogViewState extends State<LoginDialogView> {
         filled: true,
         fillColor: Palette.editTextBgColor,
         prefixIcon: const Icon(Icons.person_2_outlined),
-        hintText: Strings.mobileNumber,
+        hintText: AppLocalizations.of(context)!.mobileNumber,
         hintStyle: const TextStyle(
           color: Palette.hintTextColor,
           fontFamily: Strings.fontFamily,
@@ -223,7 +223,7 @@ class _LoginDialogViewState extends State<LoginDialogView> {
             Icons.key,
             color: Palette.hintTextColor,
           ),
-          hintText: Strings.password,
+          hintText: AppLocalizations.of(context)!.password,
           hintStyle: const TextStyle(
               color: Palette.hintTextColor, fontFamily: Strings.fontFamily),
           enabledBorder: OutlineInputBorder(
@@ -248,7 +248,6 @@ class _LoginDialogViewState extends State<LoginDialogView> {
     return BlocBuilder<LoginBloc, ApiResponseState>(
       builder: (context, state) {
         return TextButton(
-          child: const Text(Strings.login),
           style: TextButton.styleFrom(
               foregroundColor: Palette.white,
               backgroundColor: Palette.primaryColor,
@@ -260,6 +259,7 @@ class _LoginDialogViewState extends State<LoginDialogView> {
                 username: mobileNumberController.text,
                 password: passwordController.text));
           },
+          child: Text(AppLocalizations.of(context)!.login),
         );
       },
     );

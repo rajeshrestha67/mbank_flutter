@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FundTransferPayResponse.dart';
@@ -12,13 +11,14 @@ import 'package:mbank_app_flutter/network/repository/AmountLimitRepository.dart'
 import 'package:mbank_app_flutter/network/repository/FundTransferRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
-import 'package:mbank_app_flutter/ui/amountLimit/AccountLimitView.dart';
+import 'package:mbank_app_flutter/ui/amountLimit/AccountLimitViewDialog.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitBloc.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitEvent.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
 
+import '../../../configs/Strings.dart';
 import '../../../network/ErrorHandler.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../network/base/ApiResponseState.dart';
@@ -32,6 +32,8 @@ import '../../transactionSuccessView/TransactionSuccessView.dart';
 import '../../widgets/accounts/AccountSpinnerView.dart';
 import 'bloc/FundTransferBloc.dart';
 import 'bloc/FundTransferEvent.dart';
+
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 const String tag = "FundTransferView";
 
@@ -68,7 +70,7 @@ class _FundTransferViewState extends State<FundTransferView> {
                   create: (context) => AmountLimitBloc(
                       amountLimitRepository:
                           context.read<AmountLimitRepository>())),
-            ], child: FundTransferPage())),
+            ], child: const FundTransferPage())),
       ),
     );
   }
@@ -158,63 +160,60 @@ class _FundTransferPageState extends State<FundTransferPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppToolbarView(titleName: Strings.fundTransfer),
+      appBar:
+          AppToolbarView(titleName: AppLocalizations.of(context)!.fundTransfer),
       body: Container(
         height: MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
         color: Palette.getBackgroundColorWithOpacity(),
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    BlocListener<PaymentBloc, ApiResponseState>(
-                      listener: (context, state) {
-                        switch (state.status) {
-                          case Status.loading:
-                            LoadingDialog.show(context,
-                                key: const ObjectKey("requesting topup.."));
-                            break;
-                          case Status.completed:
-                            LoadingDialog.hide(context);
-                            Navigator.push(context,
-                                MaterialPageRoute(builder: (context) {
-                              FundTransferPayResponse responseData = state.data;
-                              String message = responseData.message ?? "";
-                              String transId =
-                                  responseData.detail!.transactionIdentifier ??
-                                      "";
+        child: Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                BlocListener<PaymentBloc, ApiResponseState>(
+                  listener: (context, state) {
+                    switch (state.status) {
+                      case Status.loading:
+                        LoadingDialog.show(context,
+                            key: const ObjectKey("requesting topup.."));
+                        break;
+                      case Status.completed:
+                        LoadingDialog.hide(context);
+                        Navigator.push(context,
+                            MaterialPageRoute(builder: (context) {
+                          FundTransferPayResponse responseData = state.data;
+                          String message = responseData.message ?? "";
+                          String transId =
+                              responseData.detail!.transactionIdentifier ??
+                                  "";
 
-                              Map<String, String> data = {
-                                "Service :": "Fund Transfer Payment",
-                                "Transaction Id :": transId
-                              };
-                              return TransactionSuccessView(
-                                data: data,
-                                transactionId: transId,
-                                message: message,
-                              );
-                            }));
-                            break;
+                          Map<String, String> data = {
+                            "Service :": "Fund Transfer Payment",
+                            "Transaction Id :": transId
+                          };
+                          return TransactionSuccessView(
+                            data: data,
+                            transactionId: transId,
+                            message: message,
+                          );
+                        }));
+                        break;
 
-                          case Status.error:
-                            LoadingDialog.hide(context);
-                            Toastutils.showToast(state.exception.message);
-                            ErrorHandler.handleError(state.exception);
-                            break;
+                      case Status.error:
+                        LoadingDialog.hide(context);
+                        Toastutils.showToast(state.exception.message);
+                        ErrorHandler.handleError(state.exception);
+                        break;
 
-                          default:
-                            LoadingDialog.hide(context);
-                        }
-                      },
-                      child: mainFundTransferView(),
-                    ),
-                  ],
+                      default:
+                        LoadingDialog.hide(context);
+                    }
+                  },
+                  child: mainFundTransferView(),
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -224,7 +223,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Card(
-        color: Palette.white,
+        // color: Palette.white,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(
             Radius.circular(12),
@@ -311,8 +310,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
             }
           });
         },
-        child: const CustomProceedButton(
-          titleName: Strings.fundTransfer,
+        child: CustomProceedButton(
+          titleName: AppLocalizations.of(context)!.fundTransfer,
         ),
       ),
     );
@@ -402,7 +401,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     return Padding(
       padding: const EdgeInsets.all(halfMargin),
       child: AppTextField(
-        label: Strings.accountHolderName,
+        label: AppLocalizations.of(context)!.accountHolderName,
         keyboardType: TextInputType.text,
         maxLines: 1,
         controller: accountHolderController,
@@ -423,7 +422,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
       child: SizedBox(
         width: MediaQuery.of(context).size.width,
         child: AppTextField(
-          label: Strings.destinationAccountNumber,
+          label: AppLocalizations.of(context)!.destinationAccountNumber,
           keyboardType: TextInputType.text,
           maxLines: 1,
           controller: accountNumberController,
@@ -449,7 +448,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     return Padding(
       padding: const EdgeInsets.all(halfMargin),
       child: AppTextField(
-        label: Strings.remarks,
+        label: AppLocalizations.of(context)!.remarks,
         maxLines: 4,
         keyboardType: TextInputType.text,
         controller: remarksController,
@@ -469,7 +468,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     return Padding(
       padding: const EdgeInsets.all(halfMargin),
       child: AppTextField(
-        label: Strings.amount,
+        label: AppLocalizations.of(context)!.amount,
         keyboardType: TextInputType.number,
         controller: amountController,
         hasError: amountError,
@@ -565,10 +564,16 @@ class _FundTransferPageState extends State<FundTransferPage> {
   Widget selectBeneficiaryIcon() {
     return GestureDetector(
       onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(
-            builder: (context) => SelectBeneficiaryView(
-                  beneficiaryCallback: onBeneficiarySelected,
-                )));
+        WidgetsBinding.instance.addPostFrameCallback((_){
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => SelectBeneficiaryView(
+                beneficiaryCallback: onBeneficiarySelected,
+              ),
+            ),
+          );
+        });
+
       },
       child: Icon(
         Icons.account_circle,
@@ -584,7 +589,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return AccountLimitView(limitResponseDetail: limitResponseDetail);
+        return AccountLimitViewDialog(limitResponseDetail: limitResponseDetail);
       },
     );
   }
@@ -607,13 +612,15 @@ class _FundTransferPageState extends State<FundTransferPage> {
       },
       child: GestureDetector(
         onTap: () {
-          context.read<AmountLimitBloc>().add(AmountLimitRequest(
-              ProfileTypes.CustomerProfile, selectedAccount.accountNumber!));
+          context.read<AmountLimitBloc>().add(
+                AmountLimitRequest(ProfileTypes.CustomerProfile,
+                    selectedAccount.accountNumber!),
+              );
         },
         child: const Icon(
           Icons.info_outline_rounded,
           size: 30,
-          color: Palette.black,
+          // color: Palette.black,
         ),
       ),
     );

@@ -1,10 +1,15 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingInstance.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/pojo/OnBoardingData.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
+import '../../configs/Dimens.dart';
 
 class OnBoardingView extends StatefulWidget {
   const OnBoardingView({Key? key}) : super(key: key);
@@ -15,6 +20,17 @@ class OnBoardingView extends StatefulWidget {
 
 class _OnBoardingView extends State<OnBoardingView> {
   PageController controller = PageController(initialPage: 0, keepPage: true);
+  int currentPage = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    controller.addListener(() {
+      setState(() {
+        currentPage = controller.page!.round();
+      });
+    });
+  }
 
   @override
   void dispose() {
@@ -54,40 +70,62 @@ class _OnBoardingView extends State<OnBoardingView> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.end,
             children: <Widget>[
-              SizedBox(
-                height: height * .8,
-                child: PageView.builder(
-                  controller: controller,
-                  // itemCount: pages.length,
-                  itemBuilder: (_, index) {
-                    return pages[index % pages.length];
-                  },
-                ),
+              Stack(
+                alignment: Alignment.topRight,
+                children: [
+                  SizedBox(
+                    height: height * .8,
+                    child: PageView.builder(
+                      controller: controller,
+                      itemCount: pages.length,
+                      itemBuilder: (_, index) {
+                        return pages[index % pages.length];
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: padding, horizontal: padding),
+                    child: GestureDetector(
+                      child: const Text(
+                        'Skip',
+                        style: TextStyle(
+                            color: Palette.white, fontWeight: FontWeight.bold, fontSize: 16),
+                      ),
+                      onTap: () {
+                        SharedPreferenceManager.setWalkthroughShown(true);
+                        Navigator.pushNamed(context, RouteConstants.signUpView);
+                      },
+                    ),
+                  ),
+                ],
               ),
               SmoothPageIndicator(
                 controller: controller,
                 count: pages.length,
-                effect:  ExpandingDotsEffect(
+                effect: ExpandingDotsEffect(
                     dotHeight: 10,
                     dotWidth: 10,
                     activeDotColor: Palette.accentColor
                     // strokeWidth: 5,
                     ),
               ),
-              const SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
               GestureDetector(
-                  child:  Text(
-                    'Skip',
-                    style: TextStyle(
-                        color: Palette.primaryColor,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  onTap: () {
+                onTap: (){
+                  if (currentPage == pages.length - 1) {
                     SharedPreferenceManager.setWalkthroughShown(true);
                     Navigator.pushNamed(context, RouteConstants.signUpView);
-                  })
+                  } else {
+                    controller.nextPage(
+                      duration: Duration(milliseconds: 300),
+                      curve: Curves.easeIn,
+                    );
+                  }
+                },
+                child: CustomProceedButton(
+                  titleName: currentPage == pages.length - 1 ? "Let's Start" : "Next",
+                ),
+              ),
             ],
           ),
         ),

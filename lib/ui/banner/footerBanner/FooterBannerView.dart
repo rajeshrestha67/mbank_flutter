@@ -1,3 +1,4 @@
+// import 'package:carousel_slider/carousel_slider.dart';
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,6 +8,7 @@ import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 import '../../../configs/Dimens.dart';
 import '../../../network/base/ApiResponseState.dart';
 import '../../../network/repository/BankBannerRepository.dart';
+import '../../decoration/TextStyleManager.dart';
 import '../bloc/BannerBloc.dart';
 import '../bloc/BannerEvent.dart';
 import '../model/BannerPojo.dart';
@@ -49,12 +51,12 @@ class _FooterBannerViewState extends State<FooterBannerView> {
                     bannerService: widget.bannerService, type: widget.type))),
           ),
         ],
-        child: Banner(context),
+        child: banner(context),
       ),
     );
   }
 
-  Widget Banner(BuildContext context) {
+  Widget banner(BuildContext context) {
     return BlocBuilder<FooterBannerBloc, ApiResponseState>(
         builder: (context, state) {
       if (state.status == Status.completed) {
@@ -66,26 +68,41 @@ class _FooterBannerViewState extends State<FooterBannerView> {
   }
 
   Widget loadFooterBanner(List<FooterBannerDetail> bannerDetailList) {
-    return Padding(
-      padding: const EdgeInsets.all(padding),
-      child: SizedBox(
-        height: 130,
-        width: MediaQuery.of(context).size.width,
-        child: Container(
-          decoration: shadowEffect(),
-          child: CarouselSlider(
-              options: CarouselOptions(
-                autoPlay: true,
-                autoPlayInterval: const Duration(seconds: 3),
-                autoPlayAnimationDuration: const Duration(milliseconds: 1500),
-                enlargeCenterPage: true,
-                viewportFraction: 1,
-                aspectRatio: 1.0,
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
+    return Container(
+      color: Theme.of(context).colorScheme.onBackground,
+      child: Padding(
+        padding: const EdgeInsets.all(padding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "mBank Special Promo",
+              style: mediumHeadingStyle(textColor!),
+            ),
+            const SizedBox(height: 8,),
+            SizedBox(
+              height: 130,
+              width: MediaQuery.of(context).size.width,
+              child: Container(
+                // decoration: shadowEffect(),
+                child: CarouselSlider(
+                    options: CarouselOptions(
+                      autoPlay: true,
+                      autoPlayInterval: const Duration(seconds: 3),
+                      autoPlayAnimationDuration:
+                          const Duration(milliseconds: 1500),
+                      enlargeCenterPage: true,
+                      viewportFraction: 1,
+                      aspectRatio: 1.0,
+                    ),
+                   // carouselController: CarouselController(),
+                    items: bannerDetailList
+                        .map((item) => FooterBannerItemView(detail: item))
+                        .toList()),
               ),
-              //carouselController: CarouselController(),
-              items: bannerDetailList
-                  .map((item) => FooterBannerItemView(detail: item))
-                  .toList()),
+            ),
+          ],
         ),
       ),
     );

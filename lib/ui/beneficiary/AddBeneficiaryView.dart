@@ -8,6 +8,8 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryBloc.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
 import '../../network/ErrorHandler.dart';
@@ -237,7 +239,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
                   child: Column(
                     children: [
                       AppToolbarView(
-                        titleName: Strings.addBeneficiary,
+                        titleName: AppLocalizations.of(context)!.addBeneficiary,
                       ),
                       Expanded(child: SingleChildScrollView(child: mainView())),
                     ],
@@ -312,7 +314,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
                             });
                           },
                           child: Text(
-                            Strings.ok,
+                            AppLocalizations.of(context)!.ok,
                             style: const TextStyle(
                                 fontSize: smallTextSize,
                                 fontFamily: Strings.fontFamily,
@@ -420,7 +422,8 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
             borderRadius: const BorderRadius.all(
               Radius.circular(4),
             ),
-            color: Palette.white,
+            // color: Palette.white,
+            color: Theme.of(context).colorScheme.background,
             border: Border.all(
               color: Palette.grey,
               width: 1,

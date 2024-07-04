@@ -1,9 +1,6 @@
-
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
-import 'package:mbank_app_flutter/network/repository/BankBannerRepository.dart';
 import 'package:mbank_app_flutter/network/repository/BankBranchRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/ui/bankBranch/bloc/BankBranchEvent.dart';

@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
 import '../../configs/Strings.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../support/utils/extensions/AppLog.dart';
-import '../custom/CustomEditTextField/CustomEditTextField.dart';
 import '../custom/appToolbar/DefaultToolBar.dart';
 import '../custom/customButton/CustomProceedButton.dart';
 import '../topUp/MobileTopUpView.dart';

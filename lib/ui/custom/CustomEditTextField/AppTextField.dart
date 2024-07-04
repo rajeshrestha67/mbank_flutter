@@ -24,7 +24,7 @@ class AppTextField extends StatefulWidget {
 
   const AppTextField({
     Key? key,
-    required this.label,
+    this.label = '',
     required this.controller,
     required this.onChanged,
     required this.errorText,
@@ -83,7 +83,7 @@ class AppTextFieldState extends State<AppTextField> {
           // decoration: inputDecoration(widget.label, widget.hasError, widget.errorText),
           decoration: InputDecoration(
             filled: true,
-            fillColor: Palette.editTextBgColor,
+            // fillColor: Palette.editTextBgColor,
             //hintText: label ?? '',
             labelText: widget.label ?? '',
             // hintStyle: const TextStyle(color: Palette.hintTextColor, fontFamily: Strings.fontFamily),

@@ -3,31 +3,28 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
-import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginScreen.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../configs/Strings.dart';
+import '../authentication/LoginView/LoginScreen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
-
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
-
   @override
   Widget build(BuildContext context) {
     return Material(
       child: SafeArea(
         child: Container(
           color: Palette.white,
-          child: Column(children:  <Widget>[
-            Expanded(
+          child: Column(children: <Widget>[
+            const Expanded(
               child: Image(
                 height: 250,
                 width: 250,
@@ -35,14 +32,13 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.all(50.0),
+              padding: const EdgeInsets.all(50.0),
               child: Text(
                 "mBank Smart banking",
                 style: TextStyle(
                   color: Palette.primaryColor,
                   fontWeight: FontWeight.bold,
                   fontFamily: Strings.fontFamily,
-
                   fontSize: regularTextSize,
                 ),
               ),
@@ -58,8 +54,8 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     Timer(
       const Duration(seconds: 2),
-      () => {
-        navigate(),
+      () {
+        navigate();
       },
     );
   }
@@ -67,9 +63,19 @@ class _SplashScreenState extends State<SplashScreen> {
   navigate() async {
     bool isWalkThroughShown =
         await SharedPreferenceManager.getWalkthroughShown();
-    Navigator.of(context).pushReplacement(MaterialPageRoute(
-        builder: (BuildContext context) =>
-            isWalkThroughShown ? const LoginScreen() : const OnBoardingView()));
+    // Navigator.of(context).pushReplacement(
+    //   MaterialPageRoute(
+    //     builder: (BuildContext context) => isWalkThroughShown
+    //         ? const LoginScreen()
+    //         : const OnBoardingView(),
+    //   ),
+    // );
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const OnBoardingView(),
+      ),
+    );
     if (isWalkThroughShown) {
     } else {}
   }

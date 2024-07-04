@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
+import 'package:mbank_app_flutter/support/RouteGenerator.dart';
 import 'package:mbank_app_flutter/support/constants/BankingServiceConstants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/SendMoneyView.dart';
@@ -16,7 +19,6 @@ import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserAccountItem.dart';
-import 'package:mbank_app_flutter/ui/dashboard/widget/BankBannerView.dart';
 import 'package:mbank_app_flutter/ui/z_test_UI/TestUI.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -26,11 +28,12 @@ import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
 import '../../../support/utils/managers/ImageManager.dart';
-import '../../banner/BannerView.dart';
 import '../../categoryServices/serviceList/CategoryServiceListView.dart';
 import '../../decoration/TextStyleManager.dart';
 import '../../immediateService/ImmediateServiceScreen.dart';
 import '../../topUp/MobileTopUpView.dart';
+
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({Key? key}) : super(key: key);
@@ -91,6 +94,8 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
+
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -102,15 +107,16 @@ class _HomePageState extends State<HomePage> {
                 child: Container(
                   height: 320,
                   margin: EdgeInsets.zero,
-                  decoration: BoxDecoration(
-                    color: Palette.primaryColor,
-                    borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(cardRadius),
-                        bottomRight: Radius.circular(cardRadius)),
-                  ),
+                  // decoration: BoxDecoration(
+                  //   // color: Palette.primaryColor,
+                  //   color: Theme.of(context).colorScheme.primary,
+                  //   borderRadius: const BorderRadius.only(
+                  //       bottomLeft: Radius.circular(cardRadius),
+                  //       bottomRight: Radius.circular(cardRadius)),
+                  // ),
                   child: Column(
                     children: [
-                      const BankBannerView(), //70
+                      // const BankBannerView(), //70
                       BlocBuilder<CustomerDetailBloc, ApiResponseState>(
                         builder: (context, state) {
                           if (state.status == Status.loading) {
@@ -132,44 +138,47 @@ class _HomePageState extends State<HomePage> {
               ),
               // const SizedBox(height: 50),
               BlocBuilder<BankingServiceBloc, ApiResponseState>(
-                  builder: (context, state) {
-                if (state.status == Status.completed) {
-                  return loadBankingService(state.data);
-                } else {
-                  return Container();
-                }
-              }),
+                builder: (context, state) {
+                  if (state.status == Status.completed) {
+                    return loadBankingService(state.data, context);
+                  } else {
+                    return Container();
+                  }
+                },
+              ),
             ],
           ),
 
           //////
           loadEventView(),
 
-          BannerView(type: BannerType.WithOutType),
+          // BannerView(type: BannerType.WithOutType),
 
           //category bloc builder
           Padding(
             padding: const EdgeInsets.only(left: padding, right: padding),
             child: Row(children: [
               Text(
-                Strings.quickPayments,
-                style: mediumHeadingStyle(Palette.textColor),
+                AppLocalizations.of(context)!.quickPayments,
+                // style: mediumHeadingStyle(Palette.textColor),
+                style: mediumHeadingStyle(textColor!),
               ),
-              Spacer(),
+              const Spacer(),
               Text(
-                Strings.viewAll,
+                AppLocalizations.of(context)!.viewAll,
                 style: smallTextStyle(Palette.accentColor),
               ),
             ]),
           ),
           BlocBuilder<CategoryBloc, ApiResponseState>(
               builder: (context, state) {
-            if (state.status == Status.completed) {
-              return loadCategories(state.data);
-            } else {
-              return Container();
-            }
-          }),
+                if (state.status == Status.completed) {
+                  return loadCategories(state.data);
+                } else {
+                  return Container();
+                }
+              }
+          ),
           FooterBannerView(type: BannerType.WithOutType),
           Container(height: 100)
         ],
@@ -180,7 +189,8 @@ class _HomePageState extends State<HomePage> {
   Widget profileView(CustomerDetails userDetails) {
     customerDetails = userDetails;
     return Container(
-      color: Palette.primaryColor,
+      // color: Palette.primaryColor,
+      // color: Theme.of(context).colorScheme.primary,
       child: Padding(
         padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
         child: Column(
@@ -219,9 +229,10 @@ class _HomePageState extends State<HomePage> {
               controller: controller,
               count: pages.length,
               effect: ExpandingDotsEffect(
-                  dotHeight: 7,
-                  dotWidth: 7,
-                  activeDotColor: Palette.accentColor),
+                dotHeight: 7,
+                dotWidth: 7,
+                activeDotColor: Palette.accentColor,
+              ),
             ),
           ),
           const SizedBox(
@@ -251,9 +262,9 @@ class _HomePageState extends State<HomePage> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              Strings.welcome,
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.welcome,
+              style: const TextStyle(
                 color: Palette.white,
                 fontFamily: Strings.fontFamily,
               ),
@@ -270,6 +281,7 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         const Spacer(),
+        const Spacer(),
         GestureDetector(
           child: Image.asset(
             'assets/icons/ic_ibank_white.png',
@@ -284,21 +296,24 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget loadBankingService(List<BankingServiceDetails> data) {
+  Widget loadBankingService(
+      List<BankingServiceDetails> data, BuildContext context) {
     List<BankingServiceDetails> activeService = data;
     return Padding(
       padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
       child: Container(
-        decoration: const BoxDecoration(
-            color: Palette.white,
-            borderRadius: BorderRadius.all(Radius.circular(15)),
-            boxShadow: [
-              BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 10,
-                  blurStyle: BlurStyle.normal,
-                  spreadRadius: 5),
-            ]),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primary,
+          borderRadius: const BorderRadius.all(Radius.circular(15)),
+          boxShadow: [
+            BoxShadow(
+                // color: Colors.black26,
+                blurRadius: 10,
+                color: Theme.of(context).shadowColor,
+                blurStyle: BlurStyle.normal,
+                spreadRadius: 5),
+          ],
+        ),
         height: 110,
         child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -327,70 +342,57 @@ class _HomePageState extends State<HomePage> {
         left: halfPadding,
         right: halfPadding,
       ),
-      child: Container(
-        child: GridView.count(
-          crossAxisCount: 4,
-          shrinkWrap: true,
-          physics: const PageScrollPhysics(),
-          children: List.generate(categoryDetailsList.length, (index) {
-            CategoryDetails categoryDetails = categoryDetailsList[index];
-            return GestureDetector(
-              child: CategoryItemView(categoryDetails: categoryDetails),
-              onTap: () {
-                switch (categoryDetails.name!.toLowerCase()) {
-                  case "category":
-                  case "mobile top-up":
-                  case "mobile -top up":
-                  case "top up":
+      child: GridView.count(
+        crossAxisCount: 4,
+        shrinkWrap: true,
+        physics: const PageScrollPhysics(),
+        children: List.generate(categoryDetailsList.length, (index) {
+          CategoryDetails categoryDetails = categoryDetailsList[index];
+          return GestureDetector(
+            child: CategoryItemView(categoryDetails: categoryDetails),
+            onTap: () {
+              switch (categoryDetails.name!.toLowerCase()) {
+                case "category":
+                case "mobile top-up":
+                case "mobile -top up":
+                case "top up":
+                  Navigator.push(context, MaterialPageRoute(builder: (context) {
+                    return MobileTopupView(
+                      categoryDetails: categoryDetails,
+                      customerDetails: customerDetails,
+                    );
+                  }));
+                  break;
+                default:
+                  if (categoryDetails.services != null &&
+                      categoryDetails.services!.length > 1) {
+                    List<Services> serviceList = categoryDetails.services!;
                     Navigator.push(context,
                         MaterialPageRoute(builder: (context) {
-                      return MobileTopupView(
-                        categoryDetails: categoryDetails,
-                        customerDetails: customerDetails,
-                      );
+                      return CategoryServiceListView(
+                          title: categoryDetails.name ?? '',
+                          serviceList: serviceList);
                     }));
-                    break;
-                  default:
+                  } else {
                     if (categoryDetails.services != null &&
-                        categoryDetails.services!.length > 1) {
-                      List<Services> serviceList = categoryDetails.services!;
+                        categoryDetails.services!.isNotEmpty) {
+                      Services services = categoryDetails.services![0];
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
-                        return CategoryServiceListView(
-                            title: categoryDetails.name ?? '',
-                            serviceList: serviceList);
+                        return CategoryServiceView(services: services);
                       }));
-                    } else {
-                      if (categoryDetails.services != null &&
-                          categoryDetails.services!.isNotEmpty) {
-                        Services services = categoryDetails.services![0];
-                        Navigator.push(context,
-                            MaterialPageRoute(builder: (context) {
-                          return CategoryServiceView(services: services);
-                        }));
-                      }
                     }
+                  }
 
-                    break;
-                }
-              },
-            );
-          }),
-        ),
+                  break;
+              }
+            },
+          );
+        }),
       ),
       /*),*/
     );
   }
-
-  /*Widget loadCategories(List<CategoryDetails> data) {
-    return Expanded(
-      child: GridView.count(
-        crossAxisCount: 4,
-        children: List.generate(data.length,
-            (index) => CategoryItemView(categoryDetails: data[index])),
-      ),
-    );
-  }*/
 
   List<BankingServiceDetails> getActiveServices(
       List<BankingServiceDetails> serviceList) {
@@ -406,9 +408,13 @@ class _HomePageState extends State<HomePage> {
       padding: const EdgeInsets.all(8.0),
       child: Container(
         decoration: BoxDecoration(
-            color: Palette.getBackgroundColorWithOpacity(),
-            borderRadius: const BorderRadius.all(Radius.circular(6)),
-            border: Border.all(color: Palette.primaryColor, width: 1.0)),
+          color: Palette.getBackgroundColorWithOpacity(),
+          borderRadius: const BorderRadius.all(Radius.circular(6)),
+          border: Border.all(
+            color: Palette.primaryColor,
+            width: 1.0,
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(halfPadding),
           child: Row(
@@ -486,7 +492,7 @@ class _HomePageState extends State<HomePage> {
 
       case BankingServiceConstants.change_mpin:
         // startActivity(new Intent(getContext(), ChangePinnActivity.cla
-      // ss));
+        // ss));
         view = const ImmediateServiceScreen();
         break;
 

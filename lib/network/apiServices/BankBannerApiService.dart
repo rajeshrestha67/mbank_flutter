@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
-import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BannerResponse.dart';
 
 class BankBannerApiService {

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/main_common.dart';
-
 import 'FlavorConfig.dart';
 import 'network/ApiConstants.dart';
 
@@ -17,7 +16,8 @@ void main() {
     assetDir: 'chandragiri',
     primaryColor: const Color(0xFF07b66c),
     secondaryColor: const Color(0xFF07b66c),
-    accentColor: const Color(0xFF07b66c),  );
+    accentColor: const Color(0xFF07b66c),
+  );
 
   mainCommon(chandragiriConfig);
 }

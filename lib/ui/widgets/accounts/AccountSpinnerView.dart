@@ -12,6 +12,8 @@ import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'bloc/AccountBloc.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 typedef OnAccountSelected = void Function(AccountDetail accountDetails);
 
 class AccountSpinnerView extends StatefulWidget {
@@ -44,15 +46,19 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider<AccountRepository>(
-            create: (context) => AccountRepository())
+          create: (context) => AccountRepository(),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider<AccountBloc>(
-              create: (context) => AccountBloc(
-                  accountRepository: context.read<AccountRepository>())
-                //   ..add(FetchAccount()))
-                ..add(FetchCustomerDetails()))
+            create: (context) => AccountBloc(
+                accountRepository: context.read<AccountRepository>())
+              //   ..add(FetchAccount()))
+              ..add(
+                FetchCustomerDetails(),
+              ),
+          ),
         ],
         child: spinner(),
       ),
@@ -61,18 +67,19 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
 
   Widget spinner() {
     return BlocBuilder<AccountBloc, ApiResponseState>(
-        builder: (context, state) {
-      if (state.status == Status.loading) {
-        //return const CircularProgressIndicator();
-        return Container();
-      } else if (state.status == Status.completed) {
-        return accountSpinnerView(state.data);
-      } else if (state.status == Status.error) {
-        return const Text("There is an error");
-      } else {
-        return Container();
-      }
-    });
+      builder: (context, state) {
+        if (state.status == Status.loading) {
+          //return const CircularProgressIndicator();
+          return Container();
+        } else if (state.status == Status.completed) {
+          return accountSpinnerView(state.data);
+        } else if (state.status == Status.error) {
+          return const Text("There is an error");
+        } else {
+          return Container();
+        }
+      },
+    );
   }
 
   Widget accountSpinnerView(List<AccountDetail> accountDetailsList) {
@@ -91,17 +98,15 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
     }
     return Container(
       height: 90,
-      margin: const EdgeInsets.only(top: 10.0),
+      // margin: const EdgeInsets.symmetric(vertical: 10.0),
       decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(15)),
-          border: Border.all(width: 0.2, color: Palette.black)),
+        borderRadius: BorderRadius.circular(24.0),
+        color: Theme.of(context).colorScheme.primary,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           accountFirstColumn(),
-          const SizedBox(
-            height: 5,
-          ),
           Expanded(
             child: DropdownButtonHideUnderline(
               child: DropdownButton2(
@@ -109,28 +114,40 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                 isExpanded: true,
                 items: accountNumberList.map((String item) {
                   return DropdownMenuItem(
-                      value: item,
-                      child: Text(
-                        item,
-                        style: const TextStyle(
-                            color: Palette.black,
-                            fontSize: mediumTextSize,
-                            fontFamily: Strings.fontFamily,
-
-                            fontWeight: FontWeight.normal),
-                      ));
+                    value: item,
+                    child: Text(
+                      item,
+                      style: const TextStyle(
+                          color: Palette.white,
+                          fontSize: regularTextSize,
+                          fontFamily: Strings.fontFamily,
+                          fontWeight: FontWeight.w600),
+                    ),
+                  );
                 }).toList(),
                 onChanged: (String? newValue) {
-                  setState(() {
-                    selectAccountValue = newValue!;
-                    selectedAccount =
-                        accountDetailsList[accountNumberList.indexOf(newValue)];
-                    widget.onAccountSelected(selectedAccount);
-                  });
+                  setState(
+                    () {
+                      selectAccountValue = newValue!;
+                      selectedAccount = accountDetailsList[
+                          accountNumberList.indexOf(newValue)];
+                      widget.onAccountSelected(selectedAccount);
+                    },
+                  );
                 },
+                dropdownStyleData: DropdownStyleData(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).primaryColor,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+
+                ),
+                iconStyleData: const IconStyleData(
+                  iconEnabledColor: Colors.white,
+                ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );
@@ -145,16 +162,18 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
             Expanded(
               child: Row(
                 children: [
-                  Text(
-                    _isObscure
-                        ? Strings.balanceInvisible
-                        : "${Strings.currency} ${selectedAccount.availableBalance!}",
-                    style: const TextStyle(
-                        color: Palette.black,
-                        fontSize: mediumTextSize,
-                        fontFamily: Strings.fontFamily,
-
-                        fontWeight: FontWeight.normal),
+                  SizedBox(
+                    width: 130,
+                    child: Text(
+                      _isObscure
+                          ? Strings.balanceInvisible
+                          : "${Strings.currency} ${selectedAccount.availableBalance!}",
+                      style: const TextStyle(
+                          color: Palette.white,
+                          fontSize: mediumTextSize,
+                          fontFamily: Strings.fontFamily,
+                          fontWeight: FontWeight.w500),
+                    ),
                   ),
                   const SizedBox(
                     width: 5,
@@ -164,25 +183,22 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                     child: Icon(
                       iconData,
                       size: 20,
+                      color: Palette.white,
                     ),
                   ),
                 ],
               ),
             ),
-            Container(
-              color: Palette.primaryColor,
-              child: const Center(
-                child: Padding(
-                  padding: EdgeInsets.only(left: 10.0, right: 10.0),
-                  child: Text(
-                    Strings.primary,
-                    style: TextStyle(
-                        color: Palette.white,
-                        fontSize: regularTextSize,
-                        fontFamily: Strings.fontFamily,
-
-                        fontWeight: FontWeight.normal),
-                  ),
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.only(left: 10.0, right: 10.0),
+                child: Text(
+                  AppLocalizations.of(context)!.primary,
+                  style: const TextStyle(
+                      color: Palette.white,
+                      fontSize: regularTextSize,
+                      fontFamily: Strings.fontFamily,
+                      fontWeight: FontWeight.bold),
                 ),
               ),
             ),

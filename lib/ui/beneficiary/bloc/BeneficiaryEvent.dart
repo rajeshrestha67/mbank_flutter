@@ -1,6 +1,5 @@
 
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
-import 'package:mbank_app_flutter/ui/beneficiary/model/BeneficiaryModel.dart';
 
 abstract class BeneficiaryEvent{
 

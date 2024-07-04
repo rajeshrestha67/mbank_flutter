@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AmountLimitRepository.dart';
-import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitEvent.dart';
 
 import '../../../network/apiResponse/LimitResponse.dart';

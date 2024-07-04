@@ -1,9 +1,13 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/repository/CoopRepository.dart';
 import 'package:mbank_app_flutter/ui/coop/bloc/CoopContactBloc.dart';
 import 'package:mbank_app_flutter/ui/coop/widgets/ContactCoopView.dart';
 
+import '../../network/base/ApiResponseState.dart';
+import '../custom/appToolbar/AppToolbar.dart';
 import 'bloc/CoopContactEvent.dart';
 
 class CoopContactScreen extends StatelessWidget {
@@ -11,29 +15,24 @@ class CoopContactScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    /* return Scaffold(
-      backgroundColor: Colors.indigo,
-    );*/
-
-    return Scaffold(
-      backgroundColor: Colors.indigo,
-      body: MultiRepositoryProvider(
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<CoopRepository>(
+          create: (context) => CoopRepository(),
+        )
+      ],
+      child: MultiBlocProvider(
         providers: [
-          RepositoryProvider<CoopRepository>(
-            create: (context) => CoopRepository(),
-          )
+          BlocProvider<GetCoopContactBloc>(
+            create: (context) => CoopContactBloc(
+              coopRepository: context.read<CoopRepository>(),
+            )..add(CoopContactDetailEvent()),
+          ),
         ],
-        child: MultiBlocProvider(
-          providers: [
-            BlocProvider<GetCoopContactBloc>(
-              create: (context) => CoopContactBloc(
-                coopRepository: context.read<CoopRepository>(),
-              )..add(CoopContactFetchEvent()),
-            )
-          ],
-          child: ContactCoopView(),
-        ),
+        child: const ContactCoopView(),
       ),
     );
   }
 }
+
+

@@ -1,9 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
-import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
 class MiniStatementView extends StatefulWidget {
   const MiniStatementView({Key? key}) : super(key: key);
@@ -23,7 +21,7 @@ class _MiniStatementViewState extends State<MiniStatementView> {
             AppToolbarView(
               titleName: Strings.miniStatement,
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             miniStatement(),
@@ -44,7 +42,7 @@ class _MiniStatementViewState extends State<MiniStatementView> {
             decoration: const BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(halfMargin))
             ),
-            child:Column(
+            child:const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text("Select Account",),

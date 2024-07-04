@@ -4,14 +4,15 @@ import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
 
-BoxDecoration getRoundEdgesBottom() {
+BoxDecoration getRoundEdgesBottom(BuildContext context) {
   double bottomCornerRadius = 50;
   return BoxDecoration(
     borderRadius: BorderRadius.only(
       bottomLeft: Radius.circular(bottomCornerRadius),
       bottomRight: Radius.circular(bottomCornerRadius),
     ),
-    color: Palette.primaryColor,
+    // color: Palette.primaryColor,
+    color: Theme.of(context).colorScheme.primary,
   );
 }
 
@@ -42,14 +43,15 @@ BoxDecoration roundEdges(Color color) {
   );
 }
 
-BoxDecoration bankBannerDecoration(Color color) {
+// BoxDecoration bankBannerDecoration(Color color) {
+BoxDecoration bankBannerDecoration() {
   double bottomCornerRadius = 30;
   return BoxDecoration(
     borderRadius: BorderRadius.only(
       bottomLeft: Radius.circular(bottomCornerRadius),
       bottomRight: Radius.circular(bottomCornerRadius),
     ),
-    color: color,
+    // color: color,
   );
 }
 
@@ -64,17 +66,19 @@ BoxDecoration getRoundEdgesTopLeftRightOnly() {
   );
 }
 
-BoxDecoration getCircularEdgeWhiteBg() {
+BoxDecoration getCircularEdgeWhiteBg(BuildContext context) {
   double bottomCornerRadius = 12;
   return BoxDecoration(
     borderRadius: BorderRadius.all(Radius.circular(bottomCornerRadius)),
-    color: Palette.white,
+    // color: Palette.white,
+    color: Theme.of(context).colorScheme.onBackground,
   );
 }
 
-BoxDecoration getbackgroundWithPrimaryColor() {
+BoxDecoration getBackgroundWithPrimaryColor(BuildContext context) {
   return BoxDecoration(
-    color: Palette.primaryColor,
+    // color: Palette.primaryColor,
+    color: Theme.of(context).colorScheme.primary,
   );
 }
 
@@ -146,10 +150,11 @@ BoxDecoration shadowEffect() {
   );
 }
 
-BoxDecoration linearGradient() {
+BoxDecoration linearGradient(BuildContext context) {
   return BoxDecoration(
     gradient: LinearGradient(
-      colors: [Palette.primaryColor, Palette.secondaryColor],
+      // colors: [Palette.primaryColor, Palette.secondaryColor],
+      colors: [Theme.of(context).colorScheme.primary, Theme.of(context).colorScheme.secondary],
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
     ),

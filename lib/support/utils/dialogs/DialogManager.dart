@@ -343,6 +343,7 @@ class DialogManager {
     ));
   }
 
+
   static void closeDialog() {
     if (Get.isDialogOpen != null) {
       if (Get.isDialogOpen!) {

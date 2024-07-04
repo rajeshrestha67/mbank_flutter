@@ -6,12 +6,13 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/widgets/AmountChip.dart';
 
-import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../support/utils/extensions/AppLog.dart';
 import '../../recentTransaction/RecentTransaction.dart';
 import '../../recentTransaction/RecentTransactionPojo.dart';
 import '../../widgets/accounts/AccountSpinnerView.dart';
+
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 const String tag = "InterBankTransfer";
 
@@ -39,7 +40,7 @@ class _InterBankTransferState extends State<InterBankTransfer> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppToolbarView(titleName: Strings.realTimeBankTransfer),
+      appBar: AppToolbarView(titleName: AppLocalizations.of(context)!.realTimeBankTransfer),
       body: SafeArea(
         child: Container(
           color: Palette.getBackgroundColorWithOpacity(),
@@ -92,41 +93,42 @@ class _InterBankTransferState extends State<InterBankTransfer> {
   }
 
   Widget selectBankView() {
-    return AppSpinner(title: Strings.selectBank);
+    return AppSpinner(title: AppLocalizations.of(context)!.selectBank);
   }
 
   Widget destinationAccountHolderView() {
     return AppTextField(
-        label: Strings.destinationAccountNumber,
+        label: AppLocalizations.of(context)!.destinationAccountNumber,
         keyboardType: TextInputType.text,
         controller: destinationAccountNumberController,
         hasError: destinationAccountNumberError,
         errorText: destinationAccountNumberError
-            ? Strings.destinationAccountNumberError
+            ? AppLocalizations.of(context)!.destinationAccountNumberError
             : "",
         onChanged: (value) {},
-        maxLines: 1);
+        maxLines: 1,
+    );
   }
 
   Widget accountHoldersName() {
     return AppTextField(
-        label: Strings.accountHolderName,
+        label: AppLocalizations.of(context)!.accountHolderName,
         keyboardType: TextInputType.text,
         controller: accountHoldersNameController,
         hasError: accountHoldersNameError,
         errorText:
-            accountHoldersNameError ? Strings.accountHoldersNameErrorMsg : "",
+            accountHoldersNameError ? AppLocalizations.of(context)!.accountHoldersNameErrorMsg : "",
         onChanged: (value) {},
         maxLines: 1);
   }
 
   Widget amountView() {
     return AppTextField(
-        label: Strings.amount,
+        label: AppLocalizations.of(context)!.amount,
         keyboardType: TextInputType.number,
         controller: amountController,
         hasError: amountError,
-        errorText: amountError ? Strings.amountEmptyMsg : "",
+        errorText: amountError ? AppLocalizations.of(context)!.amountEmptyMsg : "",
         onChanged: (value) {},
         maxLines: 1);
   }

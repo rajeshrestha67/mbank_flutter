@@ -1,25 +1,22 @@
-import 'package:flutter/cupertino.dart';
+
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/network/apiResponse/LimitResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LimitResponseDetail.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
-import 'package:percent_indicator/linear_percent_indicator.dart';
 
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
 
-class AccountLimitView extends StatefulWidget {
+class AccountLimitViewDialog extends StatefulWidget {
   final LimitResponseDetail limitResponseDetail;
 
-  const AccountLimitView({Key? key, required this.limitResponseDetail})
+  const AccountLimitViewDialog({Key? key, required this.limitResponseDetail})
       : super(key: key);
 
   @override
-  State<AccountLimitView> createState() => _AccountLimitViewState();
+  State<AccountLimitViewDialog> createState() => _AccountLimitViewDialogState();
 }
 
-class _AccountLimitViewState extends State<AccountLimitView> {
+class _AccountLimitViewDialogState extends State<AccountLimitViewDialog> {
   late LimitResponseDetail limitResponseDetail;
   late double amountLimit;
 
@@ -28,15 +25,15 @@ class _AccountLimitViewState extends State<AccountLimitView> {
     // TODO: implement initState
     super.initState();
     limitResponseDetail = widget.limitResponseDetail;
-    amountLimit=limitResponseDetail.usedDailyAmount! / limitResponseDetail.dailyAmountLimit!;
+    amountLimit = limitResponseDetail.usedDailyAmount! /
+        limitResponseDetail.dailyAmountLimit!;
   }
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(12))
-      ),
+          borderRadius: BorderRadius.all(Radius.circular(12))),
       child: Padding(
         padding: const EdgeInsets.all(halfMargin),
         child: Column(
@@ -68,7 +65,6 @@ class _AccountLimitViewState extends State<AccountLimitView> {
             const SizedBox(
               height: 10,
             ),
-
             Padding(
               padding: const EdgeInsets.all(halfMargin),
               child: Column(
@@ -82,10 +78,10 @@ class _AccountLimitViewState extends State<AccountLimitView> {
                   ),
                   countTransaction(),
 
-                   const SizedBox(
-                     height: 10,
-                   ),
-                   dailyAmountTransaction(),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  dailyAmountTransaction(),
                   const SizedBox(
                     height: 10,
                   ),
@@ -98,18 +94,16 @@ class _AccountLimitViewState extends State<AccountLimitView> {
                 ],
               ),
             ),
-
           ],
         ),
       ),
     );
   }
 
-  Widget maxLimitPerTransaction(){
+  Widget maxLimitPerTransaction() {
     return Center(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
-
         children: [
           Text(
             Strings.maxAmountPerTransaction,
@@ -129,24 +123,23 @@ class _AccountLimitViewState extends State<AccountLimitView> {
       ),
     );
   }
-  Widget countTransaction(){
+
+  Widget countTransaction() {
     return Container(
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(8)),
         border: Border.all(
           color: Palette.black,
           width: 0.1,
-
-    ),
+        ),
       ),
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
             Text(
-              Strings.transactionCountForToday ,
+              Strings.transactionCountForToday,
               style: const TextStyle(
                   fontFamily: Strings.fontFamily,
                   fontSize: regularTextSize,
@@ -156,20 +149,24 @@ class _AccountLimitViewState extends State<AccountLimitView> {
               height: 5,
             ),
             LinearProgressIndicator(
-              value:limitResponseDetail.usedDailyCount! / limitResponseDetail.dailyCountLimit!,
+              value: limitResponseDetail.usedDailyCount! /
+                  limitResponseDetail.dailyCountLimit!,
               backgroundColor: Palette.grey,
               valueColor: AlwaysStoppedAnimation<Color>(Palette.primaryColor),
-
             ),
             Text(
-              limitResponseDetail.usedDailyCount!.toString() + Strings.outOf +limitResponseDetail.dailyCountLimit!.toString() +Strings.transactions,
+              limitResponseDetail.usedDailyCount!.toString() +
+                  Strings.outOf +
+                  limitResponseDetail.dailyCountLimit!.toString() +
+                  Strings.transactions,
               style: const TextStyle(
                   fontFamily: Strings.fontFamily,
                   fontSize: mediumTextSize,
                   fontWeight: FontWeight.normal),
             ),
             Text(
-              Strings.remainingCountLimit +limitResponseDetail.remainingDailyCount!.toString(),
+              Strings.remainingCountLimit +
+                  limitResponseDetail.remainingDailyCount!.toString(),
               style: const TextStyle(
                   fontFamily: Strings.fontFamily,
                   fontSize: regularTextSize,
@@ -181,11 +178,10 @@ class _AccountLimitViewState extends State<AccountLimitView> {
     );
   }
 
-  Widget dailyAmountTransaction(){
+  Widget dailyAmountTransaction() {
     return Container(
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(8)),
-
         border: Border.all(
           color: Palette.black,
           width: 0.1,
@@ -195,7 +191,6 @@ class _AccountLimitViewState extends State<AccountLimitView> {
         padding: const EdgeInsets.all(8.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
             Text(
               Strings.transactionAmountForToday,
@@ -207,26 +202,26 @@ class _AccountLimitViewState extends State<AccountLimitView> {
             const SizedBox(
               height: 5,
             ),
-
-
             Center(
               child: LinearProgressIndicator(
-                value:limitResponseDetail.usedDailyAmount! / limitResponseDetail.dailyAmountLimit!,
+                value: limitResponseDetail.usedDailyAmount! /
+                    limitResponseDetail.dailyAmountLimit!,
                 backgroundColor: Palette.grey,
                 valueColor: AlwaysStoppedAnimation<Color>(Palette.primaryColor),
-
               ),
             ),
-
             Text(
-              limitResponseDetail.usedDailyAmount.toString()+ Strings.outOf +limitResponseDetail.dailyAmountLimit.toString(),
+              limitResponseDetail.usedDailyAmount.toString() +
+                  Strings.outOf +
+                  limitResponseDetail.dailyAmountLimit.toString(),
               style: const TextStyle(
                   fontFamily: Strings.fontFamily,
                   fontSize: mediumTextSize,
                   fontWeight: FontWeight.normal),
             ),
             Text(
-              Strings.remainingDailyAmountLimit+limitResponseDetail.remainingDailyAmount.toString(),
+              Strings.remainingDailyAmountLimit +
+                  limitResponseDetail.remainingDailyAmount.toString(),
               style: const TextStyle(
                   fontFamily: Strings.fontFamily,
                   fontSize: regularTextSize,
@@ -237,11 +232,11 @@ class _AccountLimitViewState extends State<AccountLimitView> {
       ),
     );
   }
-  Widget monthlyTransaction(){
+
+  Widget monthlyTransaction() {
     return Container(
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(8)),
-
         border: Border.all(
           color: Palette.black,
           width: 0.1,
@@ -252,9 +247,8 @@ class _AccountLimitViewState extends State<AccountLimitView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             Text(
-              Strings.transactionAmountForThisMonth ,
+              Strings.transactionAmountForThisMonth,
               style: const TextStyle(
                   fontFamily: Strings.fontFamily,
                   fontSize: regularTextSize,
@@ -263,25 +257,26 @@ class _AccountLimitViewState extends State<AccountLimitView> {
             const SizedBox(
               height: 5,
             ),
-
             Center(
               child: LinearProgressIndicator(
-                value:limitResponseDetail.usedMonthlyAmount! / limitResponseDetail.monthlyAmountLimit!,
+                value: limitResponseDetail.usedMonthlyAmount! /
+                    limitResponseDetail.monthlyAmountLimit!,
                 backgroundColor: Palette.grey,
                 valueColor: AlwaysStoppedAnimation<Color>(Palette.primaryColor),
-
               ),
             ),
             Text(
-              limitResponseDetail.usedMonthlyAmount.toString()+Strings.outOf+limitResponseDetail.monthlyAmountLimit.toString(),
-
+              limitResponseDetail.usedMonthlyAmount.toString() +
+                  Strings.outOf +
+                  limitResponseDetail.monthlyAmountLimit.toString(),
               style: const TextStyle(
                   fontFamily: Strings.fontFamily,
                   fontSize: mediumTextSize,
                   fontWeight: FontWeight.normal),
             ),
             Text(
-              Strings.remainingMonthlyAmountLimit+limitResponseDetail.remainingMonthlyAmount.toString(),
+              Strings.remainingMonthlyAmountLimit +
+                  limitResponseDetail.remainingMonthlyAmount.toString(),
               style: const TextStyle(
                   fontFamily: Strings.fontFamily,
                   fontSize: regularTextSize,
@@ -293,25 +288,28 @@ class _AccountLimitViewState extends State<AccountLimitView> {
     );
   }
 
-  Widget buttonView(){
-    return  GestureDetector(
-      onTap: (){
+  Widget buttonView() {
+    return GestureDetector(
+      onTap: () {
         Navigator.of(context).pop();
       },
       child: Center(
-        child: Container(
-          height: 30,
-          width: 60,
-          decoration: BoxDecoration(
+          child: Container(
+        height: 30,
+        width: 60,
+        decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(8)),
-            border: Border.all(
-              width: 0.1,
-              color: Palette.black
-            )
-          ),
-          child: Center(child: Text(Strings.done,style: TextStyle(fontFamily: Strings.fontFamily,fontSize: regularTextSize,fontWeight: FontWeight.normal,color: Palette.primaryColor),)),
-        )
-      ),
+            border: Border.all(width: 0.1, color: Palette.black)),
+        child: Center(
+            child: Text(
+          Strings.done,
+          style: TextStyle(
+              fontFamily: Strings.fontFamily,
+              fontSize: regularTextSize,
+              fontWeight: FontWeight.normal,
+              color: Palette.primaryColor),
+        )),
+      )),
     );
   }
 }

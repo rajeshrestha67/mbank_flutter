@@ -20,7 +20,8 @@ class _DefaultToolBarState extends State<DefaultToolBar> {
   Widget build(BuildContext context) {
     return Container(
       height: 50,
-      color: Palette.primaryColor,
+      // color: Palette.primaryColor,
+      color: Theme.of(context).colorScheme.primary,
       width: double.infinity,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
