@@ -14,7 +14,7 @@ class TestUI extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(),
         body: const Center(
-          child: Text("text"),
+          child: Text("Test UI"),
         ),
       ),
     );

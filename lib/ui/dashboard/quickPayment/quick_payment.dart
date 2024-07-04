@@ -2,18 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../configs/Dimens.dart';
-import '../../../network/apiResponse/CategoryResponse.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../network/base/ApiResponseState.dart';
 import '../../../network/repository/HomeRepository.dart';
 import '../../custom/appToolbar/AppToolbar.dart';
-import '../../customContainerDesign/abstract_background_painter.dart';
-import '../../customContainerDesign/bottom_circular_clipper.dart';
 import '../../decoration/Styles.dart';
 import '../home/bloc/HomeBloc.dart';
 import '../home/bloc/HomeEvent.dart';
-import '../homeReDesign/widget/load_categories.dart';
-import '../widget/BankBannerView.dart';
+import '../home/widget/load_categories.dart';
 
 
 class QuickPayment extends StatefulWidget {
