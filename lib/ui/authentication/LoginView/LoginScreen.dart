@@ -25,6 +25,7 @@ import '../../../support/utils/SharedPreferenceManager.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
 import '../../banner/BannerView.dart';
+import '../../coopBranch/CoopBranchView.dart';
 import '../../widgets/reusableWidget/custom_text_field.dart';
 import 'bloc/authBloc/login_bloc.dart';
 
@@ -96,7 +97,7 @@ class _LoginPageState extends State<LoginPage> {
     {
       'icon': 'assets/icons/ic_branch.png',
       'title': 'Branch',
-      'destination': null
+      'destination': const CoopBranchView(),
     },
     {'icon': 'assets/icons/ic_map.png', 'title': 'Map', 'destination': null},
     {
