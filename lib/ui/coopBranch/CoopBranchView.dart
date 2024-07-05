@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponse.dart';
 import 'package:mbank_app_flutter/network/repository/CoopBranchRepository.dart';
 import 'package:mbank_app_flutter/ui/coopBranch/bloc/coopBranchBloc.dart';
+
+import '../../configs/Dimens.dart';
+import '../../configs/Palette.dart';
+import '../../network/base/ApiResponseState.dart';
+import '../custom/appToolbar/AppToolbar.dart';
 
 class CoopBranchView extends StatefulWidget {
   const CoopBranchView({super.key});
@@ -48,16 +54,16 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
         color: Colors.green.shade100,
         child: Column(
           children: [
-            AppToolbarView(titleName: 'Forex'),
+            AppToolbarView(titleName: 'Branch'),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(padding),
-                child: BlocBuilder<ForexBloc, ApiResponseState>(
+                child: BlocBuilder<CoopBranchBloc, ApiResponseState>(
                   builder: (context, state) {
                     if (state.status == Status.loading) {
                       return const Center(child: CircularProgressIndicator());
                     } else if (state.status == Status.completed) {
-                      return forexDetails(state.data);
+                      return coopBranchDetails(state.data);
                     } else if (state.status == Status.error) {
                       return Text("Oops! ${state.message}");
                     }
@@ -72,36 +78,71 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
     );
   }
 
-  Widget forexDetails(ForexResponse forexResponse) {
-    return SingleChildScrollView(
-      child: DataTable(
-        dataRowMaxHeight: 60,
-        columnSpacing: 15.0,
-        headingRowColor:
-        WidgetStateColor.resolveWith((states) => Colors.lightBlueAccent),
-        columns: const [
-          DataColumn(label: Text('Currency')),
-          DataColumn(label: Text('Units')),
-          DataColumn(label: Text('Buying/Rs.')),
-          DataColumn(label: Text('Selling/Rs.')),
-        ],
-        rows: List.generate(forexResponse.details!.length, (index) {
-          Color rowColor = index % 2 == 0 ? Colors.white : Colors.grey[200]!;
-
-          return DataRow(
-            color: WidgetStateColor.resolveWith((states) => rowColor),
-            cells: [
-              DataCell(
-                  Text(forexResponse.details![index].baseCurrency.toString())),
-              DataCell(
-                  Text(forexResponse.details![index].baseValue.toString())),
-              DataCell(
-                  Text(forexResponse.details![index].targetBuy.toString())),
-              DataCell(
-                  Text(forexResponse.details![index].targetSell.toString())),
-            ],
+  Widget coopBranchDetails(CoopBranchResponse coopBranchResponse) {
+    double height = MediaQuery.of(context).size.height;
+    return Card(
+      color: Palette.white,
+      child: ListView.builder(
+        itemCount: coopBranchResponse.details!.length,
+        itemBuilder: (context, index) {
+          return Container(
+            margin: const EdgeInsets.only(
+                left: margin, right: margin, bottom: margin),
+            padding: const EdgeInsets.all(padding),
+            height: height * 0.24 ,
+            decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20.0),
+                boxShadow: const [
+                  BoxShadow(
+                      blurRadius: 3, spreadRadius: 2, color: Colors.black12)
+                ]),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  coopBranchResponse.details![index].name.toString(),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                ),
+                const SizedBox(
+                  height: 4,
+                ),
+                Text(
+                    "Address: ${coopBranchResponse.details![index].address.toString()}"),
+                const SizedBox(
+                  height: 4,
+                ),
+                Text(
+                    "Email: ${coopBranchResponse.details![index].email.toString()}"),
+                const SizedBox(
+                  height: 4,
+                ),
+                Text(
+                    "Telephone Number: ${coopBranchResponse.details![index].telephoneNumber.toString()}"),
+                const SizedBox(
+                  height: 8,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    SizedBox(
+                      width: 100,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          // Action to perform when button is pressed
+                        },
+                        style: ElevatedButton.styleFrom(
+                          foregroundColor: Palette.white, backgroundColor: Palette.primaryColor, // Text color
+                        ),
+                        child: const Text('Call'),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           );
-        }),
+        },
       ),
     );
   }

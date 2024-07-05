@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 
 import '../../../network/base/ApiResult.dart';
 import '../../../network/repository/CoopBranchRepository.dart';
+import '../../../support/ConfigConstants/AppConstants.dart';
 import '../../../support/exceptions/AppException.dart';
 import '../../../support/utils/extensions/AppLog.dart';
 
@@ -20,16 +21,19 @@ class CoopBranchBloc extends Bloc<CoopBranchEvent, ApiResponseState>{
 
   void coopBranchDetailFetchEvent(
       CoopBranchDetailFetchEvent event, Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading("Loading Forex Details"));
-    AppLog.e('forexBloc', 'Loading State forex');
+    emitter(ApiResponseState.loading("Loading Coop Branch  Details"));
+    AppLog.e('CoopBranchBloc', 'Loading State Coop Branch');
     try {
+      Map<String, String>params={
+        'client':AppConstants.clientId
+      };
       ApiResult<CoopBranchResponse> apiResult =
-      await coopBranchRepository.fetchCoopBranchDetails();
+      await coopBranchRepository.fetchCoopBranchDetails(params);
       apiResult.when(success: (CoopBranchResponse coopBranchResponse) async {
-        AppLog.e('forexBloc', 'Complete State forex');
+        AppLog.e('CoopBranchBloc', 'Complete State Coop Branch');
         emitter(ApiResponseState.completed(coopBranchResponse));
       }, failure: (AppException ex) async {
-        AppLog.e('forexBloc', 'Error State forex');
+        AppLog.e('CoopBranchBloc', 'Error State Coop Branch');
         emitter(ApiResponseState.error(ex));
       });
     } on AppException catch (e) {

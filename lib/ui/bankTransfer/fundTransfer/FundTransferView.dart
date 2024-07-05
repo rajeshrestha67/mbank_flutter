@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FundTransferPayResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LimitResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LimitResponseDetail.dart';
@@ -25,7 +25,7 @@ import '../../../network/base/ApiResponseState.dart';
 import '../../../support/utils/dialogs/DialogManager.dart';
 import '../../../support/utils/dialogs/LoadingDialog.dart';
 import '../../../support/utils/extensions/AppLog.dart';
-import '../../bankBranch/SelectBranchView.dart';
+import '../../coopBranch/SelectBranchView.dart';
 import '../../beneficiary/SelectBeneficiaryView.dart';
 import '../../custom/CustomEditTextField/AppTextField.dart';
 import '../../transactionSuccessView/TransactionSuccessView.dart';
@@ -119,16 +119,16 @@ class _FundTransferPageState extends State<FundTransferPage> {
   late BeneficiaryResponseDetails selectedBeneficiary;
 
   //Object data from branch Selected
-  late BankBranchResponseDetails bankBranchResponseDetails;
+  late CoopBranchResponseDetails coopBranchResponseDetails;
 
   //object of account limit
   late LimitResponseDetail limitResponseDetail;
 
   //branch selected from on click in branch field
-  branchSelected(BankBranchResponseDetails data) {
+  branchSelected(CoopBranchResponseDetails data) {
     setState(() {
-      bankBranchResponseDetails = data;
-      branchName = bankBranchResponseDetails.name ?? "";
+      coopBranchResponseDetails = data;
+      branchName = coopBranchResponseDetails.name ?? "";
     });
   }
 
@@ -147,8 +147,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
     } else {
       context.read<PaymentBloc>().add(FundTransferPayment(
           selectedAccount.accountNumber.toString(),
-          bankBranchResponseDetails.branchCode! + accountNumber,
-          bankBranchResponseDetails.id!,
+          coopBranchResponseDetails.branchCode! + accountNumber,
+          coopBranchResponseDetails.id! as int,
           accountHolderName,
           amountValue,
           data,
@@ -301,8 +301,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
                   context.read<ValidationBloc>().add(FundTransferValidation(
                       accountNumber,
                       accountHolderName,
-                      bankBranchResponseDetails.bankId!,
-                      bankBranchResponseDetails.id!));
+                      coopBranchResponseDetails.bankId! as int,
+                      coopBranchResponseDetails.id! as int));
                 }
               }
             } else {

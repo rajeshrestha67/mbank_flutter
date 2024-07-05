@@ -7,6 +7,7 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
+import 'package:mbank_app_flutter/ui/Feedback/FeedbackView.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
 import 'package:mbank_app_flutter/ui/contact_mbank/contact_mbank.dart';
 import 'package:mbank_app_flutter/ui/coop/ContactCoopScreen.dart';
@@ -24,6 +25,7 @@ import '../../../support/utils/AssetsManager.dart';
 import '../../../support/utils/SharedPreferenceManager.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
+import '../../WidgetBinding/WidgetBinding.dart';
 import '../../banner/BannerView.dart';
 import '../../coopBranch/CoopBranchView.dart';
 import '../../widgets/reusableWidget/custom_text_field.dart';
@@ -87,7 +89,7 @@ class _LoginPageState extends State<LoginPage> {
     {
       'icon': 'assets/icons/ic_product_and_services.png',
       'title': 'Product',
-      'destination': null
+      'destination': const WidgetBindingExample(),
     },
     {
       'icon': 'assets/icons/ic_forex.png',
@@ -128,7 +130,7 @@ class _LoginPageState extends State<LoginPage> {
     {
       'icon': 'assets/icons/ic_feedback.png',
       'title': 'Feedback',
-      'destination': null
+      'destination': const FeedBackView(),
     },
   ];
 
@@ -154,10 +156,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    width = MediaQuery
-        .of(context)
-        .size
-        .width;
+    width = MediaQuery.of(context).size.width;
     double height = MediaQuery
         .of(context)
         .size

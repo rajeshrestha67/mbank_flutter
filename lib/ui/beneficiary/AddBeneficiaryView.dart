@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryBloc.dart';
@@ -15,7 +15,7 @@ import '../../configs/Strings.dart';
 import '../../network/ErrorHandler.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
-import '../bankBranch/SelectBranchView.dart';
+import '../coopBranch/SelectBranchView.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
 import '../custom/appToolbar/AppToolbar.dart';
 import '../custom/customButton/CustomProceedButton.dart';
@@ -102,8 +102,8 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   //object for add api
 
   //branch
-  late BankBranchResponseDetails bankBranchResponseDetails;
-  late List<BankBranchResponseDetails> bankBranchList;
+  late CoopBranchResponseDetails coopBranchResponseDetails;
+  late List<CoopBranchResponseDetails> bankBranchList;
 
   late BeneficiaryResponseDetails beneficiaryDetail;
 
@@ -465,10 +465,10 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
     );
   }
 
-  branchSelected(BankBranchResponseDetails data) {
+  branchSelected(CoopBranchResponseDetails data) {
     setState(() {
-      bankBranchResponseDetails=data;
-      branchName = bankBranchResponseDetails.name??"";
+      coopBranchResponseDetails=data;
+      branchName = coopBranchResponseDetails.name??"";
     });
   }
 
@@ -492,12 +492,12 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
                   beneficiaryDetail=BeneficiaryResponseDetails(
                     name: nameText,
                     accountNumber: accountNumberText,
-                    bankBranchId: bankBranchResponseDetails.id,
+                    bankBranchId: coopBranchResponseDetails.id as int,
                     id: beneficiaryEditDetails.id,
                     bankName: beneficiaryEditDetails.bankName,
-                    bankBranchName: bankBranchResponseDetails.name,
-                    branchCode: bankBranchResponseDetails.branchCode,
-                    bankId: bankBranchResponseDetails.bankId,
+                    bankBranchName: coopBranchResponseDetails.name,
+                    branchCode: coopBranchResponseDetails.branchCode,
+                    bankId: coopBranchResponseDetails.bankId as int,
 
                   );
                       context
@@ -508,7 +508,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
 
                 }else{
                   beneficiaryDetail=BeneficiaryResponseDetails(
-                      name: nameController.text,accountNumber: accountNumberController.text,bankBranchId: bankBranchResponseDetails.id
+                      name: nameController.text,accountNumber: accountNumberController.text,bankBranchId: coopBranchResponseDetails.id as int
                   );
                   context
                       .read<AddBeneficiaryBloc>()
