@@ -5,8 +5,8 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/repository/ForexRepository.dart';
 
-import '../../../support/exceptions/AppException.dart';
-import '../../../support/utils/extensions/AppLog.dart';
+import '../../../../support/exceptions/AppException.dart';
+import '../../../../support/utils/extensions/AppLog.dart';
 
 part 'forex_event.dart';
 part 'forex_state.dart';

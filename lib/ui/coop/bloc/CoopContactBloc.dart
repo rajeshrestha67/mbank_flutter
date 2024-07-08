@@ -45,9 +45,9 @@ with GetCoopContactBloc,CoopContactDetailBloc
       CoopContactDetailEvent event, Emitter<ApiResponseState> emitter) async {
     emitter(ApiResponseState.loading("loading..."));
     try {
-      Map<String, String> params = {'client_id': AppConstants.clientId};
+      // Map<String, String> params = {'client_id': AppConstants.clientId};
       ApiResult<CoopContactResponse> coopContactResponse =
-      await coopRepository.coopContactDetails(params);
+      await coopRepository.coopContactDetails();
       coopContactResponse.when(
           success: (CoopContactResponse coopContactResponse) async {
             emitter(ApiResponseState.completed(coopContactResponse));

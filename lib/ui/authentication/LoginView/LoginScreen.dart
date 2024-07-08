@@ -9,6 +9,7 @@ import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/Feedback/FeedbackView.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
+import 'package:mbank_app_flutter/ui/calendar/calenderView.dart';
 import 'package:mbank_app_flutter/ui/contact_mbank/contact_mbank.dart';
 import 'package:mbank_app_flutter/ui/coop/ContactCoopScreen.dart';
 import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
@@ -28,6 +29,7 @@ import '../../../support/utils/Validation.dart';
 import '../../WidgetBinding/WidgetBinding.dart';
 import '../../banner/BannerView.dart';
 import '../../coopBranch/CoopBranchView.dart';
+import '../../productAndServices/ProductAndServicesView.dart';
 import '../../widgets/reusableWidget/custom_text_field.dart';
 import 'bloc/authBloc/login_bloc.dart';
 
@@ -89,7 +91,7 @@ class _LoginPageState extends State<LoginPage> {
     {
       'icon': 'assets/icons/ic_product_and_services.png',
       'title': 'Product',
-      'destination': const WidgetBindingExample(),
+      'destination': const ProductAndServicesView(),
     },
     {
       'icon': 'assets/icons/ic_forex.png',
@@ -115,12 +117,12 @@ class _LoginPageState extends State<LoginPage> {
     {
       'icon': 'assets/icons/ic_scan_and_pay.png',
       'title': 'QR Merchant list',
-      'destination': null
+      'destination': const WidgetBindingExample(),
     },
     {
       'icon': 'assets/icons/ic_calendar.png',
       'title': 'Calender',
-      'destination': null
+      'destination': const CalenderView(),
     },
     {
       'icon': 'assets/icons/ic_discount_calculator.png',
@@ -442,16 +444,16 @@ class _LoginPageState extends State<LoginPage> {
     return Padding(
       padding: const EdgeInsets.all(padding),
       child: Container(
-        decoration: roundEdges(Palette.white),
+        decoration: roundEdges(Theme.of(context).colorScheme.onBackground),
         height: 140,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
-              padding: EdgeInsets.all(padding),
+            Padding(
+              padding: const EdgeInsets.all(padding),
               child: Text(
                 "Quick Services",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500,color: Theme.of(context).textTheme.bodySmall!.color),
               ),
             ),
             quickServicesCategories(),
@@ -483,7 +485,8 @@ class _LoginPageState extends State<LoginPage> {
                     width: 60,
                     child: Card(
                       elevation: 3,
-                      color: Palette.white,
+                      shadowColor: Theme.of(context).shadowColor,
+                      color: Theme.of(context).colorScheme.background,
                       child: Center(
                         child: SizedBox(
                           height: 32,

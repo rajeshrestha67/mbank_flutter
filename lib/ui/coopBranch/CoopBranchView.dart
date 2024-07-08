@@ -79,9 +79,15 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
   }
 
   Widget coopBranchDetails(CoopBranchResponse coopBranchResponse) {
+    final primaryColor = Theme.of(context).colorScheme.primary;
+    final backgroundColor = Theme.of(context).colorScheme.background;
+    final subBackgroundColor = Theme.of(context).colorScheme.onBackground;
+    final shadowColor = Theme.of(context).shadowColor;
+
     double height = MediaQuery.of(context).size.height;
+
     return Card(
-      color: Palette.white,
+      color: backgroundColor,
       child: ListView.builder(
         itemCount: coopBranchResponse.details!.length,
         itemBuilder: (context, index) {
@@ -91,18 +97,18 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
             padding: const EdgeInsets.all(padding),
             height: height * 0.24 ,
             decoration: BoxDecoration(
-                color: Colors.white,
+                color: subBackgroundColor,
                 borderRadius: BorderRadius.circular(20.0),
-                boxShadow: const [
+                boxShadow: [
                   BoxShadow(
-                      blurRadius: 3, spreadRadius: 2, color: Colors.black12)
+                      blurRadius: 3, spreadRadius: 2, color: shadowColor)
                 ]),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   coopBranchResponse.details![index].name.toString(),
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                 ),
                 const SizedBox(
                   height: 4,
@@ -132,7 +138,7 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
                           // Action to perform when button is pressed
                         },
                         style: ElevatedButton.styleFrom(
-                          foregroundColor: Palette.white, backgroundColor: Palette.primaryColor, // Text color
+                          foregroundColor: Palette.white, backgroundColor: primaryColor, // Text color
                         ),
                         child: const Text('Call'),
                       ),

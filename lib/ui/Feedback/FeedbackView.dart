@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
 
 import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
@@ -41,9 +42,19 @@ class _FeedBackViewState extends State<FeedBackView> {
     return Padding(
       padding: const EdgeInsets.all(padding),
       child: Container(
-        height: MediaQuery.of(context).size.height * .6,
+        height: MediaQuery.of(context).size.height * .53,
         width: MediaQuery.of(context).size.width,
+        decoration: BoxDecoration(
         color: Palette.white,
+          borderRadius: BorderRadius.circular(20.0),
+          boxShadow: const [
+            BoxShadow(
+              spreadRadius: 3,
+              blurRadius: 3,
+              color: Colors.black12
+            )
+          ]
+        ),
         child:  Padding(
           padding: const EdgeInsets.all(padding),
           child: Column(
@@ -70,6 +81,25 @@ class _FeedBackViewState extends State<FeedBackView> {
                   });
                 },
               ),
+              const SizedBox(height: 8,),
+              const Text("Description *"),
+              const SizedBox(height: 8,),
+              AppTextField(
+                label: '',
+                keyboardType: TextInputType.number,
+                controller: emailController,
+                hasError: emailError,
+                maxLines: 10,
+                errorText: emailError ? "Empty email input" : "",
+                onChanged: (value) {
+                  emailValue = value;
+                  setState(() {
+                    emailError = false;
+                  });
+                },
+              ),
+              const SizedBox(height: 8,),
+              const CustomProceedButton(titleName: "proceed")
             ],
           ),
         ),

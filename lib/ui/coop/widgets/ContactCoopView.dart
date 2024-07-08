@@ -3,10 +3,12 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/coop/bloc/CoopContactBloc.dart';
 import '../../../configs/Dimens.dart';
 import '../../../network/apiResponse/CoopContactResponse.dart';
 import '../../custom/appToolbar/AppToolbar.dart';
+import '../../decoration/TextStyleManager.dart';
 
 class ContactCoopView extends StatelessWidget {
   const ContactCoopView({Key? key}) : super(key: key);
@@ -14,24 +16,19 @@ class ContactCoopView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.green.shade100,
       body: Column(
         children: [
-          AppToolbarView(titleName: 'Contact Chandragiri'),
+          AppToolbarView(titleName: 'Contact Us'),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(
-                left: 16.0,
-                top: 16.0,
-                right: 16.0,
-                bottom: 65.0,
-              ),
+            child: SingleChildScrollView(
               child: BlocBuilder<GetCoopContactBloc, ApiResponseState>(
                 builder: (context, state) {
                   if (state.status == Status.loading) {
                     return const Center(child: CircularProgressIndicator());
                   } else if (state.status == Status.completed) {
-                    print("coop detail: ${jsonEncode(state.data)}");
-                    return coopContactDetails(state.data);
+                    AppLog.i("coop detail:", " ${jsonEncode(state.data)}");
+                    return coopContactDetails(state.data, context);
                   } else if (state.status == Status.error) {
                     return Text("Oops! ${state.message}");
                   }
@@ -47,16 +44,81 @@ class ContactCoopView extends StatelessWidget {
   }
 
   Widget coopContactDetails(
-      CoopContactResponse coopContactResponse) {
-    return ListView.builder(
-      itemCount: 1,
-      itemBuilder: (context, index) {
-        return ContactUsContainer(
-          title: 'email',
-          body:  coopContactResponse.detail!.email ?? '',
-          icon: Icons.email,
-        );
-      },
+      CoopContactResponse coopContactResponse, BuildContext context) {
+    final details = coopContactResponse.detail;
+    final headingColor = Theme.of(context).textTheme.bodySmall!.color;
+    return Column(
+      children: [
+        const SizedBox(height: 50),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: padding),
+          child: Text(
+            details!.bankName ?? '',
+            style: mediumHeadingStyle(headingColor!),
+          ),
+        ),
+        const SizedBox(height: 50),
+        Container(
+          width: double.infinity,
+          height: MediaQuery.of(context).size.height * .75,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.onPrimaryContainer,
+            boxShadow: [
+              BoxShadow(
+                spreadRadius: 3,
+                blurRadius: 3,
+                color: Theme.of(context).shadowColor,
+              )
+            ],
+            borderRadius: const BorderRadius.only(
+              topRight: Radius.circular(50.0),
+              topLeft: Radius.circular(50.0),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+                horizontal: padding, vertical: doublePadding),
+            child: Column(
+              children: [
+                ContactUsContainer(
+                  title: 'Contact Number', // Example title
+                  body: details.contactNumber ?? '', // Example body
+                  icon: Icons.phone, // Example icon
+                ),
+                const SizedBox(height: 10),
+                ContactUsContainer(
+                  title: 'Address', // Example title
+                  body: details.address ?? '', // Example body
+                  icon: Icons.location_on, // Example icon
+                ),
+                const SizedBox(height: 10),
+                ContactUsContainer(
+                  title: 'Email', // Example title
+                  body: details.email ?? '', // Example body
+                  icon: Icons.email, // Example icon
+                ),
+                const SizedBox(height: 10),
+                ContactUsContainer(
+                  title: 'Facebook', // Example title
+                  body: details.facebookUrl ?? '', // Example body
+                  icon: Icons.facebook, // Example icon
+                ),
+                const SizedBox(height: 10),
+                ContactUsContainer(
+                  title: 'Web', // Example title
+                  body: details.ibankHost ?? '', // Example body
+                  icon: Icons.language_rounded, // Example icon
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  "Contact Us For Any Queries",
+                  style: mediumTextStyle(headingColor),
+                )
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -85,24 +147,31 @@ class ContactUsContainer extends StatelessWidget {
             elevation: 3,
             child: Icon(
               icon,
-              size: 20,
+              size: 30,
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: padding),
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: padding),
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: padding),
+                  child: Text(
+                    body,
+                  ),
+                ),
+              ],
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: padding),
-            child: Text(
-              body,
-            ),
-          ),
+          )
         ],
       ),
     );

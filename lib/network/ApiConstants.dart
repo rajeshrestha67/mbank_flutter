@@ -18,7 +18,7 @@ class ApiConstants {
   static String requestOtp = "/api/otp/request";
   static String fundTransferPay = "/api/fundtransfer";
   static String amountLimit = "/api/limit";
-  static String coopContactDetail = "/appcontactdetail/get/{client_id}";
+  static String coopContactDetail = "/appcontactdetail/get/";
   static String profileImageUpload = "/api/profilePicture/upload";
   static String forex = "get/forex";
   static String coopBranchDetails = "get/bankbranches";

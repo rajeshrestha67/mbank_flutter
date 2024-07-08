@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/ForexResponse.dart';
 import 'package:mbank_app_flutter/network/repository/ForexRepository.dart';
-import 'package:mbank_app_flutter/ui/forex/bloc/forex_bloc.dart';
-import '../../network/base/ApiResponseState.dart';
+import '../../../network/base/ApiResponseState.dart';
 import '../custom/appToolbar/AppToolbar.dart';
+import 'bloc/forex_bloc.dart';
 
 class ForexView extends StatefulWidget {
   const ForexView({super.key});
@@ -77,20 +77,23 @@ class _ForexViewPageState extends State<ForexViewPage> {
   }
 
   Widget forexDetails(ForexResponse forexResponse) {
+    final textColor = Theme.of(context).textTheme.bodySmall!.color;
+    final oddRowColor = Theme.of(context).colorScheme.surface;
+    final evenRowColor = Theme.of(context).colorScheme.onBackground;
     return SingleChildScrollView(
       child: DataTable(
         dataRowMaxHeight: 60,
         columnSpacing: 15.0,
         headingRowColor:
             WidgetStateColor.resolveWith((states) => Colors.lightBlueAccent),
-        columns: const [
-          DataColumn(label: Text('Currency')),
-          DataColumn(label: Text('Units')),
-          DataColumn(label: Text('Buying/Rs.')),
-          DataColumn(label: Text('Selling/Rs.')),
+        columns: [
+          DataColumn(label: Text('Currency', style: TextStyle(color: textColor),)),
+          DataColumn(label: Text('Units', style: TextStyle(color: textColor))),
+          DataColumn(label: Text('Buying/Rs.', style: TextStyle(color: textColor))),
+          DataColumn(label: Text('Selling/Rs.', style: TextStyle(color: textColor))),
         ],
         rows: List.generate(forexResponse.details!.length, (index) {
-          Color rowColor = index % 2 == 0 ? Colors.white : Colors.grey[200]!;
+          Color rowColor = index % 2 == 0 ? evenRowColor : oddRowColor;
 
           return DataRow(
             color: WidgetStateColor.resolveWith((states) => rowColor),
