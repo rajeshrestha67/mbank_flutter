@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "786869976291",
+    "project_id": "nextmandroidv1",
+    "storage_bucket": "nextmandroidv1.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:786869976291:android:e5fccdd9f1bbf5980819d6",
+        "android_client_info": {
+          "package_name": "com.nextbanking.chandragiri"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "786869976291-abnc7iv9o5b23qimqigl3qeb6llh023c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEmxo6pOmjqQk1trXiNRKPxe3boUwlBKU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "786869976291-abnc7iv9o5b23qimqigl3qeb6llh023c.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:786869976291:android:5080f5f70d9410320819d6",
+        "android_client_info": {
+          "package_name": "com.nextbanking.sadasyasewa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "786869976291-abnc7iv9o5b23qimqigl3qeb6llh023c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEmxo6pOmjqQk1trXiNRKPxe3boUwlBKU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "786869976291-abnc7iv9o5b23qimqigl3qeb6llh023c.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

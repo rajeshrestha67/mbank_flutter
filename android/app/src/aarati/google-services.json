@@ -1,0 +1,880 @@
+{
+  "project_info": {
+    "project_number": "295609988981",
+    "project_id": "micro-bank",
+    "storage_bucket": "micro-bank.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:5aa79bc7bbfe1e2cc7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.aagantuk"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:14ba29f5e0c00f59c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.aarati"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:ec3bcfe27522614fc7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.aarjan"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:3fa5ee881a1c56e9c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.buddhatwo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:d7ba9cb4d22ffa3ec7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.centralfinance"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:54d8670c35e4eaabc7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.chandragiri"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:bdce0b588f32f0f1c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.chetana"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:ee56925e7c840993c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.cityexpress"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:ce3e730bb04af571c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.dheba"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:a1c9e22750808a23c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.glorious"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:b8cf257e06327024c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.goodwill"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:d3843c663a1a7da5c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.hamidajubhai"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:a115443a05eab5e4c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.hillbird"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:881cd9b228d6292bc7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.immanuel"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:b9e27acccc06ee88c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.khotangjaleshwori"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:bda93208f5f1cd73c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.khullabazar"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:c605883050578025c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.kshitij"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:f4d28464d061f7a9c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.navajeevan"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:97d7b4cfc51fa8e5c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.nawaprayash"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:13e552686e14b1d6c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.royalPokhara"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:aa8c7db42cc5895cc7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.sadasyasewaNew"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:493d808cb51310d3c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.sahari"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:a8bdd99f005640a5c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.sajilobikash"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:ef04fbb9d933cda9c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.samriddhifinance"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:4fc4e311dcfd385cc7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.santulan"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:6cf0e281ba2fedaec7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.saptadeep"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:997c2520aabd4493c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.shikharNew2020"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:831643786f0fe48dc7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.suryadarshan"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:23c14a8ce62ffbe4c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.suvakiran"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295609988981:android:c73fa0c1400fb171c7453c",
+        "android_client_info": {
+          "package_name": "com.microbanking.swarnalaxmi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4whJacAujNuno7O6ONzeN8xKyZ409A1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295609988981-3beg0s0tel1t1r5q2mu3kvf8oalp5fg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

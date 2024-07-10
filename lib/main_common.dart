@@ -26,8 +26,12 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider( create: (context) => ThemeBloc(),),
-        BlocProvider( create: (context) => LocalizationBloc(),),
+        BlocProvider(
+          create: (context) => ThemeBloc(),
+        ),
+        BlocProvider(
+          create: (context) => LocalizationBloc(),
+        ),
       ],
       child: BlocBuilder<ThemeBloc, ThemeMode>(
         builder: (context, themeState) {
@@ -70,7 +74,6 @@ void configureFlavorData(FlavorConfig flavorConfig) {
   Palette.secondaryColor = flavorConfig.secondaryColor;
   Palette.accentColor = flavorConfig.accentColor;
 }
-
 
 // void mainCommon(FlavorConfig flavorConfig) {
 //   configureFlavorData(flavorConfig);
