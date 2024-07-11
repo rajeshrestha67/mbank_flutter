@@ -22,7 +22,7 @@ class ApiConstants {
   static String profileImageUpload = "/api/profilePicture/upload";
   static String forex = "get/forex";
   static String coopBranchDetails = "get/bankbranches";
-
+  static String coopCalendarPdf = "mbank/calendar";
 
 }
 

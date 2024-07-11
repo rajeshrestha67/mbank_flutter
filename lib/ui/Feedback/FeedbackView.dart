@@ -42,7 +42,7 @@ class _FeedBackViewState extends State<FeedBackView> {
     return Padding(
       padding: const EdgeInsets.all(padding),
       child: Container(
-        height: MediaQuery.of(context).size.height * .53,
+        height: MediaQuery.of(context).size.height * .58,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
         color: Palette.white,

@@ -17,6 +17,7 @@ import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/forex/forexView.dart';
+import 'package:mbank_app_flutter/ui/maps/map.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
@@ -103,7 +104,7 @@ class _LoginPageState extends State<LoginPage> {
       'title': 'Branch',
       'destination': const CoopBranchView(),
     },
-    {'icon': 'assets/icons/ic_map.png', 'title': 'Map', 'destination': null},
+    {'icon': 'assets/icons/ic_map.png', 'title': 'Map', 'destination': const MapsView()},
     {
       'icon': 'assets/icons/ic_phonebook.png',
       'title': 'Contact Us',
@@ -122,7 +123,7 @@ class _LoginPageState extends State<LoginPage> {
     {
       'icon': 'assets/icons/ic_calendar.png',
       'title': 'Calender',
-      'destination': const CalenderView(),
+      'destination': const CalendarView(),
     },
     {
       'icon': 'assets/icons/ic_discount_calculator.png',

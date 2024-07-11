@@ -1,51 +1,66 @@
+import 'package:easy_pdf_viewer/easy_pdf_viewer.dart';
 import 'package:flutter/material.dart';
-import 'package:table_calendar/table_calendar.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/ApiConstants.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/ui/calendar/calendar_bloc/calendar_bloc.dart';
+import '../../network/repository/coopCalendarRespository.dart';
+import '../../support/ConfigConstants/AppConstants.dart';
 
-import '../custom/appToolbar/AppToolbar.dart';
-
-class CalenderView extends StatefulWidget {
-  const CalenderView({super.key});
+class CalendarView extends StatelessWidget {
+  const CalendarView({super.key});
 
   @override
-  State<CalenderView> createState() => _CalenderViewState();
+  Widget build(BuildContext context) {
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<CoopCalendarRepository>(
+          create: (context) => CoopCalendarRepository(),
+        ),
+      ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<CoopCalendarBloc>(
+            create: (context) => CoopCalendarBloc(
+              coopCalendarRepository: context.read<CoopCalendarRepository>(),
+            )..add(CoopCalendarFetchEvent()),
+          ),
+        ],
+        child: const CalendarViewPage(),
+      ),
+    );
+  }
 }
 
-class _CalenderViewState extends State<CalenderView> {
+class CalendarViewPage extends StatefulWidget {
+  const CalendarViewPage({super.key});
 
-  DateTime today = DateTime.now();
+  @override
+  State<CalendarViewPage> createState() => _CalendarViewPageState();
+}
 
-  void _onDaySelected(DateTime day, DateTime focusedDay){
+class _CalendarViewPageState extends State<CalendarViewPage> {
+  PDFDocument? document;
+
+  void initialisePdf() async{
+    document = await PDFDocument.fromURL("https://www.mbank.cnom.np/${ApiConstants.coopCalendarPdf}/${AppConstants.clientId}.pdf");
     setState(() {
-      today = day;
+
     });
   }
-
+  @override
+  void initState(){
+    super.initState();
+    initialisePdf();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        color: Colors.green.shade100,
-        child: Column(
-          children: [
-            AppToolbarView(titleName: 'Forex'),
-            Expanded(
-              child: TableCalendar(
-                locale: "en",
-                rowHeight: 60,
-                headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true,),
-                availableGestures: AvailableGestures.all,
-                selectedDayPredicate: (day) => isSameDay(day, today),
-                focusedDay:  today,
-                firstDay: DateTime.utc(2001,10,16),
-                lastDay: DateTime.utc(2035,1,14),
-                onDaySelected: _onDaySelected,
-                calendarStyle: ,
-              ),
-            ),
-          ],
-        ),
-      ),
+      appBar: AppBar(),
+      body: document != null? PDFViewer(
+        document: document!,
+      ): const Center(child: Text("File not Found at the Moment."),),
     );
   }
 }

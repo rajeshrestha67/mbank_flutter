@@ -86,70 +86,67 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
 
     double height = MediaQuery.of(context).size.height;
 
-    return Card(
-      color: backgroundColor,
-      child: ListView.builder(
-        itemCount: coopBranchResponse.details!.length,
-        itemBuilder: (context, index) {
-          return Container(
-            margin: const EdgeInsets.only(
-                left: margin, right: margin, bottom: margin),
-            padding: const EdgeInsets.all(padding),
-            height: height * 0.24 ,
-            decoration: BoxDecoration(
-                color: subBackgroundColor,
-                borderRadius: BorderRadius.circular(20.0),
-                boxShadow: [
-                  BoxShadow(
-                      blurRadius: 3, spreadRadius: 2, color: shadowColor)
-                ]),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  coopBranchResponse.details![index].name.toString(),
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
-                Text(
-                    "Address: ${coopBranchResponse.details![index].address.toString()}"),
-                const SizedBox(
-                  height: 4,
-                ),
-                Text(
-                    "Email: ${coopBranchResponse.details![index].email.toString()}"),
-                const SizedBox(
-                  height: 4,
-                ),
-                Text(
-                    "Telephone Number: ${coopBranchResponse.details![index].telephoneNumber.toString()}"),
-                const SizedBox(
-                  height: 8,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    SizedBox(
-                      width: 100,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          // Action to perform when button is pressed
-                        },
-                        style: ElevatedButton.styleFrom(
-                          foregroundColor: Palette.white, backgroundColor: primaryColor, // Text color
-                        ),
-                        child: const Text('Call'),
+    return ListView.builder(
+      itemCount: coopBranchResponse.details!.length,
+      itemBuilder: (context, index) {
+        return Container(
+          margin: const EdgeInsets.only(
+              left: margin, right: margin, bottom: margin),
+          padding: const EdgeInsets.all(padding),
+          height: height * 0.24 ,
+          decoration: BoxDecoration(
+              color: subBackgroundColor,
+              borderRadius: BorderRadius.circular(20.0),
+              boxShadow: [
+                BoxShadow(
+                    blurRadius: 3, spreadRadius: 2, color: shadowColor)
+              ]),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                coopBranchResponse.details![index].name.toString(),
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+              ),
+              const SizedBox(
+                height: 4,
+              ),
+              Text(
+                  "Address: ${coopBranchResponse.details![index].address.toString()}"),
+              const SizedBox(
+                height: 4,
+              ),
+              Text(
+                  "Email: ${coopBranchResponse.details![index].email.toString()}"),
+              const SizedBox(
+                height: 4,
+              ),
+              Text(
+                  "Telephone Number: ${coopBranchResponse.details![index].telephoneNumber.toString()}"),
+              const SizedBox(
+                height: 8,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  SizedBox(
+                    width: 100,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        // Action to perform when button is pressed
+                      },
+                      style: ElevatedButton.styleFrom(
+                        foregroundColor: Palette.white, backgroundColor: primaryColor, // Text color
                       ),
+                      child: const Text('Call'),
                     ),
-                  ],
-                ),
-              ],
-            ),
-          );
-        },
-      ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
