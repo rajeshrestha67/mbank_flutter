@@ -3,19 +3,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponse.dart';
-import 'package:mbank_app_flutter/network/apiResponse/BankBranchResponseDetails.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
-import 'package:mbank_app_flutter/network/repository/BankBranchRepository.dart';
-import 'package:mbank_app_flutter/ui/bankBranch/bloc/BankBranchBloc.dart';
-import 'package:mbank_app_flutter/ui/bankBranch/bloc/BankBranchEvent.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/DefaultToolBar.dart';
 
 import '../../network/ErrorHandler.dart';
+import '../../network/apiResponse/CoopBranchResponseDetails.dart';
+import '../../network/repository/CoopBranchRepository.dart';
+import 'bloc/coopBranchBloc.dart';
 
 
 class SelectBranchView extends StatefulWidget {
-  final Function(BankBranchResponseDetails) bankBranchDetails;
+  final Function(CoopBranchResponseDetails) bankBranchDetails;
 
   const SelectBranchView({Key? key,required this.bankBranchDetails}) : super(key: key);
 
@@ -27,22 +26,29 @@ class _SelectBranchViewState extends State<SelectBranchView> {
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider(
-        create: (context)=>BankBranchRepository(),
-    child: BlocProvider<BankBranchBloc>(
-        create: (context)=>BankBranchBloc(
-          bankBranchRepository:
-          context.read<BankBranchRepository>(),
-        )..add(BankBranchRequest()),
-      child: SelectBankBranchPage(onBranchSeleted: widget.bankBranchDetails),
-    ),
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<CoopBranchRepository>(
+          create: (context) => CoopBranchRepository(),
+        )
+      ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<CoopBranchBloc>(
+            create: (context) => CoopBranchBloc(
+              coopBranchRepository: context.read<CoopBranchRepository>(),
+            )..add(CoopBranchDetailFetchEvent()),
+          ),
+        ],
+        child: SelectBankBranchPage(onBranchSeleted: widget.bankBranchDetails),
+      ),
     );
   }
 
 }
 
 class SelectBankBranchPage extends StatefulWidget {
-  final Function(BankBranchResponseDetails) onBranchSeleted;
+  final Function(CoopBranchResponseDetails) onBranchSeleted;
 
   const SelectBankBranchPage({Key? key, required this.onBranchSeleted}) : super(key: key);
 
@@ -60,7 +66,7 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
   //   'Newroad Service Center',
   //   'Dhunibesi Service Center',
   // ];
-  List<BankBranchResponseDetails> bankBranchResponseDetails = [];
+  List<CoopBranchResponseDetails> bankBranchResponseDetails = [];
 
 
 
@@ -78,7 +84,7 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
             const SizedBox(
               height: 10,
             ),
-            BlocBuilder<BankBranchBloc,ApiResponseState>(
+            BlocBuilder<CoopBranchBloc,ApiResponseState>(
               builder: (context, state){
                 if (state.status == Status.loading) {
                   return const CircularProgressIndicator();
@@ -147,7 +153,7 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
       ),
     );
   }
-  Widget mainView(BankBranchResponse data){
+  Widget mainView(CoopBranchResponse data){
     bankBranchResponseDetails=data.details!;
     return Expanded(
       child: ListView.builder(

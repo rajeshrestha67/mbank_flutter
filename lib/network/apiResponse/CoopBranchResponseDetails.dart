@@ -1,7 +1,6 @@
-
-class BankBranchResponseDetails {
-  BankBranchResponseDetails({
-    int? id,
+class CoopBranchResponseDetails {
+  CoopBranchResponseDetails({
+    num? id,
     String? name,
     String? address,
     String? branchCode,
@@ -10,7 +9,7 @@ class BankBranchResponseDetails {
     bool? checker,
     bool? maker,
     String? state,
-    int? bankId,
+    num? bankId,
     String? bankCode,
     String? cbsBranchCode,
     String? email,
@@ -47,7 +46,7 @@ class BankBranchResponseDetails {
     _createdDate = createdDate;
   }
 
-  BankBranchResponseDetails.fromJson(dynamic json) {
+  CoopBranchResponseDetails.fromJson(dynamic json) {
     _id = json['id'];
     _name = json['name'];
     _address = json['address'];
@@ -71,7 +70,7 @@ class BankBranchResponseDetails {
     _branchManager = json['branchManager'];
     _createdDate = json['createdDate'];
   }
-  int? _id;
+  num? _id;
   String? _name;
   String? _address;
   String? _branchCode;
@@ -80,7 +79,7 @@ class BankBranchResponseDetails {
   bool? _checker;
   bool? _maker;
   String? _state;
-  int? _bankId;
+  num? _bankId;
   String? _bankCode;
   String? _cbsBranchCode;
   String? _email;
@@ -93,7 +92,7 @@ class BankBranchResponseDetails {
   String? _telephoneNumber;
   String? _branchManager;
   String? _createdDate;
-  BankBranchResponseDetails copyWith({  int? id,
+  CoopBranchResponseDetails copyWith({  num? id,
     String? name,
     String? address,
     String? branchCode,
@@ -102,7 +101,7 @@ class BankBranchResponseDetails {
     bool? checker,
     bool? maker,
     String? state,
-    int? bankId,
+    num? bankId,
     String? bankCode,
     String? cbsBranchCode,
     String? email,
@@ -115,7 +114,7 @@ class BankBranchResponseDetails {
     String? telephoneNumber,
     String? branchManager,
     String? createdDate,
-  }) => BankBranchResponseDetails(  id: id ?? _id,
+  }) => CoopBranchResponseDetails(  id: id ?? _id,
     name: name ?? _name,
     address: address ?? _address,
     branchCode: branchCode ?? _branchCode,
@@ -138,7 +137,7 @@ class BankBranchResponseDetails {
     branchManager: branchManager ?? _branchManager,
     createdDate: createdDate ?? _createdDate,
   );
-  int? get id => _id;
+  num? get id => _id;
   String? get name => _name;
   String? get address => _address;
   String? get branchCode => _branchCode;
@@ -147,7 +146,7 @@ class BankBranchResponseDetails {
   bool? get checker => _checker;
   bool? get maker => _maker;
   String? get state => _state;
-  int? get bankId => _bankId;
+  num? get bankId => _bankId;
   String? get bankCode => _bankCode;
   String? get cbsBranchCode => _cbsBranchCode;
   String? get email => _email;

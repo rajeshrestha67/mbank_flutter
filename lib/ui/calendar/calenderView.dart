@@ -1,0 +1,66 @@
+import 'package:easy_pdf_viewer/easy_pdf_viewer.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/ApiConstants.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/ui/calendar/calendar_bloc/calendar_bloc.dart';
+import '../../network/repository/coopCalendarRespository.dart';
+import '../../support/ConfigConstants/AppConstants.dart';
+
+class CalendarView extends StatelessWidget {
+  const CalendarView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<CoopCalendarRepository>(
+          create: (context) => CoopCalendarRepository(),
+        ),
+      ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<CoopCalendarBloc>(
+            create: (context) => CoopCalendarBloc(
+              coopCalendarRepository: context.read<CoopCalendarRepository>(),
+            )..add(CoopCalendarFetchEvent()),
+          ),
+        ],
+        child: const CalendarViewPage(),
+      ),
+    );
+  }
+}
+
+class CalendarViewPage extends StatefulWidget {
+  const CalendarViewPage({super.key});
+
+  @override
+  State<CalendarViewPage> createState() => _CalendarViewPageState();
+}
+
+class _CalendarViewPageState extends State<CalendarViewPage> {
+  PDFDocument? document;
+
+  void initialisePdf() async{
+    document = await PDFDocument.fromURL("https://www.mbank.cnom.np/${ApiConstants.coopCalendarPdf}/${AppConstants.clientId}.pdf");
+    setState(() {
+
+    });
+  }
+  @override
+  void initState(){
+    super.initState();
+    initialisePdf();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: document != null? PDFViewer(
+        document: document!,
+      ): const Center(child: Text("File not Found at the Moment."),),
+    );
+  }
+}

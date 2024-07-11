@@ -21,7 +21,7 @@ ThemeData lightTheme = ThemeData(
     bodySmall: TextStyle(color: Colors.black),
     bodyLarge: TextStyle(color: Palette.textColor),
   ),
-  shadowColor: Colors.black54,
+  shadowColor: Colors.black12,
   bottomAppBarTheme: const BottomAppBarTheme(
     color: Colors.white54,
   )

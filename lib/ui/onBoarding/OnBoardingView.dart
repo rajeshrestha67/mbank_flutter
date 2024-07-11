@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
@@ -103,27 +101,30 @@ class _OnBoardingView extends State<OnBoardingView> {
                 controller: controller,
                 count: pages.length,
                 effect: ExpandingDotsEffect(
-                    dotHeight: 10,
-                    dotWidth: 10,
+                    dotHeight: 7,
+                    dotWidth: 7,
                     activeDotColor: Palette.accentColor
-                    // strokeWidth: 5,
-                    ),
+                  // strokeWidth: 5,
+                ),
               ),
               const SizedBox(height: 20),
-              GestureDetector(
-                onTap: (){
-                  if (currentPage == pages.length - 1) {
-                    SharedPreferenceManager.setWalkthroughShown(true);
-                    Navigator.pushNamed(context, RouteConstants.signUpView);
-                  } else {
-                    controller.nextPage(
-                      duration: Duration(milliseconds: 300),
-                      curve: Curves.easeIn,
-                    );
-                  }
-                },
-                child: CustomProceedButton(
-                  titleName: currentPage == pages.length - 1 ? "Let's Start" : "Next",
+              SizedBox(
+                width: 300,
+                child: GestureDetector(
+                  onTap: (){
+                    if (currentPage == pages.length - 1) {
+                      SharedPreferenceManager.setWalkthroughShown(true);
+                      Navigator.pushNamed(context, RouteConstants.signUpView);
+                    } else {
+                      controller.nextPage(
+                        duration: Duration(milliseconds: 300),
+                        curve: Curves.easeIn,
+                      );
+                    }
+                  },
+                  child: CustomProceedButton(
+                    titleName: currentPage == pages.length - 1 ? "Let's Start" : "Next",
+                  ),
                 ),
               ),
             ],
@@ -131,5 +132,6 @@ class _OnBoardingView extends State<OnBoardingView> {
         ),
       ),
     );
+
   }
 }

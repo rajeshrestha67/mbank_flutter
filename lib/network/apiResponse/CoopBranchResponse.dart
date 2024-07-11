@@ -1,12 +1,17 @@
-import 'BankBranchResponseDetails.dart';
+import 'CoopBranchResponseDetails.dart';
 
+/// status : "SUCCESS"
+/// code : "M0000"
+/// message : "Success"
+/// details : [{"id":249,"name":"NEWROAD","address":"NEWROAD","branchCode":"001","bank":"Aarati Multipurpose Cooperative Ltd.","city":"KATHMANDU","checker":true,"maker":true,"state":"Province No. 3","bankId":191,"bankCode":"AARATI","cbsBranchCode":"001","email":"aaratimulticoop@gmail.com","branchId":"AARATI001","latitude":"27.70392","longitude":"85.3083397","info":"","nchl":"","fax":"","telephoneNumber":"01-5367636 / 01-5364019","branchManager":"","createdDate":"2019-06-14 15:09:36.0"}]
+/// detail : null
 
-class BankBranchResponse {
-  BankBranchResponse({
+class CoopBranchResponse {
+  CoopBranchResponse({
       String? status, 
       String? code, 
       String? message, 
-      List<BankBranchResponseDetails>? details,
+      List<CoopBranchResponseDetails>? details,
       dynamic detail,}){
     _status = status;
     _code = code;
@@ -15,14 +20,14 @@ class BankBranchResponse {
     _detail = detail;
 }
 
-  BankBranchResponse.fromJson(dynamic json) {
+  CoopBranchResponse.fromJson(dynamic json) {
     _status = json['status'];
     _code = json['code'];
     _message = json['message'];
     if (json['details'] != null) {
       _details = [];
       json['details'].forEach((v) {
-        _details?.add(BankBranchResponseDetails.fromJson(v));
+        _details?.add(CoopBranchResponseDetails.fromJson(v));
       });
     }
     _detail = json['detail'];
@@ -30,14 +35,14 @@ class BankBranchResponse {
   String? _status;
   String? _code;
   String? _message;
-  List<BankBranchResponseDetails>? _details;
+  List<CoopBranchResponseDetails>? _details;
   dynamic _detail;
-BankBranchResponse copyWith({  String? status,
+CoopBranchResponse copyWith({  String? status,
   String? code,
   String? message,
-  List<BankBranchResponseDetails>? details,
+  List<CoopBranchResponseDetails>? details,
   dynamic detail,
-}) => BankBranchResponse(  status: status ?? _status,
+}) => CoopBranchResponse(  status: status ?? _status,
   code: code ?? _code,
   message: message ?? _message,
   details: details ?? _details,
@@ -46,7 +51,7 @@ BankBranchResponse copyWith({  String? status,
   String? get status => _status;
   String? get code => _code;
   String? get message => _message;
-  List<BankBranchResponseDetails>? get details => _details;
+  List<CoopBranchResponseDetails>? get details => _details;
   dynamic get detail => _detail;
 
   Map<String, dynamic> toJson() {
@@ -62,5 +67,3 @@ BankBranchResponse copyWith({  String? status,
   }
 
 }
-
-

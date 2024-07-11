@@ -17,8 +17,30 @@ class ChangeMPin extends StatefulWidget {
 
 class _ChangeMPinState extends State<ChangeMPin> {
   final oldMPinController = TextEditingController();
-  bool oldMinError = false;
+  final newMPinController = TextEditingController();
+  final reEnterMPinController = TextEditingController();
+
+  bool oldMPinError = false;
+  bool newMPinError = false;
+  bool reEnterMPinError = false;
+
   FocusNode oldMPinFocusNode = FocusNode();
+  FocusNode newMPinFocusNode = FocusNode();
+  FocusNode reEnterMPinFocusNode = FocusNode();
+
+  String oldMPinErrorMessage = '';
+
+  bool oldMOinValidation(String oldMPin){
+    if (oldMPin.isEmpty) {
+      oldMPinErrorMessage = "Empty Old mPin Field";
+      return false;
+    } else if (oldMPin.length < 4 && oldMPin.length > 4) {
+      oldMPinErrorMessage = "Enter valid MPin";
+      return false;
+    } else {
+      return true;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,16 +72,26 @@ class _ChangeMPinState extends State<ChangeMPin> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       labelAndMPin(
-                          AppLocalizations.of(context)!.enterYourOldPin),
+                        AppLocalizations.of(context)!.enterYourOldPin,
+                        oldMPinController,
+                        oldMPinError,
+                      ),
                       const SizedBox(height: 8),
                       labelAndMPin(
-                          AppLocalizations.of(context)!.enterYourNewPin),
+                        AppLocalizations.of(context)!.enterYourNewPin,
+                        newMPinController,
+                        newMPinError,
+                      ),
                       const SizedBox(height: 8),
                       labelAndMPin(
-                          AppLocalizations.of(context)!.reTypeYourNewPin),
+                        AppLocalizations.of(context)!.reTypeYourNewPin,
+                        reEnterMPinController,
+                        reEnterMPinError,
+                      ),
                       const SizedBox(height: 16),
                       CustomProceedButton(
-                          titleName: AppLocalizations.of(context)!.submit),
+                        titleName: AppLocalizations.of(context)!.submit,
+                      ),
                     ],
                   ),
                 ),
@@ -71,7 +103,8 @@ class _ChangeMPinState extends State<ChangeMPin> {
     );
   }
 
-  Widget labelAndMPin(String labelText) {
+  Widget labelAndMPin(
+      String labelText, TextEditingController controller, bool errorMPin) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -82,14 +115,14 @@ class _ChangeMPinState extends State<ChangeMPin> {
         AppTextField(
           label: "XXXX",
           keyboardType: TextInputType.number,
-          controller: oldMPinController,
-          hasError: oldMinError,
+          controller: controller,
+          hasError: errorMPin,
           maxLines: 1,
-          errorText: oldMinError ? "Empty Old mPin" : "",
+          errorText: errorMPin ? oldMPinErrorMessage : "",
           onChanged: (value) {
-            oldMinError = value;
+            errorMPin = value;
             setState(() {
-              oldMinError = false;
+              errorMPin = false;
             });
           },
         ),

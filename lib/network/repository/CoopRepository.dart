@@ -27,11 +27,10 @@ class CoopRepository {
   }
 
 
-  Future<ApiResult<CoopContactResponse>> coopContactDetails(
-      Map<String, dynamic> params) async {
+  Future<ApiResult<CoopContactResponse>> coopContactDetails() async {
     try {
       final response =
-      await networkService.get(ApiConstants.coopContactDetail, params,null );
+      await networkService.get("${ApiConstants.coopContactDetail}/${AppConstants.clientId}", null,null );
       return ApiResult.success(data: CoopContactResponse.fromJson(response));
     } on AppException catch (e) {
       return ApiResult.failure(error: e);
