@@ -1,0 +1,229 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
+
+import '../../configs/Dimens.dart';
+import '../../configs/Palette.dart';
+import '../../l10n/localizatoinBloc/localization_bloc.dart';
+import '../../support/RouteContants.dart';
+import '../../support/utils/AssetsManager.dart';
+import '../../support/utils/SharedPreferenceManager.dart';
+import '../../theme/themeBloc/theme_bloc.dart';
+import '../decoration/Styles.dart';
+
+class ChoosePreferences extends StatefulWidget {
+  const ChoosePreferences({super.key});
+
+  @override
+  State<ChoosePreferences> createState() => _ChoosePreferencesState();
+}
+
+class _ChoosePreferencesState extends State<ChoosePreferences> {
+  late bool isEnglish;
+  late int selectedLanguage;
+
+  @override
+  void initState() {
+    super.initState();
+    isEnglish = context.read<LocalizationBloc>().state == const Locale('en');
+    selectedLanguage = isEnglish ? 1 : 2;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double width = MediaQuery.of(context).size.width;
+    double height = MediaQuery.of(context).size.height;
+    return Scaffold(
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Container(
+              height: height,
+              width: width,
+              decoration: linearGradient(context),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(
+                left: padding,
+                top: padding,
+                right: padding,
+                bottom: 65,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Image(
+                    color: Colors.white,
+                    image: AssetImage(
+                        '${AssetsManager.getAssetFilePath()}img_bank_banner.png'),
+                  ),
+                  themeModeSetting(),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget themeModeSetting() {
+    return Container(
+      height: MediaQuery.of(context).size.height * .42,
+      width: MediaQuery.of(context).size.width,
+      margin: const EdgeInsets.symmetric(vertical: margin),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.onPrimaryContainer,
+        borderRadius: BorderRadius.circular(20.0),
+        boxShadow: const [
+          BoxShadow(spreadRadius: 1, color: Colors.black26, blurRadius: 2)
+        ],
+      ),
+      child: Padding(
+        padding:
+            const EdgeInsets.symmetric(horizontal: padding, vertical: padding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Choose Your Preferences",
+              style: TextStyle(
+                  color: Theme.of(context).textTheme.bodySmall!.color,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 20),
+            themeSettings(),
+            const SizedBox(height: 20),
+            languageSettings(),
+            const SizedBox(height: 40),
+            submitButton(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget themeSettings() {
+    final WidgetStateProperty<Icon?> thumbIcon =
+        WidgetStateProperty.resolveWith<Icon?>(
+      (Set<WidgetState> states) {
+        if (states.contains(WidgetState.selected)) {
+          return const Icon(Icons.nights_stay);
+        }
+        return const Icon(Icons.wb_sunny_rounded);
+      },
+    );
+
+    final WidgetStateProperty<Color?> thumbColor =
+        WidgetStateProperty.resolveWith<Color?>(
+      (Set<WidgetState> states) {
+        if (states.contains(WidgetState.selected)) {
+          return Colors.white;
+        }
+        return Colors.black54;
+      },
+    );
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          context.read<ThemeBloc>().state == ThemeMode.dark
+              ? 'Dark Theme'
+              : 'Light Theme',
+          style: TextStyle(
+              color: Theme.of(context).textTheme.bodySmall!.color,
+              fontSize: 18),
+        ),
+        Switch(
+          thumbIcon: thumbIcon,
+          thumbColor: thumbColor,
+          trackColor: WidgetStateProperty.resolveWith<Color?>(
+            (Set<WidgetState> states) {
+              return Palette.primaryColor;
+            },
+          ),
+          value: context.read<ThemeBloc>().state == ThemeMode.dark,
+          onChanged: (value) {
+            context.read<ThemeBloc>().add(ThemeChanged(value));
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget languageSettings() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Choose Language",
+          style: TextStyle(
+            color: Theme.of(context).textTheme.bodyLarge!.color,
+            fontWeight: FontWeight.w600,
+            fontSize: 18,
+          ),
+        ),
+        const SizedBox(
+          height: 20,
+        ),
+        Row(
+          children: [
+            Expanded(
+              child: ListTile(
+                title: const Text('English'),
+                leading: Radio<int>(
+                  value: 1,
+                  groupValue: selectedLanguage,
+                  activeColor: Colors.red,
+                  fillColor: WidgetStateProperty.all(Palette.primaryColor),
+                  splashRadius: 20,
+                  onChanged: (int? value) {
+                    setState(() {
+                      context.read<LocalizationBloc>().add(
+                            LocalizationChanged(!isEnglish),
+                          );
+                      print(!isEnglish);
+                      selectedLanguage = value!;
+                    });
+                  },
+                ),
+              ),
+            ),
+            Expanded(
+              child: ListTile(
+                title: const Text(' नेपाली'),
+                leading: Radio<int>(
+                  value: 2,
+                  groupValue: selectedLanguage,
+                  fillColor: WidgetStateProperty.all(Palette.primaryColor),
+                  splashRadius: 25,
+                  onChanged: (int? value) {
+                    setState(() {
+                      context.read<LocalizationBloc>().add(
+                            LocalizationChanged(isEnglish),
+                          );
+                      print(isEnglish);
+                      selectedLanguage = value!;
+                    });
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget submitButton() {
+    return GestureDetector(
+      onTap: () {
+        SharedPreferenceManager.setPreferencesShown(true);
+
+        Navigator.pushNamed(context, RouteConstants.walkThrough);
+      },
+      child: const CustomProceedButton(titleName: "Apply"),
+    );
+  }
+}

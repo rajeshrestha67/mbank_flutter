@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 part 'localization_event.dart';
 
 class LocalizationBloc extends Bloc<LocalizationEvent, Locale> {
-  LocalizationBloc() : super( const Locale('en')) {
+  LocalizationBloc() : super( Locale('en')) {
     on<LocalizationChanged>(_onLocalizationChanged);
   }
 
   void _onLocalizationChanged(LocalizationChanged event, Emitter<Locale> emit) {
     emit(
-      event.isEnglish ? const Locale('ne') : const Locale('en'),
+      event.isEnglish ? Locale('en') : Locale('ne'),
     );
   }
 }

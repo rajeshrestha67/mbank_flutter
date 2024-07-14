@@ -40,10 +40,10 @@ class CalendarViewPage extends StatefulWidget {
 }
 
 class _CalendarViewPageState extends State<CalendarViewPage> {
-  PDFDocument? document;
+  PDFDocument? coopCalender;
 
   void initialisePdf() async{
-    document = await PDFDocument.fromURL("https://www.mbank.cnom.np/${ApiConstants.coopCalendarPdf}/${AppConstants.clientId}.pdf");
+    coopCalender = await PDFDocument.fromURL("https://www.mbank.com.np/${ApiConstants.coopCalendarPdf}/${AppConstants.clientId}.pdf");
     setState(() {
 
     });
@@ -58,8 +58,8 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: document != null? PDFViewer(
-        document: document!,
+      body: coopCalender != null? PDFViewer(
+        document: coopCalender!,
       ): const Center(child: Text("File not Found at the Moment."),),
     );
   }
