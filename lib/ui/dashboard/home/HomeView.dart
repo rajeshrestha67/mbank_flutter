@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbank_app_flutter/network/ErrorHandler.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
@@ -12,9 +12,11 @@ import 'package:mbank_app_flutter/ui/banner/footerBanner/FooterBannerView.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/CategoryServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
-import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceItemView.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/widget/EventView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserAccountItem.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserDetailView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/quickPayment/quick_payment.dart';
 import 'package:mbank_app_flutter/ui/dashboard/widget/BankBannerViewRe.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -30,8 +32,6 @@ import '../../customContainerDesign/bottom_circular_clipper.dart';
 import '../../decoration/TextStyleManager.dart';
 import '../../immediateService/ImmediateServiceScreen.dart';
 import '../../topUp/MobileTopUpView.dart';
-
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({Key? key}) : super(key: key);
@@ -84,7 +84,6 @@ class _HomePageState extends State<HomePage> {
   final PageController controller = PageController(
     initialPage: 0,
     keepPage: true,
-
   );
 
   @override
@@ -103,31 +102,32 @@ class _HomePageState extends State<HomePage> {
             Stack(
               children: [
                 SizedBox(
-                  height: 330,
+                  height: 290,
                   child: ClipPath(
                     clipper: BottomCircularClipper(),
                     child: CustomPaint(
                       painter: AbstractBackgroundPainter(),
-                      child: Column(
+                      child: const Column(
                         children: [
-                          const BankBannerView(),
-                          _buildCustomerDetailBlocBuilder(),
+                          BankBannerView(),
+                          UserDetailView(),
                         ],
                       ),
                     ),
                   ),
                 ),
-                Positioned(
-                  top: 220,
+                const Positioned(
+                  top: 190,
                   left: 0,
                   right: 0,
-                  child: _buildBankingServiceBlocBuilder(),
+                  child: BankingServiceView(),
                 ),
               ],
             ),
-            loadEventView(),
-
-            const SizedBox(height: 12,),
+            const EventView(),
+            const SizedBox(
+              height: 12,
+            ),
             Stack(
               alignment: Alignment.centerRight,
               children: [
@@ -136,7 +136,8 @@ class _HomePageState extends State<HomePage> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const QuickPayment()),
+                      MaterialPageRoute(
+                          builder: (context) => const QuickPayment()),
                     );
                   },
                   child: Container(
@@ -159,23 +160,6 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildCustomerDetailBlocBuilder() {
-    return BlocBuilder<CustomerDetailBloc, ApiResponseState>(
-      builder: (context, state) {
-        if (state.status == Status.loading) {
-          return const CircularProgressIndicator();
-        } else if (state.status == Status.completed) {
-          return profileView(state.data);
-        } else if (state.status == Status.error) {
-          ErrorHandler.handleError(state.exception);
-          return const Text('An error occurred');
-        } else {
-          return const SizedBox.shrink();
-        }
-      },
     );
   }
 
@@ -231,188 +215,6 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  Widget _buildBankingServiceBlocBuilder() {
-    return BlocBuilder<BankingServiceBloc, ApiResponseState>(
-      builder: (context, state) {
-        if (state.status == Status.completed) {
-          return loadBankingService(state.data, context);
-        } else {
-          return const SizedBox.shrink();
-        }
-      },
-    );
-  }
-
-  Widget loadBankingService(
-      List<BankingServiceDetails> data, BuildContext context) {
-    List<BankingServiceDetails> activeService = data;
-    return Padding(
-      padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 12.0),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onBackground,
-              borderRadius: const BorderRadius.all(Radius.circular(15)),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 5,
-                  color: Theme.of(context).shadowColor,
-                  blurStyle: BlurStyle.normal,
-                  spreadRadius: 1,
-                ),
-              ],
-            ),
-            height: 95,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                // itemCount: activeService.length,
-                itemCount: 3,
-                itemBuilder: (BuildContext context, int index) =>
-                    GestureDetector(
-                  child: BankingServiceItemView(
-                      bankingServiceDetail: activeService[index]),
-                  onTap: () {
-                    handleBankServiceNavigation(activeService[index]);
-                  },
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void handleBankServiceNavigation(BankingServiceDetails bankingService) {
-    BankingServiceConstants bankingServiceConstants =
-        BankingServiceConstants.values.byName(bankingService.uniqueIdentifier!);
-
-    debugPrint(" constants name:: ${bankingServiceConstants.name}");
-    debugPrint("service constants: $bankingServiceConstants");
-    Widget view;
-
-    switch (bankingServiceConstants) {
-      case BankingServiceConstants.cardless_transfer:
-        //startActivity(new Intent(getContext(), OTPRequestActivity.class));
-        view = const ImmediateServiceScreen();
-        break;
-
-      case BankingServiceConstants.bank_transfer:
-        //startActivity(new Intent(getContext(), SendMoneyActivity.class));
-        view = const SendMoneyView();
-        break;
-      case BankingServiceConstants.load_fund:
-        //startActivity(new Intent(getContext(), LoadFundActivity.class));
-        view = const ImmediateServiceScreen();
-        break;
-      case BankingServiceConstants.load_wallet:
-        //startActivity(new Intent(getContext(), LoadWalletActivity.class));
-        view = const ImmediateServiceScreen();
-        break;
-
-      case BankingServiceConstants.credit_card:
-        // startActivity(new Intent(getContext(), CreditCardActivity.class));
-        view = const ImmediateServiceScreen();
-        break;
-      case BankingServiceConstants.qr_payment:
-        /* Log.d("PERMISSION_MANAGER", String.valueOf(ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA)));
-        checkPermission();
-        if (permissionGranted) {
-          Intent intent = new Intent(getContext(), QRSupportingActivity.class);
-          startActivity(intent);
-        } else {
-          requestCameraPermission();
-        }*/
-        view = const ImmediateServiceScreen();
-        break;
-      case BankingServiceConstants.remittance:
-        /*Intent intent = new Intent(getContext(), RemittanceActivity.class);
-        startActivity(intent);*/
-        view = const ImmediateServiceScreen();
-        break;
-      case BankingServiceConstants.fund_transfer_dashboard:
-        view = const FundTransferView();
-        break;
-
-      case BankingServiceConstants.change_mpin:
-        // startActivity(new Intent(getContext(), ChangePinnActivity.cla
-        // ss));
-        view = const ImmediateServiceScreen();
-        break;
-
-      case BankingServiceConstants.downloaded_pdf:
-        // startActivity(new Intent(getContext(), DownloadActivity.class));
-        view = const ImmediateServiceScreen();
-        break;
-
-      case BankingServiceConstants.suggestion_box:
-        // startActivity(new Intent(getContext(), SuggestionboxActivity.class).putExtra("name", "Suggestion Box"));
-        view = const ImmediateServiceScreen();
-        break;
-
-      case BankingServiceConstants.coop_transfer:
-        /* startActivity(new Intent(getActivity(), ConnectIPSActivity.class)
-            .putExtra("isCoop", "true")
-            .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));*/
-        view = const ImmediateServiceScreen();
-        break;
-      default:
-        /*ComingSoonDialogue comingSoonDialogue = new ComingSoonDialogue();
-        comingSoonDialogue.show(getChildFragmentManager(), "");*/
-        view = const ImmediateServiceScreen();
-        break;
-    }
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
-      return view;
-    }));
-  }
-
-  Widget loadEventView() {
-    return Container(
-      color: Theme.of(context).colorScheme.onBackground,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Palette.getBackgroundColorWithOpacity(),
-            borderRadius: const BorderRadius.all(Radius.circular(6)),
-            border: Border.all(
-              color: Colors.lightGreenAccent,
-              // color: Colors.purple,
-              width: 1.0,
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(halfPadding),
-            child: Row(
-              children: [
-                Image.asset(
-                  "assets/icons/ic_badge.png",
-                  height: 30,
-                  width: 30,
-                  color: Palette.primaryColor,
-                  // color: Colors.purple,
-                ),
-                const SizedBox(width: 4),
-                const Flexible(
-                  child: Text(
-                    "mBank मोबाइल बैंकिंग मार्फत IME Pay मा लोड गर्नेलाई गजब को अफर !! रु १००० भन्दा माथि लोड गर्ने ग्राहकहरु लाई रु १०० सम्म cashback !! ",
-                    style: TextStyle(fontSize: 11, color: Palette.black),
-                  ),
-                )
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget quickPaymentView(BuildContext context) {
     final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Container(
@@ -420,7 +222,8 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: padding, right: padding, top: 24),
+            padding:
+                const EdgeInsets.only(left: padding, right: padding, top: 24),
             child: Row(
               children: [
                 Text(
@@ -430,17 +233,18 @@ class _HomePageState extends State<HomePage> {
                 ),
                 const Spacer(),
                 GestureDetector(
-                  onTap: (){
-                    bool isEnglish = context.read<LocalizationBloc>().state == const Locale('en');
+                  onTap: () {
+                    bool isEnglish = context.read<LocalizationBloc>().state ==
+                        const Locale('en');
                     context.read<LocalizationBloc>().add(
-                      LocalizationChanged(!isEnglish),
-                    );
+                          LocalizationChanged(!isEnglish),
+                        );
                     print(!isEnglish);
                   },
                   child: Text(
                     context.read<LocalizationBloc>().state == const Locale('en')
-                        ?  AppLocalizations.of(context)!.changeToNepali
-                        :  AppLocalizations.of(context)!.changeToEnglish,
+                        ? AppLocalizations.of(context)!.changeToNepali
+                        : AppLocalizations.of(context)!.changeToEnglish,
                   ),
                 ),
               ],
@@ -496,18 +300,18 @@ class _HomePageState extends State<HomePage> {
                     List<Services> serviceList = categoryDetails.services!;
                     Navigator.push(context,
                         MaterialPageRoute(builder: (context) {
-                          return CategoryServiceListView(
-                              title: categoryDetails.name ?? '',
-                              serviceList: serviceList);
-                        }));
+                      return CategoryServiceListView(
+                          title: categoryDetails.name ?? '',
+                          serviceList: serviceList);
+                    }));
                   } else {
                     if (categoryDetails.services != null &&
                         categoryDetails.services!.isNotEmpty) {
                       Services services = categoryDetails.services![0];
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
-                            return CategoryServiceView(services: services);
-                          }));
+                        return CategoryServiceView(services: services);
+                      }));
                     }
                   }
 

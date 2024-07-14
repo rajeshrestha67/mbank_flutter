@@ -31,20 +31,25 @@ class UserAccountItem extends StatelessWidget {
             ),
             Text(
               accountDetail.accountNumber ?? '',
-              style: regularTextStyle(Palette.white ,false),
+              style: regularTextStyle(Palette.white, false),
             ),
             const SizedBox(height: halfMargin),
             Row(
               children: [
                 Text(
-                  AppLocalizations.of(context)!.currency + (accountDetail.availableBalance ?? ""),
-                  style: mediumTextStyle(Palette.white),
+                  "${AppLocalizations.of(context)!.currency}. ${accountDetail.availableBalance ?? ""}",
+                  //style: mediumTextStyle(Palette.white),
+                  style: const TextStyle(
+                      color: Palette.white,
+                      fontFamily: Strings.fontFamily,
+                      fontSize: largeTextSize,
+                      fontWeight: mediumFontWeight),
                 ),
-                const SizedBox(width: 5),
+                const SizedBox(width: 10),
                 Image.asset(
                   "assets/icons/ic_eye_on.png",
-                  height: 30,
-                  width: 30,
+                  height: 20,
+                  width: 20,
                   color: Palette.white,
                 ),
                 const Spacer(),
@@ -52,11 +57,11 @@ class UserAccountItem extends StatelessWidget {
                   children: [
                     Text(
                       AppLocalizations.of(context)!.interest,
-                      style: regularTextStyle(Palette.white,false),
+                      style: regularTextStyle(Palette.white, true),
                     ),
                     Text(
-                      AppLocalizations.of(context)!.currency + (accountDetail.accruedInterest ?? ""),
-                      style: regularTextStyle(Palette.white,false),
+                      "${AppLocalizations.of(context)!.currency}. ${accountDetail.accruedInterest ?? ""}",
+                      style: regularTextStyle(Palette.white, true),
                     ),
                   ],
                 )

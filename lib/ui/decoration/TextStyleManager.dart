@@ -1,12 +1,14 @@
+import 'dart:ffi';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 
 import '../../../configs/Dimens.dart';
 
-const FontWeight regularText = FontWeight.w500;
-const FontWeight mediumFontWeight = FontWeight.w700;
-const FontWeight boldText = FontWeight.w900;
+const FontWeight regularText = FontWeight.w400;
+const FontWeight mediumFontWeight = FontWeight.w600;
+const FontWeight boldText = FontWeight.w800;
 
 /*
 TextStyle regularTextStyle() {
@@ -21,20 +23,21 @@ TextStyle regularTextStyle(Color textColor, bool isBold) {
       color: textColor,
       fontFamily: Strings.fontFamily,
       fontSize: regularTextSize,
-      fontWeight: (isBold)? boldText: regularText);
+      fontWeight: (isBold) ? mediumFontWeight : regularText);
 }
-TextStyle regularTextStyleWithOutColor( bool isBold) {
+
+TextStyle regularTextStyleWithOutColor(bool isBold) {
   return TextStyle(
       fontFamily: Strings.fontFamily,
       fontSize: regularTextSize,
-      fontWeight: (isBold)? boldText: regularText);
+      fontWeight: (isBold) ? mediumFontWeight : regularText);
 }
 
-TextStyle regularTextStyleWithOutColorAndLargerText( bool isBold) {
+TextStyle regularTextStyleWithOutColorAndLargerText(bool isBold) {
   return TextStyle(
       fontFamily: Strings.fontFamily,
       fontSize: mediumTextSize,
-      fontWeight: (isBold)? boldText: regularText);
+      fontWeight: (isBold) ? boldText : regularText);
 }
 
 TextStyle smallTextStyle(Color textColor) {
@@ -92,4 +95,3 @@ TextStyle mediumTextStyleForHeading(Color textColor) {
       fontWeight: mediumFontWeight,
       fontSize: regularTextSize);
 }
-

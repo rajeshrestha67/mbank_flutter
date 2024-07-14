@@ -1,0 +1,170 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../configs/Dimens.dart';
+import '../../../../network/apiResponse/BankingServiceResponse.dart';
+import '../../../../network/base/ApiResponseState.dart';
+import '../../../../support/constants/BankingServiceConstants.dart';
+import '../../../bankTransfer/SendMoneyView.dart';
+import '../../../bankTransfer/fundTransfer/FundTransferView.dart';
+import '../../../immediateService/ImmediateServiceScreen.dart';
+import '../bloc/HomeBloc.dart';
+import 'BankingServiceItemView.dart';
+
+class BankingServiceView extends StatefulWidget {
+  const BankingServiceView({super.key});
+
+  @override
+  State<BankingServiceView> createState() => _BankingServiceViewState();
+}
+
+class _BankingServiceViewState extends State<BankingServiceView> {
+  @override
+  Widget build(BuildContext context) {
+    return _buildBankingServiceBlocBuilder();
+  }
+
+
+  Widget _buildBankingServiceBlocBuilder() {
+    return BlocBuilder<BankingServiceBloc, ApiResponseState>(
+      builder: (context, state) {
+        if (state.status == Status.completed) {
+          return loadBankingService(state.data, context);
+        } else {
+          return const SizedBox.shrink();
+        }
+      },
+    );
+  }
+
+  Widget loadBankingService(List<BankingServiceDetails> data, BuildContext context) {
+    List<BankingServiceDetails> activeService = data;
+    return Padding(
+      padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 12.0),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.onBackground,
+              borderRadius: const BorderRadius.all(Radius.circular(15)),
+              boxShadow: [
+                BoxShadow(
+                  blurRadius: 8,
+                  color: Theme.of(context).shadowColor,
+                  blurStyle: BlurStyle.inner,
+                  spreadRadius: 0,
+                ),
+              ],
+            ),
+            height: 80,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                // itemCount: activeService.length,
+                itemCount: 3,
+                itemBuilder: (BuildContext context, int index) =>
+                    GestureDetector(
+                      child: BankingServiceItemView(
+                          bankingServiceDetail: activeService[index]),
+                      onTap: () {
+                        handleBankServiceNavigation(activeService[index]);
+                      },
+                    ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void handleBankServiceNavigation(BankingServiceDetails bankingService) {
+    BankingServiceConstants bankingServiceConstants =
+    BankingServiceConstants.values.byName(bankingService.uniqueIdentifier!);
+
+    debugPrint(" constants name:: ${bankingServiceConstants.name}");
+    debugPrint("service constants: $bankingServiceConstants");
+    Widget view;
+
+    switch (bankingServiceConstants) {
+      case BankingServiceConstants.cardless_transfer:
+      //startActivity(new Intent(getContext(), OTPRequestActivity.class));
+        view = const ImmediateServiceScreen();
+        break;
+
+      case BankingServiceConstants.bank_transfer:
+      //startActivity(new Intent(getContext(), SendMoneyActivity.class));
+        view = const SendMoneyView();
+        break;
+      case BankingServiceConstants.load_fund:
+      //startActivity(new Intent(getContext(), LoadFundActivity.class));
+        view = const ImmediateServiceScreen();
+        break;
+      case BankingServiceConstants.load_wallet:
+      //startActivity(new Intent(getContext(), LoadWalletActivity.class));
+        view = const ImmediateServiceScreen();
+        break;
+
+      case BankingServiceConstants.credit_card:
+      // startActivity(new Intent(getContext(), CreditCardActivity.class));
+        view = const ImmediateServiceScreen();
+        break;
+      case BankingServiceConstants.qr_payment:
+      /* Log.d("PERMISSION_MANAGER", String.valueOf(ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA)));
+        checkPermission();
+        if (permissionGranted) {
+          Intent intent = new Intent(getContext(), QRSupportingActivity.class);
+          startActivity(intent);
+        } else {
+          requestCameraPermission();
+        }*/
+        view = const ImmediateServiceScreen();
+        break;
+      case BankingServiceConstants.remittance:
+      /*Intent intent = new Intent(getContext(), RemittanceActivity.class);
+        startActivity(intent);*/
+        view = const ImmediateServiceScreen();
+        break;
+      case BankingServiceConstants.fund_transfer_dashboard:
+        view = const FundTransferView();
+        break;
+
+      case BankingServiceConstants.change_mpin:
+      // startActivity(new Intent(getContext(), ChangePinnActivity.cla
+      // ss));
+        view = const ImmediateServiceScreen();
+        break;
+
+      case BankingServiceConstants.downloaded_pdf:
+      // startActivity(new Intent(getContext(), DownloadActivity.class));
+        view = const ImmediateServiceScreen();
+        break;
+
+      case BankingServiceConstants.suggestion_box:
+      // startActivity(new Intent(getContext(), SuggestionboxActivity.class).putExtra("name", "Suggestion Box"));
+        view = const ImmediateServiceScreen();
+        break;
+
+      case BankingServiceConstants.coop_transfer:
+      /* startActivity(new Intent(getActivity(), ConnectIPSActivity.class)
+            .putExtra("isCoop", "true")
+            .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));*/
+        view = const ImmediateServiceScreen();
+        break;
+      default:
+      /*ComingSoonDialogue comingSoonDialogue = new ComingSoonDialogue();
+        comingSoonDialogue.show(getChildFragmentManager(), "");*/
+        view = const ImmediateServiceScreen();
+        break;
+    }
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      return view;
+    }));
+  }
+
+
+}
