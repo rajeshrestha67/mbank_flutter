@@ -6,7 +6,6 @@ import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import '../../../../configs/Dimens.dart';
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
 
-
 //Home top section item view
 class BankingServiceItemView extends StatelessWidget {
   final BankingServiceDetails bankingServiceDetail;
@@ -16,14 +15,14 @@ class BankingServiceItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return SizedBox(
       // color: Theme.of(context).colorScheme.primary,
-      width: 125,
+      width: 115,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Padding(
-            padding: const EdgeInsets.all(12.0),
+            padding: const EdgeInsets.all(0.0),
             child: Image.network(
               AppConstants.baseUrl + (bankingServiceDetail.imageUrl ?? ''),
               height: 30,
@@ -31,9 +30,6 @@ class BankingServiceItemView extends StatelessWidget {
               // color: Palette.primaryColor,
               color: Theme.of(context).iconTheme.color,
             ),
-          ),
-          const SizedBox(
-            height: 4,
           ),
           Padding(
             padding: const EdgeInsets.all(3),

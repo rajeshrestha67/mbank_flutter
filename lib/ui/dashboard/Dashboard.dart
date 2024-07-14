@@ -157,7 +157,8 @@ class _DashboardState extends State<Dashboard> {
             unselectedItemColor: Palette.grey,
             currentIndex: selectedIndex,
             onTap: onItemTapped,
-            iconSize: 20,
+
+            iconSize: 25,
             items: [
               BottomNavigationBarItem(
                 // icon: Icon(Icons.login),
