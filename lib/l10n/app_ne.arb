@@ -199,6 +199,9 @@
   "remainingMonthlyAmountLimit": "बाँकी मासिक रकम सीमा",
 
   "enterYourOldPin": "आफ्नो पुरानो पिन प्रविष्ट गर्नुहोस्",
-    "enterYourNewPin": "आफ्नो नयाँ पिन प्रविष्ट गर्नुहोस्",
-    "reTypeYourNewPin": "आफ्नो नयाँ पिन पुन: टाइप गर्नुहोस्"
+  "enterYourNewPin": "आफ्नो नयाँ पिन प्रविष्ट गर्नुहोस्",
+  "reTypeYourNewPin": "आफ्नो नयाँ पिन पुन: टाइप गर्नुहोस्",
+
+  "chooseYourPreferences": "आफ्नो प्राथमिकताहरू छान्नुहोस्"
+
 }

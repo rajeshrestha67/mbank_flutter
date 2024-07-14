@@ -200,5 +200,7 @@
 
   "enterYourOldPin": "Enter your old pin",
   "enterYourNewPin": "Enter your new pin",
-  "reTypeYourNewPin": "Re-type your new pin"
+  "reTypeYourNewPin": "Re-type your new pin",
+
+  "chooseYourPreferences": "Choose Your Preferences"
 }

@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferenceManager {
   static const String isWalkthroughShown = "isWalkthroughShown";
+  static const String isPreferencesShown = "isPreferencesShown";
   static const String isFingerprintEnroll = "isFingerprintEnroll";
   static const String fingerPrintDialog = "finger_print_dialog";
   static const String expandableLayout = "finger_print_dialog";
@@ -38,6 +39,14 @@ class SharedPreferenceManager {
 
   static getWalkthroughShown() async {
     return (await prefs).getBool(isWalkthroughShown) ?? false;
+  }
+
+  static setPreferencesShown(bool status) async {
+    (await prefs).setBool(isPreferencesShown, status);
+  }
+
+  static getPreferencesShown() async {
+    return (await prefs).getBool(isPreferencesShown) ?? false;
   }
 
   static setFingerPrintFirstView(bool status) async {
