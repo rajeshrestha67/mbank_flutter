@@ -1,17 +1,48 @@
-import 'package:flutter/cupertino.dart';
+import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/apiResponse/EventResponseDetails.dart';
+import 'package:mbank_app_flutter/network/repository/EventRepository.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/widget/EventBloc/eventBloc.dart';
 
 import '../../../../configs/Dimens.dart';
 import '../../../../configs/Palette.dart';
+import '../../../../network/base/ApiResponseState.dart';
+import 'eventItemView.dart';
 
-class EventView extends StatefulWidget {
+class EventView extends StatelessWidget {
   const EventView({super.key});
 
   @override
-  State<EventView> createState() => _EventViewState();
+  Widget build(BuildContext context) {
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<EventRepository>(
+          create: (context) => EventRepository(),
+        ),
+      ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<EventBloc>(
+            create: (context) => EventBloc(
+              eventRepository: context.read<EventRepository>(),
+            )..add(FetchAllEvents()),
+          ),
+        ],
+        child: const EventViewPage(),
+      ),
+    );
+  }
 }
 
-class _EventViewState extends State<EventView> {
+class EventViewPage extends StatefulWidget {
+  const EventViewPage({super.key});
+
+  @override
+  State<EventViewPage> createState() => _EventViewPageState();
+}
+
+class _EventViewPageState extends State<EventViewPage> {
   @override
   Widget build(BuildContext context) {
     return loadEventView();
@@ -19,7 +50,8 @@ class _EventViewState extends State<EventView> {
 
   Widget loadEventView() {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: halfPadding),
+      padding:
+          const EdgeInsets.symmetric(vertical: 0.0, horizontal: halfPadding),
       child: Container(
         decoration: BoxDecoration(
           color: Palette.getBackgroundColorWithOpacity(),
@@ -31,26 +63,44 @@ class _EventViewState extends State<EventView> {
         ),
         child: Padding(
           padding: const EdgeInsets.all(halfPadding),
-          child: Row(
-            children: [
-              Image.asset(
-                "assets/icons/ic_badge.png",
-                height: 30,
-                width: 30,
-                color: Palette.primaryColor,
-              ),
-              const SizedBox(width: 4),
-              const Flexible(
-                child: Text(
-                  "mBank मोबाइल बैंकिंग मार्फत IME Pay मा लोड गर्नेलाई गजब को अफर !! रु १००० भन्दा माथि लोड गर्ने ग्राहकहरु लाई रु १०० सम्म cashback !! ",
-                  style: TextStyle(fontSize: 11, color: Palette.black),
-                ),
-              )
-            ],
+          child: BlocBuilder<EventBloc, ApiResponseState>(
+            builder: (context, state) {
+              if (state.status == Status.loading) {
+                return const Center(child: CircularProgressIndicator());
+              } else if (state.status == Status.completed) {
+                return eventsDetails(state.data);
+              } else if (state.status == Status.error) {
+                return Text("Oops! ${state.message}");
+              }
+              return Container(); // Fallback if no condition matches
+            },
           ),
         ),
       ),
     );
   }
 
+  Widget eventsDetails(List<EventResponseDetails> eventResponseDetailsList){
+    return SizedBox(
+      height: 25,
+      width: MediaQuery.of(context).size.width,
+      child: Container(
+        // decoration: shadowEffect(),
+        child: CarouselSlider(
+            options: CarouselOptions(
+              autoPlay: true,
+              autoPlayInterval: const Duration(seconds: 10),
+              autoPlayAnimationDuration:
+              const Duration(milliseconds: 2000),
+              enlargeCenterPage: true,
+              viewportFraction: 1,
+              aspectRatio: 1.0,
+            ),
+            // carouselController: CarouselController(),
+            items: eventResponseDetailsList
+                .map((item) => EventItemView(details: item))
+                .toList()),
+      ),
+    );
+  }
 }

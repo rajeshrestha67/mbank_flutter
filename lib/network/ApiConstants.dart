@@ -23,6 +23,8 @@ class ApiConstants {
   static String forex = "get/forex";
   static String coopBranchDetails = "get/bankbranches";
   static String coopCalendarPdf = "mbank/calendar";
+  static String getEvents = "/api/offerCarousel/fetchAll";
+
 
 }
 
