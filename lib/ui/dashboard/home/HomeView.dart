@@ -15,6 +15,7 @@ import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/EventView.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/widget/IncomeAndExpenses.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserAccountItem.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserDetailView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/quickPayment/quick_payment.dart';
@@ -125,9 +126,9 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
             const EventView(),
-            const SizedBox(
-              height: 12,
-            ),
+            const SizedBox(height: 12),
+            const IncomeAndExpensesView(),
+            const SizedBox(height: 12),
             Stack(
               alignment: Alignment.centerRight,
               children: [
