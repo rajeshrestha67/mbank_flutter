@@ -132,7 +132,6 @@ class _DashboardState extends State<Dashboard> {
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         floatingActionButton: FloatingActionButton(
-
           backgroundColor: Palette.primaryColor,
           onPressed: () {
             Navigator.of(context)
@@ -143,6 +142,7 @@ class _DashboardState extends State<Dashboard> {
         bottomNavigationBar: BottomAppBar(
           shape: const CircularNotchedRectangle(),
           color: Palette.white.withAlpha(255),
+          height: 85,
           // color: Theme.of(context).bottomAppBarTheme.color,
           elevation: 0,
           child: BottomNavigationBar(
@@ -157,7 +157,6 @@ class _DashboardState extends State<Dashboard> {
             unselectedItemColor: Palette.grey,
             currentIndex: selectedIndex,
             onTap: onItemTapped,
-
             iconSize: 25,
             items: [
               BottomNavigationBarItem(
