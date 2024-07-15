@@ -38,7 +38,7 @@ class CategoryLoader {
                   Navigator.push(context, MaterialPageRoute(builder: (context) {
                     return MobileTopupView(
                       categoryDetails: categoryDetails,
-                      customerDetails: customerDetails,
+                      // customerDetails: customerDetails,
                     );
                   }));
                   break;

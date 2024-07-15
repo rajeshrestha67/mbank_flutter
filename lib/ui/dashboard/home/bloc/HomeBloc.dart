@@ -29,8 +29,7 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
     on<FetchCategoryWiseService>(fetchCategory);
   }
 
-  fetchUserDetail(
-      FetchUserDetail event, Emitter<ApiResponseState> emitter) async {
+  fetchUserDetail(FetchUserDetail event, Emitter<ApiResponseState> emitter) async {
     emitter(ApiResponseState.loading('Loading...'));
     try {
       Map<String, String> params = {

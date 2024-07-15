@@ -9,22 +9,29 @@ import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/TopUpResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
+import '../../network/apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
 import '../../network/repository/MobileTopUpRepository.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/DialogManager.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
 import '../paymentAuthentication/PaymentAuthenticationView.dart';
+import '../widgets/accounts/bloc/AccountBloc.dart';
+import '../widgets/accounts/bloc/AccountEvent.dart';
+import '../widgets/accounts/repository/AccountRepository.dart';
 import 'bloc/TopUpBloc.dart';
 import 'bloc/TopUpEvent.dart';
 
@@ -34,13 +41,15 @@ const String tag = "MobileTopupView";
 
 class MobileTopupView extends StatefulWidget {
   final CategoryDetails categoryDetails;
-  final CustomerDetails customerDetails;
+
+  //final CustomerDetails customerDetails;
 
   const MobileTopupView(
       // {Key? key, required this.categoryDetails})
       {Key? key,
-      required this.categoryDetails,
-      required this.customerDetails})
+      required this.categoryDetails /*,
+      required this.customerDetails*/
+      })
       : super(key: key);
 
   @override
@@ -55,7 +64,7 @@ class _MobileTopupViewState extends State<MobileTopupView> {
   void initState() {
     super.initState();
     categoryDetails = widget.categoryDetails;
-    customerDetails = widget.customerDetails;
+    // customerDetails = widget.customerDetails;
   }
 
   @override
@@ -65,20 +74,24 @@ class _MobileTopupViewState extends State<MobileTopupView> {
       child: MultiRepositoryProvider(
         providers: [
           RepositoryProvider<MobileTopUpRepository>(
-            create: (context) => MobileTopUpRepository(),
-          )
+              create: (context) => MobileTopUpRepository()),
+          RepositoryProvider<AccountRepository>(
+              create: (context) => AccountRepository())
         ],
         child: MultiBlocProvider(
           providers: [
             BlocProvider<TopUpBloc>(
               create: (context) => TopUpBloc(
-                mobileTopUpRepository: context.read<MobileTopUpRepository>(),
-              ),
-            )
+                  mobileTopUpRepository: context.read<MobileTopUpRepository>()),
+            ),
+            BlocProvider<AccountBloc>(
+                create: (context) => AccountBloc(
+                    accountRepository: context.read<AccountRepository>())
+                  ..add(FetchCustomerDetails()))
           ],
           child: TopupPage(
-              categoryDetails: categoryDetails,
-              customerDetails: customerDetails),
+              categoryDetails:
+                  categoryDetails /*,customerDetails: customerDetails*/),
         ),
       ),
     ));
@@ -87,10 +100,13 @@ class _MobileTopupViewState extends State<MobileTopupView> {
 
 class TopupPage extends StatefulWidget {
   final CategoryDetails categoryDetails;
-  final CustomerDetails customerDetails;
+
+  //final CustomerDetails customerDetails;
 
   const TopupPage(
-      {Key? key, required this.categoryDetails, required this.customerDetails})
+      {Key? key,
+      required this.categoryDetails /*, required this.customerDetails*/
+      })
       : super(key: key);
 
   @override
@@ -99,6 +115,7 @@ class TopupPage extends StatefulWidget {
 
 class _TopupPageState extends State<TopupPage> {
   late CategoryDetails categoryDetails;
+
   late CustomerDetails customerDetails;
   List<Services> serviceDetailList = [];
   late Map<String, String> topUpParams;
@@ -135,7 +152,7 @@ class _TopupPageState extends State<TopupPage> {
   void initState() {
     super.initState();
     categoryDetails = widget.categoryDetails;
-    customerDetails = widget.customerDetails;
+    //customerDetails = widget.customerDetails;
     if (categoryDetails.services != null) {
       serviceDetailList = categoryDetails.services!;
     }
@@ -189,6 +206,34 @@ class _TopupPageState extends State<TopupPage> {
                 message: message,
               );
             }));
+            break;
+
+          case Status.error:
+            LoadingDialog.hide(context);
+            Toastutils.showToast(state.exception.message);
+            ErrorHandler.handleError(state.exception);
+            break;
+
+          default:
+            LoadingDialog.hide(context);
+        }
+      },
+    );
+    // return topUpView();
+  }
+
+  Widget topUpView() {
+    return BlocListener<AccountBloc, ApiResponseState>(
+      listener: (context, state) {
+        switch (state.status) {
+          case Status.loading:
+            LoadingDialog.show(context,
+                key: const ObjectKey("requesting AccountInfo.."));
+            break;
+          case Status.completed:
+            LoadingDialog.hide(context);
+            CustomerDetailResponse customerDetailResponse = state.data;
+            customerDetails = customerDetailResponse.details!;
             break;
 
           case Status.error:
@@ -362,6 +407,7 @@ class _TopupPageState extends State<TopupPage> {
                 onTap: () {
                   setState(() {
                     mobileNumber = customerDetails.mobileNumber;
+                    // mobileNumber = "9840173991";
                     mobileNumberTextController.text = mobileNumber;
                     mobileNumberTypes(mobileNumber);
                     showServicesTypes = true;
@@ -575,7 +621,7 @@ class _TopupPageState extends State<TopupPage> {
             child: Text(
               AppLocalizations.of(context)!.next,
               style: TextStyle(
-                  color:Theme.of(context).textTheme.bodySmall!.color,
+                  color: Theme.of(context).textTheme.bodySmall!.color,
                   fontSize: 18,
                   fontFamily: Strings.fontFamily,
                   fontWeight: FontWeight.normal),

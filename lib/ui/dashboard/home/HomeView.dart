@@ -17,7 +17,7 @@ import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/EventView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserAccountItem.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserDetailView.dart';
-import 'package:mbank_app_flutter/ui/dashboard/quickPayment/quick_payment.dart';
+import 'package:mbank_app_flutter/ui/dashboard/quickPayment/QuickPayment.dart';
 import 'package:mbank_app_flutter/ui/dashboard/widget/BankBannerViewRe.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -128,28 +128,8 @@ class _HomePageState extends State<HomePage> {
             const SizedBox(
               height: 12,
             ),
-            Stack(
-              alignment: Alignment.centerRight,
-              children: [
-                quickPaymentView(context),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const QuickPayment()),
-                    );
-                  },
-                  child: Container(
-                    margin: const EdgeInsets.only(
-                      top: 60,
-                      right: 20,
-                    ),
-                    child: viewMoreIcon(),
-                  ),
-                ),
-              ],
-            ),
+            //quickPaymentView(context),
+            const QuickPayment(),
             const SizedBox(
               height: 12,
             ),
@@ -161,58 +141,6 @@ class _HomePageState extends State<HomePage> {
         ),
       ),
     );
-  }
-
-  Widget profileView(CustomerDetails userDetails) {
-    customerDetails = userDetails;
-    return Padding(
-      padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
-      child: Column(
-        children: [
-          const SizedBox(height: 8),
-          userAccountPageView(userDetails),
-        ],
-      ),
-    );
-  }
-
-  userAccountPageView(CustomerDetails userDetails) {
-    if (userDetails.accountDetail != null) {
-      final pages = List.generate(
-          userDetails.accountDetail!.length,
-          (index) => UserAccountItem(
-                accountDetail: userDetails.accountDetail![index],
-              ));
-      return Column(
-        children: [
-          SizedBox(
-            height: 115,
-            child: PageView.builder(
-                controller: controller,
-                clipBehavior: Clip.none,
-                itemBuilder: (context, index) {
-                  // return pages[index];
-                  return pages[index % pages.length];
-                }),
-          ),
-          Visibility(
-            visible: true,
-            child: SmoothPageIndicator(
-              controller: controller,
-              count: pages.length,
-              effect: const ExpandingDotsEffect(
-                dotHeight: 5,
-                dotWidth: 5,
-                // activeDotColor: Palette.accentColor,
-                activeDotColor: Palette.white,
-              ),
-            ),
-          ),
-        ],
-      );
-    } else {
-      return Container();
-    }
   }
 
   Widget quickPaymentView(BuildContext context) {
@@ -233,19 +161,8 @@ class _HomePageState extends State<HomePage> {
                 ),
                 const Spacer(),
                 GestureDetector(
-                  onTap: () {
-                    bool isEnglish = context.read<LocalizationBloc>().state ==
-                        const Locale('en');
-                    context.read<LocalizationBloc>().add(
-                          LocalizationChanged(!isEnglish),
-                        );
-                    print(!isEnglish);
-                  },
-                  child: Text(
-                    context.read<LocalizationBloc>().state == const Locale('en')
-                        ? AppLocalizations.of(context)!.changeToNepali
-                        : AppLocalizations.of(context)!.changeToEnglish,
-                  ),
+                  onTap: () {},
+                  child: Text(AppLocalizations.of(context)!.viewAll),
                 ),
               ],
             ),
@@ -265,8 +182,6 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget loadCategories(List<CategoryDetails> categoryDetailsList) {
-    /* return Expanded(
-      child:*/
     return Padding(
       padding: const EdgeInsets.only(
         top: padding,
@@ -277,7 +192,7 @@ class _HomePageState extends State<HomePage> {
         crossAxisCount: 4,
         shrinkWrap: true,
         physics: const PageScrollPhysics(),
-        children: List.generate(7, (index) {
+        children: List.generate(8, (index) {
           CategoryDetails categoryDetails = categoryDetailsList[index];
           return GestureDetector(
             child: CategoryItemView(categoryDetails: categoryDetails),
@@ -289,8 +204,8 @@ class _HomePageState extends State<HomePage> {
                 case "top up":
                   Navigator.push(context, MaterialPageRoute(builder: (context) {
                     return MobileTopupView(
-                      categoryDetails: categoryDetails,
-                      customerDetails: customerDetails,
+                      categoryDetails: categoryDetails/*,
+                      customerDetails: customerDetails,*/
                     );
                   }));
                   break;
