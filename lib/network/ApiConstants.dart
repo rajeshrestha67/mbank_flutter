@@ -24,16 +24,16 @@ class ApiConstants {
   static String coopBranchDetails = "get/bankbranches";
   static String coopCalendarPdf = "mbank/calendar";
   static String getEvents = "/api/offerCarousel/fetchAll";
-
-
+  static String getsTransactionAnalytics = "api/transactionDetailsByType";
 }
 
 class UatCreds {
   // static String baseUrl = "http://172.16.55.3:9091/";
-  // static String clientId = "VBMRDWEVFV";
-  // static String clientSecret = "199204";
+  static String baseUrl = "http://103.198.9.222:11111/";
+  static String clientId = "VBMRDWEVFV";
+  static String clientSecret = "199204";
 
-static String baseUrl = "https://www.mbank.com.np/";
+  /*static String baseUrl = "https://www.mbank.com.np/";
   static String clientId = "JGUPGKBN2M";
-  static String clientSecret = "205249";
+  static String clientSecret = "205249";*/
 }

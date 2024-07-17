@@ -3,8 +3,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../configs/Dimens.dart';
 import '../../../../configs/Palette.dart';
 import '../../../../support/RouteTransition/route_transition.dart';
-import '../../../IncomeAndExpensesChart/IncomeAndExpensesChartView.dart';
 import '../../../decoration/TextStyleManager.dart';
+import '../../../transactionAnalytics/TransactionAnalyticsView.dart';
 
 class IncomeAndExpensesView extends StatelessWidget {
   const IncomeAndExpensesView({super.key});
@@ -14,10 +14,10 @@ class IncomeAndExpensesView extends StatelessWidget {
     final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return GestureDetector(
       onTap: (){
-        Navigator.push(context, customPageRouteBuilder(const IncomeAndExpensesChartView()));
+        Navigator.push(context, customPageRouteBuilder(const TransactionAnalyticsView()));
       },
       child: Container(
-        height: MediaQuery.of(context).size.height * .18,
+        height: MediaQuery.of(context).size.height * .2,
         width: MediaQuery.of(context).size.width,
         decoration: const BoxDecoration(
           color: Palette.white,
