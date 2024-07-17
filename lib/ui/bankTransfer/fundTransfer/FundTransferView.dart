@@ -263,7 +263,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
               context,
               MaterialPageRoute(
                   builder: (context) =>
-                      PaymentAuthenticationView(onDataSave: mPinReceived)));
+                      PaymentAuthenticationView(mPin: mPinReceived)));
         } else if (state.status == Status.error) {
           DialogManager.showErrorDialog(
               title: "Error", description: "InValid data");

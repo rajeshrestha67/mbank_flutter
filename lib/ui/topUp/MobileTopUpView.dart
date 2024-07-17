@@ -267,7 +267,7 @@ class _TopupPageState extends State<TopupPage> {
                   height: 10,
                 ),
                 amountView(),
-                buttonProceed(),
+                proceedBtn(),
               ],
             ),
           ],
@@ -367,7 +367,7 @@ class _TopupPageState extends State<TopupPage> {
                       "Button clicked ${customerDetails?.mobileNumber}");
                   setState(() {
                     mobileNumber = customerDetails?.mobileNumber ?? "";
-                    // mobileNumberTextController.text = mobileNumber;
+                    mobileNumberTextController.text = mobileNumber;
                     mobileNumberTypes(mobileNumberTextController.text);
                     showServicesTypes = true;
                     showAmountView = true;
@@ -554,7 +554,7 @@ class _TopupPageState extends State<TopupPage> {
     );
   }
 
-  Widget buttonProceed() {
+  Widget proceedBtn() {
     return BlocBuilder<TopUpBloc, ApiResponseState>(builder: (context, state) {
       return GestureDetector(
         onTap: () {
@@ -563,7 +563,7 @@ class _TopupPageState extends State<TopupPage> {
               context,
               MaterialPageRoute(
                 builder: (context) =>
-                    PaymentAuthenticationView(onDataSave: mPinReceived),
+                    PaymentAuthenticationView(mPin: mPinReceived),
               ),
             );
           }

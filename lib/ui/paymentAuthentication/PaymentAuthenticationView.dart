@@ -13,9 +13,9 @@ import '../decoration/TextStyleManager.dart';
 const String tag = "PaymentAuthenticationView";
 
 class PaymentAuthenticationView extends StatefulWidget {
-  final Function(String) onDataSave;
+  final Function(String) mPin;
 
-  const PaymentAuthenticationView({Key? key, required this.onDataSave})
+  const PaymentAuthenticationView({Key? key, required this.mPin})
       : super(key: key);
 
   @override
@@ -633,7 +633,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                     _fieldSix.text;
 
                 if (inputMPin == mPin) {
-                  widget.onDataSave(inputMPin);
+                  widget.mPin(inputMPin);
                   Navigator.pop(context);
                   print('Success');
                 } else {
@@ -672,7 +672,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
 
     if (authenticated) {
       if (mPin != null) {
-        widget.onDataSave(mPin);
+        widget.mPin(mPin);
         Navigator.of(context).pop();
         print(mPin);
       }
