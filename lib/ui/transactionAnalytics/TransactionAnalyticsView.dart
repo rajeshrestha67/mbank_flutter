@@ -1,0 +1,229 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/apiResponse/TransactionAnalyticsResponseDetails.dart';
+import 'package:mbank_app_flutter/network/repository/TransactionAnalyticsRepository.dart';
+import 'package:mbank_app_flutter/ui/transactionAnalytics/bloc/TransactionAnalyticsBloc.dart';
+import 'package:mbank_app_flutter/ui/transactionAnalytics/widget/CustomContainer.dart';
+import 'package:mbank_app_flutter/ui/transactionAnalytics/widget/CustomPieChart.dart';
+
+import '../../configs/Dimens.dart';
+import '../../configs/Palette.dart';
+import '../../network/base/ApiResponseState.dart';
+import '../custom/appToolbar/AppToolbar.dart';
+
+class TransactionAnalyticsView extends StatelessWidget {
+  const TransactionAnalyticsView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<TransactionAnalyticsRepository>(
+          create: (context) => TransactionAnalyticsRepository(),
+        )
+      ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<TransactionAnalyticsBloc>(
+            create: (context) => TransactionAnalyticsBloc(
+              transactionAnalyticsRepository:
+                  context.read<TransactionAnalyticsRepository>(),
+            )..add(FetchTransactionAnalyticsDetails()),
+          ),
+        ],
+        child: const TransactionAnalyticsViewPage(),
+      ),
+    );
+  }
+}
+
+class TransactionAnalyticsViewPage extends StatefulWidget {
+  const TransactionAnalyticsViewPage({super.key});
+
+  @override
+  State<TransactionAnalyticsViewPage> createState() =>
+      _TransactionAnalyticsViewPageState();
+}
+
+class _TransactionAnalyticsViewPageState
+    extends State<TransactionAnalyticsViewPage> with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        color: Colors.green.shade100,
+        child: Column(
+          children: [
+            AppToolbarView(titleName: 'Transaction Analytics'),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(halfPadding),
+                child: BlocBuilder<TransactionAnalyticsBloc, ApiResponseState>(
+                  builder: (context, state) {
+                    if (state.status == Status.loading) {
+                      return const Center(child: CircularProgressIndicator());
+                    } else if (state.status == Status.completed) {
+                      return transactionAnalyticsDetails(state.data);
+                    } else if (state.status == Status.error) {
+                      return Text("Oops! ${state.message}");
+                    }
+                    return Container(); // Fallback if no condition matches
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget transactionAnalyticsDetails(
+      TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+    return Padding(
+      padding: const EdgeInsets.only(
+        // left: extraSmallPadding,
+        top: halfPadding,
+        // right: extraSmallPadding,
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustomPieChart(
+                backgroundColor: Color(0xff7cb3f6),
+                chartColor: Colors.greenAccent.shade200,
+                title: "Incoming Details",
+                totalAmount: transactionAnalyticsResponseDetails.incomingTotal!
+                    .toDouble(),
+                percentage: (5000.toDouble() /
+                        (transactionAnalyticsResponseDetails.incomingTotal!
+                                .toDouble() +
+                            transactionAnalyticsResponseDetails.outgoingTotal!
+                                .toDouble())) *
+                    100,
+              ),
+              CustomPieChart(
+                backgroundColor: Color(0xfff6b885),
+                chartColor: Color(0xfffd7b79),
+                title: "Outgoing Details",
+                totalAmount: transactionAnalyticsResponseDetails.outgoingTotal!
+                    .toDouble(),
+                percentage: (10000.toDouble() /
+                        (transactionAnalyticsResponseDetails.incomingTotal!
+                                .toDouble() +
+                            transactionAnalyticsResponseDetails.outgoingTotal!
+                                .toDouble())) *
+                    100,
+              ),
+            ],
+          ),
+          const SizedBox(
+            height: 16,
+          ),
+          Container(
+            height: MediaQuery.of(context).size.height * .48,
+            width: MediaQuery.of(context).size.width,
+            decoration: BoxDecoration(boxShadow: const [
+              BoxShadow(
+                spreadRadius: 3,
+                blurRadius: 3,
+                color: Colors.black12,
+              ),
+            ], borderRadius: BorderRadius.circular(10.0), color: Colors.white),
+            child: configureTabLayout(transactionAnalyticsResponseDetails),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget configureTabLayout(
+      TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+    TabController tabController = TabController(length: 2, vsync: this);
+    return Padding(
+      padding: const EdgeInsets.only(top: 10.0, left: 20.0, right: 20.0),
+      child: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            color: Palette.grey,
+            child: Align(
+              alignment: Alignment.center,
+              child: TabBar(
+                controller: tabController,
+                labelColor: Theme.of(context).textTheme.bodySmall!.color,
+                isScrollable: false,
+                labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
+                indicatorColor: Theme.of(context).colorScheme.secondary,
+                indicatorSize: TabBarIndicatorSize.label,
+                unselectedLabelColor:
+                    Theme.of(context).textTheme.bodyLarge!.color,
+                labelStyle: const TextStyle(fontSize: 13),
+                tabs: const [
+                  Tab(
+                    text: "Income",
+                  ),
+                  Tab(
+                    text: "Expenses",
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: SizedBox(
+              child: TabBarView(
+                controller: tabController,
+                children: [
+                  incomeInfo(transactionAnalyticsResponseDetails),
+                  expensesInfo(transactionAnalyticsResponseDetails),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget incomeInfo(
+      TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+    return ListView.builder(
+      itemCount: transactionAnalyticsResponseDetails.incomingDetails!.length,
+      itemBuilder: (context, index) {
+        return CustomContainer(
+          title: transactionAnalyticsResponseDetails
+              .incomingDetails![index].title
+              .toString(),
+          amount: transactionAnalyticsResponseDetails
+              .incomingDetails![index].amount!
+              .toDouble(),
+          totalAmount:
+              transactionAnalyticsResponseDetails.incomingTotal!.toDouble(),
+        );
+      },
+    );
+  }
+
+  Widget expensesInfo(
+      TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+    return ListView.builder(
+      itemCount: transactionAnalyticsResponseDetails.outgoingDetails!.length,
+      itemBuilder: (context, index) {
+        return CustomContainer(
+          title: transactionAnalyticsResponseDetails
+              .outgoingDetails![index].title
+              .toString(),
+          amount: transactionAnalyticsResponseDetails
+              .outgoingDetails![index].amount!
+              .toDouble(),
+          totalAmount:
+              transactionAnalyticsResponseDetails.outgoingTotal!.toDouble(),
+        );
+      },
+    );
+  }
+}
