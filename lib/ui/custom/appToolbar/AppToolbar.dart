@@ -33,12 +33,12 @@ class _AppToolbarViewState extends State<AppToolbarView> {
               onTap: () {
                 Navigator.pop(context, true);
               },
-              child: const SizedBox(
+              child: SizedBox(
                 height: 48,
                 width: 48,
                 child: Icon(
                   Icons.arrow_back_ios_new,
-                  color: Palette.black,
+                  color: Theme.of(context).iconTheme.color,
                   size: 18,
                 ),
               ),

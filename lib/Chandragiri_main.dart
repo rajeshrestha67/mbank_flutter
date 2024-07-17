@@ -6,7 +6,7 @@ import 'network/ApiConstants.dart';
 void main() {
   // String clientId = "K6GMX43MEN";
   String clientId = "JGUPGKBN2M";
-  String clientSecret = "172747";
+  String clientSecret = "205249";
   String baseUrl = "https://www.mbank.com.np/";
 
   final chandragiriConfig = FlavorConfig(
