@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
+import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferenceManager {
@@ -9,7 +10,6 @@ class SharedPreferenceManager {
   static const String isFingerprintEnroll = "isFingerprintEnroll";
   static const String fingerPrintDialog = "finger_print_dialog";
   static const String expandableLayout = "finger_print_dialog";
-
 
   static const String fingerPrintEnablePaymentClicked =
       "finger_print_enable_payment_clicked";
@@ -21,6 +21,7 @@ class SharedPreferenceManager {
   static const String oauth = "oauth";
   static const String pin = "pin";
   static const String mPin = "mpin";
+  static const String customerDetails_key = "customerDetails";
 
   static Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
 
@@ -65,6 +66,7 @@ class SharedPreferenceManager {
   static getFingerPrintDialog() async {
     return (await prefs).getBool(fingerPrintDialog) ?? false;
   }
+
   //FingerPrintDialogAtFirstLogin
 
 //FingerPrintEnableForPayment
@@ -137,6 +139,22 @@ class SharedPreferenceManager {
     }
   }
 
+  static setCustomerDetails(CustomerDetails customerDetails) async {
+    (await prefs).setString(customerDetails_key, jsonEncode(customerDetails));
+  }
+
+  static Future<CustomerDetails?> getCustomerDetails() async {
+    String customerDetailsData =
+        (await prefs).getString(customerDetails_key) ?? '';
+    if (customerDetailsData.isNotEmpty) {
+      Map json = jsonDecode(customerDetailsData);
+      var customerDetails = CustomerDetails.fromJson(json);
+      return customerDetails;
+    } else {
+      return null;
+    }
+  }
+
   static setExpandableLayoutHideShowView(bool expandableLayoutView) async {
     (await prefs).setBool(expandableLayout, expandableLayoutView);
   }
@@ -144,5 +162,4 @@ class SharedPreferenceManager {
   static getExpandableLayoutHideShowView() async {
     return (await prefs).getBool(expandableLayout) ?? false;
   }
-
 }

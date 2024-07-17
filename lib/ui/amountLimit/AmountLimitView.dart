@@ -71,13 +71,15 @@ class _AmountLimitViewState extends State<AmountLimitView> {
                   ..add(FetchCustomerDetails()),
               ),
             ],
-            child: _buildCustomerDetails(),
+            //child: _buildCustomerDetails(),
+            child: Text('customer details'),
           ),
         ),
       ),
     );
   }
 
+/*
   Widget _buildCustomerDetails() {
     return BlocBuilder<CustomerDetailBloc, ApiResponseState>(
       builder: (context, customerState) {
@@ -106,8 +108,9 @@ class _AmountLimitViewState extends State<AmountLimitView> {
       },
     );
   }
+*/
 
-  Widget customerDetailsAccountNumber(
+ /* Widget customerDetailsAccountNumber(
       CustomerDetails userDetails, List<AccountDetail> accountDetailsList) {
     selectedAccount = getPrimaryAccount(accountDetailsList);
 
@@ -146,7 +149,7 @@ class _AmountLimitViewState extends State<AmountLimitView> {
         );
       },
     );
-  }
+  }*/
 
   void showAmountLimit(BuildContext context, LimitResponse data) {
     limitResponseDetail = data.detail!;

@@ -117,9 +117,8 @@ class _AccountInfoViewPageState extends State<AccountInfoViewPage>
             break;
           case Status.completed:
             LoadingDialog.hide(context);
-            CustomerDetailResponse customerDetailResponse=state.data;
-            customerDetails=customerDetailResponse.details!;
-
+            //CustomerDetailResponse customerDetailResponse=state.data;
+            customerDetails=state.data!;
             break;
 
           case Status.error:

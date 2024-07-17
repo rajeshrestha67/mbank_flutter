@@ -57,7 +57,7 @@ class _UserDetailViewState extends State<UserDetailView> {
           userAccountPageView(userDetails),
         ],
       ),
-    );
+     );
   }
 
   userAccountPageView(CustomerDetails userDetails) {

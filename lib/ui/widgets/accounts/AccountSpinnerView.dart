@@ -10,6 +10,7 @@ import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
+import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'bloc/AccountBloc.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -82,7 +83,10 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
     );
   }
 
-  Widget accountSpinnerView(List<AccountDetail> accountDetailsList) {
+  // Widget accountSpinnerView(List<AccountDetail> accountDetailsList) {
+  Widget accountSpinnerView(CustomerDetails customerDetails) {
+    List<AccountDetail> accountDetailsList = customerDetails.accountDetail ?? [];
+
     List<String> accountNumberList = [];
 
     for (var element in accountDetailsList) {
@@ -140,7 +144,6 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                     color: Theme.of(context).primaryColor,
                     borderRadius: BorderRadius.circular(16),
                   ),
-
                 ),
                 iconStyleData: const IconStyleData(
                   iconEnabledColor: Colors.white,

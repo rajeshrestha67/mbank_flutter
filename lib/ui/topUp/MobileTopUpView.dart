@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,6 +12,7 @@ import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/Cus
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
@@ -37,34 +39,25 @@ import 'bloc/TopUpEvent.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-const String tag = "MobileTopupView";
+const String tag = "MobileTopUpView";
 
-class MobileTopupView extends StatefulWidget {
+class MobileTopUpView extends StatefulWidget {
   final CategoryDetails categoryDetails;
 
-  //final CustomerDetails customerDetails;
-
-  const MobileTopupView(
-      // {Key? key, required this.categoryDetails})
-      {Key? key,
-      required this.categoryDetails /*,
-      required this.customerDetails*/
-      })
+  const MobileTopUpView({Key? key, required this.categoryDetails})
       : super(key: key);
 
   @override
-  State<MobileTopupView> createState() => _MobileTopupViewState();
+  State<MobileTopUpView> createState() => _MobileTopUpViewState();
 }
 
-class _MobileTopupViewState extends State<MobileTopupView> {
+class _MobileTopUpViewState extends State<MobileTopUpView> {
   late CategoryDetails categoryDetails;
-  late CustomerDetails customerDetails;
 
   @override
   void initState() {
     super.initState();
     categoryDetails = widget.categoryDetails;
-    // customerDetails = widget.customerDetails;
   }
 
   @override
@@ -74,24 +67,16 @@ class _MobileTopupViewState extends State<MobileTopupView> {
       child: MultiRepositoryProvider(
         providers: [
           RepositoryProvider<MobileTopUpRepository>(
-              create: (context) => MobileTopUpRepository()),
-          RepositoryProvider<AccountRepository>(
-              create: (context) => AccountRepository())
+              create: (context) => MobileTopUpRepository())
         ],
         child: MultiBlocProvider(
           providers: [
             BlocProvider<TopUpBloc>(
-              create: (context) => TopUpBloc(
-                  mobileTopUpRepository: context.read<MobileTopUpRepository>()),
-            ),
-            BlocProvider<AccountBloc>(
-                create: (context) => AccountBloc(
-                    accountRepository: context.read<AccountRepository>())
-                  ..add(FetchCustomerDetails()))
+                create: (context) => TopUpBloc(
+                    mobileTopUpRepository:
+                        context.read<MobileTopUpRepository>()))
           ],
-          child: TopupPage(
-              categoryDetails:
-                  categoryDetails /*,customerDetails: customerDetails*/),
+          child: TopupPage(categoryDetails: categoryDetails),
         ),
       ),
     ));
@@ -101,13 +86,7 @@ class _MobileTopupViewState extends State<MobileTopupView> {
 class TopupPage extends StatefulWidget {
   final CategoryDetails categoryDetails;
 
-  //final CustomerDetails customerDetails;
-
-  const TopupPage(
-      {Key? key,
-      required this.categoryDetails /*, required this.customerDetails*/
-      })
-      : super(key: key);
+  const TopupPage({Key? key, required this.categoryDetails}) : super(key: key);
 
   @override
   State<TopupPage> createState() => _TopupPageState();
@@ -116,11 +95,11 @@ class TopupPage extends StatefulWidget {
 class _TopupPageState extends State<TopupPage> {
   late CategoryDetails categoryDetails;
 
-  late CustomerDetails customerDetails;
   List<Services> serviceDetailList = [];
   late Map<String, String> topUpParams;
 
   late AccountDetail selectedAccount;
+  CustomerDetails? customerDetails;
 
   String topUpAmount = '';
   int topUpAmountSelectedIndex = -1;
@@ -152,11 +131,22 @@ class _TopupPageState extends State<TopupPage> {
   void initState() {
     super.initState();
     categoryDetails = widget.categoryDetails;
-    //customerDetails = widget.customerDetails;
     if (categoryDetails.services != null) {
       serviceDetailList = categoryDetails.services!;
     }
     splitAmountRange();
+    getCustomerDetails();
+  }
+
+  /*Future<CustomerDetails?>*/
+  getCustomerDetails() async {
+    CustomerDetails? custoDetails =
+        await SharedPreferenceManager.getCustomerDetails();
+    setState(() {
+      customerDetails = custoDetails;
+      AppLog.i("MobileTopup view 1", jsonEncode(custoDetails));
+    });
+    //return customerDetails;
   }
 
   void splitAmountRange() {
@@ -174,9 +164,6 @@ class _TopupPageState extends State<TopupPage> {
 
   void mPinReceived(String data) {
     AppLog.i(tag, "mPin on callback: $data");
-    /* setState(() {
-      topupRequest(data);
-    });*/
     topupRequest(data);
   }
 
@@ -218,34 +205,6 @@ class _TopupPageState extends State<TopupPage> {
             LoadingDialog.hide(context);
         }
       },
-    );
-    // return topUpView();
-  }
-
-  Widget topUpView() {
-    return BlocListener<AccountBloc, ApiResponseState>(
-      listener: (context, state) {
-        switch (state.status) {
-          case Status.loading:
-            LoadingDialog.show(context,
-                key: const ObjectKey("requesting AccountInfo.."));
-            break;
-          case Status.completed:
-            LoadingDialog.hide(context);
-            CustomerDetailResponse customerDetailResponse = state.data;
-            customerDetails = customerDetailResponse.details!;
-            break;
-
-          case Status.error:
-            LoadingDialog.hide(context);
-            Toastutils.showToast(state.exception.message);
-            ErrorHandler.handleError(state.exception);
-            break;
-
-          default:
-            LoadingDialog.hide(context);
-        }
-      },
       child: Container(
         color: Palette.getBackgroundColorWithOpacity(),
         child: Column(
@@ -256,6 +215,7 @@ class _TopupPageState extends State<TopupPage> {
         ),
       ),
     );
+    // return topUpView();
   }
 
   Widget mobileTopUpMainView() {
@@ -290,8 +250,6 @@ class _TopupPageState extends State<TopupPage> {
                 height: 100,
                 child: AccountSpinnerView(
                   onAccountSelected: (AccountDetail accountDetails) {
-                    AppLog.i(
-                        tag, "on account selected: ${accountDetails.mainCode}");
                     //setState(() {
                     selectedAccount = accountDetails;
                     selectedAccountError = false;
@@ -405,11 +363,12 @@ class _TopupPageState extends State<TopupPage> {
               const SizedBox(width: 5),
               GestureDetector(
                 onTap: () {
+                  AppLog.i("MobileTopup",
+                      "Button clicked ${customerDetails?.mobileNumber}");
                   setState(() {
-                    mobileNumber = customerDetails.mobileNumber;
-                    // mobileNumber = "9840173991";
-                    mobileNumberTextController.text = mobileNumber;
-                    mobileNumberTypes(mobileNumber);
+                    mobileNumber = customerDetails?.mobileNumber ?? "";
+                    // mobileNumberTextController.text = mobileNumber;
+                    mobileNumberTypes(mobileNumberTextController.text);
                     showServicesTypes = true;
                     showAmountView = true;
                     mobileNumberError = false;
@@ -655,6 +614,8 @@ class _TopupPageState extends State<TopupPage> {
   }
 
   bool mobileNumberTypes(String mobileNumberArgs) {
+    AppLog.i("MobileTopUp", "Validating mobile number: $mobileNumberArgs");
+
     bool valid = false;
     AppLog.i(tag, jsonEncode(serviceDetailList));
     for (Services services in serviceDetailList) {
@@ -662,7 +623,7 @@ class _TopupPageState extends State<TopupPage> {
         List<String> prefixes = services.labelPrefix.toString().split(',');
         if (prefixes.isNotEmpty) {
           for (String prefix in prefixes) {
-            if (mobileNumber.startsWith(prefix)) {
+            if (mobileNumberArgs.startsWith(prefix)) {
               setTopUpTypes(services);
               valid = true;
             }

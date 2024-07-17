@@ -96,6 +96,13 @@ android {
             versionName "1.0"
             signingConfig signingConfigs.iCloud
         }
+        pokharaRoyal {
+            dimension "app"
+            applicationId "com.nextbanking.pokharaRoyal"
+            versionCode 1
+            versionName "1.0"
+            signingConfig signingConfigs.iCloud
+        }
     }
 
 

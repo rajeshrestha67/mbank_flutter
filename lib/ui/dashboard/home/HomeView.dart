@@ -202,7 +202,7 @@ class _HomePageState extends State<HomePage> {
                 case "mobile -top up":
                 case "top up":
                   Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    return MobileTopupView(
+                    return MobileTopUpView(
                       categoryDetails: categoryDetails/*,
                       customerDetails: customerDetails,*/
                     );

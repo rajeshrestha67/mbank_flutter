@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeState.dart';
 
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
 import '../../../../network/apiResponse/CategoryResponse.dart';
@@ -10,6 +11,7 @@ import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.d
 import '../../../../network/base/ApiResult.dart';
 import '../../../../network/repository/HomeRepository.dart';
 import '../../../../support/exceptions/AppException.dart';
+import '../../../../support/utils/SharedPreferenceManager.dart';
 import 'HomeEvent.dart';
 
 mixin CustomerDetailBloc on Bloc<HomeEvent, ApiResponseState> {}
@@ -29,7 +31,8 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
     on<FetchCategoryWiseService>(fetchCategory);
   }
 
-  fetchUserDetail(FetchUserDetail event, Emitter<ApiResponseState> emitter) async {
+  fetchUserDetail(
+      FetchUserDetail event, Emitter<ApiResponseState> emitter) async {
     emitter(ApiResponseState.loading('Loading...'));
     try {
       Map<String, String> params = {
@@ -56,6 +59,10 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
 
       apiResult.when(
           success: (CustomerDetailResponse customerDetailResponse) async {
+           /* if (customerDetailResponse.details != null) {
+              SharedPreferenceManager.setCustomerDetails(
+                  customerDetailResponse.details!);
+            }*/
         emitter(ApiResponseState.completed(customerDetailResponse.details));
       }, failure: (AppException ex) async {
         emitter(ApiResponseState.error(ex));
