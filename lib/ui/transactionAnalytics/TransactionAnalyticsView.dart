@@ -10,6 +10,7 @@ import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
 import '../../network/base/ApiResponseState.dart';
 import '../custom/appToolbar/AppToolbar.dart';
+import '../widgets/reusableWidget/ErrrorView.dart';
 
 class TransactionAnalyticsView extends StatelessWidget {
   const TransactionAnalyticsView({super.key});
@@ -51,7 +52,7 @@ class _TransactionAnalyticsViewPageState
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: Colors.green.shade100,
+        color: Theme.of(context).colorScheme.onBackground,
         child: Column(
           children: [
             AppToolbarView(titleName: 'Transaction Analytics'),
@@ -65,7 +66,7 @@ class _TransactionAnalyticsViewPageState
                     } else if (state.status == Status.completed) {
                       return transactionAnalyticsDetails(state.data);
                     } else if (state.status == Status.error) {
-                      return Text("Oops! ${state.message}");
+                      return const ErrorView();
                     }
                     return Container(); // Fallback if no condition matches
                   },
@@ -126,13 +127,17 @@ class _TransactionAnalyticsViewPageState
           Container(
             height: MediaQuery.of(context).size.height * .48,
             width: MediaQuery.of(context).size.width,
-            decoration: BoxDecoration(boxShadow: const [
-              BoxShadow(
-                spreadRadius: 3,
-                blurRadius: 3,
-                color: Colors.black12,
-              ),
-            ], borderRadius: BorderRadius.circular(10.0), color: Colors.white),
+            decoration: BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  spreadRadius: 0,
+                  blurRadius: 8,
+                  color: Theme.of(context).shadowColor,
+                ),
+              ],
+              borderRadius: BorderRadius.circular(10.0),
+              color: Theme.of(context).colorScheme.onPrimaryContainer,
+            ),
             child: configureTabLayout(transactionAnalyticsResponseDetails),
           ),
         ],
@@ -149,7 +154,10 @@ class _TransactionAnalyticsViewPageState
         children: [
           Container(
             width: double.infinity,
-            color: Palette.grey,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.secondary,
+              borderRadius: BorderRadius.circular(12.0),
+            ),
             child: Align(
               alignment: Alignment.center,
               child: TabBar(
@@ -157,7 +165,7 @@ class _TransactionAnalyticsViewPageState
                 labelColor: Theme.of(context).textTheme.bodySmall!.color,
                 isScrollable: false,
                 labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
-                indicatorColor: Theme.of(context).colorScheme.secondary,
+                indicatorColor: Theme.of(context).colorScheme.primary,
                 indicatorSize: TabBarIndicatorSize.label,
                 unselectedLabelColor:
                     Theme.of(context).textTheme.bodyLarge!.color,

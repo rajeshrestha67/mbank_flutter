@@ -1,59 +1,119 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../configs/Dimens.dart';
 import '../../../../configs/Palette.dart';
+import '../../../../network/apiResponse/TransactionAnalyticsResponseDetails.dart';
+import '../../../../network/base/ApiResponseState.dart';
+import '../../../../network/repository/TransactionAnalyticsRepository.dart';
 import '../../../../support/RouteTransition/route_transition.dart';
 import '../../../decoration/TextStyleManager.dart';
 import '../../../transactionAnalytics/TransactionAnalyticsView.dart';
+import '../../../transactionAnalytics/bloc/TransactionAnalyticsBloc.dart';
+import '../../../widgets/reusableWidget/ErrrorView.dart';
 
 class IncomeAndExpensesView extends StatelessWidget {
   const IncomeAndExpensesView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<TransactionAnalyticsRepository>(
+          create: (context) => TransactionAnalyticsRepository(),
+        )
+      ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<TransactionAnalyticsBloc>(
+            create: (context) =>
+            TransactionAnalyticsBloc(
+              transactionAnalyticsRepository:
+              context.read<TransactionAnalyticsRepository>(),
+            )
+              ..add(FetchTransactionAnalyticsDetails()),
+          ),
+        ],
+        child: const IncomeAndExpensesViewPage(),
+      ),
+    );
+  }
+}
+
+class IncomeAndExpensesViewPage extends StatefulWidget {
+  const IncomeAndExpensesViewPage({super.key});
+
+  @override
+  State<IncomeAndExpensesViewPage> createState() =>
+      _IncomeAndExpensesViewPageState();
+}
+
+class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
+  @override
+  Widget build(BuildContext context) {
+    return _buildIncomeAndExpenses();
+  }
+
+  Widget _buildIncomeAndExpenses() {
     return GestureDetector(
-      onTap: (){
-        Navigator.push(context, customPageRouteBuilder(const TransactionAnalyticsView()));
+      onTap: () {
+        Navigator.push(context,
+            customPageRouteBuilder(const TransactionAnalyticsView()));
       },
       child: Container(
         height: MediaQuery.of(context).size.height * .2,
         width: MediaQuery.of(context).size.width,
-        decoration: const BoxDecoration(
-          color: Palette.white,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.onBackground,
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(padding),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Income And Expenses",
-                style: mediumHeadingStyle(textColor!),
-              ),
-              Text(
-                "The data provided represent the current month",
-                style: regularTextStyle(textColor, false),
-              ),
-              const SizedBox(height: 20),
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  TransactionAnalyticsContainer(
-                    title: 'Income',
-                    icon: Icons.arrow_downward_rounded,
-                    amount: 190.0,
-                  ),
-                  TransactionAnalyticsContainer(
-                    title: 'Expenses',
-                    icon: Icons.arrow_upward_rounded,
-                    amount: 990.0,
-                  ),
-                ],
-              )
-            ],
+        child: BlocBuilder<TransactionAnalyticsBloc, ApiResponseState>(
+          builder: (context, state) {
+            if (state.status == Status.loading) {
+              return const Center(child: CircularProgressIndicator());
+            } else if (state.status == Status.completed) {
+              return incomeAndExpenses(state.data);
+            } else if (state.status == Status.error) {
+              return const Center(child: Text("Oops Something went wrong"));
+            }
+            return Container(); // Fallback if no condition matches
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget incomeAndExpenses( TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails){
+    final textColor = Theme.of(context).textTheme.bodySmall!.color;
+    return Padding(
+      padding: const EdgeInsets.all(halfPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Income And Expenses",
+            style: mediumHeadingStyle(textColor!),
           ),
-        ),
+          Text(
+            "The data provided represent the current month",
+            style: regularTextStyle(textColor, false),
+          ),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              TransactionAnalyticsContainer(
+                title: 'Income',
+                icon: Icons.arrow_downward_rounded,
+                amount: transactionAnalyticsResponseDetails.incomingTotal!.toDouble(), color: Palette.primaryColor,
+              ),
+              TransactionAnalyticsContainer(
+                title: 'Expenses',
+                icon: Icons.arrow_upward_rounded,
+                amount: transactionAnalyticsResponseDetails.outgoingTotal!.toDouble(), color: Palette.red,
+              ),
+            ],
+          )
+        ],
       ),
     );
   }
@@ -63,12 +123,14 @@ class TransactionAnalyticsContainer extends StatelessWidget {
   final String title;
   final IconData icon;
   final double amount;
+  final Color color;
 
   const TransactionAnalyticsContainer({
     super.key,
     required this.title,
     required this.icon,
     required this.amount,
+    required this.color,
   });
 
   @override
@@ -77,12 +139,12 @@ class TransactionAnalyticsContainer extends StatelessWidget {
       height: 70,
       width: MediaQuery.of(context).size.width * .44,
       decoration: BoxDecoration(
-        color: Palette.white,
+        color: Theme.of(context).colorScheme.onPrimaryContainer,
         boxShadow: [
           BoxShadow(
-            spreadRadius: 3,
-            blurRadius: 3,
             color: Theme.of(context).shadowColor,
+            spreadRadius: 0,
+            blurRadius: 10,
           ),
         ],
         borderRadius: BorderRadius.circular(12.0),
@@ -96,7 +158,7 @@ class TransactionAnalyticsContainer extends StatelessWidget {
             Row(
               children: [
                 Icon(icon),
-                Text(title, style: TextStyle(color: Palette.primaryColor),),
+                Text(title, style: TextStyle(color: color),),
               ],
             ),
             Text(
