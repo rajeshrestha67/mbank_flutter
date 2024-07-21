@@ -9,19 +9,19 @@ class CustomPieChart extends StatefulWidget {
   final Color backgroundColor;
   final Color chartColor;
 
-  const CustomPieChart(
-      {super.key,
-        required this.title,
-        required this.totalAmount,
-        required this.percentage,
-        required this.backgroundColor,
-        required this.chartColor});
+  const CustomPieChart({super.key,
+    required this.title,
+    required this.totalAmount,
+    required this.percentage,
+    required this.backgroundColor,
+    required this.chartColor});
 
   @override
   _CustomPieChartState createState() => _CustomPieChartState();
 }
 
-class _CustomPieChartState extends State<CustomPieChart> with SingleTickerProviderStateMixin {
+class _CustomPieChartState extends State<CustomPieChart>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _animation;
 
@@ -34,7 +34,8 @@ class _CustomPieChartState extends State<CustomPieChart> with SingleTickerProvid
       vsync: this,
     );
 
-    _animation = Tween<double>(begin: 0, end: widget.percentage).animate(_animationController)
+    _animation = Tween<double>(begin: 0, end: widget.percentage).animate(
+        _animationController)
       ..addListener(() {
         setState(() {});
       });
@@ -52,7 +53,10 @@ class _CustomPieChartState extends State<CustomPieChart> with SingleTickerProvid
   Widget build(BuildContext context) {
     return Container(
       height: 240,
-      width: MediaQuery.of(context).size.width *.45,
+      width: MediaQuery
+          .of(context)
+          .size
+          .width * .45,
       decoration: BoxDecoration(
         color: widget.backgroundColor,
         borderRadius: BorderRadius.circular(12),
@@ -72,21 +76,20 @@ class _CustomPieChartState extends State<CustomPieChart> with SingleTickerProvid
                     PieChartData(
                       sections: [
                         PieChartSectionData(
-                          color: widget.chartColor,
-                          value: _animation.value,
-                          radius: 20,
-                          title: ''
+                            color: widget.chartColor,
+                            value: _animation.value,
+                            radius: 20,
+                            title: ''
                         ),
                         PieChartSectionData(
-                          color: Colors.white,
-                          value: 100 - _animation.value,
-                          radius: 15,
-                          title: ''
+                            color: Colors.white,
+                            value: 100 - _animation.value,
+                            radius: 15,
+                            title: ''
                         ),
                       ],
-                      /*sectionsSpace: 0,
-                      centerSpaceRadius: 40,
-                      startDegreeOffset: -90,*/
+                      sectionsSpace: 0,
+                      startDegreeOffset: -90,
                     ),
                   ),
                   Positioned.fill(
@@ -95,20 +98,25 @@ class _CustomPieChartState extends State<CustomPieChart> with SingleTickerProvid
                       children: [
                         Text("${widget.percentage.toString()}%",
                             style: const TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 18)),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                                color: Colors.white)),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
+            const SizedBox(height: 8,),
             Text(
               widget.title,
-              style: const TextStyle(fontSize: 15,color: Colors.white),
+              style: const TextStyle(fontSize: 15, color: Colors.white),
             ),
             Text(
               "NPR. ${widget.totalAmount.toString()}",
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15,color: Colors.white),
+              style: const TextStyle(fontWeight: FontWeight.bold,
+                  fontSize: 15,
+                  color: Colors.white),
             ),
           ],
         ),
