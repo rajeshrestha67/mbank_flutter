@@ -55,66 +55,67 @@ class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
   }
 
   Widget _buildIncomeAndExpenses() {
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return GestureDetector(
       onTap: () {
         Navigator.push(context,
             customPageRouteBuilder(const TransactionAnalyticsView()));
       },
       child: Container(
-        height: MediaQuery.of(context).size.height * .2,
+        height: MediaQuery.of(context).size.height * .18,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.onBackground,
         ),
-        child: BlocBuilder<TransactionAnalyticsBloc, ApiResponseState>(
-          builder: (context, state) {
-            if (state.status == Status.loading) {
-              return const Center(child: CircularProgressIndicator());
-            } else if (state.status == Status.completed) {
-              return incomeAndExpenses(state.data);
-            } else if (state.status == Status.error) {
-              return const Center(child: Text("Oops Something went wrong"));
-            }
-            return Container(); // Fallback if no condition matches
-          },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: padding, vertical: halfPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Income And Expenses",
+                style: mediumHeadingStyle(textColor!),
+              ),
+              Text(
+                "The data provided represent the current month",
+                style: regularTextStyle(textColor, false),
+              ),
+              const SizedBox(height: 20),
+              BlocBuilder<TransactionAnalyticsBloc, ApiResponseState>(
+                builder: (context, state) {
+                  if (state.status == Status.loading) {
+                    return const Center(child: CircularProgressIndicator());
+                  } else if (state.status == Status.completed) {
+                    return incomeAndExpenses(state.data);
+                  } else if (state.status == Status.error) {
+                    return const Center(child: Text("Oops Something went wrong"));
+                  }
+                  return Container(); // Fallback if no condition matches
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   Widget incomeAndExpenses( TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails){
-    final textColor = Theme.of(context).textTheme.bodySmall!.color;
-    return Padding(
-      padding: const EdgeInsets.all(halfPadding),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "Income And Expenses",
-            style: mediumHeadingStyle(textColor!),
-          ),
-          Text(
-            "The data provided represent the current month",
-            style: regularTextStyle(textColor, false),
-          ),
-          const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              TransactionAnalyticsContainer(
-                title: 'Income',
-                icon: Icons.arrow_downward_rounded,
-                amount: transactionAnalyticsResponseDetails.incomingTotal!.toDouble(), color: Palette.primaryColor,
-              ),
-              TransactionAnalyticsContainer(
-                title: 'Expenses',
-                icon: Icons.arrow_upward_rounded,
-                amount: transactionAnalyticsResponseDetails.outgoingTotal!.toDouble(), color: Palette.red,
-              ),
-            ],
-          )
-        ],
-      ),
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        TransactionAnalyticsContainer(
+          title: 'Income',
+          icon: Icons.arrow_downward_rounded,
+          amount: transactionAnalyticsResponseDetails.incomingTotal!.toDouble(), color: Palette.primaryColor,
+        ),
+        TransactionAnalyticsContainer(
+          title: 'Expenses',
+          icon: Icons.arrow_upward_rounded,
+          amount: transactionAnalyticsResponseDetails.outgoingTotal!.toDouble(), color: Palette.red,
+        ),
+      ],
     );
   }
 }

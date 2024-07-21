@@ -94,12 +94,13 @@ class _TransactionAnalyticsViewPageState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomPieChart(
-                backgroundColor: Color(0xff7cb3f6),
+                backgroundColor: const Color(0xff7cb3f6),
                 chartColor: Colors.greenAccent.shade200,
                 title: "Incoming Details",
                 totalAmount: transactionAnalyticsResponseDetails.incomingTotal!
                     .toDouble(),
-                percentage: (5000.toDouble() /
+                percentage: (transactionAnalyticsResponseDetails.incomingTotal!
+                    .toDouble() /
                         (transactionAnalyticsResponseDetails.incomingTotal!
                                 .toDouble() +
                             transactionAnalyticsResponseDetails.outgoingTotal!
@@ -107,12 +108,13 @@ class _TransactionAnalyticsViewPageState
                     100,
               ),
               CustomPieChart(
-                backgroundColor: Color(0xfff6b885),
-                chartColor: Color(0xfffd7b79),
+                backgroundColor: const Color(0xfff6b885),
+                chartColor: const Color(0xfffd7b79),
                 title: "Outgoing Details",
                 totalAmount: transactionAnalyticsResponseDetails.outgoingTotal!
                     .toDouble(),
-                percentage: (10000.toDouble() /
+                percentage: (transactionAnalyticsResponseDetails.outgoingTotal!
+                    .toDouble() /
                         (transactionAnalyticsResponseDetails.incomingTotal!
                                 .toDouble() +
                             transactionAnalyticsResponseDetails.outgoingTotal!
@@ -154,6 +156,7 @@ class _TransactionAnalyticsViewPageState
         children: [
           Container(
             width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: extraSmallPadding, horizontal: extraSmallPadding),
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.secondary,
               borderRadius: BorderRadius.circular(12.0),
@@ -165,8 +168,11 @@ class _TransactionAnalyticsViewPageState
                 labelColor: Theme.of(context).textTheme.bodySmall!.color,
                 isScrollable: false,
                 labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
-                indicatorColor: Theme.of(context).colorScheme.primary,
-                indicatorSize: TabBarIndicatorSize.label,
+                indicator: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  color: Palette.white,
+                ),
+                indicatorSize: TabBarIndicatorSize.tab,
                 unselectedLabelColor:
                     Theme.of(context).textTheme.bodyLarge!.color,
                 labelStyle: const TextStyle(fontSize: 13),
