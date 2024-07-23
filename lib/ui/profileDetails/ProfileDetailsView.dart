@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CoopContactResponse.dart';
 import 'package:mbank_app_flutter/network/repository/CoopRepository.dart';
 import 'package:mbank_app_flutter/network/repository/ProfileRepository.dart';
@@ -259,62 +260,97 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(
-                height: 20,
-              ),
-              Stack(clipBehavior: Clip.none, children: [
-                Container(
-                  width: 100,
-                  height: 100,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      // color: Palette.primaryColor,
-                      color: Theme.of(context).colorScheme.primary,
-                      width: 1,
-                    ),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.all(3.0),
-                    child: Hero(
-                      tag: 'Profile',
-                      child: CircleAvatar(
-                        radius: 100,
-                        backgroundImage:
-                            AssetImage('assets/images/profile_img.jpeg'),
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 70,
-                  top: 70,
-                  child: GestureDetector(
-                    onTap: showOptions,
-                    child: Container(
-                      width: 20,
-                      height: 20,
-                      decoration: BoxDecoration(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(8)),
-                          // color: Palette.white,
-                          color: Theme.of(context).colorScheme.onBackground,
-                          border: Border.all(
-                            color: Palette.primaryColor,
-                            // color: Theme.of(context).iconTheme.color,
-                            width: 1.5,
-                          )),
-                      child: Center(
-                        child: Icon(
-                          Icons.add,
-                          color: Palette.primaryColor,
-                          size: 15,
+              const SizedBox(height: 20),
+              Stack(
+                alignment: Alignment.topRight,
+                children: [
+                  Container(
+                    width: MediaQuery.of(context).size.width,
+                    height: 100,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              // color: Palette.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
+                              width: 1,
+                            ),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Padding(
+                            padding: EdgeInsets.all(3.0),
+                            child: Hero(
+                              tag: 'Profile',
+                              child: CircleAvatar(
+                                radius: 100,
+                                backgroundImage: AssetImage(
+                                    'assets/images/profile_img.jpeg'),
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
+                        Positioned(
+                          left: 200,
+                          top: 70,
+                          child: GestureDetector(
+                            onTap: showOptions,
+                            child: Container(
+                              width: 20,
+                              height: 20,
+                              decoration: BoxDecoration(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(8)),
+                                  // color: Palette.white,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onBackground,
+                                  border: Border.all(
+                                    color: Palette.primaryColor,
+                                    // color: Theme.of(context).iconTheme.color,
+                                    width: 1.5,
+                                  )),
+                              child: Center(
+                                child: Icon(
+                                  Icons.add,
+                                  color: Palette.primaryColor,
+                                  size: 15,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ]),
+                  Padding(
+                    padding: const EdgeInsets.all(padding),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.qr_code_sharp,
+                          size: 15,
+                          color: Theme.of(context).iconTheme.color,
+                        ),
+                        const SizedBox(
+                          width: 4,
+                        ),
+                        Text(
+                          Strings.showQr,
+                          // style: TextStyle(fontSize: 12),
+                          style: TextStyle(
+                            color:
+                            Theme.of(context).textTheme.bodySmall!.color,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(
                 height: 10,
               ),
@@ -347,50 +383,6 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
               const SizedBox(
                 height: 10,
               ),
-              Container(
-                height: 60,
-                decoration: BoxDecoration(
-                    // color: Palette.primaryColor,
-                    color: Theme.of(context).colorScheme.primary,
-                    borderRadius: const BorderRadius.only(
-                        bottomRight: Radius.circular(12),
-                        bottomLeft: Radius.circular(12))),
-                child: Center(
-                  child: Container(
-                    height: 40,
-                    decoration: BoxDecoration(
-                      // color: Palette.white,
-                      color: Theme.of(context).colorScheme.secondary,
-                      borderRadius: const BorderRadius.all(Radius.circular(8)),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.qr_code_sharp,
-                            size: 15,
-                            color: Theme.of(context).iconTheme.color,
-                          ),
-                          const SizedBox(
-                            width: 4,
-                          ),
-                          Text(
-                            Strings.showQr,
-                            // style: TextStyle(fontSize: 12),
-                            style: TextStyle(
-                              color:
-                                  Theme.of(context).textTheme.bodySmall!.color,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
             ],
           ),
         ),
@@ -422,8 +414,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
               alignment: Alignment.center,
               child: TabBar(
                 controller: tabController,
-                // labelColor: Palette.textColor,
-                labelColor: Theme.of(context).textTheme.bodySmall!.color,
+                labelColor: Palette.white ,
+                // labelColor: Theme.of(context).textTheme.bodySmall!.color,
                 isScrollable: false,
                 labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
                 // indicatorColor: Palette.primaryColor,

@@ -25,6 +25,7 @@ class ApiConstants {
   static String coopCalendarPdf = "mbank/calendar";
   static String getEvents = "/api/offerCarousel/fetchAll";
   static String getsTransactionAnalytics = "api/transactionDetailsByType";
+  static String miniStatement = "api/ministatement";
 }
 
 class UatCreds {

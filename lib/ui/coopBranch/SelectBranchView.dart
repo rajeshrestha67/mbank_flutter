@@ -111,8 +111,8 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
         margin: const EdgeInsets.all(10.0),
         height: 50,
         decoration: BoxDecoration(
+            border: Border.all(color: Palette.primaryColor),
             borderRadius: const BorderRadius.all(Radius.circular(12)),
-            // color: Palette.liteGrey,
             color: Theme.of(context).colorScheme.secondary,
         ),
         child: Padding(
@@ -140,9 +140,9 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
                       isDense: true,
                       hintStyle: const TextStyle(
                         fontSize: 12,
-                        // color: Colors.grey,
+                        color: Palette.black,
                         fontFamily: "OpenSans",
-                        fontWeight: FontWeight.w300,
+                        fontWeight: FontWeight.w400,
                       ),
                       hintText: AppLocalizations.of(context)!.search),
                 ),
@@ -166,21 +166,14 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
                   selectedBranch=bankBranchResponseDetails[index].name??"";
                   widget.onBranchSeleted(bankBranchResponseDetails[index]);
                   Navigator.of(context).pop();
-
-
                 });
               },
-              child: Card(
-                // color: Palette.liteGrey,
-                color: Theme.of(context).colorScheme.secondary,
-                child: Padding(
-                  padding: const EdgeInsets.all(halfMargin),
-                  child: Center(
-                    child: Text(
-                      bankBranchResponseDetails[index].name?? "",
-                      style: const TextStyle(fontSize: regularTextSize),
-                    ),
-                  ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: halfMargin,horizontal: padding),
+                child: Text(
+                  bankBranchResponseDetails[index].name?? "",
+
+                  style: const TextStyle(fontSize: regularTextSize),
                 ),
               ),
             );

@@ -420,7 +420,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
           height: 50,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(
-              Radius.circular(4),
+              Radius.circular(15),
             ),
             // color: Palette.white,
             color: Theme.of(context).colorScheme.background,

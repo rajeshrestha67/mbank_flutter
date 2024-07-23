@@ -3,7 +3,7 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
-import 'package:mbank_app_flutter/ui/statementInfo/miniStatement/MiniStatementView.dart';
+import 'package:mbank_app_flutter/ui/statementInfo/miniStatement/MiniStatement.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -59,7 +59,7 @@ class _StatementInfoViewPageState extends State<StatementInfoViewPage> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => const MiniStatementView(),
+              builder: (context) => const MiniStatement(),
             ),
           );
         }
