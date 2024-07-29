@@ -18,6 +18,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/forex/forexView.dart';
 import 'package:mbank_app_flutter/ui/maps/map.dart';
+import 'package:mbank_app_flutter/ui/offerAndServices/offerAndServicesView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
@@ -129,7 +130,7 @@ class _LoginPageState extends State<LoginPage> {
     {
       'icon': 'assets/icons/ic_discount_calculator.png',
       'title': 'Offer & Services',
-      'destination': null
+      'destination': const OfferAndServicesView(),
     },
     {
       'icon': 'assets/icons/ic_feedback.png',

@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const bool isProductionMode = true;
+  static const bool isProductionMode = false;
 
   static String bannerImage = "get/bannerimage";
   static String footerImage = "get/footerimages";
@@ -27,6 +27,7 @@ class ApiConstants {
   static String getsTransactionAnalytics = "api/transactionDetailsByType";
   static String miniStatement = "api/ministatement";
   static String fullStatement = "api/accountStatement";
+  static String offerAndServices = "get/serviceapp";
 }
 
 class UatCreds {
