@@ -29,14 +29,14 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) => ThemeBloc(),
         ),
-        BlocProvider(
+        BlocProvider<LocalizationBloc>(
           create: (context) => LocalizationBloc(),
         ),
       ],
-      child: BlocBuilder<ThemeBloc, ThemeMode>(
-        builder: (context, themeState) {
-          return BlocBuilder<LocalizationBloc, Locale>(
-            builder: (context, localeState) {
+      child: BlocBuilder<LocalizationBloc, Locale>(
+        builder: (context, localeState) {
+          return BlocBuilder<ThemeBloc, ThemeMode>(
+            builder: (context, themeState) {
               return GetMaterialApp(
                 debugShowCheckedModeBanner: false,
                 initialRoute: RouteConstants.home,

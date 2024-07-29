@@ -28,7 +28,7 @@ class _ModeSettingViewState extends State<ModeSettingView> {
     isEnglish = context.read<LocalizationBloc>().state == const Locale('en');
     selectedLanguage = isEnglish ? 1 : 2;
     isDarkMode = context.read<ThemeBloc>().state == ThemeMode.dark;
-    selectedTheme = !isDarkMode ? 1 : 2;
+    selectedTheme = isDarkMode ? 2 : 1;
   }
 
   @override
@@ -148,12 +148,11 @@ class _ModeSettingViewState extends State<ModeSettingView> {
   }
 
   Widget languageSetting() {
-
     final textColor = Theme.of(context).textTheme.bodyLarge!.color;
 
     return Container(
       height: 160,
-      margin: const EdgeInsets.symmetric(vertical: margin),
+      margin: const EdgeInsets.symmetric(vertical: 10.0), // Adjust as necessary
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.onPrimaryContainer,
@@ -163,19 +162,19 @@ class _ModeSettingViewState extends State<ModeSettingView> {
         ],
       ),
       child: Padding(
-        padding:
-        const EdgeInsets.symmetric(horizontal: padding, vertical: padding),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0), // Adjust as necessary
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Choose Language",
+            Text(
+              "Choose Language",
               style: TextStyle(
                 color: textColor!,
                 fontWeight: FontWeight.w600,
                 fontSize: 18,
               ),
             ),
-            const SizedBox(height: 20,),
+            const SizedBox(height: 20),
             Row(
               children: [
                 Expanded(
@@ -188,31 +187,34 @@ class _ModeSettingViewState extends State<ModeSettingView> {
                       fillColor: WidgetStateProperty.all(Palette.primaryColor),
                       splashRadius: 20,
                       onChanged: (int? value) {
-                        setState(() {
-                          selectedLanguage = value!;
-
-                        });
-                        _showLanguageChangeDialog();
+                        if (value != null) {
+                          setState(() {
+                            selectedLanguage = value;
+                            isEnglish = value == 1;
+                          });
+                          _showLanguageChangeDialog();
+                        }
+                        
                       },
                     ),
                   ),
                 ),
                 Expanded(
                   child: ListTile(
-                    title: const Text(' नेपाली'),
+                    title: const Text('नेपाली'),
                     leading: Radio<int>(
                       value: 2,
                       groupValue: selectedLanguage,
-                      fillColor:  WidgetStateProperty.all(Palette.primaryColor),
+                      fillColor: WidgetStateProperty.all(Palette.primaryColor),
                       splashRadius: 25,
                       onChanged: (int? value) {
-                        setState(() {
-                          selectedLanguage = value!;
-                          context.read<LocalizationBloc>().add(
-                            LocalizationChanged(!isEnglish),
-                          );
-                        });
-                        _showLanguageChangeDialog();
+                        if (value != null) {
+                          setState(() {
+                            selectedLanguage = value;
+                            isEnglish = value == 1;
+                          });
+                          _showLanguageChangeDialog();
+                        }
                       },
                     ),
                   ),
@@ -247,7 +249,9 @@ class _ModeSettingViewState extends State<ModeSettingView> {
               onPressed: () {
                 Navigator.of(context).pop();
                 context.read<LocalizationBloc>().add(
-                  LocalizationChanged(selectedLanguage == 1),
+                  LocalizationChanged(
+                    selectedLanguage == 1 ? AppLanguage.english : AppLanguage.nepali,
+                  ),
                 );
               },
             ),

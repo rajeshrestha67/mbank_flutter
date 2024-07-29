@@ -91,7 +91,7 @@ class _MiniStatementViewPageState extends State<MiniStatementViewPage> {
         SingleChildScrollView(
           child: DataTable(
             dataRowMaxHeight: 60,
-            columnSpacing: 55.0,
+            columnSpacing: 40.0,
             headingRowColor:
                 WidgetStateColor.resolveWith((states) => Colors.lightGreen.shade300),
             columns: [

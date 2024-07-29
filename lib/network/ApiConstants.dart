@@ -26,6 +26,7 @@ class ApiConstants {
   static String getEvents = "/api/offerCarousel/fetchAll";
   static String getsTransactionAnalytics = "api/transactionDetailsByType";
   static String miniStatement = "api/ministatement";
+  static String fullStatement = "api/accountStatement";
 }
 
 class UatCreds {

@@ -41,7 +41,7 @@ class CalendarViewPage extends StatefulWidget {
 
 class _CalendarViewPageState extends State<CalendarViewPage> {
   PDFDocument? coopCalender;
-
+  bool _showProgressIndicator = false;
   void initialisePdf() async{
     coopCalender = await PDFDocument.fromURL("https://www.mbank.com.np/${ApiConstants.coopCalendarPdf}/${AppConstants.clientId}.pdf");
     setState(() {
@@ -52,15 +52,28 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
   void initState(){
     super.initState();
     initialisePdf();
+    _startTimer();
+  }
+
+  void _startTimer() {
+    Future.delayed(const Duration(seconds: 3), () {
+      setState(() {
+        _showProgressIndicator = true;
+      });
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: coopCalender != null? PDFViewer(
+      body: coopCalender != null
+          ? PDFViewer(
         document: coopCalender!,
-      ): const Center(child: Text("File not Found at the Moment."),),
+      )
+          : _showProgressIndicator
+          ? const Center(child: CircularProgressIndicator())
+          : const SizedBox.shrink(),
     );
   }
 }

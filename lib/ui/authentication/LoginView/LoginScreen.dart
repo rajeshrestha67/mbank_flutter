@@ -27,6 +27,7 @@ import '../../../support/utils/AssetsManager.dart';
 import '../../../support/utils/SharedPreferenceManager.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
+import '../../../support/utils/extensions/AppLog.dart';
 import '../../WidgetBinding/WidgetBinding.dart';
 import '../../banner/BannerView.dart';
 import '../../coopBranch/CoopBranchView.dart';
@@ -197,20 +198,23 @@ class _LoginPageState extends State<LoginPage> {
         children: [
           GestureDetector(
             onTap: () {
-              final isEnglish =
-                  context
-                      .read<LocalizationBloc>()
-                      .state == const Locale('en');
-              context
-                  .read<LocalizationBloc>()
-                  .add(LocalizationChanged(isEnglish));
+              final currentLocale = context.read<LocalizationBloc>().state;
+              final newLanguage = currentLocale == const Locale('en')
+                  ? AppLanguage.nepali
+                  : AppLanguage.english;
+              context.read<LocalizationBloc>().add(LocalizationChanged(newLanguage));
+              // context.read<LocalizationBloc>().add(LocalizationChanged(AppLanguage.english));
+
+              AppLog.i("Home Screen", "$newLanguage");
             },
             child: Image(
               height: 20,
-              image:
-              AssetImage('${AssetsManager.getIconDir()}ic_translate.png'),
+              image: AssetImage('${AssetsManager.getIconDir()}ic_translate.png'),
             ),
           ),
+
+
+
           const SizedBox(
             width: 10,
           ),
@@ -229,6 +233,7 @@ class _LoginPageState extends State<LoginPage> {
                       .read<ThemeBloc>()
                       .state == ThemeMode.dark;
               context.read<ThemeBloc>().add(ThemeChanged(!isDarkMode));
+
             },
           ),
         ],
@@ -453,7 +458,7 @@ class _LoginPageState extends State<LoginPage> {
             Padding(
               padding: const EdgeInsets.all(padding),
               child: Text(
-                "Quick Services",
+                AppLocalizations.of(context)!.quickService,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500,color: Theme.of(context).textTheme.bodySmall!.color),
               ),
             ),

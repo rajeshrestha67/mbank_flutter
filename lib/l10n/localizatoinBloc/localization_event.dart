@@ -1,10 +1,11 @@
 part of 'localization_bloc.dart';
 
-abstract class LocalizationEvent{}
+enum AppLanguage { english, nepali }
+
+abstract class LocalizationEvent {}
 
 class LocalizationChanged extends LocalizationEvent {
-  final bool isEnglish;
+  final AppLanguage language;
 
-  LocalizationChanged(this.isEnglish);
-
+  LocalizationChanged(this.language);
 }

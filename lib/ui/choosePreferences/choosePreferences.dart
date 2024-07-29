@@ -180,10 +180,11 @@ class _ChoosePreferencesState extends State<ChoosePreferences> {
                   splashRadius: 20,
                   onChanged: (int? value) {
                     setState(() {
-                      context.read<LocalizationBloc>().add(
-                            LocalizationChanged(!isEnglish),
-                          );
-                      print(!isEnglish);
+                      final currentLocale = context.read<LocalizationBloc>().state;
+                      final newLanguage = currentLocale == const Locale('en')
+                          ? AppLanguage.nepali
+                          : AppLanguage.english;
+                      context.read<LocalizationBloc>().add(LocalizationChanged(newLanguage));
                       selectedLanguage = value!;
                     });
                   },
@@ -200,10 +201,11 @@ class _ChoosePreferencesState extends State<ChoosePreferences> {
                   splashRadius: 25,
                   onChanged: (int? value) {
                     setState(() {
-                      context.read<LocalizationBloc>().add(
-                            LocalizationChanged(isEnglish),
-                          );
-                      print(isEnglish);
+                      final currentLocale = context.read<LocalizationBloc>().state;
+                      final newLanguage = currentLocale == const Locale('en')
+                          ? AppLanguage.nepali
+                          : AppLanguage.english;
+                      context.read<LocalizationBloc>().add(LocalizationChanged(newLanguage));
                       selectedLanguage = value!;
                     });
                   },
