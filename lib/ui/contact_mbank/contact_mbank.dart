@@ -1,10 +1,8 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
 import '../../configs/Dimens.dart';
-import '../custom/appToolbar/AppToolbar.dart';
 
 class ContactMbank extends StatefulWidget {
   const ContactMbank({super.key});
@@ -31,86 +29,7 @@ class _ContactMbankState extends State<ContactMbank> {
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-            SliverPersistentHeader(
-              pinned: true,
-              delegate: _SliverAppBarDelegate(
-                minHeight: 60.0, // Height when collapsed
-                maxHeight: expandableHeight, // Height when expanded
-                child: Container(
-                  color: Theme.of(context).colorScheme.primary,
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final bool isCollapsed = constraints.maxHeight <= 80.0;
-                      return Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          AnimatedPositioned(
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            duration: const Duration(milliseconds: 300),
-                            child: Container(
-                              color: Theme.of(context).colorScheme.primary,
-                              child: isCollapsed
-                                  ? Padding(
-                                    padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
-                                    child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          CircleAvatar(
-                                            maxRadius: 20,
-                                            backgroundColor: Colors.white,
-                                            child: Image.asset(
-                                              'assets/images/img_mbank_logo.png',
-                                              height: 40,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 8.0),
-                                          const Text(
-                                            'mbank Technology Pvt. Ltd',
-                                            style: TextStyle(
-                                              fontSize: 16,
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                  )
-                                  : Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        const SizedBox(height: 10,),
-                                        CircleAvatar(
-                                          maxRadius: 65,
-                                          backgroundColor: Colors.white,
-                                          child: Image.asset(
-                                            'assets/images/img_mbank_logo.png',
-                                            height: 50,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 8.0),
-                                        const Text(
-                                          'mbank Technology Pvt. Ltd',
-                                          style: TextStyle(
-                                            fontSize: 20,
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ),
-            ),
+            header(),
             SliverToBoxAdapter(
               child: SingleChildScrollView(
                 child: Container(
@@ -122,57 +41,7 @@ class _ContactMbankState extends State<ContactMbank> {
                     color: Colors.white,
                   ),
                   height: MediaQuery.of(context).size.height,
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                        top: extraDoublePadding, left: padding, right: padding),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const ContactUsContainer(
-                          title: 'Phone:',
-                          body: '+977-9804201067',
-                          icon: Icons.phone,
-                        ),
-                        const ContactUsContainer(
-                          title: 'Email:',
-                          body: 'info@mbank.com.np',
-                          icon: Icons.mail,
-                        ),
-                        const ContactUsContainer(
-                          title: 'Address:',
-                          body:
-                              'Kattyani chowk, Mid-Baneshwor, \nkathmandu, Nepal',
-                          icon: Icons.location_on_rounded,
-                        ),
-                        const ContactUsContainer(
-                          title: 'Facebook:',
-                          body: 'https://www.facebook.com/\nmbank.technologies',
-                          icon: Icons.facebook,
-                        ),
-                        const ContactUsContainer(
-                          title: 'Web:',
-                          body: 'www.mbank.com.np',
-                          icon: Icons.language,
-                        ),
-                        const Padding(
-                          padding: EdgeInsets.all(8.0),
-                          child: Text(
-                            "Contact Us For Any Queries",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          color: Colors.blue,
-                          height: MediaQuery.of(context).size.height * 0.6,
-                          width: MediaQuery.of(context).size.width,
-                          child: const Text('For Map'),
-                        ),
-                      ],
-                    ),
-                  ),
+                  child: contactDetails(),
                 ),
               ),
             ),
@@ -181,9 +50,185 @@ class _ContactMbankState extends State<ContactMbank> {
       ),
     );
   }
+
+  Widget contactDetails() {
+    return Padding(
+      padding: const EdgeInsets.only(
+          top: extraDoublePadding, left: padding, right: padding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const ContactUsContainer(
+            title: 'Phone:',
+            body: '+977-9804201067',
+            icon: Icons.phone,
+          ),
+          const ContactUsContainer(
+            title: 'Email:',
+            body: 'info@mbank.com.np',
+            icon: Icons.mail,
+          ),
+          const ContactUsContainer(
+            title: 'Address:',
+            body: 'Kattyani chowk, Mid-Baneshwor, \nkathmandu, Nepal',
+            icon: Icons.location_on_rounded,
+          ),
+          const ContactUsContainer(
+            title: 'Facebook:',
+            body: 'https://www.facebook.com/\nmbank.technologies',
+            icon: Icons.facebook,
+          ),
+          const ContactUsContainer(
+            title: 'Web:',
+            body: 'www.mbank.com.np',
+            icon: Icons.language,
+          ),
+          const Padding(
+            padding: EdgeInsets.all(8.0),
+            child: Text(
+              "Contact Us For Any Queries",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+              ),
+            ),
+          ),
+          Container(
+            color: Colors.blue,
+            height: MediaQuery.of(context).size.height * 0.6,
+            width: MediaQuery.of(context).size.width,
+            child: const Text('For Map'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget header() {
+    return SliverAppBar(
+      backgroundColor: Theme.of(context).colorScheme.primary,
+      onStretchTrigger: () async {},
+      pinned: true,
+      floating: true,
+      forceElevated: true,
+      expandedHeight: expandableHeight,
+      stretch: true,
+      flexibleSpace: FlexibleSpaceBar(
+        background: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircleAvatar(
+              backgroundColor: Colors.white,
+              radius: 60,
+              child: Image.asset(
+                'assets/images/img_mbank_logo.png',
+                height: 60,
+              ),
+            ),
+            const SizedBox(height: 8),
+
+          ],
+        ),
+        title:  const Text(
+          'mbank Technology Pvt. Ltd',
+          style: TextStyle(
+            fontSize: 16,
+            color: Palette.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        collapseMode: CollapseMode.pin,
+      ),
+    );
+  }
+/*Widget header(){
+    return SliverPersistentHeader(
+      pinned: true,
+      delegate: _SliverAppBarDelegate(
+        minHeight: 60.0, // Height when collapsed
+        maxHeight: expandableHeight, // Height when expanded
+        child: Container(
+          color: Theme.of(context).colorScheme.primary,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final bool isCollapsed = constraints.maxHeight <= 80.0;
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  AnimatedPositioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    duration: const Duration(milliseconds: 300),
+                    child: Container(
+                      color: Theme.of(context).colorScheme.primary,
+                      child: isCollapsed
+                          ? Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 8.0, horizontal: 8.0),
+                        child: Row(
+                          mainAxisAlignment:
+                          MainAxisAlignment.start,
+                          children: [
+                            CircleAvatar(
+                              maxRadius: 20,
+                              backgroundColor: Colors.white,
+                              child: Image.asset(
+                                'assets/images/img_mbank_logo.png',
+                                height: 40,
+                              ),
+                            ),
+                            const SizedBox(width: 8.0),
+                            const Text(
+                              'mbank Technology Pvt. Ltd',
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                          : Column(
+                        crossAxisAlignment:
+                        CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          CircleAvatar(
+                            maxRadius: 65,
+                            backgroundColor: Colors.white,
+                            child: Image.asset(
+                              'assets/images/img_mbank_logo.png',
+                              height: 50,
+                            ),
+                          ),
+                          const SizedBox(height: 8.0),
+                          const Text(
+                            'mbank Technology Pvt. Ltd',
+                            style: TextStyle(
+                              fontSize: 20,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }*/
 }
 
-class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
+/*class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   _SliverAppBarDelegate({
     required this.minHeight,
     required this.maxHeight,
@@ -212,7 +257,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
         minHeight != oldDelegate.minHeight ||
         child != oldDelegate.child;
   }
-}
+}*/
 
 class ContactUsContainer extends StatelessWidget {
   final String title;

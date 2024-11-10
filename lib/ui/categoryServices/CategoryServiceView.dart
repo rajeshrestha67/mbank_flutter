@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+import 'package:mbank_app_flutter/ui/dataPack/dataPackView.dart';
+import 'package:mbank_app_flutter/ui/revenuePayment/revenuePaymentView.dart';
 
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../services/internetPayment/InternetPaymentView.dart';
@@ -19,17 +21,19 @@ class CategoryServiceView extends StatelessWidget {
         child: Scaffold(
       body: Container(
         color: Palette.getBackgroundColorWithOpacity(),
-        child: Column(
-          children: [
-            AppToolbarView(titleName: "${services.service}"),
-            loadServiceWidget(),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              AppToolbarView(titleName: "${services.service}"),
+              loadServiceWidget(context),
+            ],
+          ),
         ),
       ),
     ));
   }
 
-  Widget loadServiceWidget() {
+  Widget loadServiceWidget(BuildContext context) {
     debugPrint("CategoryServiceView : ${services.uniqueIdentifier}");
     CategoryServiceConstants serviceConstants =
         CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
@@ -144,9 +148,11 @@ class CategoryServiceView extends StatelessWidget {
           child: Text(serviceConstants.toString()),
         );
       case CategoryServiceConstants.ncell_data_pack:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), DataPackPaymentFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
+      //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), DataPackPaymentFragment.newInstance(serviceDetail)).commit();
+      case CategoryServiceConstants.ntc_data_pack:
+      //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), DataPackPaymentFragment.newInstance(serviceDetail)).commit();
+        return DataPackView(
+          services: services,
         );
       case CategoryServiceConstants.credit_card_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), new CreditCardFragment()).commit();
@@ -196,18 +202,18 @@ class CategoryServiceView extends StatelessWidget {
         return Container(
           child: Text(serviceConstants.toString()),
         );
+
       case CategoryServiceConstants.government_revenue_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return const RevenuePaymentView();
+
       case CategoryServiceConstants.government_teacher_service_commission:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
         return Container(
           child: Text(serviceConstants.toString()),
         );
       case CategoryServiceConstants
-          .government_department_of_consular_services_attestation_payment:
+            .government_department_of_consular_services_attestation_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
         return Container(
           child: Text(serviceConstants.toString()),
@@ -218,7 +224,7 @@ class CategoryServiceView extends StatelessWidget {
           child: Text(serviceConstants.toString()),
         );
       case CategoryServiceConstants
-          .government_department_of_information_and_broadcasting:
+            .government_department_of_information_and_broadcasting:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
         return Container(
           child: Text(serviceConstants.toString()),
@@ -275,11 +281,6 @@ class CategoryServiceView extends StatelessWidget {
         );
       case CategoryServiceConstants.pathao_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), PathaoFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
-      case CategoryServiceConstants.ntc_data_pack:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), DataPackPaymentFragment.newInstance(serviceDetail)).commit();
         return Container(
           child: Text(serviceConstants.toString()),
         );

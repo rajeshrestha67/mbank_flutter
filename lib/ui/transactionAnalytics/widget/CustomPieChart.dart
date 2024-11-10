@@ -52,11 +52,8 @@ class _CustomPieChartState extends State<CustomPieChart>
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 240,
-      width: MediaQuery
-          .of(context)
-          .size
-          .width * .45,
+      // height: 240,
+      // width: MediaQuery.of(context).size.width * .45,
       decoration: BoxDecoration(
         color: widget.backgroundColor,
         borderRadius: BorderRadius.circular(12),
@@ -65,11 +62,12 @@ class _CustomPieChartState extends State<CustomPieChart>
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(padding),
+        padding: const EdgeInsets.all(0),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(
-              height: 150,
+            Container(
+              height: 120,
               child: Stack(
                 children: [
                   PieChart(
