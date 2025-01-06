@@ -37,7 +37,7 @@ class HomeRepository {
   Future<ApiResult<BankingServiceResponse>> getBankingService() async {
     try {
       final response = await networkService.get(
-          ApiConstants.bankingServices + "/" + AppConstants.clientId,
+          "${ApiConstants.bankingServices}/${AppConstants.clientId}",
           null,
           null);
       return ApiResult.success(data: BankingServiceResponse.fromJson(response));

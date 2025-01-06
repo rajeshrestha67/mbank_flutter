@@ -55,7 +55,7 @@ class _ForexViewPageState extends State<ForexViewPage> {
             AppToolbarView(titleName: 'Forex'),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(padding),
+                padding: const EdgeInsets.all(halfPadding),
                 child: BlocBuilder<ForexBloc, ApiResponseState>(
                   builder: (context, state) {
                     if (state.status == Status.loading) {

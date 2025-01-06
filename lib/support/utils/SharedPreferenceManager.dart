@@ -92,7 +92,7 @@ class SharedPreferenceManager {
 
 //setGetMpinForFingerprint
   static setMpinForEnableBiometric(String mPin) async {
-    .setString(pin, mPin);
+    return (await prefs).setString(pin, mPin);
   }
 
   static getMpinForEnableBiometric() async {

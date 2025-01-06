@@ -39,14 +39,9 @@ import '../home/bloc/HomeBloc.dart';
 import '../home/bloc/HomeEvent.dart';
 import '../widget/BankBannerView.dart';
 
-class More extends StatefulWidget {
+class More extends StatelessWidget {
   const More({Key? key}) : super(key: key);
 
-  @override
-  State<More> createState() => _MoreState();
-}
-
-class _MoreState extends State<More> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -60,11 +55,6 @@ class _MoreState extends State<More> {
           ],
           child: MultiBlocProvider(
             providers: [
-              BlocProvider<AmountLimitBloc>(
-                create: (context) => AmountLimitBloc(
-                  amountLimitRepository: context.read<AmountLimitRepository>(),
-                ),
-              ),
               BlocProvider<CustomerDetailBloc>(
                 create: (context) => HomeBloc(
                   homeRepository: context.read<HomeRepository>(),
@@ -105,6 +95,8 @@ class _MorePageState extends State<MorePage> {
   String branchName = 'Select Branch';
 
   late AccountDetail selectedAccount;
+  bool selectedAccountError = false;
+
   late CustomerDetails customerDetails;
   late LimitResponseDetail limitResponseDetail;
 
@@ -303,9 +295,8 @@ class _MorePageState extends State<MorePage> {
                   subTitle:
                       'Setup your Fingerprint and face unlock while login',
                   onTap: () {
-                    Navigator.of(context)
-                        .push(customPageRouteBuilder(const BiometricSetupView()));
-
+                    Navigator.of(context).push(
+                        customPageRouteBuilder(const BiometricSetupView()));
                   },
                   iconColor: Theme.of(context).iconTheme.color,
                   titleColor: Palette.black,
