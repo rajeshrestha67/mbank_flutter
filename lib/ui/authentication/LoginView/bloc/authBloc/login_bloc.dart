@@ -33,7 +33,7 @@ class LoginBloc extends Bloc<LoginEvent, ApiResponseState> {
         'username': AppConstants.clientId + event.username,
         'password': event.password,
         //"otp": "",
-        'deviceUniqueIdentifier': "dfdffdfdfd"
+        'deviceUniqueIdentifier': "deviceUniqueIdentifier"
       };
       try {
         //final response = await authRepository.oAuth(paramsArgs);
