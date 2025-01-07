@@ -89,9 +89,15 @@ class _TransactionAnalyticsViewPageState
       ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
+          GridView(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 8.0,
+              mainAxisSpacing: 8.0,
+              childAspectRatio: 1,
+            ),
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
             children: [
               CustomPieChart(
                 backgroundColor: const Color(0xff7cb3f6),
