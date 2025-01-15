@@ -13,7 +13,7 @@ class ProductAndServicesView extends StatelessWidget {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('TabBar Sample'),
+          title: const Text('Product and Services'),
           bottom: const TabBar(
             tabs: <Widget>[
               Tab(
