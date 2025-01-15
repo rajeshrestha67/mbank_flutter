@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/ui/productAndServices/widget/loanView.dart';
+import 'package:mbank_app_flutter/ui/productAndServices/widget/productView.dart';
+import 'package:mbank_app_flutter/ui/productAndServices/widget/serviceView.dart';
 
 class ProductAndServicesView extends StatelessWidget {
   const ProductAndServicesView({super.key});
@@ -14,28 +17,22 @@ class ProductAndServicesView extends StatelessWidget {
           bottom: const TabBar(
             tabs: <Widget>[
               Tab(
-                icon: Icon(Icons.cloud_outlined),
+                text: "Product",
               ),
               Tab(
-                icon: Icon(Icons.beach_access_sharp),
+                text: "Loan",
               ),
               Tab(
-                icon: Icon(Icons.brightness_5_sharp),
+                text: "Service",
               ),
             ],
           ),
         ),
         body: const TabBarView(
           children: <Widget>[
-            Center(
-              child: Text("It's cloudy here"),
-            ),
-            Center(
-              child: Text("It's rainy here"),
-            ),
-            Center(
-              child: Text("It's sunny here"),
-            ),
+            ProductView(),
+            LoanView(),
+            ServiceView(),
           ],
         ),
       ),
