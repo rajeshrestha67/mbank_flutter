@@ -14,20 +14,28 @@ class ApiConstants {
   static String updatedBeneficiary = "api/editcustomerbeneficiary";
   static String deleteBeneficiary = "api/deletecustomerbeneficiary";
   static String bankBranches = "get/bankbranches";
-  static String accountValidation = "/api/account/validation";
-  static String requestOtp = "/api/otp/request";
-  static String fundTransferPay = "/api/fundtransfer";
-  static String amountLimit = "/api/limit";
-  static String coopContactDetail = "/appcontactdetail/get/";
-  static String profileImageUpload = "/api/profilePicture/upload";
+  static String accountValidation = "api/account/validation";
+  static String requestOtp = "api/otp/request";
+  static String fundTransferPay = "api/fundtransfer";
+  static String amountLimit = "api/limit";
+  static String coopContactDetail = "appcontactdetail/get/";
+  static String profileImageUpload = "api/profilePicture/upload";
   static String forex = "get/forex";
   static String coopBranchDetails = "get/bankbranches";
   static String coopCalendarPdf = "mbank/calendar";
-  static String getEvents = "/api/offerCarousel/fetchAll";
+  static String getEvents = "api/offerCarousel/fetchAll";
   static String getsTransactionAnalytics = "api/transactionDetailsByType";
   static String miniStatement = "api/ministatement";
   static String fullStatement = "api/accountStatement";
   static String offerAndServices = "get/serviceapp";
+  static String revenueDetails = "api/governmentpayment/revenueDetail";
+
+  static String dataPackPackage = "api/data_pack/packages"; //params: "service_identifier"
+  static String dataPackPay = "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin
+
+  static String serviceApp = "get/serviceapp"; // header client = clientId;
+  static String loadApp = "get/loanapp";
+  static String productApp = "get/productapp";
 }
 
 class UatCreds {

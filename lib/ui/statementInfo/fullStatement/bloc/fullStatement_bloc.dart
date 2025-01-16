@@ -24,12 +24,9 @@ class FullStatementBloc extends Bloc<FullStatementEvent, ApiResponseState> {
   void fetchFullStatement(
       FetchFullStatement event, Emitter<ApiResponseState> emitter) async{
     emitter(ApiResponseState.loading("loading FullStatement"));
-    AppLog.e(tag, "Loading FullStatement");
+    AppLog.d(tag, "Loading FullStatement");
 
     String? mPin = await SharedPreferenceManager.getMpin();
-    AppLog.d(tag, mPin);
-    AppLog.d(tag, event.fromDate.toString());
-    AppLog.d(tag, event.toDate.toString());
     try{
       var paramsArgs = {
         'accountNumber': event.selectedAccountNumber,
@@ -38,7 +35,7 @@ class FullStatementBloc extends Bloc<FullStatementEvent, ApiResponseState> {
         'mPin': mPin,
         'pdf': true,
       };
-
+      AppLog.i("$tag parameter Arguments", '$paramsArgs');
       ApiResult<FullStatementResponse> apiResult = await fullStatementRepository.fetchFullStatement(paramsArgs);
       apiResult.when(success: (FullStatementResponse fullStatementResponse) async {
         AppLog.e(tag, 'Complete fetching FullStatement');

@@ -30,11 +30,12 @@ class ForexBloc extends Bloc<ForexEvent, ApiResponseState> {
         AppLog.e('forexBloc', 'Complete State forex');
         emitter(ApiResponseState.completed(forexResponse));
       }, failure: (AppException ex) async {
-        AppLog.e('forexBloc', 'Error State forex');
         emitter(ApiResponseState.error(ex));
+        AppLog.e('forexBloc', 'Error State forex $ex');
       });
     } on AppException catch (e) {
       emitter(ApiResponseState.error(e));
+      AppLog.e('forexBloc', 'Error State forex $e');
     }
   }
 }

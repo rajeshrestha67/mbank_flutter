@@ -9,9 +9,6 @@ import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountReposito
 import '../../../../configs/Dimens.dart';
 import '../../../../configs/Palette.dart';
 import '../../../../configs/Strings.dart';
-
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import '../../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../widgets/accounts/bloc/AccountBloc.dart';
