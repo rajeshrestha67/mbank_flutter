@@ -61,6 +61,7 @@ dependencies:
   floor_annotation: any
   dio: ^5.4.3+1
   logger: ^1.1.0
+  pretty_dio_logger: ^1.4.0
   freezed_annotation: ^2.4.1
   freezed: ^2.5.2
   dropdown_button2: ^2.1.4

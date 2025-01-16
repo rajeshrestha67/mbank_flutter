@@ -19,6 +19,8 @@ class BannerBloc extends Bloc<BannerEvent, ApiResponseState>
     with GeneralBannerBloc, FooterBannerBloc {
   final BankBannerRepository bankBannerRepository;
 
+  String tag = "BannerBloc";
+
   BannerBloc({required this.bankBannerRepository})
       : super(ApiResponseState.loading('')) {
     on<BannerFetchEvent>(fetchBankBanner);
@@ -53,11 +55,9 @@ class BannerBloc extends Bloc<BannerEvent, ApiResponseState>
       ApiResult<BannerResponse> bannerResponse =
           await bankBannerRepository.getBankBanner(queryParams, headers);
       bannerResponse.when(success: (BannerResponse bannerResponse) async {
-        AppLog.e("tag", "success: ${jsonEncode(bannerResponse.detail)}");
-
         emitter(ApiResponseState.completed(bannerResponse.detail));
       }, failure: (AppException ex) async {
-        AppLog.e("tag", ex.message);
+        AppLog.e(tag, ex.message);
         emitter(ApiResponseState.error(ex));
       });
     } on AppException catch (e) {
@@ -91,15 +91,13 @@ class BannerBloc extends Bloc<BannerEvent, ApiResponseState>
       ApiResult<FooterBannerResponse> bannerResponse =
           await bankBannerRepository.getFooterBanner(null, null);
       bannerResponse.when(success: (FooterBannerResponse bannerResponse) async {
-        AppLog.e("tag", "success: ${jsonEncode(bannerResponse.detail)}");
-
         emitter(ApiResponseState.completed(bannerResponse.detail));
       }, failure: (AppException ex) async {
-        AppLog.e("tag", ex.message);
+        AppLog.e(tag, ex.message);
         emitter(ApiResponseState.error(ex));
       });
     } on AppException catch (e) {
-      AppLog.e("exception", e.message);
+      AppLog.e("$tag exception", e.message);
       emitter(ApiResponseState.error(e));
     }
   }

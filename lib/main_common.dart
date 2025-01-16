@@ -15,7 +15,6 @@ import 'configs/Palette.dart';
 
 void mainCommon(FlavorConfig flavorConfig) {
   configureFlavorData(flavorConfig);
-
   runApp(const MyApp());
 }
 

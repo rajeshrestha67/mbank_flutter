@@ -1,8 +1,8 @@
 import 'dart:convert';
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
@@ -10,7 +10,6 @@ import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/TopUpResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
-import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
@@ -18,26 +17,18 @@ import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
-import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
-import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
-import '../../network/apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
 import '../../network/repository/MobileTopUpRepository.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/DialogManager.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
 import '../paymentAuthentication/PaymentAuthenticationView.dart';
-import '../widgets/accounts/bloc/AccountBloc.dart';
-import '../widgets/accounts/bloc/AccountEvent.dart';
-import '../widgets/accounts/repository/AccountRepository.dart';
 import 'bloc/TopUpBloc.dart';
 import 'bloc/TopUpEvent.dart';
-
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 const String tag = "MobileTopUpView";
 
@@ -117,8 +108,7 @@ class _TopupPageState extends State<TopupPage> {
   String amountRange = '10,20,30,40,50,60';
   List<String> rangeData = [];
 
-  final TextEditingController mobileNumberTextController =
-      TextEditingController();
+  final TextEditingController mobileNumberTextController = TextEditingController();
   final TextEditingController amountController = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
@@ -140,11 +130,11 @@ class _TopupPageState extends State<TopupPage> {
 
   /*Future<CustomerDetails?>*/
   getCustomerDetails() async {
-    CustomerDetails? custoDetails =
+    CustomerDetails? customerDetails =
         await SharedPreferenceManager.getCustomerDetails();
     setState(() {
-      customerDetails = custoDetails;
-      AppLog.i("MobileTopup view 1", jsonEncode(custoDetails));
+      this.customerDetails = customerDetails;
+      AppLog.i("MobileTopup view 1", jsonEncode(customerDetails));
     });
     //return customerDetails;
   }
@@ -162,10 +152,7 @@ class _TopupPageState extends State<TopupPage> {
     super.dispose();
   }
 
-  void mPinReceived(String data) {
-    AppLog.i(tag, "mPin on callback: $data");
-    topupRequest(data);
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -174,7 +161,7 @@ class _TopupPageState extends State<TopupPage> {
         switch (state.status) {
           case Status.loading:
             LoadingDialog.show(context,
-                key: const ObjectKey("requesting topup.."));
+                key: const ObjectKey("requesting top up.."));
             break;
           case Status.completed:
             LoadingDialog.hide(context);
@@ -591,6 +578,21 @@ class _TopupPageState extends State<TopupPage> {
     });
   }
 
+  void mPinReceived(String data) {
+    AppLog.i(tag, "mPin on callback: $data");
+    topupRequest(data);
+  }
+
+  void topupRequest(String mPin) {
+    context.read<TopUpBloc>().add(TopupRequest(
+      servicesIdentifier: serviceIdentify,
+      amount: topUpAmount,
+      mobileNumber: mobileNumber,
+      accountNumber: selectedAccount.accountNumber!,
+      mPin: mPin,
+    ));
+  }
+
   Widget recentTransactionView() {
     return Padding(
       padding: const EdgeInsets.all(10.0),
@@ -683,15 +685,7 @@ class _TopupPageState extends State<TopupPage> {
         (Route<dynamic> route) => false);
   }
 
-  void topupRequest(String mPin) {
-    context.read<TopUpBloc>().add(TopupRequest(
-          servicesIdentifier: serviceIdentify,
-          amount: topUpAmount,
-          mobileNumber: mobileNumber,
-          accountNumber: selectedAccount.accountNumber!,
-          mPin: mPin,
-        ));
-  }
+
 
   amountList() {
     return Container(

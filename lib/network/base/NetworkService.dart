@@ -10,6 +10,7 @@ import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 
 import 'package:dio/dio.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../errorResponse/OAuthError.dart';
 import 'interceptors/authorization_interceptor.dart';
 import 'interceptors/logger_interceptor.dart';
@@ -29,7 +30,15 @@ class NetworkService {
           ),
         )..interceptors.addAll([
             AuthorizationInterceptor(),
-            LoggerInterceptor(),
+            //LoggerInterceptor(),
+            PrettyDioLogger(
+              requestHeader: true,
+              requestBody: true,
+              filter: (options, args) {
+                //  return !options.uri.path.contains('posts');
+                return !args.isResponse || !args.hasUint8ListData;
+              },
+            ),
           ]);
 
   Future<dynamic> get(String endpointUrl, Map<String, dynamic>? params,
