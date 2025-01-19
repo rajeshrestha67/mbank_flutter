@@ -819,27 +819,7 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
       },
     );
   }
-  Widget proceedBtn(){
-    // return BlocBuilder<DataPackPayBloc, ApiResponseState>(builder: (context, state){
-      return TextButton(
-        child:
-        const Text("Proceed", style: TextStyle(color: Colors.green)),
-        onPressed: () {
-          if (validateInputFields()) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) =>
-                    PaymentAuthenticationView(mPin: mPinReceived),
-              ),
-            );
-            AppLog.d("Data Pack View", "Proceed to payment");
-          }
-          Navigator.of(context).pop();
-        },
-      );
-    // });
-  }
+
 
   Widget _buildDialogContent() {
     return Column(
@@ -868,6 +848,28 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
         ),
       ],
     );
+  }
+
+  Widget proceedBtn(){
+    // return BlocBuilder<DataPackPayBloc, ApiResponseState>(builder: (context, state){
+    return TextButton(
+      child:
+      const Text("Proceed", style: TextStyle(color: Colors.green)),
+      onPressed: () {
+        if (validateInputFields()) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) =>
+                  PaymentAuthenticationView(mPin: mPinReceived),
+            ),
+          );
+          AppLog.d("Data Pack View", "Proceed to payment");
+        }
+        Navigator.of(context).pop();
+      },
+    );
+    // });
   }
 
   void mPinReceived(String mPinData) {
