@@ -12,6 +12,7 @@ import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart'
 import 'package:mbank_app_flutter/ui/calendar/calenderView.dart';
 import 'package:mbank_app_flutter/ui/contact_mbank/contact_mbank.dart';
 import 'package:mbank_app_flutter/ui/coop/ContactCoopScreen.dart';
+import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
 import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -255,7 +256,7 @@ class _LoginPageState extends State<LoginPage> {
             break;
           case Status.completed:
             LoadingDialog.hide(context);
-            Navigator.pushNamed(context, RouteConstants.dashboard);
+            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context)=> const Dashboard()));
             break;
 
           case Status.error:

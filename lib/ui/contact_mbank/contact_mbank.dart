@@ -33,12 +33,12 @@ class _ContactMbankState extends State<ContactMbank> {
             SliverToBoxAdapter(
               child: SingleChildScrollView(
                 child: Container(
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.only(
+                  decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(60),
                       topRight: Radius.circular(60),
                     ),
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.secondary,
                   ),
                   height: MediaQuery.of(context).size.height,
                   child: contactDetails(),

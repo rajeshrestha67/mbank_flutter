@@ -52,7 +52,7 @@ class CustomGestureDetector extends StatelessWidget{
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.normal,
-                      color: titleColor ?? Colors.black,
+                      color: titleColor ?? Theme.of(context).textTheme.bodyMedium!.color,
                     ),
                   ),
                   const SizedBox(

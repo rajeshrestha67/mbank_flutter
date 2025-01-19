@@ -140,7 +140,7 @@ class TransactionAnalyticsContainer extends StatelessWidget {
       height: 70,
       width: MediaQuery.of(context).size.width * .44,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onPrimaryContainer,
+        color: Theme.of(context).colorScheme.secondary,
         boxShadow: [
           BoxShadow(
             color: Theme.of(context).shadowColor,

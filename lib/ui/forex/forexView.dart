@@ -49,7 +49,7 @@ class _ForexViewPageState extends State<ForexViewPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: Colors.green.shade100,
+        color: Theme.of(context).colorScheme.primaryContainer.withOpacity(.5),
         child: Column(
           children: [
             AppToolbarView(titleName: 'Forex'),

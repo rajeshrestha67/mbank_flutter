@@ -9,6 +9,7 @@ import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/RouteGenerator.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/theme/themeData.dart';
 import 'configs/Palette.dart';
@@ -34,8 +35,10 @@ class MyApp extends StatelessWidget {
       ],
       child: BlocBuilder<LocalizationBloc, Locale>(
         builder: (context, localeState) {
+          AppLog.d("tag", '$localeState');
           return BlocBuilder<ThemeBloc, ThemeMode>(
             builder: (context, themeState) {
+
               return GetMaterialApp(
                 debugShowCheckedModeBanner: false,
                 initialRoute: RouteConstants.home,
@@ -44,18 +47,12 @@ class MyApp extends StatelessWidget {
                 theme: lightTheme,
                 darkTheme: darkTheme,
                 themeMode: themeState,
-                localizationsDelegates: const [
-                  AppLocalizations.delegate,
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                ],
-                supportedLocales: const [
-                  Locale('en'),
-                  Locale('ne'),
-                ],
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
                 locale: localeState,
+                key: ValueKey(localeState),
               );
+
             },
           );
         },

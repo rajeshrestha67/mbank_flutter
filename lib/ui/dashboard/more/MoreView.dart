@@ -197,7 +197,7 @@ class _MorePageState extends State<MorePage> {
           Container(
             margin: const EdgeInsets.symmetric(vertical: mediumMarin),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.secondary,
               borderRadius: BorderRadius.circular(8.0),
               boxShadow: const [
                 BoxShadow(
@@ -227,7 +227,6 @@ class _MorePageState extends State<MorePage> {
                     );
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -239,7 +238,7 @@ class _MorePageState extends State<MorePage> {
                   subTitle: 'View Your Transaction History Up to Now',
                   onTap: () {},
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -251,7 +250,7 @@ class _MorePageState extends State<MorePage> {
                   subTitle: 'See Your download history and download more',
                   onTap: () {},
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
               ],
@@ -276,7 +275,7 @@ class _MorePageState extends State<MorePage> {
           Container(
             margin: const EdgeInsets.symmetric(vertical: mediumMarin),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.secondary,
               borderRadius: BorderRadius.circular(8.0),
               boxShadow: const [
                 BoxShadow(
@@ -299,7 +298,7 @@ class _MorePageState extends State<MorePage> {
                         customPageRouteBuilder(const BiometricSetupView()));
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -314,7 +313,7 @@ class _MorePageState extends State<MorePage> {
                         .push(customPageRouteBuilder(const ChangeMPin()));
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -329,7 +328,7 @@ class _MorePageState extends State<MorePage> {
                         .push(customPageRouteBuilder(const AmountLimitView()));
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
               ],
@@ -354,7 +353,7 @@ class _MorePageState extends State<MorePage> {
           Container(
             margin: const EdgeInsets.symmetric(vertical: mediumMarin),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.secondary,
               borderRadius: BorderRadius.circular(8.0),
               boxShadow: const [
                 BoxShadow(
@@ -380,7 +379,7 @@ class _MorePageState extends State<MorePage> {
                     );
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
               ],
@@ -405,7 +404,7 @@ class _MorePageState extends State<MorePage> {
           Container(
             margin: const EdgeInsets.symmetric(vertical: mediumMarin),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.secondary,
               borderRadius: BorderRadius.circular(8.0),
               boxShadow: const [
                 BoxShadow(
@@ -428,7 +427,7 @@ class _MorePageState extends State<MorePage> {
                     );
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -446,7 +445,7 @@ class _MorePageState extends State<MorePage> {
                     );
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -458,7 +457,7 @@ class _MorePageState extends State<MorePage> {
                   subTitle: '',
                   onTap: () {},
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -470,7 +469,7 @@ class _MorePageState extends State<MorePage> {
                   subTitle: '',
                   onTap: () {},
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -484,7 +483,7 @@ class _MorePageState extends State<MorePage> {
                     _showLogoutDialog();
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-                  titleColor: Palette.black,
+
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
               ],

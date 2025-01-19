@@ -86,7 +86,7 @@ class _ProductViewPageState extends State<ProductViewPage> {
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            color: Palette.white,
+            color: Theme.of(context).colorScheme.secondary,
             borderRadius: BorderRadius.circular(10.0),
             boxShadow: [
               BoxShadow(

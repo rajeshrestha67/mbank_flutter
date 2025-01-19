@@ -24,7 +24,7 @@ class EventItemView extends StatelessWidget {
         Flexible(
           child: Text(
             details.description ?? '',
-            style: const TextStyle(fontSize: 11, color: Palette.black),
+            style: TextStyle(fontSize: 11, color: Theme.of(context).textTheme.bodySmall!.color),
           ),
         )
       ],
