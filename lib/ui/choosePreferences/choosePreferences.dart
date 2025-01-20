@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
 import '../../l10n/localizatoinBloc/localization_bloc.dart';
@@ -86,7 +86,7 @@ class _ChoosePreferencesState extends State<ChoosePreferences> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Choose Your Preferences",
+              AppLocalizations.of(context)!.chooseYourPreferences,
               style: TextStyle(
                   color: Theme.of(context).textTheme.bodySmall!.color,
                   fontSize: 18,
@@ -129,8 +129,8 @@ class _ChoosePreferencesState extends State<ChoosePreferences> {
       children: [
         Text(
           context.read<ThemeBloc>().state == ThemeMode.dark
-              ? 'Dark Theme'
-              : 'Light Theme',
+              ? AppLocalizations.of(context)!.darkTheme
+              : AppLocalizations.of(context)!.lightTheme,
           style: TextStyle(
               color: Theme.of(context).textTheme.bodySmall!.color,
               fontSize: 18),
@@ -157,7 +157,7 @@ class _ChoosePreferencesState extends State<ChoosePreferences> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Choose Language",
+        AppLocalizations.of(context)!.chooseLanguage,
           style: TextStyle(
             color: Theme.of(context).textTheme.bodyLarge!.color,
             fontWeight: FontWeight.w600,
@@ -171,7 +171,7 @@ class _ChoosePreferencesState extends State<ChoosePreferences> {
           children: [
             Expanded(
               child: ListTile(
-                title: const Text('English'),
+                title: Text("English"),
                 leading: Radio<int>(
                   value: 1,
                   groupValue: selectedLanguage,
@@ -225,7 +225,7 @@ class _ChoosePreferencesState extends State<ChoosePreferences> {
 
         Navigator.pushNamed(context, RouteConstants.walkThrough);
       },
-      child: const CustomProceedButton(titleName: "Apply"),
+      child: CustomProceedButton(titleName: AppLocalizations.of(context)!.apply,),
     );
   }
 }

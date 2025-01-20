@@ -68,6 +68,9 @@
   "star": "*",
   "done": "Done",
 
+  "letStart": "Let's Start",
+  "skip": "Skip",
+
   "welcome": "Welcome",
   "currency": "NPR.",
   "uploadFromGallery": "Upload from Gallery",
@@ -202,5 +205,20 @@
   "enterYourNewPin": "Enter your new pin",
   "reTypeYourNewPin": "Re-type your new pin",
 
-  "chooseYourPreferences": "Choose Your Preferences"
+  "chooseYourPreferences": "Choose Your Preferences",
+  "chooseLanguage": "Choose Language",
+  "lightTheme": "Light Theme",
+  "darkTheme": "Dark Theme",
+  "english": "English",
+  "nepali": "Nepali",
+  "apply": "Apply",
+
+  "bankTransfer": "Bank Transfer",
+  "bankTransferDesc": "Safe and Secure way to \ntransfer money throughout \nfinancial organizations.",
+  "loadWalletFunds": "Load Wallet & Funds",
+  "loadWalletFundsDesc": "Quickly refill your digital wallet while \nrunning low or transfer Funds into \nyour accounts",
+  "scanPay": "Scan & Pay",
+  "scanPayDesc": "Scan QR code and pay for \nitems you buy without any \nworries"
+
+
 }
