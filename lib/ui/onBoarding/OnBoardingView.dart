@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingInstance.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/pojo/OnBoardingData.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../configs/Dimens.dart';
 
@@ -40,19 +41,16 @@ class _OnBoardingView extends State<OnBoardingView> {
   Widget build(BuildContext context) {
     List<OnBoardingData> onBoardingData = <OnBoardingData>[
       OnBoardingData(
-          title: 'Bank Transfer',
-          description:
-              'Safe and Secure way to \ntransfer money throughout \nfinancial organizations.',
+          title: AppLocalizations.of(context)!.bankTransfer,
+          description: AppLocalizations.of(context)!.bankTransferDesc,
           image: 'assets/images/onboarding3.png'),
       OnBoardingData(
-          title: 'Load Wallet & Funds',
-          description:
-              'Quickly refill your digital wallet while \nrunning low or transfer Funds into \nyour accounts',
+          title: AppLocalizations.of(context)!.loadWalletFunds,
+          description: AppLocalizations.of(context)!.loadWalletFundsDesc,
           image: 'assets/images/onboarding1.png'),
       OnBoardingData(
-          title: 'Scan & Pay',
-          description:
-              'Scan QR code and pay for \nitems you buy without any \nworries',
+          title: AppLocalizations.of(context)!.scanAndPay,
+          description: AppLocalizations.of(context)!.scanPayDesc,
           image: 'assets/images/onboarding2.png')
     ];
 
@@ -82,12 +80,15 @@ class _OnBoardingView extends State<OnBoardingView> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: padding, horizontal: padding),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: padding, horizontal: padding),
                     child: GestureDetector(
-                      child: const Text(
-                        'Skip',
-                        style: TextStyle(
-                            color: Palette.white, fontWeight: FontWeight.bold, fontSize: 16),
+                      child: Text(
+                          AppLocalizations.of(context)!.skip,
+                        style: const TextStyle(
+                            color: Palette.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16),
                       ),
                       onTap: () {
                         SharedPreferenceManager.setWalkthroughShown(true);
@@ -104,14 +105,14 @@ class _OnBoardingView extends State<OnBoardingView> {
                     dotHeight: 7,
                     dotWidth: 7,
                     activeDotColor: Palette.accentColor
-                  // strokeWidth: 5,
-                ),
+                    // strokeWidth: 5,
+                    ),
               ),
               const SizedBox(height: 20),
               SizedBox(
                 width: 300,
                 child: GestureDetector(
-                  onTap: (){
+                  onTap: () {
                     if (currentPage == pages.length - 1) {
                       SharedPreferenceManager.setWalkthroughShown(true);
                       Navigator.pushNamed(context, RouteConstants.signUpView);
@@ -123,7 +124,9 @@ class _OnBoardingView extends State<OnBoardingView> {
                     }
                   },
                   child: CustomButton(
-                    titleName: currentPage == pages.length - 1 ? "Let's Start" : "Next",
+                    titleName: currentPage == pages.length - 1
+                        ? AppLocalizations.of(context)!.letStart
+                        : AppLocalizations.of(context)!.next,
                   ),
                 ),
               ),
@@ -132,6 +135,5 @@ class _OnBoardingView extends State<OnBoardingView> {
         ),
       ),
     );
-
   }
 }
