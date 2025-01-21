@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
+
 import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
 import '../../l10n/localizatoinBloc/localization_bloc.dart';
@@ -225,7 +226,7 @@ class _ChoosePreferencesState extends State<ChoosePreferences> {
 
         Navigator.pushNamed(context, RouteConstants.walkThrough);
       },
-      child: CustomProceedButton(titleName: AppLocalizations.of(context)!.apply,),
+      child: const CustomButton(titleName: "Apply"),
     );
   }
 }

@@ -127,11 +127,20 @@ InputDecoration inputDecoration(String label, bool hasError, String errorText) {
   );
 }
 
-buttonBgWithPrimaryColor() {
+btnStyleWithPrimaryColor() {
   return TextButton.styleFrom(
       foregroundColor: Palette.white,
       backgroundColor: Palette.primaryColor,
-      minimumSize: const Size.fromHeight(50),
+      minimumSize: const Size.fromHeight(40),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(15))));
+}
+
+btnStyleWithNegativeColor() {
+  return TextButton.styleFrom(
+      foregroundColor: Palette.white,
+      backgroundColor: Palette.red,
+      minimumSize: const Size.fromHeight(40),
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(15))));
 }
@@ -154,7 +163,10 @@ BoxDecoration linearGradient(BuildContext context) {
   return BoxDecoration(
     gradient: LinearGradient(
       // colors: [Palette.primaryColor, Palette.secondaryColor],
-      colors: [Theme.of(context).colorScheme.primary, Theme.of(context).colorScheme.secondary],
+      colors: [
+        Theme.of(context).colorScheme.primary,
+        Theme.of(context).colorScheme.secondary
+      ],
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
     ),

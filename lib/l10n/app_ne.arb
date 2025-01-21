@@ -204,6 +204,13 @@
   "enterYourNewPin": "आफ्नो नयाँ पिन प्रविष्ट गर्नुहोस्",
   "reTypeYourNewPin": "आफ्नो नयाँ पिन पुन: टाइप गर्नुहोस्",
 
+  "chooseYourPreferences": "आफ्नो प्राथमिकताहरू छान्नुहोस्",
+  "service": "सेवा",
+  "transactionId": "Transaction Id",
+  "confirmYourPaymentDetails": "Confirm your payment details",
+  "doYouWantToContinue": "Do you want to continue?",
+    "continue_": "Continue"
+
   "chooseYourPreferences": "तपाईंको प्राथमिकताहरू चयन गर्नुहोस्",
   "chooseLanguage": "भाषा चयन गर्नुहोस्",
   "lightTheme": "प्रकाश थीम",

@@ -18,7 +18,7 @@ import '../../support/utils/dialogs/LoadingDialog.dart';
 import '../coopBranch/SelectBranchView.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
 import '../custom/appToolbar/AppToolbar.dart';
-import '../custom/customButton/CustomProceedButton.dart';
+import '../custom/customButton/CustomButton.dart';
 import 'bloc/BeneficiaryEvent.dart';
 
 class AddBeneficiaryView extends StatefulWidget {
@@ -526,7 +526,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
         },
         child: Padding(
           padding: const EdgeInsets.all(8.0),
-          child: CustomProceedButton(
+          child: CustomButton(
             titleName: widget.edit ?Strings.update:Strings.submit,
           ),
         ),
