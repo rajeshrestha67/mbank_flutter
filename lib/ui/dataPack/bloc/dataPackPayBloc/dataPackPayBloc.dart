@@ -16,10 +16,10 @@ class DataPackPayBloc extends Bloc<DataPackPayEvent, ApiResponseState> {
 
   DataPackPayBloc({required this.dataPackPayRepository}) :
         super(ApiResponseState.loading("")) {
-    on<FetchDataPackPayDetails>(fetchNcellDataPackPackage);
+    on<GetDataPackPayEvent>(getDataPackPayEvent);
   }
 
-  fetchNcellDataPackPackage(FetchDataPackPayDetails event,
+  getDataPackPayEvent(GetDataPackPayEvent event,
       Emitter<ApiResponseState> emitter) async {
     emitter(ApiResponseState.loading('loading Data Pack Pay'));
     AppLog.e('DataPackPayBloc', 'Loading Data Pack Pay');
@@ -37,7 +37,7 @@ class DataPackPayBloc extends Bloc<DataPackPayEvent, ApiResponseState> {
       'status': event.status,
     };
     try{
-      ApiResult<DataPackPayResponse> apiResult = await dataPackPayRepository.fetchNcellDataPackPayDetails(paramsArgs, bodyParams);
+      ApiResult<DataPackPayResponse> apiResult = await dataPackPayRepository.dataPackPay(paramsArgs, bodyParams);
       apiResult.when(success: (DataPackPayResponse dataPackPayResponse) async{
         emitter(ApiResponseState.completed(dataPackPayResponse));
         AppLog.e('DataPackPayBloc', 'Fetch Successfully');

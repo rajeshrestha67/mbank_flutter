@@ -583,7 +583,7 @@ class _TopupPageState extends State<TopupPage> {
     topupRequest(data);
   }
 
-  void topupRequest(String mPin) {
+  void topupRequest(String mPin){
     context.read<TopUpBloc>().add(TopupRequest(
       servicesIdentifier: serviceIdentify,
       amount: topUpAmount,
