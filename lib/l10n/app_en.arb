@@ -202,5 +202,10 @@
   "enterYourNewPin": "Enter your new pin",
   "reTypeYourNewPin": "Re-type your new pin",
 
-  "chooseYourPreferences": "Choose Your Preferences"
+  "chooseYourPreferences": "Choose Your Preferences",
+  "service": "Service",
+  "transactionId": "Transaction Id",
+  "confirmYourPaymentDetails": "Confirm your payment details",
+  "doYouWantToContinue": "Do you want to continue?",
+  "continue_": "Continue"
 }

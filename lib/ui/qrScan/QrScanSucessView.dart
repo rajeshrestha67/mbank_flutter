@@ -5,7 +5,7 @@ import '../../configs/Strings.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../support/utils/extensions/AppLog.dart';
 import '../custom/appToolbar/DefaultToolBar.dart';
-import '../custom/customButton/CustomProceedButton.dart';
+import '../custom/customButton/CustomButton.dart';
 import '../topUp/MobileTopUpView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
 
@@ -70,7 +70,7 @@ class _QRScanSuccessViewState extends State<QRScanSuccessView> {
                       // CustomEditTextField(labelName: Strings.amount,keyboardType:TextInputType.number ,inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],isPassword: false, hintText: "Enter Amount", inputValue: TextEditingController().text, errorMsg: 'Field is empty', isValidation: (bool ) {  },),
                       // CustomEditTextField(labelName: Strings.remarks,keyboardType:TextInputType.text ,inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.singleLineFormatter],isPassword: false, hintText: "Enter Remarks", inputValue: TextEditingController().text, errorMsg: 'Field is empty', isValidation: (bool ) {  },),
 
-                      const CustomProceedButton(titleName: Strings.proceed,),
+                      const CustomButton(titleName: Strings.proceed,),
                       SizedBox(
                         height: 20,
                       )

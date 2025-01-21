@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 
 import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
@@ -225,7 +225,7 @@ class _ChoosePreferencesState extends State<ChoosePreferences> {
 
         Navigator.pushNamed(context, RouteConstants.walkThrough);
       },
-      child: const CustomProceedButton(titleName: "Apply"),
+      child: const CustomButton(titleName: "Apply"),
     );
   }
 }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/revenuePayment/bloc/revenuePayment_bloc.dart';
 import '../../network/repository/GovernmentRevenueRepository.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
@@ -190,7 +190,7 @@ class _RevenuePaymentViewPageState extends State<RevenuePaymentViewPage> {
           );
         }
       },
-      child: const CustomProceedButton(titleName: "Get Details"),
+      child: const CustomButton(titleName: "Get Details"),
     );
   }
 }

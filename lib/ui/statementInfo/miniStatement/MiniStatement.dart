@@ -6,7 +6,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/repository/MiniStatementRepository.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/miniStatement/bloc/miniStatement_bloc.dart';
 import 'package:mbank_app_flutter/ui/statementInfo/miniStatement/widget/selectAccountWidget.dart';
 
@@ -127,7 +127,7 @@ class _MiniStatementSelectAccountViewState
         );
         AppLog.i("Mini Statement", "${selectedAccount.accountNumber}");
       },
-      child: const CustomProceedButton(
+      child: const CustomButton(
         titleName: "proceed",
       ),
     );

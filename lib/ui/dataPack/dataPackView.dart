@@ -7,7 +7,7 @@ import 'package:mbank_app_flutter/network/apiResponse/dataPack/DataPackPackageRe
 import 'package:mbank_app_flutter/network/apiResponse/dataPack/DataPackPayResponse.dart';
 import 'package:mbank_app_flutter/network/repository/DataPackPayRepository.dart';
 import 'package:mbank_app_flutter/network/repository/DataPackPackageRepository.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/dataPack/bloc/dataPackPackageBloc/dataPackPackageBloc.dart';
 import 'package:mbank_app_flutter/ui/dataPack/widget/dataPackPackageList.dart';
 import '../../configs/Dimens.dart';
@@ -506,7 +506,7 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
               showErrorMessageDialog();
             }
           },
-          child: const CustomProceedButton(titleName: "Proceed"),
+          child: const CustomButton(titleName: "Proceed"),
         ),
         const SizedBox(height: 8),
         GestureDetector(

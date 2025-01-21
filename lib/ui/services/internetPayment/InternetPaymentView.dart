@@ -107,7 +107,7 @@ class _InternetPaymentViewState extends State<InternetPaymentView> {
       child: const Text(
         Strings.getDetails,
       ),
-      style: buttonBgWithPrimaryColor(),
+      style: btnStyleWithPrimaryColor(),
     );
   }
 

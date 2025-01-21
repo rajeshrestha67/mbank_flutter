@@ -5,7 +5,7 @@ import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
 import '../custom/appToolbar/AppToolbar.dart';
-import '../custom/customButton/CustomProceedButton.dart';
+import '../custom/customButton/CustomButton.dart';
 import '../widgets/reusableWidget/custom_text_field.dart';
 
 class ChangeMPin extends StatefulWidget {
@@ -89,7 +89,7 @@ class _ChangeMPinState extends State<ChangeMPin> {
                         reEnterMPinError,
                       ),
                       const SizedBox(height: 16),
-                      CustomProceedButton(
+                      CustomButton(
                         titleName: AppLocalizations.of(context)!.submit,
                       ),
                     ],

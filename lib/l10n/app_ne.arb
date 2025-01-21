@@ -202,6 +202,12 @@
   "enterYourNewPin": "आफ्नो नयाँ पिन प्रविष्ट गर्नुहोस्",
   "reTypeYourNewPin": "आफ्नो नयाँ पिन पुन: टाइप गर्नुहोस्",
 
-  "chooseYourPreferences": "आफ्नो प्राथमिकताहरू छान्नुहोस्"
+  "chooseYourPreferences": "आफ्नो प्राथमिकताहरू छान्नुहोस्",
+  "service": "सेवा",
+  "transactionId": "Transaction Id",
+  "confirmYourPaymentDetails": "Confirm your payment details",
+  "doYouWantToContinue": "Do you want to continue?",
+    "continue_": "Continue"
+
 
 }

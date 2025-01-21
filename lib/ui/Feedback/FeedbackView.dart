@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 
 import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
@@ -99,7 +99,7 @@ class _FeedBackViewState extends State<FeedBackView> {
                 },
               ),
               const SizedBox(height: 8,),
-              const CustomProceedButton(titleName: "proceed")
+              const CustomButton(titleName: "proceed")
             ],
           ),
         ),

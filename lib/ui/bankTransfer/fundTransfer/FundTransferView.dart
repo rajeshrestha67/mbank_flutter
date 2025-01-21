@@ -15,7 +15,7 @@ import 'package:mbank_app_flutter/ui/amountLimit/AccountLimitViewDialog.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitBloc.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitEvent.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
 
 import '../../../configs/Strings.dart';
@@ -310,7 +310,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
             }
           });
         },
-        child: CustomProceedButton(
+        child: CustomButton(
           titleName: AppLocalizations.of(context)!.fundTransfer,
         ),
       ),
