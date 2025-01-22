@@ -16,8 +16,11 @@ import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../network/apiResponse/dataPack/DataPackPackageResponse.dart';
+import '../../network/apiResponse/dataPack/DataPackPackageResponseDetailsHashResponse.dart';
+import '../../network/apiResponse/dataPack/DataPackPackageResponseDetailsPackages.dart';
 import '../../network/base/ApiResponseState.dart';
 import '../../support/ConfigConstants/AppConstants.dart';
+import '../../support/utils/SharedPreferenceManager.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
 import '../../support/utils/extensions/AppLog.dart';
@@ -80,7 +83,7 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
   List<Services> serviceDetailList = [];
   late AccountDetail selectedAccount;
   CustomerDetails? customerDetails;
-  late Packages selectedDataPackPackage;
+  late DataPackPackageResponseDetailsPackages selectedDataPackPackage;
 
   String serviceIdentify = '';
   bool selectedAccountError = false;
@@ -98,6 +101,8 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
   String dataPackDescription = '';
   String dataPackCode = '';
   String dataPackCategory = '';
+  String resultMessage = '';
+  String resultMessageStatus = '';
   double amount = 0;
   String serviceName = '';
   String serviceIcon = '';
@@ -122,33 +127,23 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     }
   }
 
-  /* bool mobileNumberTypes(String mobileNumberArgs) {
-    AppLog.i("MobileTopUp", "Validating mobile number: $mobileNumberArgs");
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getCustomerDetails();
+  }
 
-    bool valid = false;
-    AppLog.i(tag, jsonEncode(serviceDetailList));
-    for (Services services in serviceDetailList) {
-      try {
-        List<String> prefixes = services.labelPrefix.toString().split(',');
-        if (prefixes.isNotEmpty) {
-          for (String prefix in prefixes) {
-            if (mobileNumberArgs.startsWith(prefix)) {
-              setTopUpTypes(services);
-              valid = true;
-            }
-          }
-        }
-      } catch (e) {
-        AppLog.e(tag, "Sorry, Unable to find prefix. Please try again");
-        return false;
-      }
-    }
-
-    if (!valid) {
-      AppLog.e(tag, "Invalid mobile number");
-    }
-    return valid;
-  }*/
+  /*Future<CustomerDetails?>*/
+  getCustomerDetails() async {
+    CustomerDetails? customerDetails =
+        await SharedPreferenceManager.getCustomerDetails();
+    setState(() {
+      this.customerDetails = customerDetails;
+      AppLog.i("MobileTopup view 1", jsonEncode(customerDetails));
+    });
+    //return customerDetails;
+  }
 
   void resetALl() {
     setState(() {
@@ -237,7 +232,6 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
       ),
     );
   }
-
 
   Widget dataPackHeader() {
     return Container(
@@ -344,13 +338,11 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
                       borderRadius: BorderRadius.circular(20.0),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderSide:
-                          BorderSide(color: getBorderColor(), width: 1),
+                      borderSide: BorderSide(color: getBorderColor(), width: 1),
                       borderRadius: BorderRadius.circular(12.0),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderSide:
-                          BorderSide(color: getBorderColor(), width: 1),
+                      borderSide: BorderSide(color: getBorderColor(), width: 1),
                       borderRadius: BorderRadius.circular(12.0),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
@@ -368,7 +360,7 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
                   AppLog.i("Data pack ",
                       "Button clicked ${customerDetails?.mobileNumber}");
                   setState(() {
-                    mobileNumber = customerDetails!.mobileNumber;
+                    mobileNumber = customerDetails?.mobileNumber ?? '';
                     mobileNumberController.text = mobileNumber;
                     // mobileNumberTypes(mobileNumberController.text);
                     showAmountView = true;
@@ -399,7 +391,8 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     );
   }
 
-  void onDataPackSelected(Packages package, int categoryIndex) {
+  void onDataPackSelected(
+      DataPackPackageResponseDetailsPackages package, int categoryIndex) {
     setState(() {
       if (package != null) {
         selectedDataPackPackage = package;
@@ -414,6 +407,13 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     });
   }
 
+  void onHashResponse(DataPackPackageResponseDetailsHashResponse hashResponse) {
+    setState(() {
+      resultMessage = hashResponse.resultMessage;
+      resultMessageStatus = hashResponse.status!;
+    });
+  }
+
   Widget selectDataPack() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: padding),
@@ -424,15 +424,16 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
           const SizedBox(height: 5),
           TextField(
             onTap: () {
-              context.read<DataPackPackageBloc>().add(
-                    FetchDataPackPackage(
-                      serviceIdentifier: widget.services.uniqueIdentifier!,
-                    ),
-                  );
+              // context.read<DataPackPackageBloc>().add(
+              //       FetchDataPackPackage(
+              //         serviceIdentifier: widget.services.uniqueIdentifier!,
+              //       ),
+              //     );
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => DataPackPackageList(
+                      hashResponseCallBack: onHashResponse,
                       dataPackCallBack: onDataPackSelected,
                       serviceIdentifier: widget.services.uniqueIdentifier!,
                     ),
@@ -775,37 +776,16 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
 
   void mPinReceived(String mPinData) {
     AppLog.i(tag, "mPin on callback: $mPinData");
-    BlocListener<DataPackPayBloc, ApiResponseState>(
-      listener: (context, state) {
-        if (state.status == Status.loading) {
-          const CircularProgressIndicator();
-        } else if (state.status == Status.completed) {
-          dataPackRequest(mPinData, state.data);
-          Toastutils.showToast('Data Pack Request Successful!');
-        } else if (state.status == Status.error) {
-          Text("SomThing went wrong ${state.message}");
-          Toastutils.showToast('Something went wrong: ${state.message}');
-        }
-      },
-    );
+
+    if (resultMessageStatus == "success") {
+      dataPackRequest(mPinData);
+    } else {
+      AppLog.e("Data Pack View", "DataPackPackageResponse is null");
+    }
   }
 
-  void dataPackRequest(
-      String mPin, DataPackPackageResponse dataPackPackageResponse) {
-    final dataPackPay = {
-      'serviceIdentifier': widget.services.uniqueIdentifier!,
-      'accountNumber': selectedAccount.accountNumber!,
-      'mobileNumber': mobileNumber,
-      'amount': amount,
-      'mPin': mPin,
-      'resultMessage':
-          dataPackPackageResponse.details!.hashResponse!.resultMessage,
-      // resultMessage: "Data Inquiry Successful",
-      'code': dataPackCode,
-      'category': dataPackCategory,
-      'status': dataPackPackageResponse.details!.hashResponse!.status,
-    };
-    AppLog.d("data pack pay details", '$dataPackPay');
+  void dataPackRequest(String mPin) {
+    Navigator.pop(context);
     context.read<DataPackPayBloc>().add(
           GetDataPackPayEvent(
             serviceIdentifier: widget.services.uniqueIdentifier!,
@@ -813,12 +793,11 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
             mobileNumber: mobileNumber,
             amount: amount,
             mPin: mPin,
-            resultMessage:
-                dataPackPackageResponse.details!.hashResponse!.resultMessage,
+            resultMessage: resultMessage,
             // resultMessage: "Data Inquiry Successful",
             code: dataPackCode,
             category: dataPackCategory,
-            status: dataPackPackageResponse.details!.hashResponse!.status,
+            status: resultMessageStatus,
             // status: "success",
           ),
         );
