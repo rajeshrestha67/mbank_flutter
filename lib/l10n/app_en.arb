@@ -210,7 +210,7 @@
   "transactionId": "Transaction Id",
   "confirmYourPaymentDetails": "Confirm your payment details",
   "doYouWantToContinue": "Do you want to continue?",
-  "continue_": "Continue"
+  "continue_": "Continue",
   "chooseYourPreferences": "Choose Your Preferences",
   "chooseLanguage": "Choose Language",
   "lightTheme": "Light Theme",
