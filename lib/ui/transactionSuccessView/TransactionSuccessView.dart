@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/Utils.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/ui/fileViewer/FileViewer.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionDataItem.dart';
 
 class TransactionSuccessView extends StatelessWidget {
@@ -19,7 +21,7 @@ class TransactionSuccessView extends StatelessWidget {
       : super(key: key);
 
   Future<bool> disableBackButtonClick() async {
-    return false; //<-- SEE HERE
+    return false;
   }
 
   @override
@@ -58,7 +60,7 @@ class TransactionSuccessView extends StatelessWidget {
                           Text(
                             message,
                             textAlign: TextAlign.center,
-                            style: regularTextStyle(Palette.textColor,false),
+                            style: regularTextStyle(Palette.textColor, false),
                           ),
                           const SizedBox(height: margin),
                           Container(
@@ -88,7 +90,7 @@ class TransactionSuccessView extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: margin),
-                          downloadPdfView()
+                          downloadPdfView(context)
                         ],
                       ),
                     ),
@@ -109,23 +111,31 @@ class TransactionSuccessView extends StatelessWidget {
       ),
     );
   }
-}
 
-downloadPdfView() {
-  return Row(
-    mainAxisAlignment: MainAxisAlignment.end,
-    children: [
-      Image.asset(
-        "assets/icons/ic_pdf.png",
-        height: 30,
-        width: 30,
+  downloadPdfView(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(context, MaterialPageRoute(builder: (context) {
+          return FileViewer(transactionId: transactionId);
+        }));
+      },
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Image.asset(
+            "assets/icons/ic_pdf.png",
+            height: 30,
+            width: 30,
+          ),
+          const Text(
+            Strings.downloadPdf,
+            style:
+                TextStyle(fontWeight: FontWeight.w500, fontSize: smallTextSize),
+          )
+        ],
       ),
-      const Text(
-        Strings.downloadPdf,
-        style: TextStyle(fontWeight: FontWeight.w500, fontSize: smallTextSize),
-      )
-    ],
-  );
+    );
+  }
 }
 
 /*

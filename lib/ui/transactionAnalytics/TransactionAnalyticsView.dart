@@ -10,7 +10,7 @@ import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
 import '../../network/base/ApiResponseState.dart';
 import '../custom/appToolbar/AppToolbar.dart';
-import '../widgets/reusableWidget/ErrrorView.dart';
+import '../widgets/reusableWidget/NoDataFoundView.dart';
 
 class TransactionAnalyticsView extends StatelessWidget {
   const TransactionAnalyticsView({super.key});
@@ -66,7 +66,7 @@ class _TransactionAnalyticsViewPageState
                     } else if (state.status == Status.completed) {
                       return transactionAnalyticsDetails(state.data);
                     } else if (state.status == Status.error) {
-                      return const ErrorView();
+                      return const NoDataFoundView();
                     }
                     return Container(); // Fallback if no condition matches
                   },
