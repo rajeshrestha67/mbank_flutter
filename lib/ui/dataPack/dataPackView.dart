@@ -16,8 +16,11 @@ import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../network/apiResponse/dataPack/DataPackPackageResponse.dart';
+import '../../network/apiResponse/dataPack/DataPackPackageResponseDetailsHashResponse.dart';
+import '../../network/apiResponse/dataPack/DataPackPackageResponseDetailsPackages.dart';
 import '../../network/base/ApiResponseState.dart';
 import '../../support/ConfigConstants/AppConstants.dart';
+import '../../support/utils/SharedPreferenceManager.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
 import '../../support/utils/extensions/AppLog.dart';
@@ -80,7 +83,7 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
   List<Services> serviceDetailList = [];
   late AccountDetail selectedAccount;
   CustomerDetails? customerDetails;
-  late Packages selectedDataPackPackage;
+  late DataPackPackageResponseDetailsPackages selectedDataPackPackage;
 
   String serviceIdentify = '';
   bool selectedAccountError = false;
@@ -98,6 +101,8 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
   String dataPackDescription = '';
   String dataPackCode = '';
   String dataPackCategory = '';
+  String resultMessage = '';
+  String resultMessageStatus = '';
   double amount = 0;
   String serviceName = '';
   String serviceIcon = '';
@@ -122,33 +127,23 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     }
   }
 
-  /* bool mobileNumberTypes(String mobileNumberArgs) {
-    AppLog.i("MobileTopUp", "Validating mobile number: $mobileNumberArgs");
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getCustomerDetails();
+  }
 
-    bool valid = false;
-    AppLog.i(tag, jsonEncode(serviceDetailList));
-    for (Services services in serviceDetailList) {
-      try {
-        List<String> prefixes = services.labelPrefix.toString().split(',');
-        if (prefixes.isNotEmpty) {
-          for (String prefix in prefixes) {
-            if (mobileNumberArgs.startsWith(prefix)) {
-              setTopUpTypes(services);
-              valid = true;
-            }
-          }
-        }
-      } catch (e) {
-        AppLog.e(tag, "Sorry, Unable to find prefix. Please try again");
-        return false;
-      }
-    }
-
-    if (!valid) {
-      AppLog.e(tag, "Invalid mobile number");
-    }
-    return valid;
-  }*/
+  /*Future<CustomerDetails?>*/
+  getCustomerDetails() async {
+    CustomerDetails? customerDetails =
+        await SharedPreferenceManager.getCustomerDetails();
+    setState(() {
+      this.customerDetails = customerDetails;
+      AppLog.i("MobileTopup view 1", jsonEncode(customerDetails));
+    });
+    //return customerDetails;
+  }
 
   void resetALl() {
     setState(() {
@@ -161,64 +156,78 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<DataPackPayBloc, ApiResponseState>(
-      listener: (context, state) {
-        switch (state.status) {
-          case Status.loading:
-            LoadingDialog.show(context,
-                key: const ObjectKey("requesting Data Pack.."));
-            break;
-          case Status.completed:
-            LoadingDialog.hide(context);
-            Navigator.push(context, MaterialPageRoute(builder: (context) {
-              DataPackPayResponse responseData = state.data;
-              String message = responseData.message ?? "";
-              String transId = responseData.transactionIdentifier ?? "";
-
-              Map<String, String> data = {
-                "Service :": "${widget.services.service}",
-                "Transaction Id :": transId
-              };
-              return TransactionSuccessView(
-                data: data,
-                transactionId: transId,
-                message: message,
-              );
-            }));
-            break;
-
-          case Status.error:
-            LoadingDialog.hide(context);
-            Toastutils.showToast(state.exception.message);
-            ErrorHandler.handleError(state.exception);
-            break;
-
-          default:
-            LoadingDialog.hide(context);
-        }
+    return GestureDetector(
+      onTap: () {
+        FocusManager.instance.primaryFocus?.unfocus();
       },
-      child: Padding(
-        padding: const EdgeInsets.all(padding),
-        child: Column(
-          children: [
-            Container(
-              width: MediaQuery.of(context).size.width,
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.onBackground,
-                borderRadius: BorderRadius.circular(20.0),
+      child: BlocListener<DataPackPayBloc, ApiResponseState>(
+        listener: (context, state) {
+          switch (state.status) {
+            case Status.loading:
+              LoadingDialog.show(
+                context,
+                key: const ObjectKey("requesting Data Pack.."),
+              );
+              break;
+
+            case Status.completed:
+              LoadingDialog.hide(context);
+              if (state.data is DataPackPayResponse) {
+                DataPackPayResponse responseData = state.data;
+                String message = responseData.message ?? "";
+                String transId = responseData.transactionIdentifier ?? "";
+
+                Map<String, String> data = {
+                  "Service :": "${widget.services.service}",
+                  "Transaction Id :": transId,
+                };
+
+                Navigator.push(context, MaterialPageRoute(builder: (context) {
+                  return TransactionSuccessView(
+                    data: data,
+                    transactionId: transId,
+                    message: message,
+                  );
+                }));
+              } else {
+                Toastutils.showToast('Unexpected response data');
+              }
+              break;
+
+            case Status.error:
+              LoadingDialog.hide(context);
+              Toastutils.showToast(state.exception.message);
+              ErrorHandler.handleError(state.exception);
+              break;
+
+            default:
+              LoadingDialog.hide(context);
+              break;
+          }
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(padding),
+          child: Column(
+            children: [
+              Container(
+                width: MediaQuery.of(context).size.width,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.onBackground,
+                  borderRadius: BorderRadius.circular(20.0),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    dataPackHeader(),
+                    dataPackBody(),
+                    selectedPackageDetails(),
+                  ],
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  dataPackHeader(),
-                  dataPackBody(),
-                  selectedPackageDetails(),
-                ],
-              ),
-            ),
-            const SizedBox(height: 32),
-            buttons(),
-          ],
+              const SizedBox(height: 32),
+              buttons(),
+            ],
+          ),
         ),
       ),
     );
@@ -305,47 +314,43 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Expanded(
-                child: Expanded(
-                  child: TextField(
-                    focusNode: mobileNumberFocusNode,
-                    controller: mobileNumberController,
-                    keyboardType: TextInputType.number,
-                    textInputAction: TextInputAction.next,
-                    onChanged: (value) {
-                      mobileNumberError = false;
-                      setState(() {
-                        mobileNumber = value;
-                        serviceIcon = "";
-                      });
-                    },
-                    onTap: () {
-                      requestFocus();
-                    },
-                    decoration: InputDecoration(
-                      filled: true,
-                      // fillColor: Palette.editTextBgColor,
-                      border: OutlineInputBorder(
-                        borderSide:
-                            BorderSide(color: getBorderColor(), width: 0.6),
-                        borderRadius: BorderRadius.circular(20.0),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide:
-                            BorderSide(color: getBorderColor(), width: 1),
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide:
-                            BorderSide(color: getBorderColor(), width: 1),
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        vertical: 10.0,
-                        horizontal: 15.0,
-                      ),
-                      errorText:
-                          mobileNumberError ? "Invalid mobile number" : null,
+                child: TextField(
+                  focusNode: mobileNumberFocusNode,
+                  controller: mobileNumberController,
+                  keyboardType: TextInputType.number,
+                  textInputAction: TextInputAction.next,
+                  onChanged: (value) {
+                    mobileNumberError = false;
+                    setState(() {
+                      mobileNumber = value;
+                      serviceIcon = "";
+                    });
+                  },
+                  onTap: () {
+                    requestFocus();
+                  },
+                  decoration: InputDecoration(
+                    filled: true,
+                    // fillColor: Palette.editTextBgColor,
+                    border: OutlineInputBorder(
+                      borderSide:
+                          BorderSide(color: getBorderColor(), width: 0.6),
+                      borderRadius: BorderRadius.circular(20.0),
                     ),
+                    enabledBorder: OutlineInputBorder(
+                      borderSide: BorderSide(color: getBorderColor(), width: 1),
+                      borderRadius: BorderRadius.circular(12.0),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(color: getBorderColor(), width: 1),
+                      borderRadius: BorderRadius.circular(12.0),
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      vertical: 10.0,
+                      horizontal: 15.0,
+                    ),
+                    errorText:
+                        mobileNumberError ? "Invalid mobile number" : null,
                   ),
                 ),
               ),
@@ -355,7 +360,7 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
                   AppLog.i("Data pack ",
                       "Button clicked ${customerDetails?.mobileNumber}");
                   setState(() {
-                    mobileNumber = customerDetails!.mobileNumber;
+                    mobileNumber = customerDetails?.mobileNumber ?? '';
                     mobileNumberController.text = mobileNumber;
                     // mobileNumberTypes(mobileNumberController.text);
                     showAmountView = true;
@@ -386,7 +391,8 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     );
   }
 
-  void onDataPackSelected(Packages package, int categoryIndex) {
+  void onDataPackSelected(
+      DataPackPackageResponseDetailsPackages package, int categoryIndex) {
     setState(() {
       if (package != null) {
         selectedDataPackPackage = package;
@@ -401,6 +407,13 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     });
   }
 
+  void onHashResponse(DataPackPackageResponseDetailsHashResponse hashResponse) {
+    setState(() {
+      resultMessage = hashResponse.resultMessage;
+      resultMessageStatus = hashResponse.status!;
+    });
+  }
+
   Widget selectDataPack() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: padding),
@@ -411,15 +424,16 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
           const SizedBox(height: 5),
           TextField(
             onTap: () {
-              context.read<DataPackPackageBloc>().add(
-                    FetchDataPackPackage(
-                      serviceIdentifier: widget.services.uniqueIdentifier!,
-                    ),
-                  );
+              // context.read<DataPackPackageBloc>().add(
+              //       FetchDataPackPackage(
+              //         serviceIdentifier: widget.services.uniqueIdentifier!,
+              //       ),
+              //     );
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => DataPackPackageList(
+                      hashResponseCallBack: onHashResponse,
                       dataPackCallBack: onDataPackSelected,
                       serviceIdentifier: widget.services.uniqueIdentifier!,
                     ),
@@ -673,114 +687,6 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     );
   }
 
-/*  void showConfirmationDialog() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return BlocBuilder<DataPackPayBloc, ApiResponseState>(
-          builder: (context, state) {
-            return AlertDialog(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15),
-              ),
-              contentPadding: const EdgeInsets.all(20),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: padding),
-                    child: Image.asset(
-                      'assets/images/img_mbank_logo.png',
-                      height: 40,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  // Account Number
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text("Account Number",
-                          style: TextStyle(fontWeight: FontWeight.bold)),
-                      Text(selectedAccount.accountNumber!.toString()),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  // Mobile Number
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text("Mobile Number",
-                          style: TextStyle(fontWeight: FontWeight.bold)),
-                      Text(mobileNumberController.text),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  // Data Package
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text("Data Package",
-                          style: TextStyle(fontWeight: FontWeight.bold)),
-                      const SizedBox(
-                        width: 50,
-                      ),
-                      Expanded(child: Text(dataPackDescription)),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  // Amount
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text("Amount",
-                          style: TextStyle(fontWeight: FontWeight.bold)),
-                      Text(amount.toString()),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  // Remarks
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text("Remarks",
-                          style: TextStyle(fontWeight: FontWeight.bold)),
-                      Text('${widget.services.service}'),
-                    ],
-                  ),
-                ],
-              ),
-              actions: <Widget>[
-                TextButton(
-                  child:
-                      const Text("Cancel", style: TextStyle(color: Colors.red)),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                ),
-                TextButton(
-                  child: const Text("Proceed",
-                      style: TextStyle(color: Colors.green)),
-                  onPressed: () {
-                    if (validateInputFields()) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              PaymentAuthenticationView(mPin: mPinReceived),
-                        ),
-                      );
-                      AppLog.d("Data Pack View", "Proceed");
-                    }
-                    Navigator.of(context).pop();
-                  },
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
-  }*/
   void showConfirmationDialog() {
     showDialog(
       context: context,
@@ -790,7 +696,8 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
             borderRadius: BorderRadius.circular(15),
           ),
           contentPadding: const EdgeInsets.all(20),
-          content: SingleChildScrollView( // Added to ensure content fits
+          content: SingleChildScrollView(
+            // Added to ensure content fits
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
@@ -813,19 +720,19 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
                 Navigator.of(context).pop();
               },
             ),
-           proceedBtn(),
+            proceedBtn(),
           ],
         );
       },
     );
   }
 
-
   Widget _buildDialogContent() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildDialogRow("Account Number", selectedAccount.accountNumber?.toString() ?? ""),
+        _buildDialogRow(
+            "Account Number", selectedAccount.accountNumber?.toString() ?? ""),
         const SizedBox(height: 10),
         _buildDialogRow("Mobile Number", mobileNumberController.text),
         const SizedBox(height: 10),
@@ -850,11 +757,9 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     );
   }
 
-  Widget proceedBtn(){
-    // return BlocBuilder<DataPackPayBloc, ApiResponseState>(builder: (context, state){
+  Widget proceedBtn() {
     return TextButton(
-      child:
-      const Text("Proceed", style: TextStyle(color: Colors.green)),
+      child: const Text("Proceed", style: TextStyle(color: Colors.green)),
       onPressed: () {
         if (validateInputFields()) {
           Navigator.push(
@@ -864,41 +769,35 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
                   PaymentAuthenticationView(mPin: mPinReceived),
             ),
           );
-          AppLog.d("Data Pack View", "Proceed to payment");
         }
-        Navigator.of(context).pop();
       },
     );
-    // });
   }
 
   void mPinReceived(String mPinData) {
     AppLog.i(tag, "mPin on callback: $mPinData");
-    BlocListener<DataPackPackageBloc, ApiResponseState>(listener: (context, state){
-      if(state.status == Status.loading){
-        const CircularProgressIndicator();
-      }else if(state.status == Status.completed){
-        dataPackRequest(mPinData, state.data);
-      }else if(state.status == Status.error){
-        Text("SomTHing went wrong ${state.message}");
-      }
-    });
+
+    if (resultMessageStatus == "success") {
+      dataPackRequest(mPinData);
+    } else {
+      AppLog.e("Data Pack View", "DataPackPackageResponse is null");
+    }
   }
 
-  void dataPackRequest(String mPin, DataPackPackageResponse dataPackPackageResponse) {
+  void dataPackRequest(String mPin) {
+    Navigator.pop(context);
     context.read<DataPackPayBloc>().add(
-          FetchDataPackPayDetails(
+          GetDataPackPayEvent(
             serviceIdentifier: widget.services.uniqueIdentifier!,
             accountNumber: selectedAccount.accountNumber!,
             mobileNumber: mobileNumber,
             amount: amount,
             mPin: mPin,
-            resultMessage:
-                dataPackPackageResponse.details!.hashResponse!.resultMessage,
+            resultMessage: resultMessage,
             // resultMessage: "Data Inquiry Successful",
             code: dataPackCode,
             category: dataPackCategory,
-            status: dataPackPackageResponse.details!.hashResponse!.status,
+            status: resultMessageStatus,
             // status: "success",
           ),
         );
