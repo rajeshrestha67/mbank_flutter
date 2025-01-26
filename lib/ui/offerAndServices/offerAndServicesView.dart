@@ -7,7 +7,6 @@ import 'package:mbank_app_flutter/network/repository/OfferAndServicesRepository.
 import 'package:mbank_app_flutter/ui/offerAndServices/bloc/offerAndServices_bloc.dart';
 import '../../network/base/ApiResponseState.dart';
 import '../custom/appToolbar/AppToolbar.dart';
-import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 
 class OfferAndServicesView extends StatefulWidget {
   const OfferAndServicesView({super.key});
@@ -112,7 +111,7 @@ class _OfferAndServicesViewPageState extends State<OfferAndServicesViewPage> {
                           offerAndServicesResponse.details?[index].title ?? '',
                           style: const TextStyle(fontSize: 20),
                         ),
-                        HtmlWidget(
+                        Text(
                           offerAndServicesResponse.details?[index].info ?? '',
                         ),
                       ],
