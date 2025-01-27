@@ -14,6 +14,7 @@ import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
+import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmDataView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
@@ -26,6 +27,7 @@ import '../../network/repository/MobileTopUpRepository.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/DialogManager.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
+import '../decoration/Styles.dart';
 import '../paymentAuthentication/PaymentAuthenticationView.dart';
 import 'bloc/TopUpBloc.dart';
 import 'bloc/TopUpEvent.dart';
@@ -85,6 +87,7 @@ class TopupPage extends StatefulWidget {
 
 class _TopupPageState extends State<TopupPage> {
   late CategoryDetails categoryDetails;
+  late Services service;
 
   List<Services> serviceDetailList = [];
   late Map<String, String> topUpParams;
@@ -103,12 +106,9 @@ class _TopupPageState extends State<TopupPage> {
   String serviceName = '';
   String serviceIcon = '';
   String serviceIdentify = '';
-  Services services1 = Services();
 
-  String amountRange = '10,20,30,40,50,60';
-  List<String> rangeData = [];
-
-  final TextEditingController mobileNumberTextController = TextEditingController();
+  final TextEditingController mobileNumberTextController =
+      TextEditingController();
   final TextEditingController amountController = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
@@ -117,6 +117,8 @@ class _TopupPageState extends State<TopupPage> {
   bool selectedAccountError = false;
   FocusNode mobileNumberFocusNode = FocusNode();
 
+  late AppLocalizations localization;
+
   @override
   void initState() {
     super.initState();
@@ -124,8 +126,8 @@ class _TopupPageState extends State<TopupPage> {
     if (categoryDetails.services != null) {
       serviceDetailList = categoryDetails.services!;
     }
-    splitAmountRange();
     getCustomerDetails();
+    AppLog.i("CategoryDetails", jsonEncode(categoryDetails));
   }
 
   /*Future<CustomerDetails?>*/
@@ -139,10 +141,6 @@ class _TopupPageState extends State<TopupPage> {
     //return customerDetails;
   }
 
-  void splitAmountRange() {
-    rangeData = amountRange.split(',');
-  }
-
   @override
   void dispose() {
     mobileNumberTextController.clear(); // Clear the text in the TextField
@@ -152,10 +150,9 @@ class _TopupPageState extends State<TopupPage> {
     super.dispose();
   }
 
-
-
   @override
   Widget build(BuildContext context) {
+    localization = AppLocalizations.of(context)!;
     return BlocListener<TopUpBloc, ApiResponseState>(
       listener: (context, state) {
         switch (state.status) {
@@ -169,11 +166,11 @@ class _TopupPageState extends State<TopupPage> {
               TopUpResponse responseData = state.data;
               String message = responseData.message ?? "";
               String transId = responseData.transactionIdentifier ?? "";
-
               Map<String, String> data = {
-                "Service :": "${categoryDetails.name}",
-                "Transaction Id :": transId
+                localization.service: "${categoryDetails.name}",
+                localization.transactionId: transId
               };
+
               return TransactionSuccessView(
                 data: data,
                 transactionId: transId,
@@ -184,7 +181,7 @@ class _TopupPageState extends State<TopupPage> {
 
           case Status.error:
             LoadingDialog.hide(context);
-            Toastutils.showToast(state.exception.message);
+            //Toastutils.showToast(state.exception.message);
             ErrorHandler.handleError(state.exception);
             break;
 
@@ -197,21 +194,16 @@ class _TopupPageState extends State<TopupPage> {
         child: Column(
           children: [
             AppToolbarView(titleName: AppLocalizations.of(context)!.topUp),
-            mobileTopUpMainView(),
-          ],
-        ),
-      ),
-    );
-    // return topUpView();
-  }
-
-  Widget mobileTopUpMainView() {
-    return Expanded(
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            inputFieldLayout(context),
-            // recentTransactionView(),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    inputFieldLayout(context),
+                    // recentTransactionView(),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -296,8 +288,8 @@ class _TopupPageState extends State<TopupPage> {
                             serviceIcon = "";
                             serviceName = "";
                             if (value.isNotEmpty) {
-                              showServicesTypes = value.length > 3;
-                              showAmountView = value.length > 5;
+                              showServicesTypes = value.length > 4;
+                              showAmountView = value.length > 4;
                               mobileNumberTypes(value);
                             } else {
                               showServicesTypes = false;
@@ -350,8 +342,6 @@ class _TopupPageState extends State<TopupPage> {
               const SizedBox(width: 5),
               GestureDetector(
                 onTap: () {
-                  AppLog.i("MobileTopup",
-                      "Button clicked ${customerDetails?.mobileNumber}");
                   setState(() {
                     mobileNumber = customerDetails?.mobileNumber ?? "";
                     mobileNumberTextController.text = mobileNumber;
@@ -534,7 +524,6 @@ class _TopupPageState extends State<TopupPage> {
             const SizedBox(height: 5),
             amountTextField(),
             const SizedBox(height: 5),
-            amountList(), //amount range
           ],
         ),
       ),
@@ -543,54 +532,79 @@ class _TopupPageState extends State<TopupPage> {
 
   Widget proceedBtn() {
     return BlocBuilder<TopUpBloc, ApiResponseState>(builder: (context, state) {
-      return GestureDetector(
-        onTap: () {
-          if (validateInputFields()) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) =>
-                    PaymentAuthenticationView(mPin: mPinReceived),
-              ),
-            );
-          }
-        },
-        child: Container(
-          margin: const EdgeInsets.only(
-              top: 10.0, right: 10.0, left: 10.0, bottom: 30.0),
-          height: 45,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary,
-            borderRadius: const BorderRadius.all(Radius.circular(20.0)),
-          ),
-          child: Center(
-            child: Text(
-              AppLocalizations.of(context)!.next,
-              style: TextStyle(
-                  color: Theme.of(context).textTheme.bodySmall!.color,
-                  fontSize: 18,
-                  fontFamily: Strings.fontFamily,
-                  fontWeight: FontWeight.normal),
-            ),
-          ),
+      return Padding(
+        padding: const EdgeInsets.all(halfPadding),
+        child: TextButton(
+          onPressed: () {
+            if (validateInputFields()) {
+              Map<String, String> data = {
+                localization.service: "${service.service}",
+                localization.accountNo: selectedAccount.accountNumber!,
+                localization.mobileNumber: mobileNumberTextController.text,
+                localization.amount:
+                    "${localization.currency} ${amountController.text}",
+              };
+              /*showDialog(
+                context: context,
+                builder: (context) {
+                  return ConfirmDataView(
+                    key: const ObjectKey("Confirm data"),
+                    title: (categoryDetails.name != null)
+                        ? categoryDetails.name!
+                        : "",
+                    data: data,
+                    confirmed: proceed,
+                  );
+                },
+              );*/
+              showGeneralDialog(
+                context: context,
+                pageBuilder: (context, animation1, animation2) {
+                  return Container();
+                },
+                transitionBuilder: (context, a1, a2, widget) {
+                  return SizeTransition(
+                    sizeFactor: a1,
+                    child: ConfirmDataView(
+                      key: const ObjectKey("Confirm data"),
+                      title: (categoryDetails.name != null)
+                          ? categoryDetails.name!
+                          : "",
+                      data: data,
+                      confirmed: proceed,
+                    ),
+                  );
+                },
+              );
+            }
+          },
+          style: btnStyleWithPrimaryColor(),
+          child: Text(AppLocalizations.of(context)!.proceed),
         ),
       );
     });
   }
 
-  void mPinReceived(String data) {
-    AppLog.i(tag, "mPin on callback: $data");
-    topupRequest(data);
+  void proceed(bool confirmed) {
+    if (confirmed) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) =>
+                PaymentAuthenticationView(mPin: mPinAuthenticated)),
+      );
+    }
   }
 
-  void topupRequest(String mPin) {
+  void mPinAuthenticated(String mPin) {
+    AppLog.i(tag, "mPin on callback: $mPin");
     context.read<TopUpBloc>().add(TopupRequest(
-      servicesIdentifier: serviceIdentify,
-      amount: topUpAmount,
-      mobileNumber: mobileNumber,
-      accountNumber: selectedAccount.accountNumber!,
-      mPin: mPin,
-    ));
+          servicesIdentifier: serviceIdentify,
+          amount: topUpAmount,
+          mobileNumber: mobileNumber,
+          accountNumber: selectedAccount.accountNumber!,
+          mPin: mPin,
+        ));
   }
 
   Widget recentTransactionView() {
@@ -620,13 +634,13 @@ class _TopupPageState extends State<TopupPage> {
 
     bool valid = false;
     AppLog.i(tag, jsonEncode(serviceDetailList));
-    for (Services services in serviceDetailList) {
+    for (Services service in serviceDetailList) {
       try {
-        List<String> prefixes = services.labelPrefix.toString().split(',');
+        List<String> prefixes = service.labelPrefix.toString().split(',');
         if (prefixes.isNotEmpty) {
           for (String prefix in prefixes) {
             if (mobileNumberArgs.startsWith(prefix)) {
-              setTopUpTypes(services);
+              setTopUpTypes(service);
               valid = true;
             }
           }
@@ -643,17 +657,17 @@ class _TopupPageState extends State<TopupPage> {
     return valid;
   }
 
-  void setTopUpTypes(Services services) {
-    if (services.uniqueIdentifier != null) {
-      serviceIdentify = services.uniqueIdentifier!;
+  void setTopUpTypes(Services service) {
+    if (service.uniqueIdentifier != null) {
+      serviceIdentify = service.uniqueIdentifier!;
     }
-    serviceIcon = AppConstants.baseUrl +
-        AppConstants.serviceImage +
-        (services.icon ?? '');
-    serviceName = services.uniqueIdentifier!;
-    setState(() {
+    serviceIcon =
+        AppConstants.baseUrl + AppConstants.serviceImage + (service.icon ?? '');
+    serviceName = service.uniqueIdentifier!;
+    this.service = service;
+    /* setState(() {
       showServicesTypes = true;
-    });
+    });*/
   }
 
   Widget topUpSuccess(TopUpResponse topUpResponse) {
@@ -683,56 +697,6 @@ class _TopupPageState extends State<TopupPage> {
         context,
         MaterialPageRoute(builder: (BuildContext context) => const Dashboard()),
         (Route<dynamic> route) => false);
-  }
-
-
-
-  amountList() {
-    return Container(
-      height: 50,
-      margin: const EdgeInsets.only(top: margin),
-      child: ListView.builder(
-        itemCount: rangeData.length,
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (BuildContext context, int index) {
-          return GestureDetector(
-            onTap: () {
-              setState(() {
-                topUpAmount = rangeData[index].toString();
-                topUpAmountSelectedIndex = index;
-                amountError = false;
-              });
-            },
-            child: Padding(
-              padding: const EdgeInsets.only(right: 10.0),
-              child: Container(
-                height: 25,
-                width: 100,
-                decoration: BoxDecoration(
-                    color: topUpAmountSelectedIndex == index
-                        ? Palette.orange
-                        : Palette.white,
-                    borderRadius: const BorderRadius.all(Radius.circular(6)),
-                    border:
-                        Border.all(color: Palette.primaryColor, width: 1.0)),
-                child: Center(
-                  child: Text(
-                    rangeData[index].toString(),
-                    style: TextStyle(
-                        color: topUpAmountSelectedIndex == index
-                            ? Palette.white
-                            : Palette.textColor,
-                        fontSize: 14,
-                        fontFamily: Strings.fontFamily,
-                        fontWeight: FontWeight.normal),
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
   }
 
 // void mobileNumberValidation(

@@ -10,7 +10,7 @@ import '../../../../support/RouteTransition/route_transition.dart';
 import '../../../decoration/TextStyleManager.dart';
 import '../../../transactionAnalytics/TransactionAnalyticsView.dart';
 import '../../../transactionAnalytics/bloc/TransactionAnalyticsBloc.dart';
-import '../../../widgets/reusableWidget/ErrrorView.dart';
+import '../../../widgets/reusableWidget/NoDataFoundView.dart';
 
 class IncomeAndExpensesView extends StatelessWidget {
   const IncomeAndExpensesView({super.key});

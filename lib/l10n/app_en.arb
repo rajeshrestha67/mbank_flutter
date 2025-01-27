@@ -206,6 +206,12 @@
   "reTypeYourNewPin": "Re-type your new pin",
 
   "chooseYourPreferences": "Choose Your Preferences",
+  "service": "Service",
+  "transactionId": "Transaction Id",
+  "confirmYourPaymentDetails": "Confirm your payment details",
+  "doYouWantToContinue": "Do you want to continue?",
+  "continue_": "Continue",
+  "chooseYourPreferences": "Choose Your Preferences",
   "chooseLanguage": "Choose Language",
   "lightTheme": "Light Theme",
   "darkTheme": "Dark Theme",
@@ -218,7 +224,6 @@
   "loadWalletFunds": "Load Wallet & Funds",
   "loadWalletFundsDesc": "Quickly refill your digital wallet while \nrunning low or transfer Funds into \nyour accounts",
   "scanPay": "Scan & Pay",
-  "scanPayDesc": "Scan QR code and pay for \nitems you buy without any \nworries"
-
-
+  "scanPayDesc": "Scan QR code and pay for \nitems you buy without any \nworries",
+  "noDataFound": "No Data Found"
 }

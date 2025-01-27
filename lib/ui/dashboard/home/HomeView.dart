@@ -203,32 +203,37 @@ class _HomePageState extends State<HomePage> {
                 case "top up":
                   Navigator.push(context, MaterialPageRoute(builder: (context) {
                     return MobileTopUpView(
-                      categoryDetails: categoryDetails/*,
+                        categoryDetails:
+                            categoryDetails /*,
                       customerDetails: customerDetails,*/
-                    );
+                        );
                   }));
                   break;
+                case "nea_online_topup":
+                  break;
+                case "bus_sewa":
+                  break;
+                case "broker_payment":
+                  break;
+                case "airlines":
+                  break;
                 default:
-                  if (categoryDetails.services != null &&
-                      categoryDetails.services!.length > 1) {
-                    List<Services> serviceList = categoryDetails.services!;
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (context) {
-                      return CategoryServiceListView(
-                          title: categoryDetails.name ?? '',
-                          serviceList: serviceList);
-                    }));
-                  } else {
-                    if (categoryDetails.services != null &&
-                        categoryDetails.services!.isNotEmpty) {
+                  //if (categoryDetails.services != null && categoryDetails.services!.length > 1) {
+                  List<Services> serviceList = categoryDetails.services!;
+                  Navigator.push(context, MaterialPageRoute(builder: (context) {
+                    return CategoryServiceListView(
+                        title: categoryDetails.name ?? '',
+                        serviceList: serviceList);
+                  }));
+                  /* } else {
+                    if (categoryDetails.services != null && categoryDetails.services!.isNotEmpty) {
                       Services services = categoryDetails.services![0];
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
                         return CategoryServiceView(services: services);
                       }));
                     }
-                  }
-
+                  }*/
                   break;
               }
             },

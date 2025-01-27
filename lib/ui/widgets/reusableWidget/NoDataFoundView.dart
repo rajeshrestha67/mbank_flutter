@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class ErrorView extends StatelessWidget {
-  const ErrorView({super.key});
+class NoDataFoundView extends StatelessWidget {
+  const NoDataFoundView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,12 +14,11 @@ class ErrorView extends StatelessWidget {
             width: 250,
           ),
           Text(
-            "no data found",
+            AppLocalizations.of(context)!.noDataFound,
             style: TextStyle(
-              fontWeight: FontWeight.w500,
-              fontSize: 28,
-              color: Theme.of(context).textTheme.bodyLarge!.color
-            ),
+                fontWeight: FontWeight.w500,
+                fontSize: 28,
+                color: Theme.of(context).textTheme.bodyLarge!.color),
           ),
         ],
       ),

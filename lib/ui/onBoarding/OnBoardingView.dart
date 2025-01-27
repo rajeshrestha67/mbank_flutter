@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingInstance.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/pojo/OnBoardingData.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -123,7 +123,7 @@ class _OnBoardingView extends State<OnBoardingView> {
                       );
                     }
                   },
-                  child: CustomProceedButton(
+                  child: CustomButton(
                     titleName: currentPage == pages.length - 1
                         ? AppLocalizations.of(context)!.letStart
                         : AppLocalizations.of(context)!.next,

@@ -34,7 +34,6 @@ class MyApp extends StatelessWidget {
       ],
       child: BlocBuilder<LocalizationBloc, Locale>(
         builder: (context, localeState) {
-          AppLog.d("tag", '$localeState');
           return BlocBuilder<ThemeBloc, ThemeMode>(
             builder: (context, themeState) {
 

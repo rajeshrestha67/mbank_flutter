@@ -73,13 +73,12 @@ class NetworkService {
     try {
       final response = await dioNetworkService.post(endpointUrl,
           queryParameters: params, data: bodyParams);
-
       return handleResponse(response);
     } on DioException catch (error) {
       String errorBody = "${error.response}";
-      AppLog.e(tag, "error string; $errorBody");
       handleError(errorBody);
     } on Exception catch (error) {
+      AppLog.e("Network service", "Error on post method : " + error.toString());
       throw AppException(error);
     }
   }
@@ -191,14 +190,14 @@ class NetworkService {
     try {
       oAuthError = OAuthError.fromJson(jsonDecode(errorBody));
       AppLog.d("NetworkService", "parsed as oauth");
-    } on Exception catch (e) {
-      AppLog.d("NetworkService", "unable to parse OAuthError");
+    } catch (e) {
+      AppLog.d("NetworkService", "unable to parse OAuthError ");
     }
 
     ResponseError? responseError;
     try {
       responseError = ResponseError.fromJson(jsonDecode(errorBody));
-    } on Exception catch (e) {
+    } catch (e) {
       AppLog.d("NetworkService", "unable to parse Response error");
     }
 
@@ -215,6 +214,7 @@ class NetworkService {
       errorMsg = Strings.pleaseTryAgain;
     }
 
+    //msg for access token expired
     //errorMsg = '{"error":"invalid_token","error_description":"Access token expired: 270f7b1e-072d-4703-aac5-f9c6b7879ffd"}';
     if (errorMsg.contains("Bad credentials")) {
       throw BadRequestException(errorMsg);

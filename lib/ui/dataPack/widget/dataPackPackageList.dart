@@ -11,13 +11,16 @@ import '../../../support/utils/extensions/AppLog.dart';
 import '../../custom/appToolbar/AppToolbar.dart';
 
 class DataPackPackageList extends StatelessWidget {
-  final void Function(Packages, int) dataPackCallBack;
+  final void Function(DataPackPackageResponseDetailsPackages, int) dataPackCallBack;
+  final void Function(DataPackPackageResponseDetailsHashResponse) hashResponseCallBack;
+
   final String serviceIdentifier;
 
   const DataPackPackageList(
       {super.key,
       required this.dataPackCallBack,
-      required this.serviceIdentifier});
+      required this.serviceIdentifier,
+      required this.hashResponseCallBack});
 
   @override
   Widget build(BuildContext context) {
@@ -37,22 +40,23 @@ class DataPackPackageList extends StatelessWidget {
           ),
         ],
         child: DataPackPackageListView(
-          dataPackCallBack: dataPackCallBack,
-          serviceIdentifier: serviceIdentifier,
-        ),
+            dataPackCallBack: dataPackCallBack,
+            serviceIdentifier: serviceIdentifier,
+            hashResponseCallBack: hashResponseCallBack),
       ),
     );
   }
 }
 
 class DataPackPackageListView extends StatefulWidget {
-  final void Function(Packages, int) dataPackCallBack;
+  final void Function(DataPackPackageResponseDetailsPackages, int) dataPackCallBack;
+  final void Function(DataPackPackageResponseDetailsHashResponse) hashResponseCallBack;
   final String serviceIdentifier;
 
   const DataPackPackageListView(
       {super.key,
       required this.dataPackCallBack,
-      required this.serviceIdentifier});
+      required this.serviceIdentifier, required this.hashResponseCallBack});
 
   @override
   State<DataPackPackageListView> createState() =>
@@ -64,7 +68,7 @@ class _DataPackPackageListViewState extends State<DataPackPackageListView>
   String tag = "Data Pack Package View";
 
   late List<DataPackPackageResponseDetails> dataPackResponseDetailsList;
-  late Packages selectedDataPack;
+  late DataPackPackageResponseDetailsPackages selectedDataPack;
 
   @override
   void initState() {
@@ -104,15 +108,14 @@ class _DataPackPackageListViewState extends State<DataPackPackageListView>
     );
   }
 
-
-/*  Widget dataPackList(NcellDataPackResponse ncellDataPackResponse) {
+  Widget dataPackList(DataPackPackageResponse ncellDataPackResponse) {
     final List<String?> categories = ncellDataPackResponse.details!.packages!
         .map((package) => package.category)
         .toSet()
         .toList();
 
-    TabController tabController = TabController(
-        length: categories.length, vsync: this);
+    TabController tabController =
+        TabController(length: categories.length, vsync: this);
 
     return Column(
       children: [
@@ -129,7 +132,7 @@ class _DataPackPackageListViewState extends State<DataPackPackageListView>
               indicatorColor: Palette.white,
               indicatorSize: TabBarIndicatorSize.tab,
               unselectedLabelColor:
-              Theme.of(context).textTheme.bodyLarge!.color,
+                  Theme.of(context).textTheme.bodyLarge!.color,
               labelStyle: const TextStyle(fontSize: 13),
               tabs: categories.map((category) => Tab(text: category)).toList(),
             ),
@@ -140,115 +143,6 @@ class _DataPackPackageListViewState extends State<DataPackPackageListView>
             child: TabBarView(
               controller: tabController,
               children: categories.map((category) {
-                // Generate a list of packages for each category
-                final packages = ncellDataPackResponse.details!.packages!
-                    .where((package) => package.category == category)
-                    .toList();
-
-                return ListView.builder(
-                  itemCount: packages.length,
-                  shrinkWrap: true,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    final package = packages[index];
-                    return GestureDetector(
-                      onTap: (){
-                        setState(() {
-                          selectedNcellDataPack = category![index] as NcellDataPackResponseDetails;
-                          widget.dataPackCallBack(selectedNcellDataPack);
-
-                          Navigator.of(context).pop();
-                        });
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.all(4.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Palette.grey),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  package.name.toString(),
-                                  style: TextStyle(
-                                    color: Palette.primaryColor,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  '${AppLocalizations.of(context)!.currency} ${package.amount.toString()}',
-                                  style: const TextStyle(
-                                    color: Palette.grey,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(package.description.toString()),
-                                const SizedBox(height: 4),
-                                Text(
-                                  'Buy Now',
-                                  style: TextStyle(
-                                    color: Palette.primaryColor,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 18,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                );
-              }).toList(),
-            ),
-          ),
-        ),
-      ],
-    );
-  }*/
-
-  Widget dataPackList(DataPackPackageResponse ncellDataPackResponse) {
-    final List<String?> categories = ncellDataPackResponse.details!.packages!
-        .map((package) => package.category)
-        .toSet()
-        .toList();
-
-    TabController tabController = TabController(length: categories.length, vsync: this);
-
-    return Column(
-      children: [
-        Container(
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          child: Align(
-            alignment: Alignment.center,
-            child: TabBar(
-              controller: tabController,
-              labelColor: Colors.black,
-              indicatorColor: Palette.white,
-              indicatorSize: TabBarIndicatorSize.tab,
-              unselectedLabelColor: Theme.of(context).textTheme.bodyLarge!.color,
-              labelStyle: const TextStyle(fontSize: 13),
-              tabs: categories.map((category) => Tab(text: category)).toList(),
-            ),
-          ),
-        ),
-        Expanded(
-          child: SizedBox(
-            child: TabBarView(
-              controller: tabController,
-              children: categories.map((category) {
-
                 final packages = ncellDataPackResponse.details!.packages!
                     .where((package) => package.category == category)
                     .toList();
@@ -264,7 +158,9 @@ class _DataPackPackageListViewState extends State<DataPackPackageListView>
                       onTap: () {
                         setState(() {
                           selectedDataPack = packages[index];
-                          widget.dataPackCallBack(selectedDataPack, categoryIndex);
+                          widget.dataPackCallBack(
+                              selectedDataPack, categoryIndex);
+                          widget.hashResponseCallBack(ncellDataPackResponse.details!.hashResponse!);
                           Navigator.of(context).pop();
                         });
                       },

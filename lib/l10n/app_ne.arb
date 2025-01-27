@@ -204,7 +204,13 @@
   "enterYourNewPin": "आफ्नो नयाँ पिन प्रविष्ट गर्नुहोस्",
   "reTypeYourNewPin": "आफ्नो नयाँ पिन पुन: टाइप गर्नुहोस्",
 
-  "chooseYourPreferences": "तपाईंको प्राथमिकताहरू चयन गर्नुहोस्",
+  "chooseYourPreferences": "आफ्नो प्राथमिकताहरू छान्नुहोस्",
+  "service": "सेवा",
+  "transactionId": "Transaction Id",
+  "confirmYourPaymentDetails": "Confirm your payment details",
+  "doYouWantToContinue": "Do you want to continue?",
+  "continue_": "Continue",
+
   "chooseLanguage": "भाषा चयन गर्नुहोस्",
   "lightTheme": "प्रकाश थीम",
   "darkTheme": "अंधकार थीम",
@@ -217,6 +223,8 @@
   "loadWalletFunds": "वॉलेट र फंड लोड गर्नुहोस्",
   "loadWalletFundsDesc": "जब तपाईंको डिजिटल वॉलेट लगभग\n खाली हुन्छ भने छिटो रिफिल गर्नुहोस् या तपाईंको \nखातामा फंड ट्रान्सफर गर्नुहोस्।",
   "scanPay": "स्क्यान र पे",
-  "scanPayDesc": "QR कोड स्क्यान गरी सामान किन्ने क्रममा \nचिन्ता बिना भुक्तानी गर्नुहोस्।"
+  "scanPayDesc": "QR कोड स्क्यान गरी सामान किन्ने क्रममा \nचिन्ता बिना भुक्तानी गर्नुहोस्।",
+  "noDataFound": "No Data Found"
+
 
 }
