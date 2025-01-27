@@ -5,8 +5,8 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/productResponse/productAppResponse/ProductAppResponse.dart';
 import 'package:mbank_app_flutter/network/repository/ProductAndServiceRepository.dart';
 import 'package:mbank_app_flutter/ui/productAndServices/bloc/productAndServiceBloc.dart';
-
 import '../../../network/base/ApiResponseState.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import '../../custom/appToolbar/AppToolbar.dart';
 
 class ProductView extends StatefulWidget {
@@ -78,7 +78,7 @@ class _ProductViewPageState extends State<ProductViewPage> {
   }
 
   Widget productDetails(
-      ProductAppResponse productAppResponse) {
+      ProductAppResponse productAppResponse){
     return Padding(
       padding: const EdgeInsets.all(halfPadding),
       child: Container(
@@ -108,9 +108,7 @@ class _ProductViewPageState extends State<ProductViewPage> {
                           productAppResponse.details?[index].title ?? '',
                           style: const TextStyle(fontSize: 20),
                         ),
-                        Text(
-                          productAppResponse.details?[index].info ?? '',
-                        ),
+                        HtmlWidget(productAppResponse.details?[index].info ?? '')
                       ],
                     ),
                   ),
@@ -118,4 +116,5 @@ class _ProductViewPageState extends State<ProductViewPage> {
               })),
     );
   }
+
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OfferAndServicesResponse.dart';
@@ -111,9 +112,7 @@ class _OfferAndServicesViewPageState extends State<OfferAndServicesViewPage> {
                           offerAndServicesResponse.details?[index].title ?? '',
                           style: const TextStyle(fontSize: 20),
                         ),
-                        Text(
-                          offerAndServicesResponse.details?[index].info ?? '',
-                        ),
+                        HtmlWidget(offerAndServicesResponse.details?[index].info ?? ''),
                       ],
                     ),
                   ),

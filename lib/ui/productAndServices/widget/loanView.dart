@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/productResponse/LoanAppResponse/LoanAppResponse.dart';
@@ -80,6 +81,52 @@ class _LoanViewPageState extends State<LoanViewPage> {
 
   Widget loanDetails(
       LoanAppResponse loanAppResponse) {
+
+    List<InlineSpan> parseHtml(String html) {
+      List<InlineSpan> spans = [];
+      final tagRegex = RegExp(r"<(/?)(\w+)(.*?)>([^<]*)");
+      final matches = tagRegex.allMatches(html);
+
+      for (final match in matches) {
+        final tag = match.group(2);
+        final content = match.group(4);
+
+        if (content != null && content.isNotEmpty) {
+          switch (tag) {
+            case "h1":
+              spans.add(TextSpan(
+                text: content.trim(),
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blue,
+                ),
+              ));
+              break;
+
+            case "p":
+              spans.add(TextSpan(
+                text: "\n$content\n",
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.black,
+                ),
+              ));
+              break;
+
+            default:
+              spans.add(TextSpan(
+                text: content.trim(),
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey,
+                ),
+              ));
+          }
+        }
+      }
+      return spans;
+    }
     return Padding(
       padding: const EdgeInsets.all(halfPadding),
       child: Container(
@@ -109,9 +156,7 @@ class _LoanViewPageState extends State<LoanViewPage> {
                           loanAppResponse.details?[index].title ?? '',
                           style: const TextStyle(fontSize: 20),
                         ),
-                        Text(
-                          loanAppResponse.details?[index].info ?? '',
-                        ),
+                        HtmlWidget(loanAppResponse.details?[index].info ?? ''),
                       ],
                     ),
                   ),
