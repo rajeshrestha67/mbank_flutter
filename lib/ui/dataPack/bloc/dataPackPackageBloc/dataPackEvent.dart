@@ -1,11 +1,20 @@
-part of 'dataPackPayBloc.dart';
+part of 'dataPackBloc.dart';
 
-abstract class DataPackPayEvent extends Equatable{
+abstract class DataPackEvent extends Equatable {
   @override
   List<Object?> get props => [];
 }
 
-class FetchDataPackPayDetails extends DataPackPayEvent{
+class FetchDataPackPackage extends DataPackEvent {
+  final String serviceIdentifier;
+
+  FetchDataPackPackage({required this.serviceIdentifier});
+
+  @override
+  List<Object?> get props => [];
+}
+
+class FetchDataPackPayDetails extends DataPackEvent{
   final String? serviceIdentifier;
   final String? accountNumber;
   final String? mobileNumber;

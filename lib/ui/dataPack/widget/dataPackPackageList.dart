@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/dataPack/DataPackPackageResponseDetails.dart';
-import 'package:mbank_app_flutter/network/repository/DataPackPackageRepository.dart';
-import 'package:mbank_app_flutter/ui/dataPack/bloc/dataPackPackageBloc/dataPackPackageBloc.dart';
+import 'package:mbank_app_flutter/network/repository/DataPackRepository.dart';
+import 'package:mbank_app_flutter/ui/dataPack/bloc/dataPackPackageBloc/dataPackBloc.dart';
 import '../../../configs/Palette.dart';
 import '../../../network/apiResponse/dataPack/DataPackPackageResponse.dart';
 import '../../../network/base/ApiResponseState.dart';
@@ -23,15 +23,15 @@ class DataPackPackageList extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider<DataPackPackageRepository>(
-          create: (context) => DataPackPackageRepository(),
+        RepositoryProvider<DataPackRepository>(
+          create: (context) => DataPackRepository(),
         )
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider<DataPackPackageBloc>(
-            create: (context) => DataPackPackageBloc(
-              dataPackPackageRepository: context.read<DataPackPackageRepository>(),
+          BlocProvider<DataPackBloc>(
+            create: (context) => DataPackBloc(
+              dataPackRepository: context.read<DataPackRepository>(),
             )..add(FetchDataPackPackage(
                 serviceIdentifier: serviceIdentifier)),
           ),
@@ -79,7 +79,7 @@ class _DataPackPackageListViewState extends State<DataPackPackageListView>
         children: [
           AppToolbarView(titleName: 'Select Data Pack'),
           Expanded(
-            child: BlocBuilder<DataPackPackageBloc, ApiResponseState>(
+            child: BlocBuilder<DataPackBloc, ApiResponseState>(
               builder: (context, state) {
                 if (state.status == Status.loading) {
                   return const Column(
