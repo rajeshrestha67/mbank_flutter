@@ -5,9 +5,10 @@ import 'package:mbank_app_flutter/network/repository/DataPackRepository.dart';
 import 'package:mbank_app_flutter/ui/dataPack/bloc/dataPackPackageBloc/dataPackBloc.dart';
 import '../../../configs/Palette.dart';
 import '../../../network/apiResponse/dataPack/DataPackPackageResponse.dart';
+import '../../../network/apiResponse/dataPack/DataPackPackageResponseDetailsHashResponse.dart';
+import '../../../network/apiResponse/dataPack/DataPackPackageResponseDetailsPackages.dart';
 import '../../../network/base/ApiResponseState.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import '../../../support/utils/extensions/AppLog.dart';
 import '../../custom/appToolbar/AppToolbar.dart';
 
 class DataPackPackageList extends StatelessWidget {

@@ -23,7 +23,7 @@ class TransactionHistoryBloc extends Bloc<TransactionHistoryEvent, ApiResponseSt
     AppLog.d('Transaction History Bloc', "Loading Details");
     try {
       var paramsArgs = {
-        'pageNumber': event.page_no,
+        'page_no': event.page_no,
         'from_date': event.from_date,
         'to_date': event.to_date,
         'mPin': event.mPin,

@@ -38,7 +38,7 @@ class ApiConstants {
   static String productApp = "get/productapp";
   static String getPdf = "api/gettransactionreceiptpdf";
 
-  static String transactionHistory = "get/transactionhistory"; // params mpin, page_no, fromDate, toDate
+  static String transactionHistory = "api/transactionhistory"; // params mpin, page_no, fromDate, toDate
 }
 
 class UatCreds {

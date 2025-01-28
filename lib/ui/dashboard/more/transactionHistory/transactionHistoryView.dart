@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -6,15 +5,17 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponseTransactionList.dart';
 import 'package:mbank_app_flutter/network/repository/TransactionHistoryRepository.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomProceedButton.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/transactionHistory/bloc/transactionHistoryBloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/widgets/CustomFormField.dart';
-import 'package:mbank_app_flutter/ui/widgets/reusableWidget/custom_text_field.dart';
+import 'package:mbank_app_flutter/ui/widgets/reusableWidget/buildRowDetail.dart';
+import '../../../../configs/Palette.dart';
 import '../../../../network/base/ApiResponseState.dart';
-import '../../../../support/utils/ToastUtils.dart';
-import '../../../../support/utils/extensions/AppLog.dart';
+import '../../../../support/utils/SharedPreferenceManager.dart';
 import '../../../custom/appToolbar/AppToolbar.dart';
+import '../../../decoration/TextStyleManager.dart';
 
 class TransactionHistoryView extends StatelessWidget {
   const TransactionHistoryView({super.key});
@@ -54,7 +55,6 @@ class TransactionHistoryViewPage extends StatefulWidget {
 
 class _TransactionHistoryViewPageState
     extends State<TransactionHistoryViewPage> {
-
   int pageNumber = 0;
   List<TransactionHistoryResponseTransactionList> transactionHistory = [];
   final ScrollController _scrollController = ScrollController();
@@ -67,6 +67,8 @@ class _TransactionHistoryViewPageState
   FocusNode fromDateFocusNode = FocusNode();
   FocusNode toDataFocusNode = FocusNode();
 
+  final Map<int, bool> _expandedStates = {};
+
   @override
   void initState() {
     super.initState();
@@ -74,11 +76,15 @@ class _TransactionHistoryViewPageState
   }
 
   void _onScroll() {
-    if (_scrollController.position.pixels ==
-        _scrollController.position.maxScrollExtent &&
-        _transactionHistoryHasMore &&
-        !_isLoading) {
-      // _fetchTransactionHistoryDetails(pageNumber);
+
+    if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent &&
+        _transactionHistoryHasMore && !_isLoading) {
+      setState(() {
+        _isLoading = true;
+        pageNumber++;
+      });
+
+      _fetchTransactionHistory();
     }
   }
 
@@ -94,7 +100,7 @@ class _TransactionHistoryViewPageState
             children: [
               AppToolbarView(titleName: 'Transaction History'),
               inputForm(),
-              _buildTransactionHistory(),
+              Expanded(child: _buildTransactionHistory()),
             ],
           ),
         ),
@@ -119,9 +125,9 @@ class _TransactionHistoryViewPageState
 
   Future<void> _selectToDate() async {
     DateTime? initialDate = DateTime.now();
-    DateTime? firstDate = DateTime(1950);
+    DateTime? firstDate = DateTime.now();
 
-    // Check if the start date is set, and use it as the initialDate and firstDate
+
     if (fromDateController.text.isNotEmpty) {
       DateTime? startDate =
       DateFormat('yyyy-MM-dd').parse(fromDateController.text);
@@ -133,7 +139,7 @@ class _TransactionHistoryViewPageState
       context: context,
       initialDate: initialDate,
       firstDate: firstDate,
-      lastDate: DateTime(2100),
+      lastDate: DateTime.now(),
     );
 
     if (picked != null) {
@@ -169,6 +175,7 @@ class _TransactionHistoryViewPageState
                     labelText: 'From Date',
                     prefixIcon: Icons.date_range_rounded,
                     focusNode: fromDateFocusNode,
+                    readOnly: true,
                     onTap: _selectFromDate,
                   ),
                 ),
@@ -180,16 +187,26 @@ class _TransactionHistoryViewPageState
                     prefixIcon: Icons.date_range_rounded,
                     focusNode: toDataFocusNode,
                     onTap: _selectToDate,
+                    readOnly: true,
                   ),
                 ),
               ],
             ),
             const SizedBox(width: 200),
             GestureDetector(
-              onTap: _selectFromDate,
-              child: const CustomProceedButton(
-                titleName: "Submit",
+              onTap: () async {
+                // Reset page number, history, and set loading to true
+                setState(() {
+                  pageNumber = 0;
+                  transactionHistory.clear();
+                  _isLoading = true;
+                });
 
+
+                _fetchTransactionHistory();
+              },
+              child: const CustomButton(
+                titleName: "Submit",
               ),
             ),
           ],
@@ -198,30 +215,131 @@ class _TransactionHistoryViewPageState
     );
   }
 
-  Widget _buildTransactionHistory(){
-    return BlocBuilder<TransactionHistoryBloc, ApiResponseState>(
-      builder: (context, state) {
+  void _fetchTransactionHistory() async {
+    String? mPin = await SharedPreferenceManager.getMpin();
+    context.read<TransactionHistoryBloc>().add(
+      FetchTransactionHistoryDetailEvent(
+        page_no: pageNumber,
+        from_date: fromDateController.text,
+        to_date: toDateController.text,
+        mPin: mPin,
+      ),
+    );
+  }
+
+  Widget _buildTransactionHistory() {
+    return BlocListener<TransactionHistoryBloc, ApiResponseState>(
+      listener: (context, state) {
         if (state.status == Status.loading) {
-          return const Center(child: CircularProgressIndicator());
+          LoadingDialog.show(context, key: ObjectKey("Loading Transaction History"));
         } else if (state.status == Status.completed) {
           final transactionHistoryResponse = state.data as TransactionHistoryResponse;
+
+
           setState(() {
             transactionHistory.addAll(transactionHistoryResponse.details!.transactionList!);
-            _transactionHistoryHasMore =
-                transactionHistoryResponse.details!.lastPage! > pageNumber + 1;
-            if (_transactionHistoryHasMore) pageNumber++;
+            _transactionHistoryHasMore = transactionHistoryResponse.details!.lastPage! > pageNumber;
+            _isLoading = false;
           });
-          return showTransactionHistory();
-        } else if (state.status == Status.error) {
-          return Text("Oops! ${state.message}");
+          LoadingDialog.hide(context);
         }
-        return Container();
+      },
+      child: showTransactionHistory(),
+    );
+  }
+
+  Widget showTransactionHistory() {
+    if (transactionHistory.isEmpty) {
+      return const Padding(
+        padding: EdgeInsets.all(padding),
+        child: Center(
+            child: Text("No transaction history found for the selected dates.")),
+      );
+    }
+
+    return ListView.builder(
+      controller: _scrollController,
+      itemCount:
+      transactionHistory.length,
+      itemBuilder: (context, index) {
+        if (index == transactionHistory.length) {
+
+          return const Padding(
+            padding: EdgeInsets.all(padding),
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+
+        var isExpanded = _expandedStates[index] ?? false;
+        final transactionList = transactionHistory[index];
+        return GestureDetector(
+          onTap: () => setState(
+                () {
+              _expandedStates[index] = !isExpanded;
+            },
+          ),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            margin: const EdgeInsets.all(halfPadding),
+            padding: const EdgeInsets.all(padding),
+            decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.secondary,
+                borderRadius: BorderRadius.circular(10.0),
+                boxShadow: [
+                  BoxShadow(
+                    spreadRadius: 0,
+                    color: Theme.of(context).shadowColor,
+                    blurRadius: 3,
+                  )
+                ]
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BuildRowDetail(
+                  iconUrl: transactionList.iconUrl,
+                  label1: "Transaction Identifier",
+                  value1: transactionList.transactionIdentifier!,
+                ),
+
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeInOut,
+                  child: isExpanded
+                      ? expandedView(transactionList)
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+          ),
+        );
       },
     );
   }
 
-  Widget showTransactionHistory(){
-    return Container();
+
+
+  Widget expandedView(
+      TransactionHistoryResponseTransactionList transactionList) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BuildRowDetail(
+            label1: "Service",
+            value1: transactionList.service!,
+            label2: "Service To",
+            value2: transactionList.serviceTo.toString(),
+          ),
+          BuildRowDetail(
+            label1: "Status",
+            value1: transactionList.status!,
+            label2: "Amount",
+            value2: transactionList.amount.toString(),
+          ),
+        ],
+      ),
+    );
   }
 }
-

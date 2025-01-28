@@ -1,8 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 
 import '../../../configs/Palette.dart';
+import '../../../network/ApiConstants.dart';
 
 class ImageManager {
   Widget loadUserImage1(String url) {
@@ -55,12 +57,11 @@ class ImageManager {
       ),
     );
   }
-
   Widget loadNetworkImage(String url, double height, double width) {
     return CachedNetworkImage(
       width: width,
       height: height,
-      imageUrl: url,
+      imageUrl: "${AppConstants.baseUrl}/$url",
       placeholder: (context, url) => Image.asset(
         'assets/icons/ic_image_placeholder.png',
       ),
