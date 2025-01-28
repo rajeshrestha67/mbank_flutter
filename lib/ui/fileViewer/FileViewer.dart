@@ -72,10 +72,10 @@ class _FileViewerState extends State<FileViewer> {
           });
         } else if (state.status == Status.error) {
           LoadingDialog.hide(context);
-          Toastutils.showToast("Something went wrong");
+          Toastutils.showToast(state.exception.message);
+          Navigator.pop(context);
         } else {
           LoadingDialog.hide(context);
-          Toastutils.showToast("Something went wrong 1");
         }
       },
       child: Padding(
@@ -84,7 +84,7 @@ class _FileViewerState extends State<FileViewer> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             GestureDetector(
-              onTap: (){
+              onTap: () {
                 Navigator.of(context).pop();
               },
               child: const Image(
@@ -97,7 +97,7 @@ class _FileViewerState extends State<FileViewer> {
               child: Center(
                   child: pdfUrl != null
                       ? showPdf(pdfUrl!)
-                      : const Center(child: CircularProgressIndicator())),
+                      : const Center(/*child: CircularProgressIndicator()*/)),
             ),
             Align(
               alignment: Alignment.bottomRight,

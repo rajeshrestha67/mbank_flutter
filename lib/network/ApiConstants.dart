@@ -37,6 +37,9 @@ class ApiConstants {
   static String loadApp = "get/loanapp";
   static String productApp = "get/productapp";
   static String getPdf = "api/gettransactionreceiptpdf";
+  static String cashback = "api/cashback/get";
+
+
 
   static String transactionHistory = "api/transactionhistory"; // params mpin, page_no, fromDate, toDate
 }

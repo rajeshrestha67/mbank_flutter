@@ -56,6 +56,14 @@ TextStyle mediumTextStyle(Color textColor) {
       fontWeight: mediumFontWeight);
 }
 
+TextStyle ltMediumTextStyle(Color textColor) {
+  return TextStyle(
+      color: textColor,
+      fontFamily: Strings.fontFamily,
+      fontSize: ltMediumTextSize,
+      fontWeight: mediumFontWeight);
+}
+
 TextStyle mediumHeadingStyle(Color textColor) {
   return TextStyle(
       color: textColor,

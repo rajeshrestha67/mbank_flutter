@@ -231,4 +231,8 @@
   "noTransactionHistory": "No transaction history found for the selected dates.",
   "transactionIdentifier": "Transaction Identifier",
   "status": "Status"
+  "noDataFound": "No Data Found",
+  "transactionAmount": "Transaction Amount",
+  "toupCashback": "Top up Cashback",
+  "totalPayingAmount": "Total Paying Amount"
 }

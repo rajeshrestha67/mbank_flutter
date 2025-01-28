@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/productResponse/productAppResponse/ProductAppResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/productResponse/serviceAppResponse/ServiceAppResponse.dart';
 import 'package:mbank_app_flutter/network/repository/ProductAndServiceRepository.dart';
-import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:mbank_app_flutter/ui/productAndServices/bloc/productAndServiceBloc.dart';
 
 import '../../../network/base/ApiResponseState.dart';
@@ -110,9 +110,7 @@ class _ServiceViewPageState extends State<ServiceViewPage> {
                           serviceAppResponse.details?[index].title ?? '',
                           style: const TextStyle(fontSize: 20),
                         ),
-                        HtmlWidget(
-                          serviceAppResponse.details?[index].info ?? '',
-                        ),
+                        HtmlWidget(serviceAppResponse.details?[index].info ?? ''),
                       ],
                     ),
                   ),

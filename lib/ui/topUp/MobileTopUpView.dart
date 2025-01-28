@@ -20,11 +20,14 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
+import 'package:mbank_app_flutter/ui/widgets/cashback/CashBackView.dart';
+import 'package:mbank_app_flutter/ui/widgets/cashback/CashbackPojo.dart';
+import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackBloc.dart';
+import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackEvent.dart';
 
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../network/repository/MobileTopUpRepository.dart';
-import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/DialogManager.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
 import '../decoration/Styles.dart';
@@ -60,14 +63,15 @@ class _MobileTopUpViewState extends State<MobileTopUpView> {
       child: MultiRepositoryProvider(
         providers: [
           RepositoryProvider<MobileTopUpRepository>(
-              create: (context) => MobileTopUpRepository())
+            create: (context) => MobileTopUpRepository(),
+          )
         ],
         child: MultiBlocProvider(
           providers: [
             BlocProvider<TopUpBloc>(
-                create: (context) => TopUpBloc(
-                    mobileTopUpRepository:
-                        context.read<MobileTopUpRepository>()))
+              create: (context) => TopUpBloc(
+                  mobileTopUpRepository: context.read<MobileTopUpRepository>()),
+            )
           ],
           child: TopupPage(categoryDetails: categoryDetails),
         ),
@@ -524,6 +528,12 @@ class _TopupPageState extends State<TopupPage> {
             const SizedBox(height: 5),
             amountTextField(),
             const SizedBox(height: 5),
+            amountController.text.isNotEmpty
+                ? CashBackView(
+                    service: service.serviceCategoryName!,
+                    serviceId: service.id.toString(),
+                    amount: double.tryParse(amountController.text)!)
+                : const SizedBox.shrink()
           ],
         ),
       ),

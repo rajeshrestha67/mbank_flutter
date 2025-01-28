@@ -225,6 +225,10 @@
   "scanPay": "स्क्यान र पे",
   "scanPayDesc": "QR कोड स्क्यान गरी सामान किन्ने क्रममा \nचिन्ता बिना भुक्तानी गर्नुहोस्।",
   "noDataFound": "No Data Found",
+  "transactionAmount": "Transaction Amount",
+  "toupCashback": "Top up Cashback",
+  "totalPayingAmount": "Total Paying Amount"
+  "noDataFound": "No Data Found",
 
   "loadingTransactionHistory": "लेनदेन इतिहास लोड हुँदै छ",
   "noTransactionHistory": "चयन गरिएको मितिका लागि कुनै लेनदेन इतिहास फेला परेन।",
