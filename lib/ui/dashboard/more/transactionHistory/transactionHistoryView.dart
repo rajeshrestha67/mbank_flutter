@@ -6,16 +6,14 @@ import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponseTransactionList.dart';
 import 'package:mbank_app_flutter/network/repository/TransactionHistoryRepository.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
-import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/transactionHistory/bloc/transactionHistoryBloc.dart';
 import 'package:mbank_app_flutter/ui/widgets/CustomFormField.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/buildRowDetail.dart';
-import '../../../../configs/Palette.dart';
 import '../../../../network/base/ApiResponseState.dart';
 import '../../../../support/utils/SharedPreferenceManager.dart';
 import '../../../custom/appToolbar/AppToolbar.dart';
-import '../../../decoration/TextStyleManager.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TransactionHistoryView extends StatelessWidget {
   const TransactionHistoryView({super.key});
@@ -69,6 +67,8 @@ class _TransactionHistoryViewPageState
 
   final Map<int, bool> _expandedStates = {};
 
+  late AppLocalizations localization;
+
   @override
   void initState() {
     super.initState();
@@ -90,6 +90,7 @@ class _TransactionHistoryViewPageState
 
   @override
   Widget build(BuildContext context) {
+    localization = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: () {
         FocusManager.instance.primaryFocus?.unfocus();
@@ -98,7 +99,7 @@ class _TransactionHistoryViewPageState
         child: Scaffold(
           body: Column(
             children: [
-              AppToolbarView(titleName: 'Transaction History'),
+              AppToolbarView(titleName: localization.transactionHistory),
               inputForm(),
               Expanded(child: _buildTransactionHistory()),
             ],
@@ -150,6 +151,7 @@ class _TransactionHistoryViewPageState
   }
 
   Widget inputForm() {
+    localization = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(halfPadding),
       child: Container(
@@ -205,8 +207,8 @@ class _TransactionHistoryViewPageState
 
                 _fetchTransactionHistory();
               },
-              child: const CustomButton(
-                titleName: "Submit",
+              child: CustomButton(
+                titleName: localization.submit,
               ),
             ),
           ],
@@ -228,10 +230,11 @@ class _TransactionHistoryViewPageState
   }
 
   Widget _buildTransactionHistory() {
+    localization = AppLocalizations.of(context)!;
     return BlocListener<TransactionHistoryBloc, ApiResponseState>(
       listener: (context, state) {
         if (state.status == Status.loading) {
-          LoadingDialog.show(context, key: ObjectKey("Loading Transaction History"));
+          LoadingDialog.show(context, key: ObjectKey(localization.loadingTransactionHistory));
         } else if (state.status == Status.completed) {
           final transactionHistoryResponse = state.data as TransactionHistoryResponse;
 
@@ -249,11 +252,12 @@ class _TransactionHistoryViewPageState
   }
 
   Widget showTransactionHistory() {
+    localization = AppLocalizations.of(context)!;
     if (transactionHistory.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.all(padding),
+      return Padding(
+        padding: const EdgeInsets.all(padding),
         child: Center(
-            child: Text("No transaction history found for the selected dates.")),
+            child: Text(localization.noTransactionHistory)),
       );
     }
 
@@ -298,7 +302,7 @@ class _TransactionHistoryViewPageState
               children: [
                 BuildRowDetail(
                   iconUrl: transactionList.iconUrl,
-                  label1: "Transaction Identifier",
+                  label1: localization.transactionIdentifier,
                   value1: transactionList.transactionIdentifier!,
                 ),
 
@@ -321,21 +325,22 @@ class _TransactionHistoryViewPageState
 
   Widget expandedView(
       TransactionHistoryResponseTransactionList transactionList) {
+    localization = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.only(top: 8.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           BuildRowDetail(
-            label1: "Service",
+            label1: localization.service,
             value1: transactionList.service!,
-            label2: "Service To",
+            label2: "${localization.service} to",
             value2: transactionList.serviceTo.toString(),
           ),
           BuildRowDetail(
-            label1: "Status",
+            label1: localization.status,
             value1: transactionList.status!,
-            label2: "Amount",
+            label2: localization.amount,
             value2: transactionList.amount.toString(),
           ),
         ],
