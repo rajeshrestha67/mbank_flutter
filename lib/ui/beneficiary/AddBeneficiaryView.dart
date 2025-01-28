@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails
 import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
+import 'package:mbank_app_flutter/ui/SelectBranchView/SelectBranchView.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryBloc.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -15,7 +16,6 @@ import '../../configs/Strings.dart';
 import '../../network/ErrorHandler.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
-import '../coopBranch/SelectBranchView.dart';
 import '../custom/CustomEditTextField/AppTextField.dart';
 import '../custom/appToolbar/AppToolbar.dart';
 import '../custom/customButton/CustomButton.dart';

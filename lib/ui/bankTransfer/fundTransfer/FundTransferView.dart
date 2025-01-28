@@ -11,6 +11,7 @@ import 'package:mbank_app_flutter/network/repository/AmountLimitRepository.dart'
 import 'package:mbank_app_flutter/network/repository/FundTransferRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/SelectBranchView/SelectBranchView.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/AccountLimitViewDialog.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitBloc.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitEvent.dart';
@@ -25,7 +26,6 @@ import '../../../network/base/ApiResponseState.dart';
 import '../../../support/utils/dialogs/DialogManager.dart';
 import '../../../support/utils/dialogs/LoadingDialog.dart';
 import '../../../support/utils/extensions/AppLog.dart';
-import '../../coopBranch/SelectBranchView.dart';
 import '../../beneficiary/SelectBeneficiaryView.dart';
 import '../../custom/CustomEditTextField/AppTextField.dart';
 import '../../transactionSuccessView/TransactionSuccessView.dart';

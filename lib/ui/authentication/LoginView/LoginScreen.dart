@@ -7,20 +7,21 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
-import 'package:mbank_app_flutter/ui/Feedback/FeedbackView.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/FeedbackView.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/QrMerchant/QrMerchantView.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/calendar/calenderView.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/contact_mbank/contact_mbank.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/coop/ContactCoopScreen.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/coopBranch/CoopBranchView.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/forex/forexView.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/maps/map.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/productAndServices/ProductAndServicesView.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
-import 'package:mbank_app_flutter/ui/calendar/calenderView.dart';
-import 'package:mbank_app_flutter/ui/contact_mbank/contact_mbank.dart';
-import 'package:mbank_app_flutter/ui/coop/ContactCoopScreen.dart';
+import 'package:mbank_app_flutter/ui/banner/BannerView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
 import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
-
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
-import 'package:mbank_app_flutter/ui/forex/forexView.dart';
-import 'package:mbank_app_flutter/ui/maps/map.dart';
-import 'package:mbank_app_flutter/ui/offerAndServices/offerAndServicesView.dart';
-
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
@@ -30,10 +31,8 @@ import '../../../support/utils/SharedPreferenceManager.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
 import '../../../support/utils/extensions/AppLog.dart';
+import '../../LoginQuickServices/offerAndServices/offerAndServicesView.dart';
 import '../../WidgetBinding/WidgetBinding.dart';
-import '../../banner/BannerView.dart';
-import '../../coopBranch/CoopBranchView.dart';
-import '../../productAndServices/ProductAndServicesView.dart';
 import '../../widgets/reusableWidget/custom_text_field.dart';
 import 'bloc/authBloc/login_bloc.dart';
 
@@ -121,7 +120,7 @@ class _LoginPageState extends State<LoginPage> {
     {
       'icon': 'assets/icons/ic_scan_and_pay.png',
       'title': 'QR Merchant list',
-      'destination': const WidgetBindingExample(),
+      'destination': const Qrmerchantview(),
     },
     {
       'icon': 'assets/icons/ic_calendar.png',
