@@ -29,12 +29,16 @@ class TopUpBloc extends Bloc<TopUpEvent, ApiResponseState> {
         'mPin': event.mPin,
       };
       try {
-        ApiResult<TopUpResponse> topUpResponse = await mobileTopUpRepository.topUp(topUpParams, null);
-        topUpResponse.when(success: (TopUpResponse topUpResponse) async {
-          emitter(ApiResponseState.completed(topUpResponse));
-        }, failure: (AppException ex) async {
-          emitter(ApiResponseState.error(ex));
-        });
+        ApiResult<TopUpResponse> topUpResponse =
+            await mobileTopUpRepository.topUp(topUpParams, null);
+        topUpResponse.when(
+          success: (TopUpResponse topUpResponse) async {
+            emitter(ApiResponseState.completed(topUpResponse));
+          },
+          failure: (AppException ex) async {
+            emitter(ApiResponseState.error(ex));
+          },
+        );
       } on AppException catch (e) {
         emitter(ApiResponseState.error(e));
       }

@@ -225,5 +225,8 @@
   "loadWalletFundsDesc": "Quickly refill your digital wallet while \nrunning low or transfer Funds into \nyour accounts",
   "scanPay": "Scan & Pay",
   "scanPayDesc": "Scan QR code and pay for \nitems you buy without any \nworries",
-  "noDataFound": "No Data Found"
+  "noDataFound": "No Data Found",
+  "transactionAmount": "Transaction Amount",
+  "toupCashback": "Top up Cashback",
+  "totalPayingAmount": "Total Paying Amount"
 }
