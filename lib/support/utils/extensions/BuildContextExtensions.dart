@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 extension BuildContextExtensions on BuildContext{
   DefaultTextStyle get defaultTextStyle => DefaultTextStyle.of(this);
@@ -12,4 +13,28 @@ extension BuildContextExtensions on BuildContext{
   ScaffoldState get scaffold => Scaffold.of(this);
 
   ScaffoldMessengerState get scaffoldMessenger => ScaffoldMessenger.of(this);
+}
+extension PhoneCallExtension on BuildContext {
+  Future<void> makePhoneCall(String phoneNumber) async {
+    if (phoneNumber.isEmpty) {
+      // Show a message if the phone number is empty
+      ScaffoldMessenger.of(this).showSnackBar(
+        SnackBar(
+          content: Text('Phone number is not available.'),
+          backgroundColor: Colors.red[300],
+        ),
+      );
+      return;
+    }
+
+    final Uri launchUri = Uri(
+      scheme: 'tel',
+      path: phoneNumber,
+    );
+    if (await canLaunch(launchUri.toString())) {
+      await launch(launchUri.toString());
+    } else {
+      throw 'Could not launch $launchUri';
+    }
+  }
 }

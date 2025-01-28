@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponse.dart';
 import 'package:mbank_app_flutter/network/repository/CoopBranchRepository.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/coopBranch/bloc/coopBranchBloc.dart';
-
 import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
 import '../../network/base/ApiResponseState.dart';
@@ -57,7 +57,7 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
             AppToolbarView(titleName: 'Branch'),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(padding),
+                padding: const EdgeInsets.all(extraSmallPadding),
                 child: BlocBuilder<CoopBranchBloc, ApiResponseState>(
                   builder: (context, state) {
                     if (state.status == Status.loading) {
@@ -84,16 +84,13 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
     final subBackgroundColor = Theme.of(context).colorScheme.onBackground;
     final shadowColor = Theme.of(context).shadowColor;
 
-    double height = MediaQuery.of(context).size.height;
-
     return ListView.builder(
       itemCount: coopBranchResponse.details!.length,
       itemBuilder: (context, index) {
         return Container(
           margin: const EdgeInsets.only(
-              left: margin, right: margin, bottom: margin),
+              left: halfMargin, right: halfMargin, bottom: halfMargin),
           padding: const EdgeInsets.all(padding),
-          height: height * 0.24 ,
           decoration: BoxDecoration(
               color: subBackgroundColor,
               borderRadius: BorderRadius.circular(20.0),
@@ -106,7 +103,7 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
             children: [
               Text(
                 coopBranchResponse.details![index].name.toString(),
-                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
               ),
               const SizedBox(
                 height: 4,
@@ -122,7 +119,7 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
                 height: 4,
               ),
               Text(
-                  "Telephone Number: ${coopBranchResponse.details![index].telephoneNumber.toString()}"),
+                  "Telephone Number:  ${coopBranchResponse.details![index].telephoneNumber.toString()}"),
               const SizedBox(
                 height: 8,
               ),
@@ -130,10 +127,11 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   SizedBox(
-                    width: 100,
+                    width: 80,
                     child: ElevatedButton(
                       onPressed: () {
                         // Action to perform when button is pressed
+                        context.makePhoneCall(coopBranchResponse.details?[index].telephoneNumber.toString() ?? "");
                       },
                       style: ElevatedButton.styleFrom(
                         foregroundColor: Palette.white, backgroundColor: primaryColor, // Text color
