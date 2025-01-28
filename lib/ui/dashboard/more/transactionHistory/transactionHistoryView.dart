@@ -57,6 +57,7 @@ class _TransactionHistoryViewPageState
   List<TransactionHistoryResponseTransactionList> transactionHistory = [];
   final ScrollController _scrollController = ScrollController();
   bool _isLoading = false;
+  bool _isloaded = false;
   bool _transactionHistoryHasMore = true;
 
   TextEditingController fromDateController = TextEditingController();
@@ -202,6 +203,7 @@ class _TransactionHistoryViewPageState
                   pageNumber = 0;
                   transactionHistory.clear();
                   _isLoading = true;
+                  _isloaded = true;
                 });
 
 
@@ -253,7 +255,7 @@ class _TransactionHistoryViewPageState
 
   Widget showTransactionHistory() {
     localization = AppLocalizations.of(context)!;
-    if (transactionHistory.isEmpty) {
+    if (_isloaded && transactionHistory.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(padding),
         child: Center(
