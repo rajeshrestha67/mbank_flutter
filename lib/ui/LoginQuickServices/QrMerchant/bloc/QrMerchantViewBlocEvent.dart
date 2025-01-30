@@ -5,7 +5,12 @@ abstract class QrMerchantViewBlocEvent extends Equatable{
   List<Object?> get props => [];
 }
 
-class FetchAllQrMerchantLists extends QrMerchantViewBlocEvent{
+class FetchAllQrMerchantDetailsEvent extends QrMerchantViewBlocEvent {
+  final int page;
+  final String merchant;
+
+  FetchAllQrMerchantDetailsEvent({required this.page, required this.merchant});
+
   @override
   List<Object?> get props => [];
 }
