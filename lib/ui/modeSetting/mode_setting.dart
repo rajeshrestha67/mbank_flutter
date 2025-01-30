@@ -108,7 +108,7 @@ class _ModeSettingViewState extends State<ModeSettingView> {
                             ThemeChanged(!isDarkMode),
                           );
                           Future.delayed(const Duration(milliseconds: 90), () {
-                            Navigator.pushNamed(context, RouteConstants.loginView);
+                            Navigator.pop(context);
                           });
 
                         });
@@ -131,7 +131,7 @@ class _ModeSettingViewState extends State<ModeSettingView> {
                             ThemeChanged(!isDarkMode),
                           );
                           Future.delayed(const Duration(milliseconds: 90), () {
-                            Navigator.pushNamed(context, RouteConstants.loginView);
+                            Navigator.pop(context);
                           });
 
                         });

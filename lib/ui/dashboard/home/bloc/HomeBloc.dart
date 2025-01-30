@@ -59,7 +59,7 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
 
       apiResult.when(
           success: (CustomerDetailResponse customerDetailResponse) async {
-           /* if (customerDetailResponse.details != null) {
+        /* if (customerDetailResponse.details != null) {
               SharedPreferenceManager.setCustomerDetails(
                   customerDetailResponse.details!);
             }*/
@@ -78,7 +78,6 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
     try {
       ApiResult<BankingServiceResponse> apiResult =
           await homeRepository.getBankingService();
-
       apiResult.when(
           success: (BankingServiceResponse bankingServiceResponse) async {
         emitter(ApiResponseState.completed(bankingServiceResponse.details));

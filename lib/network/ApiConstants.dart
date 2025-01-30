@@ -40,6 +40,8 @@ class ApiConstants {
   static String cashback = "api/cashback/get";
 
 
+
+  static String transactionHistory = "api/transactionhistory"; // params mpin, page_no, fromDate, toDate
 }
 
 class UatCreds {

@@ -226,6 +226,11 @@
   "scanPay": "Scan & Pay",
   "scanPayDesc": "Scan QR code and pay for \nitems you buy without any \nworries",
   "noDataFound": "No Data Found",
+
+  "loadingTransactionHistory": "Loading Transaction History",
+  "noTransactionHistory": "No transaction history found for the selected dates.",
+  "transactionIdentifier": "Transaction Identifier",
+  "status": "Status",
   "transactionAmount": "Transaction Amount",
   "toupCashback": "Top up Cashback",
   "totalPayingAmount": "Total Paying Amount"

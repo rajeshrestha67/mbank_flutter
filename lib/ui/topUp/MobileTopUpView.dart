@@ -7,6 +7,7 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CashbackApiResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/TopUpResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
@@ -18,12 +19,13 @@ import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmDataView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
+import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
-import 'package:mbank_app_flutter/ui/widgets/cashback/CashBackView.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/CashbackPojo.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackBloc.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackEvent.dart';
+import 'package:mbank_app_flutter/ui/widgets/cashback/repository/CashbackRepository.dart';
 
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
@@ -64,6 +66,9 @@ class _MobileTopUpViewState extends State<MobileTopUpView> {
         providers: [
           RepositoryProvider<MobileTopUpRepository>(
             create: (context) => MobileTopUpRepository(),
+          ),
+          RepositoryProvider<CashbackRepository>(
+            create: (context) => CashbackRepository(),
           )
         ],
         child: MultiBlocProvider(
@@ -71,6 +76,10 @@ class _MobileTopUpViewState extends State<MobileTopUpView> {
             BlocProvider<TopUpBloc>(
               create: (context) => TopUpBloc(
                   mobileTopUpRepository: context.read<MobileTopUpRepository>()),
+            ),
+            BlocProvider<CashbackBloc>(
+              create: (context) => CashbackBloc(
+                  cashbackRepository: context.read<CashbackRepository>()),
             )
           ],
           child: TopupPage(categoryDetails: categoryDetails),
@@ -122,6 +131,7 @@ class _TopupPageState extends State<TopupPage> {
   FocusNode mobileNumberFocusNode = FocusNode();
 
   late AppLocalizations localization;
+  CashbackApiResponse? cashbackApiResponse;
 
   @override
   void initState() {
@@ -203,7 +213,7 @@ class _TopupPageState extends State<TopupPage> {
                 child: Column(
                   children: [
                     inputFieldLayout(context),
-                    // recentTransactionView(),
+                    recentTransactionView(),
                   ],
                 ),
               ),
@@ -407,6 +417,14 @@ class _TopupPageState extends State<TopupPage> {
           setState(() {
             topUpAmount = value;
           });
+          CashbackPojo cashbackPojo = CashbackPojo(
+              serviceId: service.id.toString(),
+              service: service.serviceCategoryName!,
+              amount: double.tryParse(topUpAmount.toString())!);
+
+          context
+              .read<CashbackBloc>()
+              .add(GetCashbackEvent(cashbackPojo: cashbackPojo));
         },
         hasError: amountError,
         errorText: amountError ? "Amount cannot be empty" : "");
@@ -528,12 +546,7 @@ class _TopupPageState extends State<TopupPage> {
             const SizedBox(height: 5),
             amountTextField(),
             const SizedBox(height: 5),
-            amountController.text.isNotEmpty
-                ? CashBackView(
-                    service: service.serviceCategoryName!,
-                    serviceId: service.id.toString(),
-                    amount: double.tryParse(amountController.text)!)
-                : const SizedBox.shrink()
+            topUpAmount.isNotEmpty ? cashbackView() : const SizedBox.shrink()
           ],
         ),
       ),
@@ -595,6 +608,82 @@ class _TopupPageState extends State<TopupPage> {
     });
   }
 
+  Widget cashbackView() {
+    return BlocListener<CashbackBloc, ApiResponseState>(
+      listener: (context, state) {
+        if (state.status == Status.completed) {
+          setState(() {
+            cashbackApiResponse = state.data;
+          });
+        }
+      },
+      child: cashbackApiResponse == null ? Container() : loadCashbackData(),
+    );
+  }
+
+  Widget loadCashbackData() {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    localization.transactionAmount,
+                    style: regularTextStyle(Palette.textColor, false),
+                  ),
+                ),
+                Text(
+                  "${localization.currency} ${topUpAmount}",
+                  style: ltMediumTextStyle(Palette.textColor),
+                )
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    localization.toupCashback,
+                    style: regularTextStyle(Palette.textColor, false),
+                  ),
+                ),
+                Text(
+                  "${localization.currency} ${cashbackApiResponse!.details}",
+                  style: ltMediumTextStyle(Palette.textColor),
+                )
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    localization.totalPayingAmount,
+                    style: regularTextStyle(Palette.textColor, false),
+                  ),
+                ),
+                Text(
+                  "${localization.currency} ${getTotalPayingAmount()}",
+                  style: ltMediumTextStyle(Palette.textColor),
+                )
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  double getTotalPayingAmount() {
+    // double totalPayingAmount = double.tryParse(cashbackApiResponse.details)! - double.tryParse(widget.cashbackPojo.amount)!;
+    double totalPayingAmount = 0;
+    if (cashbackApiResponse?.details case var cashback?) {
+      totalPayingAmount = double.tryParse(topUpAmount)! - cashback;
+    }
+    return totalPayingAmount;
+  }
+
   void proceed(bool confirmed) {
     if (confirmed) {
       Navigator.push(
@@ -617,27 +706,6 @@ class _TopupPageState extends State<TopupPage> {
         ));
   }
 
-  Widget recentTransactionView() {
-    return Padding(
-      padding: const EdgeInsets.all(10.0),
-      child: Container(
-        height: 500,
-        margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              AppLocalizations.of(context)!.recentTransactions,
-              style: const TextStyle(fontFamily: Strings.fontFamily),
-            ),
-            const Divider(
-              color: Colors.black,
-            )
-          ],
-        ),
-      ),
-    );
-  }
 
   bool mobileNumberTypes(String mobileNumberArgs) {
     AppLog.i("MobileTopUp", "Validating mobile number: $mobileNumberArgs");
@@ -708,6 +776,29 @@ class _TopupPageState extends State<TopupPage> {
         MaterialPageRoute(builder: (BuildContext context) => const Dashboard()),
         (Route<dynamic> route) => false);
   }
+
+  Widget recentTransactionView() {
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Container(
+        height: 500,
+        margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              AppLocalizations.of(context)!.recentTransactions,
+              style: const TextStyle(fontFamily: Strings.fontFamily),
+            ),
+            const Divider(
+              color: Colors.black,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
 
 // void mobileNumberValidation(
 //     String phone, Map<String, Services> serviceDetails) {
