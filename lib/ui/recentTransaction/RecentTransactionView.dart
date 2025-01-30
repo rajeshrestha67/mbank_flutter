@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionPojo.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import '../../configs/Strings.dart';
 
-class RecentTransaction extends StatelessWidget {
+class RecentTransactionView extends StatelessWidget {
   final RecentTransactionPojo recentTransactionPojo;
 
-  const RecentTransaction({
+  const RecentTransactionView({
     Key? key,
     required this.recentTransactionPojo,
   }) : super(key: key);
@@ -29,7 +28,6 @@ class RecentTransaction extends StatelessWidget {
       child: Column(
         children: [
           Text(AppLocalizations.of(context)!.recentTransactions),
-          //recentTransactionList(),
           Expanded(
             child: ListView.builder(
                 itemCount: dataList.length,
@@ -45,9 +43,4 @@ class RecentTransaction extends StatelessWidget {
       ),
     );
   }
-
-/*Widget recentTransactionList() {
-
-
-  }*/
 }

@@ -8,7 +8,7 @@ import 'package:mbank_app_flutter/ui/widgets/AmountChip.dart';
 
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../support/utils/extensions/AppLog.dart';
-import '../../recentTransaction/RecentTransaction.dart';
+import '../../recentTransaction/RecentTransactionView.dart';
 import '../../recentTransaction/RecentTransactionPojo.dart';
 import '../../widgets/accounts/AccountSpinnerView.dart';
 
@@ -74,7 +74,7 @@ class _InterBankTransferState extends State<InterBankTransfer> {
                     const SizedBox(height: margin),
                     amountList(),
                     const SizedBox(height: margin),
-                    RecentTransaction(
+                    RecentTransactionView(
                       recentTransactionPojo: RecentTransactionPojo(
                           serviceOf: "",
                           hasAssociatedId: false,
