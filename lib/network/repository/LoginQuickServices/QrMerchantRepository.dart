@@ -9,10 +9,10 @@ class QrMerchantRepository{
 
   QrMerchantRepository();
 
-  Future<ApiResult<QrMerchantListResponse>> fetchQrMerchantDetails() async {
+  Future<ApiResult<QrMerchantListResponse>> fetchQrMerchantDetails(Map<String, dynamic> params) async {
     try {
       final response =
-      await networkService.get(ApiConstants.qrMerchantLists, null, null);
+      await networkService.get(ApiConstants.qrMerchantLists,params, null);
       return ApiResult.success(data: QrMerchantListResponse.fromJson(response));
     } on AppException catch (e) {
       return ApiResult.failure(error: e);

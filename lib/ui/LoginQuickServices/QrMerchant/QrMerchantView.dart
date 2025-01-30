@@ -98,6 +98,8 @@ class _QrMerchantViewsState extends State<QrMerchantViews> {
                       blurRadius: 3, spreadRadius: 2, color: shadowColor)
                 ]),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              // mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
                   qrMerchantListResponse.details?[index].merchantName ?? "",

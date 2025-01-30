@@ -19,8 +19,12 @@ class QrMerchantBloc extends Bloc<QrMerchantViewBlocEvent, ApiResponseState> {
       FetchAllQrMerchantLists event, Emitter<ApiResponseState> emitter) async {
     emitter(ApiResponseState.loading("Loading Fetching Events"));
     try {
+      Map<String, String>params={
+        'pageNo': "0",
+        'merchantName' : ""
+      };
       ApiResult<QrMerchantListResponse> apiResult =
-      await qrMerchantRepository.fetchQrMerchantDetails();
+      await qrMerchantRepository.fetchQrMerchantDetails(params);
       apiResult.when(success: (QrMerchantListResponse qrMerchantResponse) async {
         emitter(ApiResponseState.completed(qrMerchantResponse));
       }, failure: (AppException ex) async {
