@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/coop/ContactCoopScreen.dart';
 import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
-import 'package:mbank_app_flutter/ui/coop/ContactCoopScreen.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
 import 'package:mbank_app_flutter/ui/splash/SplashScreen.dart';
 

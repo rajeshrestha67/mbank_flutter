@@ -31,10 +31,16 @@ extension PhoneCallExtension on BuildContext {
       scheme: 'tel',
       path: phoneNumber,
     );
-    if (await canLaunch(launchUri.toString())) {
-      await launch(launchUri.toString());
+
+    if (await canLaunchUrl(launchUri)) {
+      await launchUrl(launchUri);
     } else {
-      throw 'Could not launch $launchUri';
+      ScaffoldMessenger.of(this).showSnackBar(
+        SnackBar(
+          content: Text('Could not place the call.'),
+          backgroundColor: Colors.red[300],
+        ),
+      );
     }
   }
 }

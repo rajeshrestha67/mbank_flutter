@@ -3,11 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/support/RouteTransition/route_transition.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/contact_mbank/contact_mbank.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/coop/ContactCoopScreen.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/AmountLimitView.dart';
 import 'package:mbank_app_flutter/ui/change_mPin/change_mPin.dart';
-import 'package:mbank_app_flutter/ui/contact_mbank/contact_mbank.dart';
-import 'package:mbank_app_flutter/ui/coop/widgets/ContactCoopView.dart';
-import 'package:mbank_app_flutter/ui/dashboard/more/transactionHistory/transactionHistoryView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/widget/gesture_detector.dart';
 import 'package:mbank_app_flutter/ui/modeSetting/mode_setting.dart';
 
@@ -30,7 +29,6 @@ import '../../amountLimit/bloc/AmountLimitBloc.dart';
 import '../../amountLimit/bloc/AmountLimitEvent.dart';
 import '../../beneficiary/SelectBeneficiaryView.dart';
 import '../../biometricSetup/BiometricSetupView.dart';
-import '../../coop/ContactCoopScreen.dart';
 import '../../customContainerDesign/abstract_background_painter.dart';
 import '../../customContainerDesign/bottom_circular_clipper.dart';
 import '../../decoration/TextStyleManager.dart';
@@ -237,13 +235,8 @@ class _MorePageState extends State<MorePage> {
                   icon: Icons.list_alt_rounded,
                   title: "Transaction History",
                   subTitle: 'View Your Transaction History Up to Now',
-                  onTap: () {
-                    Navigator.of(context).push(
-                      customPageRouteBuilder(
-                        const TransactionHistoryView(),
-                      ),
-                    );
-                  },
+                  onTap: () {},
+                  //test
                   iconColor: Theme.of(context).iconTheme.color,
 
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,

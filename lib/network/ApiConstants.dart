@@ -29,7 +29,7 @@ class ApiConstants {
   static String fullStatement = "api/accountStatement";
   static String offerAndServices = "get/serviceapp";
   static String revenueDetails = "api/governmentpayment/revenueDetail";
-
+  static String qrMerchantLists = "get/qPayMerchantDetails";
   static String dataPackPackage = "api/data_pack/packages"; //params: "service_identifier"
   static String dataPackPay = "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin
 
