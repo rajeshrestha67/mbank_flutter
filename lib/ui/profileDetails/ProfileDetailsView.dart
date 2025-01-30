@@ -8,7 +8,8 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CoopContactResponse.dart';
 import 'package:mbank_app_flutter/network/repository/CoopRepository.dart';
 import 'package:mbank_app_flutter/network/repository/ProfileRepository.dart';
-import 'package:mbank_app_flutter/ui/coop/bloc/CoopContactEvent.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/coop/bloc/CoopContactBloc.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/coop/bloc/CoopContactEvent.dart';
 import 'package:mbank_app_flutter/ui/profileDetails/bloc/ProfileEvent.dart';
 
 import '../../configs/Palette.dart';
@@ -25,7 +26,6 @@ import '../../network/repository/HomeRepository.dart';
 import '../../support/utils/SharedPreferenceManager.dart';
 import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
-import '../coop/bloc/CoopContactBloc.dart';
 import '../custom/appToolbar/AppToolbar.dart';
 import '../dashboard/home/bloc/HomeBloc.dart';
 import '../dashboard/home/bloc/HomeEvent.dart';
