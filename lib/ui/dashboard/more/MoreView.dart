@@ -7,6 +7,7 @@ import 'package:mbank_app_flutter/ui/LoginQuickServices/contact_mbank/contact_mb
 import 'package:mbank_app_flutter/ui/LoginQuickServices/coop/ContactCoopScreen.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/AmountLimitView.dart';
 import 'package:mbank_app_flutter/ui/change_mPin/change_mPin.dart';
+import 'package:mbank_app_flutter/ui/dashboard/more/transactionHistory/transactionHistoryView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/widget/gesture_detector.dart';
 import 'package:mbank_app_flutter/ui/modeSetting/mode_setting.dart';
 
@@ -235,7 +236,13 @@ class _MorePageState extends State<MorePage> {
                   icon: Icons.list_alt_rounded,
                   title: "Transaction History",
                   subTitle: 'View Your Transaction History Up to Now',
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.of(context).push(
+                      customPageRouteBuilder(
+                        const TransactionHistoryView(),
+                      ),
+                    );
+                  },
                   //test
                   iconColor: Theme.of(context).iconTheme.color,
 
