@@ -42,6 +42,7 @@ class ApiConstants {
 
 
   static String transactionHistory = "api/transactionhistory"; // params mpin, page_no, fromDate, toDate
+static String recentTransaction = "/api/recentTransaction";
 }
 
 class UatCreds {
