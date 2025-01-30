@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CashbackApiResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/CashbackPojo.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackBloc.dart';
@@ -12,7 +13,7 @@ import 'package:mbank_app_flutter/ui/widgets/cashback/repository/CashbackReposit
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class CashBackView extends StatefulWidget {
+class CashBackView extends StatelessWidget {
   final String service, serviceId;
   final double amount;
 
@@ -24,25 +25,12 @@ class CashBackView extends StatefulWidget {
       : super(key: key);
 
   @override
-  State<CashBackView> createState() => _CashBackViewState();
-}
-
-class _CashBackViewState extends State<CashBackView> {
-  late AppLocalizations localization;
-  late CashbackApiResponse cashbackApiResponse;
-
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    localization = AppLocalizations.of(context)!;
+
     CashbackPojo cashbackPojo = CashbackPojo(
-        serviceId: widget.serviceId,
-        service: widget.service,
-        amount: widget.amount);
+        serviceId: serviceId,
+        service: service,
+        amount: amount);
 
     return MultiRepositoryProvider(
       providers: [
@@ -55,7 +43,7 @@ class _CashBackViewState extends State<CashBackView> {
           BlocProvider<CashbackBloc>(
             create: (context) => CashbackBloc(
               cashbackRepository: context.read<CashbackRepository>(),
-            )..add(GetCashbackEvent(cashbackPojo: cashbackPojo)),
+            ),
           ),
         ],
         /*child: CashBackPage(
@@ -79,10 +67,20 @@ class CashBackPage extends StatefulWidget {
 class _CashBackPageState extends State<CashBackPage> {
   CashbackApiResponse cashbackApiResponse = CashbackApiResponse();
   late AppLocalizations localizations;
+  String TAG = "CashBackPage";
+
+  @override
+  void initState() {
+    super.initState();
+    AppLog.i(TAG, "initStage()");
+
+  }
 
   @override
   Widget build(BuildContext context) {
     localizations = AppLocalizations.of(context)!;
+    AppLog.i(TAG, "on build()");
+
     context
         .read<CashbackBloc>()
         .add(GetCashbackEvent(cashbackPojo: widget.cashbackPojo));
