@@ -1,0 +1,40 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/ApiResult.dart';
+import 'package:mbank_app_flutter/network/repository/LoginQuickServices/FeedBackRepository.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/bloc/FeedbackViewEvent.dart';
+
+class FeedBackBloc extends Bloc<FeedbackEvent, ApiResponseState> {
+  final FeedBackRepository feedBackRepository;
+
+  FeedBackBloc({required this.feedBackRepository})
+      : super(ApiResponseState.loading('')) {
+    on<FeedBackRequest>(feedBack);
+  }
+
+  feedBack(FeedbackEvent event, Emitter<ApiResponseState> emitter) async {
+    if (event is FeedBackRequest) {
+      emitter(ApiResponseState.loading("loading..."));
+      var params = {
+        'email': event.email,
+        'message': event.message,
+      };
+      try {
+        ApiResult<DefaultResponse> defaultResponse =
+        await feedBackRepository.feedBack(params, null);
+        defaultResponse.when(
+          success: (DefaultResponse response) async {
+            emitter(ApiResponseState.completed(response));
+          },
+          failure: (AppException ex) async {
+            emitter(ApiResponseState.error(ex));
+          },
+        );
+      } on AppException catch (e) {
+        emitter(ApiResponseState.error(e));
+      }
+    }
+  }
+}

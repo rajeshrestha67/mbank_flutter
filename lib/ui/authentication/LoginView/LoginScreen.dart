@@ -135,7 +135,7 @@ class _LoginPageState extends State<LoginPage> {
     {
       'icon': 'assets/icons/ic_feedback.png',
       'title': 'Feedback',
-      'destination': const FeedBackView(),
+      'destination': const LoginFeedBackView(),
     },
   ];
 

@@ -32,7 +32,8 @@ class ApiConstants {
   static String qrMerchantLists = "get/qPayMerchantDetails";
   static String dataPackPackage = "api/data_pack/packages"; //params: "service_identifier"
   static String dataPackPay = "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin
-
+  static String feedbackSuggestion = "api/addSuggestionBox";
+  static String feedbackSubmitContactUs = "submitcontactus";
   static String serviceApp = "get/serviceapp"; // header client = clientId;
   static String loadApp = "get/loanapp";
   static String productApp = "get/productapp";

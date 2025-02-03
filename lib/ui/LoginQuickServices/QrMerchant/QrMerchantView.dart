@@ -79,43 +79,45 @@ class _QrMerchantViewsState extends State<QrMerchantViews> {
     context.read<QrMerchantBloc>().add(
       FetchAllQrMerchantDetailsEvent(
         page: pageNumber,
-        merchant: "z",
+        merchant: "",
       ),
     );
   }
 
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        color: Theme.of(context).colorScheme.primaryContainer.withOpacity(.5),
-        child: Column(
-          children: [
-            AppToolbarView(titleName: 'Qr Merchant'),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(extraSmallPadding),
-                child: BlocListener<QrMerchantBloc, ApiResponseState>(
-                  listener: (context, state) {
-                    if (state.status == Status.loading) {
-                    } else if (state.status == Status.completed) {
-                      final qrMerchantResponse = state.data as QrMerchantListResponse;
-                      setState(() {
-                        qrMerhchantList.addAll(qrMerchantResponse.details!);
-                        _isLoading = false;
-                        pageNumber++;
-
-                        if (qrMerchantResponse.details!.isEmpty) {
-                          _hasMoreData = false;
-                        }
-                      });
-                    } else if (state.status == Status.error) {
-                    }
-                  },
-                  child: merchantView(),
+      body: SafeArea(
+        child: Container(
+          color: Theme.of(context).colorScheme.primaryContainer.withOpacity(.5),
+          child: Column(
+            children: [
+              AppToolbarView(titleName: 'Qr Merchant'),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(extraSmallPadding),
+                  child: BlocListener<QrMerchantBloc, ApiResponseState>(
+                    listener: (context, state) {
+                      if (state.status == Status.loading) {
+                      } else if (state.status == Status.completed) {
+                        final qrMerchantResponse = state.data as QrMerchantListResponse;
+                        setState(() {
+                          qrMerhchantList.addAll(qrMerchantResponse.details ?? []);
+                          _isLoading = false;
+                          pageNumber++;
+        
+                          if (qrMerchantResponse.details == null || qrMerchantResponse.details!.isEmpty) {
+                            _hasMoreData = false;
+                          }
+                        });
+                      } else if (state.status == Status.error) {
+                      }
+                    },
+                    child: merchantView(),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

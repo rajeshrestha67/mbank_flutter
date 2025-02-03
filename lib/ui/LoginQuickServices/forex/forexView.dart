@@ -48,29 +48,31 @@ class _ForexViewPageState extends State<ForexViewPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        color: Theme.of(context).colorScheme.primaryContainer.withOpacity(.5),
-        child: Column(
-          children: [
-            AppToolbarView(titleName: 'Forex'),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(halfPadding),
-                child: BlocBuilder<ForexBloc, ApiResponseState>(
-                  builder: (context, state) {
-                    if (state.status == Status.loading) {
-                      return const Center(child: CircularProgressIndicator());
-                    } else if (state.status == Status.completed) {
-                      return forexDetails(state.data);
-                    } else if (state.status == Status.error) {
-                      return Text("Oops! ${state.message}");
-                    }
-                    return Container(); // Fallback if no condition matches
-                  },
+      body: SafeArea(
+        child: Container(
+          color: Theme.of(context).colorScheme.primaryContainer.withOpacity(.5),
+          child: Column(
+            children: [
+              AppToolbarView(titleName: 'Forex'),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(halfPadding),
+                  child: BlocBuilder<ForexBloc, ApiResponseState>(
+                    builder: (context, state) {
+                      if (state.status == Status.loading) {
+                        return const Center(child: CircularProgressIndicator());
+                      } else if (state.status == Status.completed) {
+                        return forexDetails(state.data);
+                      } else if (state.status == Status.error) {
+                        return Text("Oops! ${state.message}");
+                      }
+                      return Container(); // Fallback if no condition matches
+                    },
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
