@@ -57,11 +57,12 @@ class ImageManager {
       ),
     );
   }
-  Widget loadNetworkImage(String url, double height, double width) {
+
+  Widget loadNetworkImage(String endpoints, double height, double width) {
     return CachedNetworkImage(
       width: width,
       height: height,
-      imageUrl: "${AppConstants.baseUrl}/$url",
+      imageUrl: "${AppConstants.baseUrl}/$endpoints",
       placeholder: (context, url) => Image.asset(
         'assets/icons/ic_image_placeholder.png',
       ),

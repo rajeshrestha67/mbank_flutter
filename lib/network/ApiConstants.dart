@@ -47,7 +47,8 @@ static String recentTransaction = "/api/recentTransaction";
 
 class UatCreds {
   // static String baseUrl = "http://172.16.55.3:9091/";
-  static String baseUrl = "http://103.198.9.222:11111/";
+  // static String baseUrl = "http://103.198.9.222:11111/";
+  static String baseUrl = "http://172.16.55.186:8080/";
   static String clientId = "VBMRDWEVFV";
   static String clientSecret = "199204";
 

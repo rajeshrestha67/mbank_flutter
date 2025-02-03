@@ -74,14 +74,14 @@ class _InterBankTransferState extends State<InterBankTransfer> {
                     const SizedBox(height: margin),
                     amountList(),
                     const SizedBox(height: margin),
-                    RecentTransactionView(
+                    /*RecentTransactionView(
                       recentTransactionPojo: RecentTransactionPojo(
                           serviceOf: "",
                           hasAssociatedId: false,
                           hasCategoryId: false,
                           associatedId: 0,
                           categoryId: 0),
-                    )
+                    )*/
                   ],
                 ),
               ),

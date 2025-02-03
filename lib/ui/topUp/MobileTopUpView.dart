@@ -8,11 +8,13 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CashbackApiResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/RecentTransactionApiResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/TopUpResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmDataView.dart';
@@ -20,6 +22,9 @@ import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dar
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
 import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionItem.dart';
+import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionPojo.dart';
+import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionView.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/CashbackPojo.dart';
@@ -101,6 +106,7 @@ class TopupPage extends StatefulWidget {
 class _TopupPageState extends State<TopupPage> {
   late CategoryDetails categoryDetails;
   late Services service;
+  Details? recentTransactionDetails;
 
   List<Services> serviceDetailList = [];
   late Map<String, String> topUpParams;
@@ -213,7 +219,14 @@ class _TopupPageState extends State<TopupPage> {
                 child: Column(
                   children: [
                     inputFieldLayout(context),
-                    recentTransactionView(),
+                    RecentTransactionView(
+                      recentTransactionPojo: RecentTransactionPojo(
+                        serviceOf: "SERVICE",
+                        categoryId: categoryDetails.id,
+                      ),
+                      recentTransactionItem: recentItem,
+                    )
+                    // recentTransactionView(),
                   ],
                 ),
               ),
@@ -222,6 +235,18 @@ class _TopupPageState extends State<TopupPage> {
         ),
       ),
     );
+  }
+
+  void recentItem(Details item) {
+    setState(() {
+      showServicesTypes = true;
+      showAmountView = true;
+      mobileNumber = item.serviceTo.toString();
+      mobileNumberTextController.text = mobileNumber;
+
+      topUpAmount = item.amount.toString();
+      amountController.text = topUpAmount;
+    });
   }
 
   Widget inputFieldLayout(BuildContext context) {
@@ -706,7 +731,6 @@ class _TopupPageState extends State<TopupPage> {
         ));
   }
 
-
   bool mobileNumberTypes(String mobileNumberArgs) {
     AppLog.i("MobileTopUp", "Validating mobile number: $mobileNumberArgs");
 
@@ -739,8 +763,7 @@ class _TopupPageState extends State<TopupPage> {
     if (service.uniqueIdentifier != null) {
       serviceIdentify = service.uniqueIdentifier!;
     }
-    serviceIcon =
-        AppConstants.baseUrl + AppConstants.serviceImage + (service.icon ?? '');
+    serviceIcon = AppConstants.serviceImage + (service.icon ?? '');
     serviceName = service.uniqueIdentifier!;
     this.service = service;
     /* setState(() {
@@ -798,7 +821,6 @@ class _TopupPageState extends State<TopupPage> {
       ),
     );
   }
-
 
 // void mobileNumberValidation(
 //     String phone, Map<String, Services> serviceDetails) {
