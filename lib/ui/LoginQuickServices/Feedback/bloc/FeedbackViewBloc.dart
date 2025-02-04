@@ -12,6 +12,7 @@ class FeedBackBloc extends Bloc<FeedbackEvent, ApiResponseState> {
   FeedBackBloc({required this.feedBackRepository})
       : super(ApiResponseState.loading('')) {
     on<FeedBackRequest>(feedBack);
+    on<FeedBackRequestContactUs>(feedBackContactUs);
   }
 
   feedBack(FeedbackEvent event, Emitter<ApiResponseState> emitter) async {
@@ -24,6 +25,31 @@ class FeedBackBloc extends Bloc<FeedbackEvent, ApiResponseState> {
       try {
         ApiResult<DefaultResponse> defaultResponse =
         await feedBackRepository.feedBack(params, null);
+        defaultResponse.when(
+          success: (DefaultResponse response) async {
+            emitter(ApiResponseState.completed(response));
+          },
+          failure: (AppException ex) async {
+            emitter(ApiResponseState.error(ex));
+          },
+        );
+      } on AppException catch (e) {
+        emitter(ApiResponseState.error(e));
+      }
+    }
+  }
+  feedBackContactUs(FeedbackEvent event, Emitter<ApiResponseState> emitter) async {
+    if (event is FeedBackRequestContactUs) {
+      emitter(ApiResponseState.loading("loading..."));
+      var params = {
+        'email': event.email,
+        'message': event.message,
+        'name':event.name,
+        'number':event.phoneNumber
+      };
+      try {
+        ApiResult<DefaultResponse> defaultResponse =
+        await feedBackRepository.feedBackContactUs(params, null);
         defaultResponse.when(
           success: (DefaultResponse response) async {
             emitter(ApiResponseState.completed(response));

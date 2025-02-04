@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:http/http.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
@@ -9,6 +12,7 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/LoginQuickServices/FeedBackRepository.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/bloc/FeedbackViewBloc.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/bloc/FeedbackViewEvent.dart';
@@ -62,12 +66,23 @@ class _FeedBackViewState extends State<FeedBackView> {
   final phoneNumberController = TextEditingController();
 
   FocusNode emailFocusNode = FocusNode();
-
+  bool isPhoneNumberFieldHidden = false;
   bool emailError = false;
 
   String emailValue = '';
 
   @override
+  void initState() {
+    super.initState();
+    _checkAccessOAuth();
+  }
+  void _checkAccessOAuth() async {
+    OAuth? oAuth = await SharedPreferenceManager.getOAuth();
+    setState(() {
+      isPhoneNumberFieldHidden = oAuth == null;
+    });
+  }
+
   Widget build(BuildContext context){
     return BlocListener<FeedBackBloc, ApiResponseState>(
         listener: (context, state){
@@ -99,8 +114,13 @@ class _FeedBackViewState extends State<FeedBackView> {
       appBar: AppToolbarView(titleName: 'FeedBack Box'),
       body: SafeArea(
         child: SingleChildScrollView(
-          child: Container(
-            child:feedBackForm(),
+          child: GestureDetector(
+            onTap: (){
+              FocusScope.of(context).unfocus();
+            },
+            child: Container(
+              child:feedBackForm(),
+            ),
           ),
         ),
       ),
@@ -108,7 +128,6 @@ class _FeedBackViewState extends State<FeedBackView> {
   }
 
   Widget feedBackForm() {
-    Future<OAuth?> oAuth =  SharedPreferenceManager.getOAuth();
     return Padding(
       padding: const EdgeInsets.all(padding),
       child: Container(
@@ -133,6 +152,46 @@ class _FeedBackViewState extends State<FeedBackView> {
                 style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: 8,),
+              Visibility(
+                visible: isPhoneNumberFieldHidden,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text("Name*"),
+                    AppTextField(
+                      label: '',
+                      keyboardType: TextInputType.text,
+                      controller: nameController,
+                      hasError: emailError,
+                      maxLines: 1,
+                      errorText: "",
+                      onChanged: (value) {
+                        emailValue = value;
+                        setState(() {
+                          emailError = false;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 8),
+                    const Text("Phone Number *"),
+                    AppTextField(
+                      label: '',
+                      keyboardType: TextInputType.number,
+                      controller: phoneNumberController,
+                      hasError: emailError,
+                      maxLines: 1,
+                      errorText: "",
+                      onChanged: (value) {
+                        emailValue = value;
+                        setState(() {
+                          emailError = false;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 8,),
+                  ],
+                ),
+              ),
               const Text("Email *"),
               const SizedBox(height: 8,),
               AppTextField(
@@ -149,7 +208,7 @@ class _FeedBackViewState extends State<FeedBackView> {
                   });
                 },
               ),
-              const SizedBox(height: 8,),
+              const SizedBox(height:8),
               const Text("Description *"),
               const SizedBox(height: 8,),
               AppTextField(
@@ -165,33 +224,63 @@ class _FeedBackViewState extends State<FeedBackView> {
               },
               ),
               const SizedBox(height: 8,),
-              proccedButton(),
-              // GestureDetector(
-              //   onTap: () async {
-              //   },
-              //   child: const CustomButton(titleName: "Proceed")
-              // ),
+              proceedButton(),
             ],
           ),
         ),
       ),
     );
   }
-  Widget proccedButton() {
+  Widget proceedButton() {
     return BlocBuilder<FeedBackBloc, ApiResponseState>(
       builder: (context, state) {
         return GestureDetector(
           onTap: () async {
-            context.read<FeedBackBloc>().add(FeedBackRequest(
-                message: descriptionController.text.toString(),
-                email: emailController.text.toString()
-            ));
+            if (isPhoneNumberFieldHidden == true){
+              if (validateContactUsTextFields()){
+                context.read<FeedBackBloc>().add(FeedBackRequestContactUs(
+                    name: nameController.text.toString(),
+                    phoneNumber: phoneNumberController.text.toString(),
+                    email: emailController.text.toString(),
+                    message: descriptionController.text.toString()
+                ));
+              }
+            }else{
+              if (validateSuggestionTextFields() == true) {
+                context.read<FeedBackBloc>().add(FeedBackRequest(
+                    message: descriptionController.text.toString(),
+                    email: emailController.text.toString()
+                ));
+              }
+            }
           },
-          child: CustomButton(
+          child: const CustomButton(
                titleName: 'Proceed',
           ),
         );
       },
     );
+  }
+  bool validateContactUsTextFields() {
+    String name = nameController.text.toString();
+    String number = phoneNumberController.text.toString();
+    String email = emailController.text.toString();
+    String descr = descriptionController.text.toString();
+    if (name.isNotEmpty && number.isNotEmpty && email.isNotEmpty && descr.isNotEmpty){
+      return true;
+    } else {
+      DialogManager.showErrorDialog(description: "Fields are empty.");
+      return false;
+    }
+  }
+  bool validateSuggestionTextFields() {
+    String email = emailController.text.toString();
+    String descr = descriptionController.text.toString();
+    if (email.isNotEmpty && descr.isNotEmpty){
+      return true;
+    } else {
+      DialogManager.showErrorDialog(description: "Fields are empty.");
+      return false;
+    }
   }
 }
