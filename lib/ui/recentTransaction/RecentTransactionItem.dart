@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/RecentTransactionApiResponse.dart';
@@ -13,42 +14,45 @@ class RecentTransactionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(halfPadding),
-      child: Row(
-        children: [
-          ImageManager().loadNetworkImage(
-            item.iconUrl ?? "",
-            35,
-            35,
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(left: halfPadding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    (item.destination ?? "") + " " + (item.service ?? ""),
-                    style: regularTextStyle(Palette.textColor, true),
-                  ),
-                  Text(
-                      "${AppLocalizations.of(context)!.amount}: ${item.amount} ",
+    return Container(
+      color: Colors.transparent,
+      child: Padding(
+        padding: const EdgeInsets.all(halfPadding),
+        child: Row(
+          children: [
+            ImageManager().loadNetworkImage(
+              item.iconUrl ?? "",
+              35,
+              35,
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(left: halfPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      (item.destination ?? "") + " " + (item.service ?? ""),
+                      style: regularTextStyle(Palette.textColor, true),
+                    ),
+                    Text(
+                        "${AppLocalizations.of(context)!.amount}: ${item.amount} ",
+                        style: smallTextStyle(
+                          Palette.textColor,
+                        )),
+                    Text(
+                      "${item.date}",
                       style: smallTextStyle(
                         Palette.textColor,
-                      )),
-                  Text(
-                    "${item.date}",
-                    style: smallTextStyle(
-                      Palette.textColor,
-                    ),
-                  )
-                ],
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
-          ),
-          showStatus(item)
-        ],
+            showStatus(item)
+          ],
+        ),
       ),
     );
   }
