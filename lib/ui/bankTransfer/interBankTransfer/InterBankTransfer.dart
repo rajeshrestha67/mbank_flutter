@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/bankTransfer/bankList/BankListView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/widgets/AmountChip.dart';
 
@@ -42,8 +46,7 @@ class _InterBankTransferState extends State<InterBankTransfer> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Stack(children: [
-        CurvedToolBar(
-            titleName: AppLocalizations.of(context)!.bankTransfer),
+        CurvedToolBar(titleName: AppLocalizations.of(context)!.bankTransfer),
         Padding(
           padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Container(
@@ -78,6 +81,8 @@ class _InterBankTransferState extends State<InterBankTransfer> {
                       const SizedBox(height: margin),
                       amountList(),
                       const SizedBox(height: margin),
+                      proceedBtn(),
+
                       /*RecentTransactionView(
                         recentTransactionPojo: RecentTransactionPojo(
                             serviceOf: "",
@@ -97,8 +102,22 @@ class _InterBankTransferState extends State<InterBankTransfer> {
     );
   }
 
+  Widget proceedBtn() {
+    return AppButton(
+        text: "Proceed",
+        onPressed: () {
+          Toastutils.showToast("proceed btn clicked");
+        });
+  }
+
   Widget selectBankView() {
-    return AppSpinner(title: AppLocalizations.of(context)!.selectBank);
+    return GestureDetector(
+        onTap: () {
+          Navigator.push(context, MaterialPageRoute(builder: (context) {
+            return const BankListView(isCoop: false);
+          }));
+        },
+        child: AppSpinner(title: AppLocalizations.of(context)!.selectBank));
   }
 
   Widget destinationAccountHolderView() {
@@ -143,7 +162,7 @@ class _InterBankTransferState extends State<InterBankTransfer> {
   Widget amountList() {
     List<String> amountList = ["100", "200", "500", "1000", "2000", "5000"];
     return SizedBox(
-      height: 50,
+      height: 40,
       child: ListView.builder(
           itemCount: amountList.length,
           scrollDirection: Axis.horizontal,

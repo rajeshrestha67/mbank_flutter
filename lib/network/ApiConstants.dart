@@ -30,8 +30,10 @@ class ApiConstants {
   static String offerAndServices = "get/serviceapp";
   static String revenueDetails = "api/governmentpayment/revenueDetail";
   static String qrMerchantLists = "get/qPayMerchantDetails";
-  static String dataPackPackage = "api/data_pack/packages"; //params: "service_identifier"
-  static String dataPackPay = "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin
+  static String dataPackPackage =
+      "api/data_pack/packages"; //params: "service_identifier"
+  static String dataPackPay =
+      "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin
 
   static String serviceApp = "get/serviceapp"; // header client = clientId;
   static String loadApp = "get/loanapp";
@@ -39,10 +41,9 @@ class ApiConstants {
   static String getPdf = "api/gettransactionreceiptpdf";
   static String cashback = "api/cashback/get";
 
-
-
-  static String transactionHistory = "api/transactionhistory"; // params mpin, page_no, fromDate, toDate
-static String recentTransaction = "/api/recentTransaction";
+  static String transactionHistory = "api/transactionhistory";
+  static String recentTransaction = "api/recentTransaction";
+  static String bankList = "api/ips/bank";
 }
 
 class UatCreds {
@@ -52,7 +53,7 @@ class UatCreds {
   static String clientId = "VBMRDWEVFV";
   static String clientSecret = "199204";
 
-  /*static String baseUrl = "https://www.mbank.com.np/";
+/*static String baseUrl = "https://www.mbank.com.np/";
   static String clientId = "JGUPGKBN2M";
   static String clientSecret = "205249";*/
 }

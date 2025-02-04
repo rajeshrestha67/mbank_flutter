@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 
+import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
 
 class CustomButton extends StatefulWidget {
@@ -21,7 +22,7 @@ class _CustomButtonState extends State<CustomButton> {
         height: 35,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
+            borderRadius: const BorderRadius.all(Radius.circular(buttonRadius)),
             color: Palette.primaryColor),
         child: Center(
           child: Text(

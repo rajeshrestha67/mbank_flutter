@@ -310,8 +310,11 @@ class _FundTransferPageState extends State<FundTransferPage> {
             }
           });
         },
-        child: CustomButton(
-          titleName: AppLocalizations.of(context)!.fundTransfer,
+        child: Padding(
+          padding: const EdgeInsets.all(halfPadding),
+          child: CustomButton(
+            titleName: AppLocalizations.of(context)!.fundTransfer,
+          ),
         ),
       ),
     );

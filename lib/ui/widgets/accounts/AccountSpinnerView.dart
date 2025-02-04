@@ -85,7 +85,8 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
 
   // Widget accountSpinnerView(List<AccountDetail> accountDetailsList) {
   Widget accountSpinnerView(CustomerDetails customerDetails) {
-    List<AccountDetail> accountDetailsList = customerDetails.accountDetail ?? [];
+    List<AccountDetail> accountDetailsList =
+        customerDetails.accountDetail ?? [];
 
     List<String> accountNumberList = [];
 
@@ -104,7 +105,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
       height: 90,
       // margin: const EdgeInsets.symmetric(vertical: 10.0),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24.0),
+        borderRadius: BorderRadius.circular(accountSpinnerCardRadius),
         color: Theme.of(context).colorScheme.primary,
       ),
       child: Column(
