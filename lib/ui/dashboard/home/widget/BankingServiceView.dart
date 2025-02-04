@@ -6,7 +6,7 @@ import '../../../../configs/Dimens.dart';
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
 import '../../../../network/base/ApiResponseState.dart';
 import '../../../../support/constants/BankingServiceConstants.dart';
-import '../../../bankTransfer/SendMoneyView.dart';
+import '../../../bankTransfer/BankTransferView.dart';
 import '../../../bankTransfer/fundTransfer/FundTransferView.dart';
 import '../../../immediateService/ImmediateServiceScreen.dart';
 import '../bloc/HomeBloc.dart';
@@ -98,7 +98,7 @@ class _BankingServiceViewState extends State<BankingServiceView> {
 
       case BankingServiceConstants.bank_transfer:
       //startActivity(new Intent(getContext(), SendMoneyActivity.class));
-        view = const SendMoneyView();
+        view = const BankTransferView();
         break;
       case BankingServiceConstants.load_fund:
       //startActivity(new Intent(getContext(), LoadFundActivity.class));

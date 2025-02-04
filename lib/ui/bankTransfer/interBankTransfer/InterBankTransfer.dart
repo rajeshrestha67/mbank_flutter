@@ -3,6 +3,7 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/widgets/AmountChip.dart';
 
@@ -39,56 +40,60 @@ class _InterBankTransferState extends State<InterBankTransfer> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppToolbarView(titleName: AppLocalizations.of(context)!.realTimeBankTransfer),
-      body: SafeArea(
-        child: Container(
-          color: Palette.getBackgroundColorWithOpacity(),
-          child: Padding(
-            padding: const EdgeInsets.all(halfPadding),
-            child: Card(
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(cardRadius)),
-              child: Padding(
-                padding: const EdgeInsets.all(padding),
-                child: Column(
-                  children: [
-                    AccountSpinnerView(
-                      onAccountSelected: (AccountDetail accountDetails) {
-                        AppLog.i(tag,
-                            "on account selected: ${accountDetails.mainCode}");
-                        //setState(() {
-                        selectedAccount = accountDetails;
-                        selectedAccountError = false;
-                        //});
-                      },
-                    ),
-                    const SizedBox(height: margin * 1.5),
-                    selectBankView(),
-                    const SizedBox(height: margin),
-                    destinationAccountHolderView(),
-                    const SizedBox(height: margin),
-                    accountHoldersName(),
-                    const SizedBox(height: margin),
-                    amountView(),
-                    const SizedBox(height: margin),
-                    amountList(),
-                    const SizedBox(height: margin),
-                    /*RecentTransactionView(
-                      recentTransactionPojo: RecentTransactionPojo(
-                          serviceOf: "",
-                          hasAssociatedId: false,
-                          hasCategoryId: false,
-                          associatedId: 0,
-                          categoryId: 0),
-                    )*/
-                  ],
+    return SafeArea(
+      child: Stack(children: [
+        CurvedToolBar(
+            titleName: AppLocalizations.of(context)!.bankTransfer),
+        Padding(
+          padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
+          child: Container(
+            color: Palette.getBackgroundColorWithOpacity(),
+            child: Padding(
+              padding: const EdgeInsets.all(halfPadding),
+              child: Card(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(cardRadius)),
+                child: Padding(
+                  padding: const EdgeInsets.all(padding),
+                  child: Column(
+                    children: [
+                      AccountSpinnerView(
+                        onAccountSelected: (AccountDetail accountDetails) {
+                          AppLog.i(tag,
+                              "on account selected: ${accountDetails.mainCode}");
+                          //setState(() {
+                          selectedAccount = accountDetails;
+                          selectedAccountError = false;
+                          //});
+                        },
+                      ),
+                      const SizedBox(height: margin * 1.5),
+                      selectBankView(),
+                      const SizedBox(height: margin),
+                      destinationAccountHolderView(),
+                      const SizedBox(height: margin),
+                      accountHoldersName(),
+                      const SizedBox(height: margin),
+                      amountView(),
+                      const SizedBox(height: margin),
+                      amountList(),
+                      const SizedBox(height: margin),
+                      /*RecentTransactionView(
+                        recentTransactionPojo: RecentTransactionPojo(
+                            serviceOf: "",
+                            hasAssociatedId: false,
+                            hasCategoryId: false,
+                            associatedId: 0,
+                            categoryId: 0),
+                      )*/
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
+        )
+      ]),
     );
   }
 
@@ -98,15 +103,15 @@ class _InterBankTransferState extends State<InterBankTransfer> {
 
   Widget destinationAccountHolderView() {
     return AppTextField(
-        label: AppLocalizations.of(context)!.destinationAccountNumber,
-        keyboardType: TextInputType.text,
-        controller: destinationAccountNumberController,
-        hasError: destinationAccountNumberError,
-        errorText: destinationAccountNumberError
-            ? AppLocalizations.of(context)!.destinationAccountNumberError
-            : "",
-        onChanged: (value) {},
-        maxLines: 1,
+      label: AppLocalizations.of(context)!.destinationAccountNumber,
+      keyboardType: TextInputType.text,
+      controller: destinationAccountNumberController,
+      hasError: destinationAccountNumberError,
+      errorText: destinationAccountNumberError
+          ? AppLocalizations.of(context)!.destinationAccountNumberError
+          : "",
+      onChanged: (value) {},
+      maxLines: 1,
     );
   }
 
@@ -116,8 +121,9 @@ class _InterBankTransferState extends State<InterBankTransfer> {
         keyboardType: TextInputType.text,
         controller: accountHoldersNameController,
         hasError: accountHoldersNameError,
-        errorText:
-            accountHoldersNameError ? AppLocalizations.of(context)!.accountHoldersNameErrorMsg : "",
+        errorText: accountHoldersNameError
+            ? AppLocalizations.of(context)!.accountHoldersNameErrorMsg
+            : "",
         onChanged: (value) {},
         maxLines: 1);
   }
@@ -128,7 +134,8 @@ class _InterBankTransferState extends State<InterBankTransfer> {
         keyboardType: TextInputType.number,
         controller: amountController,
         hasError: amountError,
-        errorText: amountError ? AppLocalizations.of(context)!.amountEmptyMsg : "",
+        errorText:
+            amountError ? AppLocalizations.of(context)!.amountEmptyMsg : "",
         onChanged: (value) {},
         maxLines: 1);
   }

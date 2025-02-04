@@ -27,7 +27,7 @@ const double categoryItemHeight = 76;
 
 const double cardRadius = 15;
 const double loginCardRadius = 100;
-const double editTextRadius = 15;
+const double editTextRadius = 5;
 const double containerRadius = 6;
 
 const double mediumHeadingSize = 18;
@@ -46,4 +46,7 @@ const double smallPadding = 12;
 const double largeMargin = 32;
 const double mediumMarin = 16;
 const double smallMargin = 8;
+
+
+const double curvedToolbarBottomMargin = 50;
 

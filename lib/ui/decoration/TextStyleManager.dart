@@ -48,12 +48,12 @@ TextStyle smallTextStyle(Color textColor) {
       fontWeight: regularText);
 }
 
-TextStyle mediumTextStyle(Color textColor) {
+TextStyle mediumTextStyle(Color textColor, bool isBold) {
   return TextStyle(
       color: textColor,
       fontFamily: Strings.fontFamily,
       fontSize: mediumTextSize,
-      fontWeight: mediumFontWeight);
+      fontWeight: (isBold) ? boldText : mediumFontWeight);
 }
 
 TextStyle ltMediumTextStyle(Color textColor) {

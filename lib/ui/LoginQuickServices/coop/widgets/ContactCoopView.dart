@@ -131,7 +131,7 @@ class _ContactCoopViewState extends State<ContactCoopView> {
             const SizedBox(height: 10),
             Text(
               "Contact Us For Any Queries",
-              style: mediumTextStyle(headingColor!),
+              style: mediumTextStyle(headingColor!, false),
             )
           ],
         ),

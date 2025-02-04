@@ -4,7 +4,7 @@ import 'package:local_auth/local_auth.dart';
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
 import '../biometricSetup/BiometricSetupPromptDialog.dart';
-import '../custom/appToolbar/CurveToolbar.dart';
+import '../custom/appToolbar/CurvedToolbar.dart';
 
 class PaymentOptionView extends StatefulWidget {
   const PaymentOptionView({Key? key}) : super(key: key);
@@ -49,7 +49,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
           color: Palette.primaryColor.withOpacity(0.1),
           child: Column(
             children: [
-              const CurveToolBar(),
+              CurvedToolBar(),
               const SizedBox(
                 height: 40,
               ),
@@ -76,7 +76,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                               child: Container(
                                 width: 100,
                                 height: 100,
-                                decoration:  BoxDecoration(
+                                decoration: BoxDecoration(
                                     color: Palette.primaryColor,
                                     shape: BoxShape.circle),
                                 child: Center(
@@ -102,7 +102,6 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                                       color: Palette.textColor,
                                       fontSize: 12,
                                       fontFamily: Strings.fontFamily,
-
                                       fontWeight: FontWeight.bold),
                                 ),
                               ),
@@ -128,7 +127,6 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                                   color: Palette.textColor,
                                   fontSize: 12,
                                   fontFamily: Strings.fontFamily,
-
                                   fontWeight: FontWeight.normal),
                             )),
                       ),
@@ -153,7 +151,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
       },
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children:  [
+        children: [
           Center(
               child: Icon(
             Icons.dialpad,
@@ -170,7 +168,6 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                   color: Palette.primaryColor,
                   fontSize: 14,
                   fontFamily: Strings.fontFamily,
-
                   fontWeight: FontWeight.bold),
             ),
           )

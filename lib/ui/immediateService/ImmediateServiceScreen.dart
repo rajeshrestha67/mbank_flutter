@@ -11,7 +11,7 @@ class ImmediateServiceScreen extends StatelessWidget {
       body: Center(
         child: Text(
           "Service under construction",
-          style: mediumTextStyle(Palette.accentColor),
+          style: mediumTextStyle(Palette.accentColor, false),
         ),
       ),
     );

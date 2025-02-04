@@ -798,7 +798,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                   children: [
                                     Center(
                                         child: Image.asset(
-                                      'assets/icons/Ic_bank_transfer.png',
+                                      'assets/icons/ic_bank_transfer.png',
                                       height: 20,
                                       width: 20,
                                       // color: Palette.primaryColor,

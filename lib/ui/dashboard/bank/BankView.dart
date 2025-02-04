@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/ui/balanceInfo/BalanceInquiry.dart';
-import 'package:mbank_app_flutter/ui/bankTransfer/SendMoneyView.dart';
+import 'package:mbank_app_flutter/ui/bankTransfer/BankTransferView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/bank/model/BankingDetails.dart';
 import 'package:mbank_app_flutter/ui/loanInfo/LoanInfoView.dart';
 import 'package:mbank_app_flutter/ui/profileDetails/ProfileDetailsView.dart';
@@ -196,7 +196,7 @@ class _BankViewState extends State<BankView> {
         page = const FundTransferView();
         break;
       case 6:
-        page = const SendMoneyView();
+        page = const BankTransferView();
         break;
       default:
         page = const BankView(); // default item when no matching category found

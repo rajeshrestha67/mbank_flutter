@@ -6,7 +6,7 @@ import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/support/constants/BankingServiceConstants.dart';
-import 'package:mbank_app_flutter/ui/bankTransfer/SendMoneyView.dart';
+import 'package:mbank_app_flutter/ui/bankTransfer/BankTransferView.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/fundTransfer/FundTransferView.dart';
 import 'package:mbank_app_flutter/ui/banner/footerBanner/FooterBannerView.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/CategoryServiceView.dart';

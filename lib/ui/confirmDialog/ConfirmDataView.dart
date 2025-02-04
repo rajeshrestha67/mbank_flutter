@@ -45,7 +45,7 @@ class _ConfirmDataViewState extends State<ConfirmDataView> {
               const SizedBox(height: margin),
               Text(
                 localization.confirmYourPaymentDetails,
-                style: mediumTextStyle(Palette.black),
+                style: mediumTextStyle(Palette.black, false),
               ),
               const SizedBox(height: margin),
               ListView.builder(
