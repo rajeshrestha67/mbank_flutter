@@ -21,4 +21,15 @@ class FeedBackRepository{
     }
   }
 
+  Future<ApiResult<DefaultResponse>> feedBackContactUs(
+      dynamic queryParamsArgs, dynamic bodyParams) async {
+    try {
+      final response =
+      await networkService.post(ApiConstants.feedbackSubmitContactUs,queryParamsArgs, null,null);
+      return ApiResult.success(data: DefaultResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
+
 }
