@@ -7,21 +7,20 @@ import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/QrMerchant/bloc/QrMerchantViewBlocEvent.dart';
 
 
-
 class QrMerchantBloc extends Bloc<QrMerchantViewBlocEvent, ApiResponseState> {
   final QrMerchantRepository qrMerchantRepository;
 
   QrMerchantBloc({required this.qrMerchantRepository})
       : super(ApiResponseState.loading("")) {
-    on<FetchAllQrMerchantLists>(fetchAllQrMerchantLists);
+    on<FetchAllQrMerchantDetailsEvent>(fetchAllQrMerchantLists);
   }
   void fetchAllQrMerchantLists(
-      FetchAllQrMerchantLists event, Emitter<ApiResponseState> emitter) async {
+      FetchAllQrMerchantDetailsEvent event, Emitter<ApiResponseState> emitter) async {
     emitter(ApiResponseState.loading("Loading Fetching Events"));
     try {
-      Map<String, String>params={
-        'pageNo': "0",
-        'merchantName' : ""
+       var params={
+        'pageNo': event.page,
+        'merchantName' : event.merchant,
       };
       ApiResult<QrMerchantListResponse> apiResult =
       await qrMerchantRepository.fetchQrMerchantDetails(params);

@@ -135,7 +135,7 @@ class _LoginPageState extends State<LoginPage> {
     {
       'icon': 'assets/icons/ic_feedback.png',
       'title': 'Feedback',
-      'destination': const FeedBackView(),
+      'destination': const LoginFeedBackView(),
     },
   ];
 
@@ -174,16 +174,21 @@ class _LoginPageState extends State<LoginPage> {
           decoration: linearGradient(context),
         ),
         SingleChildScrollView(
-          child: Column(
-            children: [
-              actionButton(),
-              loginInputView(context),
-              quickServices(),
-              BannerView(
-                type: BannerType.WithType,
-                bannerService: BannerService.LoginScreenImage,
-              ),
-            ],
+          child: GestureDetector(
+            onTap: (){
+              FocusScope.of(context).unfocus();
+            },
+            child: Column(
+              children: [
+                actionButton(),
+                loginInputView(context),
+                quickServices(),
+                BannerView(
+                  type: BannerType.WithType,
+                  bannerService: BannerService.LoginScreenImage,
+                ),
+              ],
+            ),
           ),
         ),
       ],
