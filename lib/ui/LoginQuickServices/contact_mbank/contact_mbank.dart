@@ -54,35 +54,41 @@ class _ContactMbankState extends State<ContactMbank> {
   Widget contactDetails() {
     return Padding(
       padding: const EdgeInsets.only(
-          top: extraDoublePadding, left: padding, right: padding),
+          top: doublePadding, left: padding, right: padding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SizedBox(height: 8,),
           const ContactUsContainer(
             title: 'Phone:',
             body: '+977-9804201067',
             icon: Icons.phone,
           ),
+          SizedBox(height: 8,),
           const ContactUsContainer(
             title: 'Email:',
             body: 'info@mbank.com.np',
             icon: Icons.mail,
           ),
+          SizedBox(height: 8,),
           const ContactUsContainer(
             title: 'Address:',
             body: 'Kattyani chowk, Mid-Baneshwor, \nkathmandu, Nepal',
             icon: Icons.location_on_rounded,
           ),
+          SizedBox(height: 8,),
           const ContactUsContainer(
             title: 'Facebook:',
             body: 'https://www.facebook.com/\nmbank.technologies',
             icon: Icons.facebook,
           ),
+          SizedBox(height: 8,),
           const ContactUsContainer(
             title: 'Web:',
             body: 'www.mbank.com.np',
             icon: Icons.language,
           ),
+          SizedBox(height: 8,),
           const Padding(
             padding: EdgeInsets.all(8.0),
             child: Text(
@@ -93,9 +99,10 @@ class _ContactMbankState extends State<ContactMbank> {
               ),
             ),
           ),
+          SizedBox(height: 8,),
           Container(
             color: Colors.blue,
-            height: MediaQuery.of(context).size.height * 0.6,
+            // height: MediaQuery.of(context).size.height * 0.6,
             width: MediaQuery.of(context).size.width,
             child: const Text('For Map'),
           ),
@@ -113,6 +120,7 @@ class _ContactMbankState extends State<ContactMbank> {
       forceElevated: true,
       expandedHeight: expandableHeight,
       stretch: true,
+      centerTitle: true,
       flexibleSpace: FlexibleSpaceBar(
         background: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -274,29 +282,34 @@ class ContactUsContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: extraSmallMargin),
+      // margin: const EdgeInsets.symmetric(vertical: extraSmallMargin),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Card(
             elevation: 3,
-            child: Icon(
-              icon,
-              size: 20,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: padding),
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
+            child: SizedBox(
+              height: 40,
+              width: 40,
+              child: Padding(
+                padding: const EdgeInsets.all(extraSmallPadding),
+                child: Icon(
+                  icon,
+                  size: 24,
+                ),
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: padding),
+          SizedBox(width: 8,),
+          Text(
+            title,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          SizedBox(width: 8,),
+          Flexible(
             child: Text(
               body,
             ),

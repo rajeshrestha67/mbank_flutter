@@ -60,13 +60,20 @@ class _ContactCoopViewState extends State<ContactCoopView> {
       forceElevated: true,
       expandedHeight: 200,
       stretch: true,
+      centerTitle: true,
       flexibleSpace: FlexibleSpaceBar(
-        title: Text(
-          details?.bankName ?? '',
-          style: TextStyle(
-            fontSize: 16,
-            color: headingColor!,
-            fontWeight: FontWeight.bold,
+        title: Padding(
+          padding: EdgeInsets.only(
+            left: 8,right: 8
+          ),
+          child: Text(
+            details?.bankName ?? '',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 15,
+              color: headingColor!,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
         collapseMode: CollapseMode.pin,
@@ -157,14 +164,21 @@ class ContactUsContainer extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: extraSmallMargin),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        // mainAxisAlignment: MainAxisAlignment.start,
+        // crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Card(
             elevation: 3,
-            child: Icon(
-              icon,
-              size: 30,
+            child: SizedBox(
+              height: 40,
+              width: 40,
+              child: Padding(
+                padding: const EdgeInsets.all(extraSmallPadding),
+                child: Icon(
+                  icon,
+                  size: 24,
+                ),
+              ),
             ),
           ),
           Expanded(
