@@ -1,24 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/BankListApiResponse.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/bankList/BankListView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
-import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/widgets/AmountChip.dart';
 
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../support/utils/extensions/AppLog.dart';
-import '../../recentTransaction/RecentTransactionView.dart';
-import '../../recentTransaction/RecentTransactionPojo.dart';
 import '../../widgets/accounts/AccountSpinnerView.dart';
-
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 const String tag = "InterBankTransfer";
 
@@ -35,6 +30,11 @@ class _InterBankTransferState extends State<InterBankTransfer> {
   bool destinationAccountNumberError = false;
   bool accountHoldersNameError = false;
   bool amountError = false;
+
+  final formKey = GlobalKey<FormState>();
+  final destinationAccountKey = GlobalKey<FormFieldState>();
+  final accountHoldersNameKey = GlobalKey<FormFieldState>();
+  final amountKey = GlobalKey<FormFieldState>();
 
   TextEditingController accountHoldersNameController = TextEditingController();
   TextEditingController destinationAccountNumberController =
@@ -61,40 +61,43 @@ class _InterBankTransferState extends State<InterBankTransfer> {
                     borderRadius: BorderRadius.circular(cardRadius)),
                 child: Padding(
                   padding: const EdgeInsets.all(padding),
-                  child: Column(
-                    children: [
-                      AccountSpinnerView(
-                        onAccountSelected: (AccountDetail accountDetails) {
-                          AppLog.i(tag,
-                              "on account selected: ${accountDetails.mainCode}");
-                          //setState(() {
-                          selectedAccount = accountDetails;
-                          selectedAccountError = false;
-                          //});
-                        },
-                      ),
-                      const SizedBox(height: margin * 1.5),
-                      selectBankView(),
-                      const SizedBox(height: margin),
-                      destinationAccountHolderView(),
-                      const SizedBox(height: margin),
-                      accountHoldersName(),
-                      const SizedBox(height: margin),
-                      amountView(),
-                      const SizedBox(height: margin),
-                      amountList(),
-                      const SizedBox(height: margin),
-                      proceedBtn(),
+                  child: Form(
+                    key: formKey,
+                    child: Column(
+                      children: [
+                        AccountSpinnerView(
+                          onAccountSelected: (AccountDetail accountDetails) {
+                            AppLog.i(tag,
+                                "on account selected: ${accountDetails.mainCode}");
+                            //setState(() {
+                            selectedAccount = accountDetails;
+                            selectedAccountError = false;
+                            //});
+                          },
+                        ),
+                        const SizedBox(height: margin * 1.5),
+                        selectBankView(),
+                        const SizedBox(height: margin),
+                        destinationAccountHolderView(),
+                        const SizedBox(height: margin),
+                        accountHoldersName(),
+                        const SizedBox(height: margin),
+                        amountView(),
+                        const SizedBox(height: margin),
+                        amountList(),
+                        const SizedBox(height: margin),
+                        proceedBtn(),
 
-                      /*RecentTransactionView(
-                        recentTransactionPojo: RecentTransactionPojo(
-                            serviceOf: "",
-                            hasAssociatedId: false,
-                            hasCategoryId: false,
-                            associatedId: 0,
-                            categoryId: 0),
-                      )*/
-                    ],
+                        /*RecentTransactionView(
+                          recentTransactionPojo: RecentTransactionPojo(
+                              serviceOf: "",
+                              hasAssociatedId: false,
+                              hasCategoryId: false,
+                              associatedId: 0,
+                              categoryId: 0),
+                        )*/
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -109,7 +112,9 @@ class _InterBankTransferState extends State<InterBankTransfer> {
     return AppButton(
         text: "Proceed",
         onPressed: () {
-          Toastutils.showToast("proceed btn clicked");
+          if (formKey.currentState!.validate()) {
+            Toastutils.showToast("data validated");
+          }
         });
   }
 
@@ -139,38 +144,51 @@ class _InterBankTransferState extends State<InterBankTransfer> {
       label: AppLocalizations.of(context)!.destinationAccountNumber,
       keyboardType: TextInputType.text,
       controller: destinationAccountNumberController,
-      hasError: destinationAccountNumberError,
-      errorText: destinationAccountNumberError
-          ? AppLocalizations.of(context)!.destinationAccountNumberError
-          : "",
-      onChanged: (value) {},
       maxLines: 1,
+      formFieldKey: destinationAccountKey,
+      onChanged: (value) {},
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return "Please enter Destination Account Number";
+        }
+        return null;
+      },
     );
   }
 
   Widget accountHoldersName() {
     return AppTextField(
-        label: AppLocalizations.of(context)!.accountHolderName,
-        keyboardType: TextInputType.text,
-        controller: accountHoldersNameController,
-        hasError: accountHoldersNameError,
-        errorText: accountHoldersNameError
-            ? AppLocalizations.of(context)!.accountHoldersNameErrorMsg
-            : "",
-        onChanged: (value) {},
-        maxLines: 1);
+      label: AppLocalizations.of(context)!.accountHolderName,
+      keyboardType: TextInputType.text,
+      controller: accountHoldersNameController,
+      maxLines: 1,
+      formFieldKey: accountHoldersNameKey,
+      onChanged: (value) {},
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return "Account Holder's name is required";
+        }
+        return null;
+      },
+    );
   }
 
   Widget amountView() {
     return AppTextField(
-        label: AppLocalizations.of(context)!.amount,
-        keyboardType: TextInputType.number,
-        controller: amountController,
-        hasError: amountError,
-        errorText:
-            amountError ? AppLocalizations.of(context)!.amountEmptyMsg : "",
-        onChanged: (value) {},
-        maxLines: 1);
+      label: AppLocalizations.of(context)!.amount,
+      keyboardType: TextInputType.number,
+      controller: amountController,
+      hasError: amountError,
+      maxLines: 1,
+      formFieldKey: amountKey,
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return "Please enter amount";
+        }
+        return null;
+      },
+      onChanged: (value) {},
+    );
   }
 
   Widget amountList() {

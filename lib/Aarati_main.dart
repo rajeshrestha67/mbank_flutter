@@ -9,6 +9,7 @@ void main() {
   String clientSecret = "172747";
   String baseUrl = "https://www.mbank.com.np/";
 
+
   final aaratiConfig = FlavorConfig(
     clientId: ApiConstants.isProductionMode ? clientId : UatCreds.clientId,
     clientSecret:

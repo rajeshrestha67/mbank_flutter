@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 
 import '../../../configs/Palette.dart';
 
@@ -20,6 +21,9 @@ class AppTextField extends StatefulWidget {
 
   //final List<TextInputFormatter> inputFormatters;
   final String? Function(String?)? validator;
+
+  final GlobalKey<FormFieldState>? formFieldKey;
+
   final Function onChanged;
 
   const AppTextField({
@@ -29,6 +33,7 @@ class AppTextField extends StatefulWidget {
     required this.onChanged,
     this.errorText,
     this.textInputAction = TextInputAction.done,
+    this.formFieldKey,
     this.validator,
     this.hasError = false,
     this.keyboardType = TextInputType.text,
@@ -65,8 +70,6 @@ class AppTextFieldState extends State<AppTextField> {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        /*  Text(widget.label),
-        const SizedBox(height: halfMargin),*/
         TextFormField(
           controller: widget.controller,
           keyboardType: widget.keyboardType,
@@ -75,8 +78,13 @@ class AppTextFieldState extends State<AppTextField> {
           focusNode: focusNode,
           maxLines: widget.maxLines,
           validator: widget.validator,
+          key: widget.formFieldKey,
           onChanged: (text) {
             widget.onChanged(text);
+            if (widget.formFieldKey != null) {
+              Toastutils.showToast("AppTextField $text");
+              validateField(widget.formFieldKey!);
+            }
             //requestFocus();
           },
           onTap: () {
@@ -129,6 +137,12 @@ class AppTextFieldState extends State<AppTextField> {
       return Palette.borderColor;
     } else {
       return Palette.borderColor;
+    }
+  }
+
+  void validateField(GlobalKey<FormFieldState> fieldKey) {
+    if (fieldKey.currentState != null) {
+      fieldKey.currentState!.validate(); // Validate only the specific field
     }
   }
 }
