@@ -112,8 +112,7 @@ class _AccountInfoViewPageState extends State<AccountInfoViewPage>
       listener: (context, state) {
         switch (state.status) {
           case Status.loading:
-            LoadingDialog.show(context,
-                key: const ObjectKey("requesting AccountInfo.."));
+            LoadingDialog.show(context, key: const ObjectKey("requesting AccountInfo.."));
             break;
           case Status.completed:
             LoadingDialog.hide(context);

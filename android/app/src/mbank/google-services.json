@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "735268734703",
+    "firebase_url": "https://htandroid-cbd8e.firebaseio.com",
+    "project_id": "htandroid-cbd8e",
+    "storage_bucket": "htandroid-cbd8e.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:735268734703:android:c1a1ac200a31eda8",
+        "android_client_info": {
+          "package_name": "com.hamrotech.mbank"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "735268734703-vjsus2b8f24rmc2t7j9587ie7ppneivn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZrLAmgcqeJcMEojFCpAoult9SMtwQjEA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "735268734703-blkiuk8aioiaocubetu7a9v8huqevf79.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

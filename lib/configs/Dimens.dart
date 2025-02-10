@@ -28,7 +28,7 @@ const double categoryItemHeight = 76;
 const double cardRadius = 15;
 const double accountSpinnerCardRadius = 15;
 const double loginCardRadius = 100;
-const double editTextRadius = 5;
+const double textFieldRadius = 15;
 const double buttonRadius = 5;
 const double containerRadius = 6;
 

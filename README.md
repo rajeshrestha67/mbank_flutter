@@ -15,8 +15,42 @@ For help getting started with Flutter, view our
 [online documentation](https://flutter.dev/docs), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
 
+////////////////////////////////////////
+steps to make new module
+///////////////////////////////////////
+
+1. create new assets directory eg : mbank
+2. create new main file under lib dir: mbank_main
+    - change clientId, clientSecret, (base url is same for all client)
+    - set asset dir name eg: assetDir: 'mbank'
+    - change theme colors
+3. create flutter_launcher_icons-"moduleName".yaml file
+    - eg: flutter_launcher_icons-mbank.yaml
+    - change assets directory 
+    - add assets path in pubspec.yaml  - assets/mbank/
+
+4. run following command
+    - flutter pub run flutter_launcher_icons:main -f flutter_launcher_icons*
+    - (this will create all icons, creates icons for new and recreates for existing) (need to create only new, no need to recreate older ones)
+5. Generate Flavor
+    - Click on Flavor (near run button)
+   - edit configuration 
+   - click + button on Top Left 
+   - click Flutter 
+   - give module name:  eg: "Flavor: mBank"
+   - entry point: mbank_main.dart (select from lib dir)
+   - additional run args: --flavor mBank
+
+Note : Don't forget to check "Store as project file" on top Right
+
+add flavor in
+   - android/app/build.gradle
 
 
-
+////////////////////////////////////////////////////////////////////////////
 run this command after adding the localization text in terminal
 flutter gen-l10n
+
+////////////////////////////////////////////////////////////////////////////
+localization package
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';

@@ -76,12 +76,27 @@ android {
             storeFile file(keystoreProperties['storeFile_microBanking'])
             storePassword keystoreProperties['storePassword_microBanking']
         }
+
+        //remove this block after development is completed
+        create("hamrotech") {
+            keyAlias keystoreProperties['keyAlias_microBanking']
+            keyPassword keystoreProperties['keyPassword_microBanking']
+            storeFile file(keystoreProperties['storeFile_microBanking'])
+            storePassword keystoreProperties['storePassword_microBanking']
+        }
     }
 
 
     flavorDimensions "app"
 
     productFlavors {
+        mbank {
+            dimension "app"
+            applicationId "com.hamrotech.mbank"
+            versionCode 1
+            versionName "1.0"
+            signingConfig signingConfigs.microBanking
+        }
         aarati {
             dimension "app"
             applicationId "com.microbanking.aarati"

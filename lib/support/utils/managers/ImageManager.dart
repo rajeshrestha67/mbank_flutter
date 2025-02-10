@@ -58,7 +58,7 @@ class ImageManager {
     );
   }
 
-  Widget loadNetworkImage(String endpoints, double height, double width) {
+  Widget loadNetworkImage(String? endpoints, double height, double width) {
     return CachedNetworkImage(
       width: width,
       height: height,

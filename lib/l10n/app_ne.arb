@@ -232,7 +232,8 @@
   "loadingTransactionHistory": "लेनदेन इतिहास लोड हुँदै छ",
   "noTransactionHistory": "चयन गरिएको मितिका लागि कुनै लेनदेन इतिहास फेला परेन।",
   "transactionIdentifier": "लेनदेन पहिचानकर्ता",
-  "status": "स्थिति"
+  "status": "स्थिति",
+  "selectBank": "Select Bank"
 
 
 }

@@ -19,7 +19,7 @@ BoxDecoration getRoundEdgesBottom(BuildContext context) {
 BoxDecoration border(Color color) {
   return BoxDecoration(
       borderRadius: const BorderRadius.all(
-        Radius.circular(editTextRadius),
+        Radius.circular(textFieldRadius),
       ),
       border: Border.all(color: color, width: borderWidth));
 }
@@ -27,7 +27,7 @@ BoxDecoration border(Color color) {
 BoxDecoration borderWithColor(Color color) {
   return BoxDecoration(
     borderRadius: const BorderRadius.all(
-      Radius.circular(editTextRadius),
+      Radius.circular(textFieldRadius),
     ),
     color: color,
   );

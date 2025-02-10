@@ -9,7 +9,7 @@ class BankListApiResponse {
       String? status, 
       String? code, 
       String? message, 
-      List<Details>? details, 
+      List<BankDetails>? details,
       dynamic detail,}){
     _status = status;
     _code = code;
@@ -25,7 +25,7 @@ class BankListApiResponse {
     if (json['details'] != null) {
       _details = [];
       json['details'].forEach((v) {
-        _details?.add(Details.fromJson(v));
+        _details?.add(BankDetails.fromJson(v));
       });
     }
     _detail = json['detail'];
@@ -33,12 +33,12 @@ class BankListApiResponse {
   String? _status;
   String? _code;
   String? _message;
-  List<Details>? _details;
+  List<BankDetails>? _details;
   dynamic _detail;
 BankListApiResponse copyWith({  String? status,
   String? code,
   String? message,
-  List<Details>? details,
+  List<BankDetails>? details,
   dynamic detail,
 }) => BankListApiResponse(  status: status ?? _status,
   code: code ?? _code,
@@ -49,7 +49,7 @@ BankListApiResponse copyWith({  String? status,
   String? get status => _status;
   String? get code => _code;
   String? get message => _message;
-  List<Details>? get details => _details;
+  List<BankDetails>? get details => _details;
   dynamic get detail => _detail;
 
   Map<String, dynamic> toJson() {
@@ -74,8 +74,8 @@ BankListApiResponse copyWith({  String? status,
 /// swiftCode : "GOODWILL"
 /// iconUrl : "https://www.mbank.com.np/mbank/interBankIcons/165571877517747b7085b-b08f-4014-ba35-ef311ff701cc.png"
 
-class Details {
-  Details({
+class BankDetails {
+  BankDetails({
       String? bankId, 
       dynamic refBankId, 
       String? bankName, 
@@ -92,7 +92,7 @@ class Details {
     _iconUrl = iconUrl;
 }
 
-  Details.fromJson(dynamic json) {
+  BankDetails.fromJson(dynamic json) {
     _bankId = json['bankId'];
     _refBankId = json['refBankId'];
     _bankName = json['bankName'];
@@ -108,14 +108,14 @@ class Details {
   dynamic _lastModifiedOn;
   String? _swiftCode;
   String? _iconUrl;
-Details copyWith({  String? bankId,
+BankDetails copyWith({  String? bankId,
   dynamic refBankId,
   String? bankName,
   dynamic enabled,
   dynamic lastModifiedOn,
   String? swiftCode,
   String? iconUrl,
-}) => Details(  bankId: bankId ?? _bankId,
+}) => BankDetails(  bankId: bankId ?? _bankId,
   refBankId: refBankId ?? _refBankId,
   bankName: bankName ?? _bankName,
   enabled: enabled ?? _enabled,

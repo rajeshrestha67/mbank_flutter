@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/BankListApiResponse.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/bankList/BankListView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
@@ -41,6 +42,8 @@ class _InterBankTransferState extends State<InterBankTransfer> {
   TextEditingController amountController = TextEditingController();
 
   int amountTappedIndex = -1;
+
+  BankDetails? bankDetails;
 
   @override
   Widget build(BuildContext context) {
@@ -112,12 +115,23 @@ class _InterBankTransferState extends State<InterBankTransfer> {
 
   Widget selectBankView() {
     return GestureDetector(
-        onTap: () {
-          Navigator.push(context, MaterialPageRoute(builder: (context) {
-            return const BankListView(isCoop: false);
-          }));
-        },
-        child: AppSpinner(title: AppLocalizations.of(context)!.selectBank));
+      onTap: () {
+        Navigator.push(context, MaterialPageRoute(builder: (context) {
+          return BankListView(
+            bankDetailsResult: bankDetailsResult,
+          );
+        }));
+      },
+      child: AppSpinner(
+          title: bankDetails?.bankName ??
+              AppLocalizations.of(context)!.selectBank),
+    );
+  }
+
+  void bankDetailsResult(BankDetails bankDetails) {
+    setState(() {
+      this.bankDetails = bankDetails;
+    });
   }
 
   Widget destinationAccountHolderView() {

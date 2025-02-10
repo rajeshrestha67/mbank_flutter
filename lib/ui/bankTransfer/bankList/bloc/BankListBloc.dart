@@ -8,10 +8,22 @@ import 'package:mbank_app_flutter/ui/bankTransfer/bankList/repository/BankListRe
 
 class BankListBloc extends Bloc<BankListEvent, ApiResponseState> {
   final BankListRepository bankListRepository;
+  List<BankDetails> _allBanks = []; // Store all banks
 
   BankListBloc({required this.bankListRepository})
       : super(ApiResponseState.loading('')) {
     on<BankListFetch>(fetchBankList);
+
+    on<BankListSearch>(filterBank);
+  }
+
+  filterBank(BankListSearch event, Emitter<ApiResponseState> emitter) async {
+    print("BankSearchBloc ${event.searchText}");
+    final filteredBanks = _allBanks
+        .where((bank) => (bank.bankName?.toLowerCase() ?? '')
+            .contains(event.searchText.toLowerCase()))
+        .toList();
+    emitter(ApiResponseState.completed(filteredBanks));
   }
 
   fetchBankList(BankListFetch event, Emitter<ApiResponseState> emitter) async {
@@ -23,7 +35,8 @@ class BankListBloc extends Bloc<BankListEvent, ApiResponseState> {
           await bankListRepository.getBankList(params);
       response.when(
         success: (BankListApiResponse response) async {
-          emitter(ApiResponseState.completed(BankListApiResponse));
+          _allBanks = response.details ?? [];
+          emitter(ApiResponseState.completed(_allBanks));
         },
         failure: (AppException ex) async {
           emitter(ApiResponseState.error(ex));

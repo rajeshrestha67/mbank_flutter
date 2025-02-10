@@ -233,5 +233,6 @@
   "status": "Status",
   "transactionAmount": "Transaction Amount",
   "toupCashback": "Top up Cashback",
-  "totalPayingAmount": "Total Paying Amount"
+  "totalPayingAmount": "Total Paying Amount",
+  "selectBank": "Select Bank"
 }

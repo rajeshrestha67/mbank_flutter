@@ -10,7 +10,7 @@ class AppTextField extends StatefulWidget {
   final Color borderColor = Colors.grey;
   final Color errorColor = Colors.red;
   final bool hasError;
-  final String errorText;
+  final String? errorText;
   final int maxLines;
   final TextInputType keyboardType;
   final bool obscureText;
@@ -19,7 +19,7 @@ class AppTextField extends StatefulWidget {
   final borderWidth = 1;
 
   //final List<TextInputFormatter> inputFormatters;
-  //final Function validator;
+  final String? Function(String?)? validator;
   final Function onChanged;
 
   const AppTextField({
@@ -27,8 +27,9 @@ class AppTextField extends StatefulWidget {
     this.label = '',
     required this.controller,
     required this.onChanged,
-    required this.errorText,
+    this.errorText,
     this.textInputAction = TextInputAction.done,
+    this.validator,
     this.hasError = false,
     this.keyboardType = TextInputType.text,
     this.obscureText = false,
@@ -66,13 +67,14 @@ class AppTextFieldState extends State<AppTextField> {
       children: [
         /*  Text(widget.label),
         const SizedBox(height: halfMargin),*/
-        TextField(
+        TextFormField(
           controller: widget.controller,
           keyboardType: widget.keyboardType,
           obscureText: widget.obscureText,
           enabled: widget.isEnabled,
           focusNode: focusNode,
           maxLines: widget.maxLines,
+          validator: widget.validator,
           onChanged: (text) {
             widget.onChanged(text);
             //requestFocus();
@@ -91,20 +93,20 @@ class AppTextFieldState extends State<AppTextField> {
                 color: focusNode.hasFocus
                     ? (widget.hasError
                         ? Palette.editTextErrorColor
-                        : Palette.hintTextColor)
+                        : Palette.textColor)
                     : Palette.hintTextColor,
                 fontSize: smallTextSize),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(color: getBorderColor(), width: width),
-              borderRadius: BorderRadius.circular(editTextRadius),
+              borderRadius: BorderRadius.circular(textFieldRadius),
             ),
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(color: getBorderColor(), width: width),
-              borderRadius: BorderRadius.circular(editTextRadius),
+              borderRadius: BorderRadius.circular(textFieldRadius),
             ),
             border: OutlineInputBorder(
               borderSide: BorderSide(color: getBorderColor(), width: width),
-              borderRadius: BorderRadius.circular(editTextRadius),
+              borderRadius: BorderRadius.circular(textFieldRadius),
             ),
             contentPadding: const EdgeInsets.only(
                 left: padding, right: padding, top: padding),

@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Flavor: mBank" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <option name="additionalArgs" value="--flavor mBank" />
+    <option name="filePath" value="$PROJECT_DIR$/lib/mBank_main.dart" />
+    <method v="2" />
+  </configuration>
+</component>
