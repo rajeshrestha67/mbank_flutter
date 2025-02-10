@@ -8,6 +8,7 @@ import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/FeedbackView.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/ForgotPassword/ForgotPasswordView.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/LoginHelp/LoginHelp.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/QrMerchant/QrMerchantView.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/calendar/calenderView.dart';
@@ -187,6 +188,11 @@ class _LoginPageState extends State<LoginPage> {
                 BannerView(
                   type: BannerType.WithType,
                   bannerService: BannerService.LoginScreenImage,
+                ),
+                SizedBox(height: 8,),
+                Padding(
+                  padding: EdgeInsets.all(12),
+                    child: Text(AppConstants.copyRight,textAlign: TextAlign.center,)
                 ),
               ],
             ),
@@ -394,11 +400,18 @@ class _LoginPageState extends State<LoginPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        Text(
-                          AppLocalizations.of(context)!.password,
-                          style: const TextStyle(
-                              fontSize: smallTextSize,
-                              color: Palette.secondaryTextColor),
+                        GestureDetector(
+                          onTap: (){
+                            Navigator.push(
+                                context, MaterialPageRoute(builder: (context)
+                            =>  const ForgotPassword()));
+                          },
+                          child: Text(
+                            AppLocalizations.of(context)!.password,
+                            style: const TextStyle(
+                                fontSize: smallTextSize,
+                                color: Palette.secondaryTextColor),
+                          ),
                         ),
                         //login help
                         GestureDetector(

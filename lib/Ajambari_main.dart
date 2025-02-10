@@ -8,6 +8,8 @@ void main() {
   String clientId = "N1SO5683W5";
   String clientSecret = "118160";
   String baseUrl = "https://www.mbank.com.np/";
+  String copyRight = "";
+  String appName = "";
 
   final ajambariConfig = FlavorConfig(
     clientId: ApiConstants.isProductionMode ? clientId : UatCreds.clientId,
@@ -16,7 +18,11 @@ void main() {
     assetDir: 'ajambari',
     primaryColor: const Color(0xFF054ca4),
     secondaryColor: const Color(0xFF076eee),
-    accentColor: const Color(0xFFe24048),  );
+    accentColor: const Color(0xFFe24048),
+    copyrightName:  copyRight,
+    appName: appName,
+  );
+
 
   mainCommon(ajambariConfig);
 }

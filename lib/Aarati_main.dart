@@ -8,6 +8,8 @@ void main() {
   String clientId = "K6GMX43MEN";
   String clientSecret = "172747";
   String baseUrl = "https://www.mbank.com.np/";
+  String copyRight = "";
+  String appName = "";
 
   final aaratiConfig = FlavorConfig(
     clientId: ApiConstants.isProductionMode ? clientId : UatCreds.clientId,
@@ -18,6 +20,8 @@ void main() {
     primaryColor: const Color(0xFF07b66c),
     secondaryColor: const Color(0xFF07b66c),
     accentColor: const Color(0xFF07b66c),
+    copyrightName:  copyRight,
+    appName: appName,
   );
 
   mainCommon(aaratiConfig);

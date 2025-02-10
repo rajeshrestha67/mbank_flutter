@@ -8,6 +8,9 @@ void main() {
   String clientId = "JGUPGKBN2M";
   String clientSecret = "205249";
   String baseUrl = "https://www.mbank.com.np/";
+  String copyRight = "© Chandragiri Saving and Credit Cooperative Ltd. All "
+      "Right Reserved.";
+  String appName = "Chandragiri mBank";
 
   final chandragiriConfig = FlavorConfig(
     clientId: ApiConstants.isProductionMode ? clientId : UatCreds.clientId,
@@ -18,6 +21,8 @@ void main() {
     primaryColor: const Color(0xFF07b66c),
     secondaryColor: const Color(0xFF07b66c),
     accentColor: const Color(0xFF07b66c),
+    copyrightName:  copyRight,
+    appName: appName,
   );
 
   mainCommon(chandragiriConfig);

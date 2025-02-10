@@ -64,6 +64,8 @@ void configureFlavorData(FlavorConfig flavorConfig) {
   AppConstants.clientSecret = flavorConfig.clientSecret;
   AppConstants.clientId = flavorConfig.clientId;
   AppConstants.assetDir = flavorConfig.assetDir;
+  AppConstants.copyRight = flavorConfig.copyrightName;
+  AppConstants.appName = flavorConfig.appName;
   Palette.primaryColor = flavorConfig.primaryColor;
   Palette.secondaryColor = flavorConfig.secondaryColor;
   Palette.accentColor = flavorConfig.accentColor;
