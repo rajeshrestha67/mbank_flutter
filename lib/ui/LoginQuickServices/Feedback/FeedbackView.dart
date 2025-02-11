@@ -1,9 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
+import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/repository/LoginQuickServices/FeedBackRepository.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/bloc/FeedbackViewBloc.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/bloc/FeedbackViewEvent.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
+
+class LoginFeedBackView extends StatefulWidget {
+  const LoginFeedBackView({super.key});
+
+  @override
+  State<LoginFeedBackView> createState() => _LoginFeedBackViewState();
+}
+
+class _LoginFeedBackViewState extends State<LoginFeedBackView> {
+  @override
+  Widget build(BuildContext context) {
+   return MultiRepositoryProvider(
+     providers: [
+       RepositoryProvider<FeedBackRepository>(
+           create: (context) => FeedBackRepository()
+       ),
+     ],
+       child: MultiBlocProvider(
+         providers: [
+           BlocProvider<FeedBackBloc>(
+             create: (context) => FeedBackBloc(
+               feedBackRepository: context.read<FeedBackRepository>(),
+             ),
+           ),
+         ],
+         child: const FeedBackView(),
+       )
+   );
+  }
+}
+
 
 class FeedBackView extends StatefulWidget {
   const FeedBackView({super.key});
@@ -15,6 +57,9 @@ class FeedBackView extends StatefulWidget {
 class _FeedBackViewState extends State<FeedBackView> {
 
   final emailController = TextEditingController();
+  final descriptionController = TextEditingController();
+  final nameController = TextEditingController();
+  final phoneNumberController = TextEditingController();
 
   FocusNode emailFocusNode = FocusNode();
 
@@ -23,26 +68,50 @@ class _FeedBackViewState extends State<FeedBackView> {
   String emailValue = '';
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context){
+    return BlocListener<FeedBackBloc, ApiResponseState>(
+        listener: (context, state){
+          switch (state.status) {
+            case Status.loading:
+              LoadingDialog.show(context,
+                  key: const ObjectKey("requesting .."));
+              break;
+            case Status.completed:
+              LoadingDialog.hide(context);
+              DefaultResponse response = state.data;
+              Toastutils.showToast(response.message ?? "");
+              // Navigator.pop(context);
+            break;
+            case Status.error:
+            LoadingDialog.hide(context);
+            ErrorHandler.handleError(state.exception);
+            break;
+            default:
+              LoadingDialog.hide(context);
+          }
+        },
+        child: inputBuild(context),
+    );
+  }
+  Widget inputBuild(BuildContext context) {
     return Scaffold(
-      body: Container(
-        color: Colors.green.shade100,
-        child: Column(
-          children: [
-            AppToolbarView(titleName: 'FeedBack Box'),
-            feedBackForm(),
-          ],
+      backgroundColor:Colors.green.shade100,
+      appBar: AppToolbarView(titleName: 'FeedBack Box'),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Container(
+            child:feedBackForm(),
+          ),
         ),
       ),
     );
   }
 
   Widget feedBackForm() {
+    Future<OAuth?> oAuth =  SharedPreferenceManager.getOAuth();
     return Padding(
       padding: const EdgeInsets.all(padding),
       child: Container(
-        height: MediaQuery.of(context).size.height * .58,
-        width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
         color: Palette.white,
           borderRadius: BorderRadius.circular(20.0),
@@ -68,7 +137,7 @@ class _FeedBackViewState extends State<FeedBackView> {
               const SizedBox(height: 8,),
               AppTextField(
                 label: '',
-                keyboardType: TextInputType.number,
+                keyboardType: TextInputType.text,
                 controller: emailController,
                 hasError: emailError,
                 maxLines: 1,
@@ -85,24 +154,44 @@ class _FeedBackViewState extends State<FeedBackView> {
               const SizedBox(height: 8,),
               AppTextField(
                 label: '',
-                keyboardType: TextInputType.number,
-                controller: emailController,
-                hasError: emailError,
-                maxLines: 10,
-                errorText: emailError ? "Empty email input" : "",
+                keyboardType: TextInputType.text,
+                controller: descriptionController,
+                maxLines: 10, errorText: '',
                 onChanged: (value) {
-                  emailValue = value;
-                  setState(() {
-                    emailError = false;
-                  });
-                },
+                emailValue = value;
+                setState(() {
+                  emailError = false;
+                });
+              },
               ),
               const SizedBox(height: 8,),
-              const CustomButton(titleName: "proceed")
+              proccedButton(),
+              // GestureDetector(
+              //   onTap: () async {
+              //   },
+              //   child: const CustomButton(titleName: "Proceed")
+              // ),
             ],
           ),
         ),
       ),
+    );
+  }
+  Widget proccedButton() {
+    return BlocBuilder<FeedBackBloc, ApiResponseState>(
+      builder: (context, state) {
+        return GestureDetector(
+          onTap: () async {
+            context.read<FeedBackBloc>().add(FeedBackRequest(
+                message: descriptionController.text.toString(),
+                email: emailController.text.toString()
+            ));
+          },
+          child: CustomButton(
+               titleName: 'Proceed',
+          ),
+        );
+      },
     );
   }
 }

@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/coopCalendarRespository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/calendar/calendar_bloc/calendar_bloc.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
 class CalendarView extends StatelessWidget {
   const CalendarView({super.key});
@@ -44,7 +45,7 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
   bool _showProgressIndicator = false;
 
   void initialisePdf() async{
-    coopCalender = await PDFDocument.fromURL("https://www.mbank.com.np/${ApiConstants.coopCalendarPdf}/${AppConstants.clientId}.pdf");
+    coopCalender = await PDFDocument.fromURL("${AppConstants.baseUrl}${ApiConstants.coopCalendarPdf}/${AppConstants.clientId}.pdf");
     setState(() {
 
     });
@@ -67,7 +68,7 @@ class _CalendarViewPageState extends State<CalendarViewPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppToolbarView(titleName: "Calender",),
       body: coopCalender != null
           ? PDFViewer(
         document: coopCalender!,
