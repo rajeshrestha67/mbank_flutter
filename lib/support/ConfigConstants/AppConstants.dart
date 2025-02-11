@@ -2,7 +2,8 @@ class AppConstants {
   static String baseUrl = "";
   static String clientId = "";
   static String clientSecret = "";
-
+  static String copyRight = "";
+  static String appName = "";
   static String assetDir = "";
   static String appIcon = "";
 

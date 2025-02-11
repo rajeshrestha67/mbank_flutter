@@ -7,6 +7,8 @@ class FlavorConfig {
   String clientSecret;
   String baseUrl;
   String assetDir;
+  String copyrightName;
+  String appName;
   Color primaryColor;
   Color secondaryColor;
   Color accentColor;
@@ -16,6 +18,8 @@ class FlavorConfig {
     required this.clientSecret,
     required this.baseUrl,
     required this.assetDir,
+    required this.copyrightName,
+    required this.appName,
     required this.primaryColor,
     required this.secondaryColor,
     required this.accentColor,
