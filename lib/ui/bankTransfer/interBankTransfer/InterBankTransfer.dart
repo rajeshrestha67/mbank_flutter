@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/BankListApiResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/bankList/BankListView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
@@ -43,10 +47,14 @@ class _InterBankTransferState extends State<InterBankTransfer> {
 
   int amountTappedIndex = -1;
 
-  BankDetails? bankDetails;
+  BankDetails? selectedBankDetails;
+
+  late AppLocalizations localizations;
+  CustomerDetails? customerDetails;
 
   @override
   Widget build(BuildContext context) {
+    localizations = AppLocalizations.of(context)!;
     return SafeArea(
       child: Stack(children: [
         CurvedToolBar(titleName: AppLocalizations.of(context)!.bankTransfer),
@@ -110,32 +118,58 @@ class _InterBankTransferState extends State<InterBankTransfer> {
 
   Widget proceedBtn() {
     return AppButton(
-        text: "Proceed",
+        text: localizations.proceed,
         onPressed: () {
-          if (formKey.currentState!.validate()) {
+          if (validateData()) {
             Toastutils.showToast("data validated");
           }
         });
   }
 
+  bool validateData() {
+    if (!formKey.currentState!.validate()) {
+      return false;
+    }
+
+    if (selectedBankDetails == null) {
+      Toastutils.showToast("Please select bank");
+      return false;
+    }
+    return true;
+  }
+
   Widget selectBankView() {
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return BankListView(
-            bankDetailsResult: bankDetailsResult,
-          );
-        }));
-      },
-      child: AppSpinner(
-          title: bankDetails?.bankName ??
-              AppLocalizations.of(context)!.selectBank),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GestureDetector(
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) {
+              return BankListView(
+                bankDetailsResult: bankDetailsResult,
+              );
+            }));
+          },
+          child: AppSpinner(
+              title: selectedBankDetails?.bankName ??
+                  AppLocalizations.of(context)!.selectBank),
+        ),
+        /*Visibility(
+            visible: (selectedBankDetails == null),
+            child: const Padding(
+              padding: EdgeInsets.only(left: 10),
+              child: Text(
+                "Please select destination bank",
+                style: TextStyle(color: Palette.red),
+              ),
+            ))*/
+      ],
     );
   }
 
   void bankDetailsResult(BankDetails bankDetails) {
     setState(() {
-      this.bankDetails = bankDetails;
+      this.selectedBankDetails = bankDetails;
     });
   }
 
@@ -149,7 +183,7 @@ class _InterBankTransferState extends State<InterBankTransfer> {
       onChanged: (value) {},
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return "Please enter Destination Account Number";
+          return localizations.destinationAccountNumberIsRequired;
         }
         return null;
       },
@@ -166,7 +200,7 @@ class _InterBankTransferState extends State<InterBankTransfer> {
       onChanged: (value) {},
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return "Account Holder's name is required";
+          return localizations.accountHoldersNameIsRequired;
         }
         return null;
       },
@@ -183,7 +217,7 @@ class _InterBankTransferState extends State<InterBankTransfer> {
       formFieldKey: amountKey,
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return "Please enter amount";
+          return localizations.amountIsRequired;
         }
         return null;
       },
@@ -211,5 +245,14 @@ class _InterBankTransferState extends State<InterBankTransfer> {
             );
           }),
     );
+  }
+
+  getCustomerDetails() async {
+    CustomerDetails? customerDetails =
+        await SharedPreferenceManager.getCustomerDetails();
+    setState(() {
+      this.customerDetails = customerDetails;
+    });
+    //return customerDetails;
   }
 }

@@ -82,7 +82,6 @@ class AppTextFieldState extends State<AppTextField> {
           onChanged: (text) {
             widget.onChanged(text);
             if (widget.formFieldKey != null) {
-              Toastutils.showToast("AppTextField $text");
               validateField(widget.formFieldKey!);
             }
             //requestFocus();

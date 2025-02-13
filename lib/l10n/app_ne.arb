@@ -233,7 +233,10 @@
   "noTransactionHistory": "चयन गरिएको मितिका लागि कुनै लेनदेन इतिहास फेला परेन।",
   "transactionIdentifier": "लेनदेन पहिचानकर्ता",
   "status": "स्थिति",
-  "selectBank": "Select Bank"
+  "selectBank": "Select Bank",
+  "destinationAccountNumberIsRequired": "Destination Account Number is Required",
+  "accountHoldersNameIsRequired": "Account Holder's name is required",
+  "amountIsRequired": "Amount is Required"
 
 
 }

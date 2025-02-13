@@ -234,5 +234,8 @@
   "transactionAmount": "Transaction Amount",
   "toupCashback": "Top up Cashback",
   "totalPayingAmount": "Total Paying Amount",
-  "selectBank": "Select Bank"
+  "selectBank": "Select Bank",
+  "destinationAccountNumberIsRequired": "Destination Account Number is Required",
+  "accountHoldersNameIsRequired": "Account Holder's name is required",
+  "amountIsRequired": "Amount is Required"
 }
