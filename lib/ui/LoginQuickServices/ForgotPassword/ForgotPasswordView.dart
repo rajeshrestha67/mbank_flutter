@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 
 class ForgotPassword extends StatefulWidget {
@@ -108,13 +111,23 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                 },
               ),
               const SizedBox(height: 8,),
-              const CustomButton(
-                titleName: 'Proceed',
-              ),
+              proceedBtn(),
             ],
           ),
         ),
       ),
     );
+  }
+  Widget proceedBtn() {
+    return AppButton(
+        text: "Proceed",
+        onPressed: () {
+          Navigator.push(
+              context, MaterialPageRoute(builder: (context)
+          =>   OtpVerificationView(otp: proceed)));
+        });
+  }
+  void proceed(String otp) {
+    Toastutils.showToast(otp);
   }
 }

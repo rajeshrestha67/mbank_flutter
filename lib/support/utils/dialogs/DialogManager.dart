@@ -11,8 +11,10 @@ import '../../RouteContants.dart';
 class DialogManager {
   //only used to show warning dialog when new login
   static void showVerificationWarningDialog({
+
     String title = "Info",
     String description = "Information",
+    required VoidCallback onOkPressed,
   }) {
     Get.dialog(Dialog(
       child: Padding(
@@ -42,9 +44,12 @@ class DialogManager {
             ),
             TextButton(
               onPressed: () {
-                Navigator.pushNamed(
-                    NavigationService.navigatorKey.currentContext!,
-                    RouteConstants.otpVerification);
+                // Navigator.pop(Get.context!);
+                Get.back();
+                onOkPressed();
+                // Navigator.pushNamed(
+                //     NavigationService.navigatorKey.currentContext!,
+                //     RouteConstants.otpVerification);
               },
               child: const Text("ok"),
             )

@@ -48,7 +48,7 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_) => const CoopContactScreen());
 
       case RouteConstants.otpVerification:
-        return MaterialPageRoute(builder: (_) => const OtpVerificationView());
+        // return MaterialPageRoute(builder: (_) => const OtpVerificationView());
 
       default:
         return _errorRoute();

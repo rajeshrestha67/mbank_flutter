@@ -5,6 +5,8 @@ import 'package:mbank_app_flutter/l10n/localizatoinBloc/localization_bloc.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/FeedbackView.dart';
@@ -19,6 +21,7 @@ import 'package:mbank_app_flutter/ui/LoginQuickServices/forex/forexView.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/maps/map.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/productAndServices/ProductAndServicesView.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
+import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/banner/BannerView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
 import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
@@ -272,8 +275,23 @@ class _LoginPageState extends State<LoginPage> {
 
           case Status.error:
             LoadingDialog.hide(context);
-            Toastutils.showToast(state.message);
-            ErrorHandler.handleError(state.exception);
+            // Toastutils.showToast(state.message);
+            // ErrorHandler.handleError(state.exception);
+            Exception exception = state.exception;
+         if (exception is UnauthorisedException) {
+              String msg = exception.message;
+              msg.replaceAll("unauthorized device. ", "");
+              DialogManager.showVerificationWarningDialog(
+                  title: "Verify your device",
+                  description: msg,
+                  onOkPressed: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) =>
+                                OtpVerificationView(otp: proceed)));
+                  });
+            }
             break;
 
           default:
@@ -293,6 +311,9 @@ class _LoginPageState extends State<LoginPage> {
         ),
       ),
     );
+  }
+  void proceed(String otp) {
+    Toastutils.showToast(otp);
   }
 
   Widget loginForm(BuildContext context) {

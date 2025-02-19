@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 extension extString on String {
@@ -27,5 +29,17 @@ extension extString on String {
   bool get isValidPhone {
     final phoneRegExp = RegExp(r"^\+?0[0-9]{10}$");
     return phoneRegExp.hasMatch(this);
+  }
+
+  String generateUuid() {
+    final Random random = Random.secure();
+
+    String fourHexDigits() => random.nextInt(0x10000).toRadixString(16).padLeft(4, '0');
+
+    return '${fourHexDigits()}${fourHexDigits()}-' // 8 hex digits
+        '${fourHexDigits()}-'                   // 4 hex digits
+        '4${fourHexDigits().substring(1)}-'     // 4 hex digits, starting with '4' for UUID version 4
+        '${['8', '9', 'a', 'b'][random.nextInt(4)]}${fourHexDigits().substring(1)}-' // variant bits
+        '${fourHexDigits()}${fourHexDigits()}${fourHexDigits()}'; // 12 hex digits
   }
 }

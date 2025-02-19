@@ -8,14 +8,16 @@ class ErrorHandler {
       DialogManager.showErrorDialog(description: exception.message);
     } else if (exception is BadRequestException) {
       DialogManager.showErrorDialog(description: exception.message);
-    } else if (exception is UnauthorisedException) {
-      String msg = exception.message;
-      msg.replaceAll("unauthorized device. ", "");
-      DialogManager.showVerificationWarningDialog(
-        title: "Verify your device",
-        description: msg,
-      );
-    } else if (exception is AccessTokenExpiredException) {
+    }
+    // else if (exception is UnauthorisedException) {
+    //   String msg = exception.message;
+    //   msg.replaceAll("unauthorized device. ", "");
+    //   DialogManager.showVerificationWarningDialog(
+    //     title: "Verify your device",
+    //     description: msg,
+    //   );
+    // }
+    else if (exception is AccessTokenExpiredException) {
       // DialogManager.showErrorDialog(description: exception.message);
       DialogManager().accessTokenExpiredDialog();
     } else if (exception is ApiTimeoutException) {
