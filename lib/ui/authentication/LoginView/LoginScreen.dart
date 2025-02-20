@@ -7,6 +7,9 @@ import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/Utils.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/FeedbackView.dart';
@@ -21,9 +24,12 @@ import 'package:mbank_app_flutter/ui/LoginQuickServices/forex/forexView.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/maps/map.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/productAndServices/ProductAndServicesView.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
+import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/banner/BannerView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
+import 'package:uuid/uuid.dart';
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
@@ -85,7 +91,7 @@ class _LoginPageState extends State<LoginPage> {
 
   FocusNode mobileNumberFocusNode = FocusNode();
   FocusNode passwordFocusNode = FocusNode();
-
+  String deviceId = "";
   final formKey = GlobalKey<FormState>();
 
   double width = 0;
@@ -272,10 +278,42 @@ class _LoginPageState extends State<LoginPage> {
 
           case Status.error:
             LoadingDialog.hide(context);
-            Toastutils.showToast(state.message);
-            ErrorHandler.handleError(state.exception);
+            // Toastutils.showToast(state.message);
+            // ErrorHandler.handleError(state.exception);
+            Exception exception = state.exception;
+         if (exception is UnauthorisedException) {
+              String msg = exception.message;
+              // String otp = "";
+              msg.replaceAll("unauthorized device. ", "");
+              DialogManager.showVerificationWarningDialog(
+                  title: "Verify your device",
+                  description: msg,
+                  onOkPressed: () async {
+                    final otp = await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => OtpVerificationView(
+                            onOtpVerified: (otp){
+                              otp = otp;
+                              print(otp);
+                      }),
+                      ),
+                    );
+                    if (otp != null) {
+                      print("otp:-"+otp);
+                      print("device Id:"+deviceId);
+                      context.read<LoginBloc>().add(
+                            DoLogin(
+                              username: mobileNumberController.text,
+                              password: passwordController.text,
+                              otp: otp,
+                              deviceId: deviceId
+                            ),
+                          );
+                    }// using for verification Otp
+                  });
+            }
             break;
-
           default:
             LoadingDialog.hide(context);
         }
@@ -293,6 +331,9 @@ class _LoginPageState extends State<LoginPage> {
         ),
       ),
     );
+  }
+  void proceed(String otp) {
+    Toastutils.showToast(otp);
   }
 
   Widget loginForm(BuildContext context) {
@@ -469,10 +510,27 @@ class _LoginPageState extends State<LoginPage> {
               minimumSize: const Size.fromHeight(50),
               shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(15)))),
-          onPressed: () {
+          onPressed: () async{
+            final uuid = Uuid();
+            String? storedUserNumber = await SharedPreferenceManager.getUserNumber();
+            String? storedDeviceId = await SharedPreferenceManager.getDeviceId();
+            String inputNumber = mobileNumberController.text.trim();
+            if (inputNumber != storedUserNumber){
+              deviceId = uuid.v4();
+            }else {
+              if (storedDeviceId == ""){
+                deviceId = uuid.v4();
+              }else{
+                deviceId = storedDeviceId;
+              }
+            }
+            print("device Id:"+deviceId);
             context.read<LoginBloc>().add(DoLogin(
-                username: mobileNumberController.text,
-                password: passwordController.text));
+                username: inputNumber,
+                password: passwordController.text,
+              otp: "",
+              deviceId: deviceId
+            ));
           },
           child: const Text(Strings.login),
         );

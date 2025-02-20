@@ -1,28 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
+import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/bloc/FeedbackViewBloc.dart';
+import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/bloc/OtpVerificationBloc.dart';
+import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/repository/OtpVerificationRepository.dart';
 import '../../../configs/Dimens.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../configs/Palette.dart';
 import '../../../support/utils/AssetsManager.dart';
 
-class OtpVerificationView extends StatelessWidget {
-  const OtpVerificationView({Key? key}) : super(key: key);
+class OtpVerificationView extends StatefulWidget {
+  final Function(String otp) onOtpVerified;
+  const OtpVerificationView({Key? key, required this.onOtpVerified}) : super(key: key);
 
+  @override
+  State<OtpVerificationView> createState() => _OtpVerificationViewState();
+}
+
+class _OtpVerificationViewState extends State<OtpVerificationView> {
+  final TextEditingController otpController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
       body: SafeArea(
-        child: Container(
-          color: Palette.backgroundColor,
-          child: Column(
-            children: [
-              Image.asset('${AssetsManager.getAssetFilePath()}img_bank_banner.png',
-                  height: 56, width: width),
-              const SizedBox(height: 50),
-              codeInputView(context),
-              resendOtpView(context),
-            ],
+        child: SingleChildScrollView(
+          child: GestureDetector(
+            onTap: (){
+              FocusScope.of(context).unfocus();
+            },
+            child: Container(
+              color: Palette.backgroundColor,
+              child: Column(
+                children: [
+                  Image.asset('${AssetsManager.getAssetFilePath()}img_bank_banner.png',
+                      height: 56, width: width),
+                  const SizedBox(height: 50),
+                  codeInputView(context),
+                  resendOtpView(context),
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -90,6 +113,8 @@ class OtpVerificationView extends StatelessWidget {
 
   Widget otpCodeField() {
     return TextField(
+      controller: otpController,
+      textAlign: TextAlign.center,
       decoration: InputDecoration(
           fillColor: Palette.editTextBgColor,
           enabledBorder: OutlineInputBorder(
@@ -116,7 +141,10 @@ class OtpVerificationView extends StatelessWidget {
             borderRadius:
                 BorderRadius.all(Radius.circular(buttonCornerRadius)),
           )),
-      onPressed: () {},
+      onPressed: () {
+        widget.onOtpVerified(otpController.text.toString());
+        Navigator.pop(context, otpController.text.toString());
+      },
       child: Text(
         AppLocalizations.of(context)!.verify,
         style: const TextStyle(color: Palette.white),

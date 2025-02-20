@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 
 import '../../../configs/Dimens.dart';
@@ -254,10 +255,13 @@ class _LoginDialogViewState extends State<LoginDialogView> {
               minimumSize: const Size.fromHeight(50),
               shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(15)))),
-          onPressed: () {
+          onPressed: () async{
             context.read<LoginBloc>().add(DoLogin(
                 username: mobileNumberController.text,
-                password: passwordController.text));
+                password: passwordController.text,
+              otp: "",
+              deviceId: await SharedPreferenceManager.getDeviceId()
+            ));
           },
           child: Text(AppLocalizations.of(context)!.login),
         );

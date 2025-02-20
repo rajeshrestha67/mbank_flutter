@@ -62,7 +62,7 @@ class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
             customPageRouteBuilder(const TransactionAnalyticsView()));
       },
       child: Container(
-        height: MediaQuery.of(context).size.height * .18,
+        // height: MediaQuery.of(context).size.height * .18,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.onBackground,
