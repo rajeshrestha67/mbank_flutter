@@ -38,6 +38,7 @@ class BankBloc extends Bloc<BankEvent, ApiResponseState>
 
     try {
       bool isAccountValid = false;
+      AppException exceptionOnValidation = AppException("");
       AccountValidationApiResponse? validationApiResponse;
 
       ApiResult<AccountValidationApiResponse> accountValidationApiResponse =
@@ -53,12 +54,13 @@ class BankBloc extends Bloc<BankEvent, ApiResponseState>
           }
         },
         failure: (AppException exception) {
+          exceptionOnValidation = exception;
           emitter(ApiResponseState.error(exception));
         },
       );
 
       if (!isAccountValid) {
-        emitter(ApiResponseState.error(AppException("invalid account")));
+        emitter(ApiResponseState.error(exceptionOnValidation));
         return;
       }
 

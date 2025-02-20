@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/l10n/localizatoinBloc/localization_bloc.dart';
-import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/support/utils/Utils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
@@ -27,9 +26,8 @@ import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart'
 import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/banner/BannerView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 import 'package:uuid/uuid.dart';
+
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
@@ -40,7 +38,6 @@ import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
 import '../../../support/utils/extensions/AppLog.dart';
 import '../../LoginQuickServices/offerAndServices/offerAndServicesView.dart';
-import '../../WidgetBinding/WidgetBinding.dart';
 import '../../widgets/reusableWidget/custom_text_field.dart';
 import 'bloc/authBloc/login_bloc.dart';
 
