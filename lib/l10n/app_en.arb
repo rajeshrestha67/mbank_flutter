@@ -237,5 +237,13 @@
   "selectBank": "Select Bank",
   "destinationAccountNumberIsRequired": "Destination Account Number is Required",
   "accountHoldersNameIsRequired": "Account Holder's name is required",
-  "amountIsRequired": "Amount is Required"
+  "amountIsRequired": "Amount is Required",
+  "transactionTime": "Transaction Time",
+  "charge": "Charge",
+  "transactionSuccessful": "Transaction successful",
+  "bankName": "Bank Name",
+  "accountNumber": "Account Number",
+  "initiator":"Initiator",
+  "receiversAccountNumber":"Receiver's Account Number"
+
 }

@@ -1,22 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../network/apiResponse/CategoryResponse.dart';
-import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../network/base/ApiResponseState.dart';
-import '../../../network/repository/HomeRepository.dart';
 import '../../categoryServices/CategoryServiceView.dart';
 import '../../categoryServices/serviceList/CategoryServiceListView.dart';
-import '../../custom/appToolbar/AppToolbar.dart';
-import '../../decoration/Styles.dart';
-import '../../decoration/TextStyleManager.dart';
 import '../../topUp/MobileTopUpView.dart';
 import '../home/bloc/HomeBloc.dart';
-import '../home/bloc/HomeEvent.dart';
 import '../home/widget/CategoryItemView.dart';
-import '../home/widget/load_categories.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 
 class QuickPayment extends StatefulWidget {

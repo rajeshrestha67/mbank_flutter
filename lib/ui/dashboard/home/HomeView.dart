@@ -1,37 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
-import 'package:mbank_app_flutter/support/constants/BankingServiceConstants.dart';
-import 'package:mbank_app_flutter/ui/bankTransfer/BankTransferView.dart';
-import 'package:mbank_app_flutter/ui/bankTransfer/fundTransfer/FundTransferView.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/banner/footerBanner/FooterBannerView.dart';
-import 'package:mbank_app_flutter/ui/categoryServices/CategoryServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/EventView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/IncomeAndExpenses.dart';
-import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserAccountItem.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserDetailView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/quickPayment/QuickPayment.dart';
 import 'package:mbank_app_flutter/ui/dashboard/widget/BankBannerViewRe.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../configs/Dimens.dart';
-import '../../../configs/Palette.dart';
-import '../../../l10n/localizatoinBloc/localization_bloc.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
 import '../../categoryServices/serviceList/CategoryServiceListView.dart';
 import '../../customContainerDesign/abstract_background_painter.dart';
 import '../../customContainerDesign/bottom_circular_clipper.dart';
-import '../../decoration/TextStyleManager.dart';
-import '../../immediateService/ImmediateServiceScreen.dart';
 import '../../topUp/MobileTopUpView.dart';
 
 class HomeView extends StatefulWidget {

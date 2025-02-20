@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 
 import '../../configs/Dimens.dart';
@@ -10,7 +11,6 @@ import '../../support/RouteContants.dart';
 import '../../support/utils/AssetsManager.dart';
 import '../../support/utils/SharedPreferenceManager.dart';
 import '../../theme/themeBloc/theme_bloc.dart';
-import '../decoration/Styles.dart';
 
 class ChoosePreferences extends StatefulWidget {
   const ChoosePreferences({super.key});

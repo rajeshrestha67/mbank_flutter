@@ -20,6 +20,7 @@ class ApiConstants {
   static String amountLimit = "api/limit";
 
   static String bankList = "api/ips/bank";
+  static String ipsCharge = "api/ips/scheme/charge";
 
   static String coopContactDetail = "appcontactdetail/get/";
   static String profileImageUpload = "api/profilePicture/upload";
@@ -45,7 +46,8 @@ class ApiConstants {
 
   static String transactionHistory = "api/transactionhistory";
   static String recentTransaction = "api/recentTransaction";
-
+  static String otpRequest = "/api/otp/request";
+  static String ipsTransfer = "api/ips/transfer";
 }
 
 class UatCreds {

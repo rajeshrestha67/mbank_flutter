@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/support/RouteGenerator.dart';
+import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
-import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';

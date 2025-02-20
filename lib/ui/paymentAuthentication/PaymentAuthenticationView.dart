@@ -3,12 +3,12 @@ import 'package:local_auth/local_auth.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import '../decoration/TextStyleManager.dart';
 
 const String tag = "PaymentAuthenticationView";
 

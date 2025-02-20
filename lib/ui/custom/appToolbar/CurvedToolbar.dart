@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 
 import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
@@ -24,9 +24,9 @@ class CurvedToolBar extends StatefulWidget implements PreferredSizeWidget {
 class _CurvedToolBarState extends State<CurvedToolBar> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        color: Palette.getBackgroundColorWithOpacity(),
+    return SafeArea(
+      child: Container(
+        //color: Palette.getBackgroundColorWithOpacity(),
         child: Container(
           height: 90,
           decoration: BoxDecoration(

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 class Palette {
   // static const Color primaryColor = Color(0xFF00863E);
-  static  Color primaryColor = Color(0xFF07b66c);
-  static  Color secondaryColor = Color(0xFF07b66c);
-  static  Color accentColor = Color(0xFFe44c14);
+  static Color primaryColor = Color(0xFF07b66c);
+  static Color secondaryColor = Color(0xFF07b66c);
+  static Color accentColor = Color(0xFFe44c14);
   static const Color backgroundColor = Color(0xFFefefed);
 
   static const Color white = Color(0xFFFFFFFF);
@@ -43,15 +43,18 @@ class Palette {
 
   static const Color borderColor = Color(0xFF8A8A8A);
 
-
   static const Color iconBackground = Color(0xFFF9F7FD);
 
-
   static Color getBackgroundColorWithOpacity() {
-    return Palette.primaryColor.withOpacity(0.2);
+    // return Palette.primaryColor.withOpacity(0.2);
+    return Palette.backgroundColor;
   }
-  // static Color getBackgroundColorWithOpacityPurple() {
-  //   return Colors.purple.withOpacity(0.2);
-  // }
 
+  static Color backgroundColorForEvents() {
+    return Palette.primaryColor.withOpacity(0.2);
+    // return Palette.toastColor;
+  }
+// static Color getBackgroundColorWithOpacityPurple() {
+//   return Colors.purple.withOpacity(0.2);
+// }
 }

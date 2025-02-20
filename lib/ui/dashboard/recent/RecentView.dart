@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../customContainerDesign/abstract_background_painter.dart';
 import '../../customContainerDesign/bottom_circular_clipper.dart';
-import '../../decoration/Styles.dart';
 import '../widget/BankBannerView.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';

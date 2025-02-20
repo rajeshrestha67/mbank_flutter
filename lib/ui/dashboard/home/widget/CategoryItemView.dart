@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 
 import '../../../../network/apiResponse/CategoryResponse.dart';
 import '../../../../support/ConfigConstants/AppConstants.dart';

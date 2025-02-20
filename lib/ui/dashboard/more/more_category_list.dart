@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
-import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';

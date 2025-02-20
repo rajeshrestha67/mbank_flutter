@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 
 import '../../configs/Strings.dart';
 

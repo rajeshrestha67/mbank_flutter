@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
-import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeState.dart';
 
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
 import '../../../../network/apiResponse/CategoryResponse.dart';
@@ -11,7 +10,6 @@ import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.d
 import '../../../../network/base/ApiResult.dart';
 import '../../../../network/repository/HomeRepository.dart';
 import '../../../../support/exceptions/AppException.dart';
-import '../../../../support/utils/SharedPreferenceManager.dart';
 import 'HomeEvent.dart';
 
 mixin CustomerDetailBloc on Bloc<HomeEvent, ApiResponseState> {}

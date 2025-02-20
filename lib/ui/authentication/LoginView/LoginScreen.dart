@@ -5,6 +5,8 @@ import 'package:mbank_app_flutter/l10n/localizatoinBloc/localization_bloc.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
+import 'package:mbank_app_flutter/support/decoration/Styles.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/FeedbackView.dart';
@@ -21,9 +23,7 @@ import 'package:mbank_app_flutter/ui/LoginQuickServices/productAndServices/Produ
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
 import 'package:mbank_app_flutter/ui/banner/BannerView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
-import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';

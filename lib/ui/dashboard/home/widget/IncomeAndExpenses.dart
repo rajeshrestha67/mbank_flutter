@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import '../../../../configs/Dimens.dart';
 import '../../../../configs/Palette.dart';
 import '../../../../network/apiResponse/TransactionAnalyticsResponseDetails.dart';
 import '../../../../network/base/ApiResponseState.dart';
 import '../../../../network/repository/TransactionAnalyticsRepository.dart';
 import '../../../../support/RouteTransition/route_transition.dart';
-import '../../../decoration/TextStyleManager.dart';
 import '../../../transactionAnalytics/TransactionAnalyticsView.dart';
 import '../../../transactionAnalytics/bloc/TransactionAnalyticsBloc.dart';
 import '../../../widgets/reusableWidget/NoDataFoundView.dart';

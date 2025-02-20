@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 
 class ImmediateServiceScreen extends StatelessWidget {
   const ImmediateServiceScreen({Key? key}) : super(key: key);

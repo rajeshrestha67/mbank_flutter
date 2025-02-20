@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/ui/balanceInfo/BalanceInquiry.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/BankTransferView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/bank/model/BankingDetails.dart';
@@ -13,7 +14,6 @@ import '../../../configs/Palette.dart';
 import '../../bankTransfer/fundTransfer/FundTransferView.dart';
 import '../../customContainerDesign/abstract_background_painter.dart';
 import '../../customContainerDesign/bottom_circular_clipper.dart';
-import '../../decoration/Styles.dart';
 import '../../qrScan/QrScannerView.dart';
 import '../widget/BankBannerView.dart';
 

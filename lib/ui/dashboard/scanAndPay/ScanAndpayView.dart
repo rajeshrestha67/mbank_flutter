@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
+import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
-import '../../decoration/Styles.dart';
 import '../widget/BankBannerView.dart';
 
 class ScanAndPayView extends StatefulWidget {

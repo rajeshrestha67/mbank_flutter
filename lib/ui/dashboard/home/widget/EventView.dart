@@ -54,7 +54,7 @@ class _EventViewPageState extends State<EventViewPage> {
           const EdgeInsets.symmetric(vertical: 0.0, horizontal: halfPadding),
       child: Container(
         decoration: BoxDecoration(
-          color: Palette.getBackgroundColorWithOpacity(),
+          color: Palette.backgroundColorForEvents(),
           borderRadius: const BorderRadius.all(Radius.circular(6)),
           border: Border.all(
             color: Palette.green,

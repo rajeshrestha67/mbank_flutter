@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../support/utils/managers/ImageManager.dart';
-import '../../decoration/TextStyleManager.dart';
 
 class BuildRowDetail extends StatelessWidget {
   final String label1;

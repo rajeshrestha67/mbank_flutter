@@ -5,9 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CoopContactResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/coop/bloc/CoopContactBloc.dart';
-import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
 
 
 class ContactCoopView extends StatefulWidget {

@@ -49,24 +49,17 @@ class _BankTransferViewState extends State<BankTransferView> {
       initializeSendMoneyModelList(context);
       isListInitialized = true;
     }
-
-    return SafeArea(
-      child: Container(
-        color: Palette.white,
+    return Scaffold(
+      body: SafeArea(
         child: Stack(
           children: [
             CurvedToolBar(titleName: AppLocalizations.of(context)!.sendMoney),
-            Positioned(
-              child: Container(
-                height: MediaQuery.of(context).size.height,
-                width: MediaQuery.of(context).size.width,
-                color: Palette.getBackgroundColorWithOpacity(),
-                // color: Palette.red,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
-                  child: mainView(),
-                ),
-              ),
+            Padding(
+              padding: const EdgeInsets.only(
+                  top: curvedToolbarBottomMargin,
+                  left: padding,
+                  right: padding),
+              child: Container(child: mainView()),
             ),
           ],
         ),
@@ -76,33 +69,19 @@ class _BankTransferViewState extends State<BankTransferView> {
 
   Widget mainView() {
     return SingleChildScrollView(
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(padding),
-            child: Column(
-              children: [
-                ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: sendMoneyModelList.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      BankTransferOptionPojo sendMoneyModel =
-                          sendMoneyModelList[index];
-                      return GestureDetector(
-                        onTap: () {
-                          _nextPageView(index, context);
-                        },
-                        child: SendMoneyListItem(
-                            sendMoneyModel: sendMoneyModel),
-                      );
-                    }),
-                const SizedBox(
-                  height: 20,
-                ),
-              ],
-            ),
-          )
-        ],
+      child: Container(
+        child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: sendMoneyModelList.length,
+            itemBuilder: (BuildContext context, int index) {
+              BankTransferOptionPojo sendMoneyModel = sendMoneyModelList[index];
+              return GestureDetector(
+                onTap: () {
+                  _nextPageView(index, context);
+                },
+                child: SendMoneyListItem(sendMoneyModel: sendMoneyModel),
+              );
+            }),
       ),
     );
   }

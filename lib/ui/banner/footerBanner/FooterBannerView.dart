@@ -3,12 +3,11 @@ import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FooterBannerResponse.dart';
-import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../network/base/ApiResponseState.dart';
 import '../../../network/repository/BankBannerRepository.dart';
-import '../../decoration/TextStyleManager.dart';
 import '../bloc/BannerBloc.dart';
 import '../bloc/BannerEvent.dart';
 import '../model/BannerPojo.dart';

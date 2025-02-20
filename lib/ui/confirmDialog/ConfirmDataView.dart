@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 
 import '../../configs/Palette.dart';
-import '../custom/appToolbar/AppToolbar.dart';
-import '../decoration/Styles.dart';
 import 'ConfirmDataItem.dart';
 
 class ConfirmDataView extends StatefulWidget {

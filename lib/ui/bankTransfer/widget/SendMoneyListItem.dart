@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/BankTransferOptionPojo.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
-import '../../decoration/TextStyleManager.dart';
 
 class SendMoneyListItem extends StatelessWidget {
   final BankTransferOptionPojo sendMoneyModel;

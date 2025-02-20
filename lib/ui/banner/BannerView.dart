@@ -2,8 +2,8 @@ import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BannerResponse.dart';
+import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/ui/banner/BannerItemView.dart';
-import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
 
 import '../../configs/Dimens.dart';
 import '../../network/base/ApiResponseState.dart';

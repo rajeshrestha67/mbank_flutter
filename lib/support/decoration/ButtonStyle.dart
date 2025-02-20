@@ -1,0 +1,1 @@
+enum ButtonStyleEnum { stroke, filled }

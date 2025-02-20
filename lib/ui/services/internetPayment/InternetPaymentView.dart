@@ -4,8 +4,8 @@ import 'package:get/get.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
-import 'package:mbank_app_flutter/ui/decoration/Styles.dart';
-import 'package:mbank_app_flutter/ui/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/decoration/Styles.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
