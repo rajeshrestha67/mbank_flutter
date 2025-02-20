@@ -32,9 +32,11 @@ class LoginBloc extends Bloc<LoginEvent, ApiResponseState> {
         'client_secret': AppConstants.clientSecret,
         'username': AppConstants.clientId + event.username,
         'password': event.password,
-        //"otp": "",
-        'deviceUniqueIdentifier': "deviceUniqueIdentifier"
+        'deviceUniqueIdentifier': event.deviceId
       };
+      if (event.otp.isNotEmpty) {
+        paramsArgs['otp'] = event.otp;
+      }
       try {
         //final response = await authRepository.oAuth(paramsArgs);
         ApiResult<OAuth> apiResult = await authRepository.oAuth(paramsArgs);
@@ -42,6 +44,8 @@ class LoginBloc extends Bloc<LoginEvent, ApiResponseState> {
         apiResult.when(success: (OAuth oauth) async {
           SharedPreferenceManager.setOAuth(oauth);
           SharedPreferenceManager.setMpin(event.password);
+          SharedPreferenceManager.setUserNumber(event.username);
+          SharedPreferenceManager.setDeviceId(event.deviceId);
           // String encryptedPassword = EncryptionHelper.encryptString(event.password);
           SharedPreferenceManager.setMpinForEnableBiometric(event.password);
           emitter(ApiResponseState.completed(oauth));

@@ -7,6 +7,9 @@ abstract class LoginEvent {
 class DoLogin extends LoginEvent {
   final String username;
   final String password;
+  final String otp;
+  final String deviceId;
 
-  DoLogin({required this.username, required this.password});
+  DoLogin({required this.username, required this.password, required this.otp,
+  required this.deviceId});
 }

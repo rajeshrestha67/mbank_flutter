@@ -11,6 +11,7 @@ class SharedPreferenceManager {
   static const String fingerPrintDialog = "finger_print_dialog";
   static const String expandableLayout = "finger_print_dialog";
   static const String deviceID = "device_Id";
+  static const String userNumber = "userNumber";
   static const String fingerPrintEnablePaymentClicked =
       "finger_print_enable_payment_clicked";
 
@@ -115,6 +116,13 @@ class SharedPreferenceManager {
   }
   static setDeviceId(String deviceId) async {
     (await prefs).setString(deviceID, deviceId);
+  }
+  //Set user Number
+  static Future<String> getUserNumber() async {
+    return (await prefs).getString(userNumber) ?? '';
+  }
+  static setUserNumber(String number) async {
+    (await prefs).setString(userNumber, number);
   }
 
   //setMpinString

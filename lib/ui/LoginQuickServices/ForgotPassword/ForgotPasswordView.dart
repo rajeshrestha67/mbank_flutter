@@ -123,8 +123,15 @@ class _ForgotPasswordState extends State<ForgotPassword> {
         text: "Proceed",
         onPressed: () {
           Navigator.push(
-              context, MaterialPageRoute(builder: (context)
-          =>   OtpVerificationView(otp: proceed)));
+            context,
+            MaterialPageRoute(
+              builder: (context) => OtpVerificationView(
+                onOtpVerified: (otp) {
+                  print(otp);
+                },
+              ),
+            ),
+          );
         });
   }
   void proceed(String otp) {

@@ -33,7 +33,7 @@ dependencies:
   percent_indicator: ^4.0.1
   image_cropper: ^1.4.1
   http_parser: ^4.0.2
-
+  uuid: ^4.0.0
 
 
 

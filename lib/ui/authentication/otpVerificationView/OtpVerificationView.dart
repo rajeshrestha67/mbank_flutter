@@ -15,8 +15,8 @@ import '../../../configs/Palette.dart';
 import '../../../support/utils/AssetsManager.dart';
 
 class OtpVerificationView extends StatefulWidget {
-  final Function(String) otp;
-  const OtpVerificationView({Key? key, required this.otp}) : super(key: key);
+  final Function(String otp) onOtpVerified;
+  const OtpVerificationView({Key? key, required this.onOtpVerified}) : super(key: key);
 
   @override
   State<OtpVerificationView> createState() => _OtpVerificationViewState();
@@ -142,8 +142,8 @@ class _OtpVerificationViewState extends State<OtpVerificationView> {
                 BorderRadius.all(Radius.circular(buttonCornerRadius)),
           )),
       onPressed: () {
-        widget.otp(otpController.text.toString());
-        Navigator.of(context).pop();
+        widget.onOtpVerified(otpController.text.toString());
+        Navigator.pop(context, otpController.text.toString());
       },
       child: Text(
         AppLocalizations.of(context)!.verify,
