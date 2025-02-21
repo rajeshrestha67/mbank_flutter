@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LoginQuickServices/QrMerchantResponse/QrMerchantListResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
-import 'package:mbank_app_flutter/network/repository/LoginQuickServices/QrMerchantRepository.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/QrMerchant/Repository/QrMerchantRepository.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/QrMerchant/bloc/QrMerchantViewBlocEvent.dart';
 
 

@@ -244,6 +244,6 @@
   "bankName": "Bank Name",
   "accountNumber": "Account Number",
   "initiator":"Initiator",
-  "receiversAccountNumber":"Receiver's Account Number"
-
+  "receiversAccountNumber":"Receiver's Account Number",
+   "loadWallet": "Load Wallet"
 }
