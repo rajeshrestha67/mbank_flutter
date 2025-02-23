@@ -123,60 +123,62 @@ class _DashboardState extends State<Dashboard> {
   }
 
   Widget bottomNavBarStyle1(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        extendBody: true,
-        body: IndexedStack(
-          index: selectedIndex,
-          children: buildScreens(),
-        ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        floatingActionButton: FloatingActionButton(
-          backgroundColor: Palette.primaryColor,
-          onPressed: () {
-            Navigator.of(context)
-                .push(MaterialPageRoute(builder: (context) => const QrScannerView()));
-          },
-          child: const Icon(Icons.qr_code_scanner),
-        ),
-        bottomNavigationBar: BottomAppBar(
-          shape: const CircularNotchedRectangle(),
-          color: Palette.white.withAlpha(255),
-          height: 85,
-          // color: Theme.of(context).bottomAppBarTheme.color,
-          elevation: 0,
-          child: BottomNavigationBar(
+    return Scaffold(
+      body: SafeArea(
+        child: Scaffold(
+          extendBody: true,
+          body: IndexedStack(
+            index: selectedIndex,
+            children: buildScreens(),
+          ),
+          floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+          floatingActionButton: FloatingActionButton(
+            backgroundColor: Palette.primaryColor,
+            onPressed: () {
+              Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (context) => const QrScannerView()));
+            },
+            child: const Icon(Icons.qr_code_scanner),
+          ),
+          bottomNavigationBar: BottomAppBar(
+            shape: const CircularNotchedRectangle(),
+            color: Palette.white.withAlpha(255),
+            height: 85,
+            // color: Theme.of(context).bottomAppBarTheme.color,
             elevation: 0,
-            // backgroundColor: Theme.of(context).primaryColor.withAlpha(0),
-            backgroundColor: Palette.white.withAlpha(0),
-            // backgroundColor: Colors.white,
-            type: BottomNavigationBarType.fixed,
-            selectedIconTheme: IconThemeData(color: Palette.primaryColor),
-            selectedItemColor: Palette.primaryColor,
-            unselectedIconTheme: const IconThemeData(color: Palette.grey),
-            unselectedItemColor: Palette.grey,
-            currentIndex: selectedIndex,
-            onTap: onItemTapped,
-            iconSize: 25,
-            items: [
-              BottomNavigationBarItem(
-                // icon: Icon(Icons.login),
-                icon: const ImageIcon(AssetImage('assets/icons/ic_nav_home.png')),
-                label: AppLocalizations.of(context)!.home,
-              ),
-              BottomNavigationBarItem(
-                icon: const ImageIcon(AssetImage('assets/icons/ic_nav_banking.png')),
-                label: AppLocalizations.of(context)!.bank,
-              ),
-              BottomNavigationBarItem(
-                icon: const ImageIcon(AssetImage('assets/icons/ic_nav_recent.png')),
-                label: AppLocalizations.of(context)!.recent,
-              ),
-              BottomNavigationBarItem(
-                icon: const ImageIcon(AssetImage('assets/icons/ic_more.png')),
-                label: AppLocalizations.of(context)!.more,
-              ),
-            ],
+            child: BottomNavigationBar(
+              elevation: 0,
+              // backgroundColor: Theme.of(context).primaryColor.withAlpha(0),
+              backgroundColor: Palette.white.withAlpha(0),
+              // backgroundColor: Colors.white,
+              type: BottomNavigationBarType.fixed,
+              selectedIconTheme: IconThemeData(color: Palette.primaryColor),
+              selectedItemColor: Palette.primaryColor,
+              unselectedIconTheme: const IconThemeData(color: Palette.grey),
+              unselectedItemColor: Palette.grey,
+              currentIndex: selectedIndex,
+              onTap: onItemTapped,
+              iconSize: 25,
+              items: [
+                BottomNavigationBarItem(
+                  // icon: Icon(Icons.login),
+                  icon: const ImageIcon(AssetImage('assets/icons/ic_nav_home.png')),
+                  label: AppLocalizations.of(context)!.home,
+                ),
+                BottomNavigationBarItem(
+                  icon: const ImageIcon(AssetImage('assets/icons/ic_nav_banking.png')),
+                  label: AppLocalizations.of(context)!.bank,
+                ),
+                BottomNavigationBarItem(
+                  icon: const ImageIcon(AssetImage('assets/icons/ic_nav_recent.png')),
+                  label: AppLocalizations.of(context)!.recent,
+                ),
+                BottomNavigationBarItem(
+                  icon: const ImageIcon(AssetImage('assets/icons/ic_more.png')),
+                  label: AppLocalizations.of(context)!.more,
+                ),
+              ],
+            ),
           ),
         ),
       ),

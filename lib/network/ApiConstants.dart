@@ -43,11 +43,13 @@ class ApiConstants {
   static String productApp = "get/productapp";
   static String getPdf = "api/gettransactionreceiptpdf";
   static String cashback = "api/cashback/get";
-
+  static String loadWallet = "api/wallet/list";
   static String transactionHistory = "api/transactionhistory";
   static String recentTransaction = "api/recentTransaction";
   static String otpRequest = "/api/otp/request";
   static String ipsTransfer = "api/ips/transfer";
+  static String loadWalletValidations = "api/walletvalidate";
+  static String loadWalletPayment = "api/wallet/load";
 }
 
 class UatCreds {

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/ui/LoadWallet/LoadWalletServiceView/LoadWalletView.dart';
 
 import '../../../../configs/Dimens.dart';
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
@@ -106,7 +107,7 @@ class _BankingServiceViewState extends State<BankingServiceView> {
         break;
       case BankingServiceConstants.load_wallet:
       //startActivity(new Intent(getContext(), LoadWalletActivity.class));
-        view = const ImmediateServiceScreen();
+        view = const LoadwalletView();
         break;
 
       case BankingServiceConstants.credit_card:
