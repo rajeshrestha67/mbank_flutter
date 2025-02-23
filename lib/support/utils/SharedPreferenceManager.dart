@@ -110,17 +110,21 @@ class SharedPreferenceManager {
   static setMpin(String pin) async {
     (await prefs).setString(mPin, pin);
   }
+
   //Set Device ID
   static Future<String> getDeviceId() async {
     return (await prefs).getString(deviceID) ?? '';
   }
+
   static setDeviceId(String deviceId) async {
     (await prefs).setString(deviceID, deviceId);
   }
+
   //Set user Number
   static Future<String> getUserNumber() async {
     return (await prefs).getString(userNumber) ?? '';
   }
+
   static setUserNumber(String number) async {
     (await prefs).setString(userNumber, number);
   }

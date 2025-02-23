@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/change_mPin/change_mPin.dart';
+import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
 
 const String tag = "TestUI";
 
@@ -10,15 +13,30 @@ class TestUI extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     width = MediaQuery.of(context).size.width;
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(),
-        body: const Center(
-          child: Text("Test UI"),
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => PaymentAuthenticationView(
+                          mPinResult: mPinAuthenticated)),
+                );
+              },
+              child: Text(
+                "click me",
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+              )),
         ),
       ),
     );
   }
 
-
+  void mPinAuthenticated(String mPin) {
+    if (mPin.isNotEmpty) {
+      Toastutils.showToast("mpin: $mPin");
+    }
+  }
 }

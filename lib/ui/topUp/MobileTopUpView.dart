@@ -709,17 +709,23 @@ class _TopupPageState extends State<TopupPage> {
 
   void proceed(bool confirmed) {
     if (confirmed) {
-      Navigator.push(
+      /*Navigator.push(
         context,
         MaterialPageRoute(
             builder: (context) =>
                 PaymentAuthenticationView(mPin: mPinAuthenticated)),
+      );*/
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) =>
+                PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
       );
     }
   }
 
   void mPinAuthenticated(String mPin) {
-    AppLog.i(tag, "mPin on callback: $mPin");
     context.read<TopUpBloc>().add(TopupRequest(
           servicesIdentifier: serviceIdentify,
           amount: topUpAmount,

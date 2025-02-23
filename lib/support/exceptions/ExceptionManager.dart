@@ -10,14 +10,14 @@ class ExceptionManager {
     } else if (error is BadRequestException) {
       DialogManager.showErrorDialog(
           description: error.message); //change with your suitable dialog
-    } else if (error is UnauthorisedException) {
+    } /*else if (error is UnauthorisedException) {
       String msg = error.message;
       msg.replaceAll("unauthorized device. ", "");
       DialogManager.showVerificationWarningDialog(
         title: "Verify your device",
         description: msg,
       ); //change with your suitable dialog
-    } else if (error is AccessTokenExpiredException) {
+    }*/ else if (error is AccessTokenExpiredException) {
       DialogManager.showErrorDialog(
           description: error.message); //change with your suitable dialog
     } else if (error is ApiTimeoutException) {

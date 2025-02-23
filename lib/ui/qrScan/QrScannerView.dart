@@ -1,8 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
 import 'QrScanSucessView.dart';
@@ -25,6 +30,14 @@ class _QrScannerViewState extends State<QrScannerView> {
     super.dispose();
   }
 
+  void onPermissionSet(BuildContext context, QRViewController ctrl, bool p) {
+    if (!p) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No Camera Permission')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,10 +48,8 @@ class _QrScannerViewState extends State<QrScannerView> {
               key: qrKey,
               onQRViewCreated: onQRViewCreated,
               overlay: QrScannerOverlayShape(
-                cutOutSize: MediaQuery
-                    .of(context)
-                    .size
-                    .width * 0.6,
+                borderColor: Colors.red,
+                cutOutSize: MediaQuery.of(context).size.width * 0.6,
                 borderRadius: 0,
                 borderWidth: 0,
                 borderLength: 0,
@@ -48,19 +59,19 @@ class _QrScannerViewState extends State<QrScannerView> {
               alignment: Alignment.topCenter,
               child: Column(
                 children: [
-                  Container(
-                    height: 40,
-                    width: double.infinity,
-                    color: Palette.primaryColor,
-                    child: const Center(
-                      child: Text(
-                        Strings.scanAndPay,
-                        style: TextStyle(
-                            color: Palette.white,
-                            fontSize: 16,
-                            fontFamily: Strings.fontFamily,
-
-                            fontWeight: FontWeight.bold),
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context, true);
+                      },
+                      child: const Padding(
+                        padding: EdgeInsets.all(padding),
+                        child: Icon(
+                          Icons.arrow_back_ios_new,
+                          color: Palette.white,
+                          size: 16,
+                        ),
                       ),
                     ),
                   ),
@@ -80,7 +91,7 @@ class _QrScannerViewState extends State<QrScannerView> {
                             width: 60,
                           ),
                         ),
-                         Expanded(
+                        Expanded(
                           child: InkWell(
                             onTap: () {
                               _pickImageFromGallery();
@@ -104,67 +115,25 @@ class _QrScannerViewState extends State<QrScannerView> {
                         color: Palette.white,
                         fontSize: 18,
                         fontFamily: Strings.fontFamily,
-
                         fontWeight: FontWeight.normal),
                   ),
                 ],
               ),
             ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    const SizedBox(),
-                    const Text(
-                      Strings.ourPartners,
-                      style: TextStyle(
-                          color: Palette.white,
-                          fontSize: 16,
-                          fontFamily: Strings.fontFamily,
-
-                          fontWeight: FontWeight.normal),
-                    ),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    Image.asset(
-                      'assets/images/img_coop_logo.png',
-                      height: 60,
-                      width: 60,
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      height: 40,
-                      margin: const EdgeInsets.all(20),
-                      decoration:  BoxDecoration(
-                          color: Palette.primaryColor,
-                          borderRadius: BorderRadius.all(Radius.circular(12))),
-                      child: const Center(
-                        child: Text(
-                          Strings.showMyQr,
-                          style: TextStyle(
-                              color: Palette.white,
-                              fontFamily: Strings.fontFamily,
-
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            ourPartnerView(),
           ],
         ),
       ),
     );
+  }
+
+  @override
+  void reassemble() {
+    super.reassemble();
+    if (Platform.isAndroid) {
+      controller!.pauseCamera();
+    }
+    controller!.resumeCamera();
   }
 
   void onQRViewCreated(QRViewController controller) {
@@ -174,15 +143,12 @@ class _QrScannerViewState extends State<QrScannerView> {
         qrCodeResult = scanData.code;
       });
       controller.pauseCamera();
-
-      // Navigate to the next page on successful scan
-
       Fluttertoast.showToast(msg: '$qrCodeResult');
       Fluttertoast.showToast(msg: 'Qr Scan Success');
-      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const QRScanSuccessView()));
+      Navigator.of(context).push(
+          MaterialPageRoute(builder: (context) => const QRScanSuccessView()));
     });
   }
-
 
   void _pickImageFromGallery() async {
     final imagePicker = ImagePicker();
@@ -194,6 +160,55 @@ class _QrScannerViewState extends State<QrScannerView> {
     }
   }
 
+  Widget ourPartnerView() {
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            const SizedBox(),
+            const Text(
+              Strings.ourPartners,
+              style: TextStyle(
+                  color: Palette.white,
+                  fontSize: 16,
+                  fontFamily: Strings.fontFamily,
+                  fontWeight: FontWeight.normal),
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            Image.asset(
+              'assets/images/img_coop_logo.png',
+              height: 60,
+              width: 60,
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Container(
+              height: 40,
+              margin: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                  color: Palette.primaryColor,
+                  borderRadius: const BorderRadius.all(Radius.circular(12))),
+              child: const Center(
+                child: Text(
+                  Strings.showMyQr,
+                  style: TextStyle(
+                      color: Palette.white,
+                      fontFamily: Strings.fontFamily,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14),
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
-
-

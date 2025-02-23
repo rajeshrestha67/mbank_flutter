@@ -62,10 +62,9 @@ class _LoginScreenState extends State<LoginScreen> {
             child: MultiBlocProvider(
               providers: [
                 BlocProvider<LoginBloc>(
-                  create: (context) =>
-                      LoginBloc(
-                        authRepository: context.read<AuthRepository>(),
-                      ),
+                  create: (context) => LoginBloc(
+                    authRepository: context.read<AuthRepository>(),
+                  ),
                 ),
               ],
               child: const LoginPage(),
@@ -85,6 +84,9 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final mobileNumberController = TextEditingController(text: "9861446290");
   final passwordController = TextEditingController(text: "2287");
+
+  /*final mobileNumberController = TextEditingController();
+  final passwordController = TextEditingController();*/
 
   FocusNode mobileNumberFocusNode = FocusNode();
   FocusNode passwordFocusNode = FocusNode();
@@ -111,7 +113,11 @@ class _LoginPageState extends State<LoginPage> {
       'title': 'Branch',
       'destination': const CoopBranchView(),
     },
-    {'icon': 'assets/icons/ic_map.png', 'title': 'Map', 'destination': const MapsView()},
+    {
+      'icon': 'assets/icons/ic_map.png',
+      'title': 'Map',
+      'destination': const MapsView()
+    },
     {
       'icon': 'assets/icons/ic_phonebook.png',
       'title': 'Contact Us',
@@ -146,7 +152,7 @@ class _LoginPageState extends State<LoginPage> {
 
   retriveLoginWithBiometrics() async {
     loginWithBiometric =
-    await SharedPreferenceManager.getFingerPrintLoginEnableClicked();
+        await SharedPreferenceManager.getFingerPrintLoginEnableClicked();
     setState(() {
       loginWithBiometric;
     });
@@ -167,10 +173,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     width = MediaQuery.of(context).size.width;
-    double height = MediaQuery
-        .of(context)
-        .size
-        .height;
+    double height = MediaQuery.of(context).size.height;
     return Stack(
       children: [
         Container(
@@ -180,7 +183,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         SingleChildScrollView(
           child: GestureDetector(
-            onTap: (){
+            onTap: () {
               FocusScope.of(context).unfocus();
             },
             child: Column(
@@ -192,11 +195,15 @@ class _LoginPageState extends State<LoginPage> {
                   type: BannerType.WithType,
                   bannerService: BannerService.LoginScreenImage,
                 ),
-                SizedBox(height: 8,),
-                Padding(
-                  padding: EdgeInsets.all(12),
-                    child: Text(AppConstants.copyRight,textAlign: TextAlign.center,)
+                SizedBox(
+                  height: 8,
                 ),
+                Padding(
+                    padding: EdgeInsets.all(12),
+                    child: Text(
+                      AppConstants.copyRight,
+                      textAlign: TextAlign.center,
+                    )),
               ],
             ),
           ),
@@ -218,38 +225,33 @@ class _LoginPageState extends State<LoginPage> {
               final newLanguage = currentLocale == const Locale('en')
                   ? AppLanguage.nepali
                   : AppLanguage.english;
-              context.read<LocalizationBloc>().add(LocalizationChanged(newLanguage));
+              context
+                  .read<LocalizationBloc>()
+                  .add(LocalizationChanged(newLanguage));
               // context.read<LocalizationBloc>().add(LocalizationChanged(AppLanguage.english));
 
               AppLog.i("Home Screen", "$newLanguage");
             },
             child: Image(
               height: 20,
-              image: AssetImage('${AssetsManager.getIconDir()}ic_translate.png'),
+              image:
+                  AssetImage('${AssetsManager.getIconDir()}ic_translate.png'),
             ),
           ),
-
-
-
           const SizedBox(
             width: 10,
           ),
           IconButton(
             icon: Icon(
-              context
-                  .read<ThemeBloc>()
-                  .state == ThemeMode.dark
+              context.read<ThemeBloc>().state == ThemeMode.dark
                   ? Icons.nights_stay
                   : Icons.wb_sunny_rounded,
             ),
             color: Colors.white,
             onPressed: () {
               final isDarkMode =
-                  context
-                      .read<ThemeBloc>()
-                      .state == ThemeMode.dark;
+                  context.read<ThemeBloc>().state == ThemeMode.dark;
               context.read<ThemeBloc>().add(ThemeChanged(!isDarkMode));
-
             },
           ),
         ],
@@ -258,10 +260,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget loginInputView(BuildContext context) {
-    width = MediaQuery
-        .of(context)
-        .size
-        .width;
+    width = MediaQuery.of(context).size.width;
     return BlocListener<LoginBloc, ApiResponseState>(
       listener: (context, state) {
         switch (state.status) {
@@ -270,7 +269,8 @@ class _LoginPageState extends State<LoginPage> {
             break;
           case Status.completed:
             LoadingDialog.hide(context);
-            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context)=> const Dashboard()));
+            Navigator.of(context).pushReplacement(
+                MaterialPageRoute(builder: (context) => const Dashboard()));
             break;
 
           case Status.error:
@@ -278,7 +278,7 @@ class _LoginPageState extends State<LoginPage> {
             // Toastutils.showToast(state.message);
             // ErrorHandler.handleError(state.exception);
             Exception exception = state.exception;
-         if (exception is UnauthorisedException) {
+            if (exception is UnauthorisedException) {
               String msg = exception.message;
               // String otp = "";
               msg.replaceAll("unauthorized device. ", "");
@@ -289,25 +289,24 @@ class _LoginPageState extends State<LoginPage> {
                     final otp = await Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => OtpVerificationView(
-                            onOtpVerified: (otp){
-                              otp = otp;
-                              print(otp);
-                      }),
+                        builder: (context) =>
+                            OtpVerificationView(onOtpVerified: (otp) {
+                          otp = otp;
+                          print(otp);
+                        }),
                       ),
                     );
                     if (otp != null) {
-                      print("otp:-"+otp);
-                      print("device Id:"+deviceId);
+                      print("otp:-" + otp);
+                      print("device Id:" + deviceId);
                       context.read<LoginBloc>().add(
                             DoLogin(
-                              username: mobileNumberController.text,
-                              password: passwordController.text,
-                              otp: otp,
-                              deviceId: deviceId
-                            ),
+                                username: mobileNumberController.text,
+                                password: passwordController.text,
+                                otp: otp,
+                                deviceId: deviceId),
                           );
-                    }// using for verification Otp
+                    } // using for verification Otp
                   });
             }
             break;
@@ -329,16 +328,13 @@ class _LoginPageState extends State<LoginPage> {
       ),
     );
   }
+
   void proceed(String otp) {
     Toastutils.showToast(otp);
   }
 
   Widget loginForm(BuildContext context) {
-    final textColor = Theme
-        .of(context)
-        .textTheme
-        .bodyLarge!
-        .color;
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
 
     return Column(
       children: [
@@ -346,7 +342,7 @@ class _LoginPageState extends State<LoginPage> {
           decoration: roundEdges(Palette.white),
           child: Padding(
             padding:
-            const EdgeInsets.only(left: halfPadding, right: halfPadding),
+                const EdgeInsets.only(left: halfPadding, right: halfPadding),
             child: Image(
               height: 100,
               width: width,
@@ -439,10 +435,12 @@ class _LoginPageState extends State<LoginPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         GestureDetector(
-                          onTap: (){
+                          onTap: () {
                             Navigator.push(
-                                context, MaterialPageRoute(builder: (context)
-                            =>  const ForgotPassword()));
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        const ForgotPassword()));
                           },
                           child: Text(
                             AppLocalizations.of(context)!.password,
@@ -453,10 +451,12 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         //login help
                         GestureDetector(
-                          onTap: (){
+                          onTap: () {
                             Navigator.push(
-                              context, MaterialPageRoute(builder: (context)
-                            =>  const LoginHelp(isFaq: false)));
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        const LoginHelp(isFaq: false)));
                           },
                           child: Text(
                             AppLocalizations.of(context)!.loginHelp,
@@ -468,10 +468,12 @@ class _LoginPageState extends State<LoginPage> {
 
                         // FAQs
                         GestureDetector(
-                          onTap: (){
-                              Navigator.push(
-                                  context, MaterialPageRoute(builder: (context)
-                              =>  const LoginHelp(isFaq: true)));
+                          onTap: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        const LoginHelp(isFaq: true)));
                           },
                           child: Text(
                             AppLocalizations.of(context)!.faq,
@@ -507,27 +509,28 @@ class _LoginPageState extends State<LoginPage> {
               minimumSize: const Size.fromHeight(50),
               shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(15)))),
-          onPressed: () async{
+          onPressed: () async {
             final uuid = Uuid();
-            String? storedUserNumber = await SharedPreferenceManager.getUserNumber();
-            String? storedDeviceId = await SharedPreferenceManager.getDeviceId();
+            String? storedUserNumber =
+                await SharedPreferenceManager.getUserNumber();
+            String? storedDeviceId =
+                await SharedPreferenceManager.getDeviceId();
             String inputNumber = mobileNumberController.text.trim();
-            if (inputNumber != storedUserNumber){
+            if (inputNumber != storedUserNumber) {
               deviceId = uuid.v4();
-            }else {
-              if (storedDeviceId == ""){
+            } else {
+              if (storedDeviceId == "") {
                 deviceId = uuid.v4();
-              }else{
+              } else {
                 deviceId = storedDeviceId;
               }
             }
-            print("device Id:"+deviceId);
+            print("device Id:" + deviceId);
             context.read<LoginBloc>().add(DoLogin(
                 username: inputNumber,
                 password: passwordController.text,
-              otp: "",
-              deviceId: deviceId
-            ));
+                otp: "",
+                deviceId: deviceId));
           },
           child: const Text(Strings.login),
         );
@@ -548,7 +551,10 @@ class _LoginPageState extends State<LoginPage> {
               padding: const EdgeInsets.all(padding),
               child: Text(
                 AppLocalizations.of(context)!.quickService,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500,color: Theme.of(context).textTheme.bodySmall!.color),
+                style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Theme.of(context).textTheme.bodySmall!.color),
               ),
             ),
             quickServicesCategories(),
@@ -569,7 +575,10 @@ class _LoginPageState extends State<LoginPage> {
           return GestureDetector(
             onTap: () {
               Navigator.push(
-                context, MaterialPageRoute(builder: (context) => category['destination']),);
+                context,
+                MaterialPageRoute(
+                    builder: (context) => category['destination']),
+              );
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: padding),
@@ -587,12 +596,9 @@ class _LoginPageState extends State<LoginPage> {
                           height: 32,
                           child: category['icon'] != null
                               ? Image.asset(
-                            category['icon'],
-                            color: Theme
-                                .of(context)
-                                .iconTheme
-                                .color,
-                          )
+                                  category['icon'],
+                                  color: Theme.of(context).iconTheme.color,
+                                )
                               : const Icon(Icons.error),
                         ),
                       ),

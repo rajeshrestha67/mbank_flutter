@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
@@ -30,9 +29,7 @@ import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/bankTransferSuccessView/BankTransferSuccessView.dart';
-import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/AmountChip.dart';
-import 'package:mbank_app_flutter/ui/z_test_UI/TestUI.dart';
 
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../widgets/accounts/AccountSpinnerView.dart';
@@ -239,8 +236,8 @@ class _BankTransferViewState extends State<BankTransferView> {
           const SizedBox(height: margin),
           amountView(),
           const SizedBox(height: margin),
-          amountList(),
-          const SizedBox(height: margin),
+         /* amountList(),
+          const SizedBox(height: margin),*/
           remarksField(),
           const SizedBox(height: margin),
           proceedBtn(),
@@ -489,7 +486,7 @@ class _BankTransferViewState extends State<BankTransferView> {
       context,
       MaterialPageRoute(
           builder: (context) =>
-              PaymentAuthenticationView(mPin: mPinAuthenticated)),
+              PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
     );
   }
 

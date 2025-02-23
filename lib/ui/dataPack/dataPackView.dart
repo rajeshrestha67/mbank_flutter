@@ -691,7 +691,7 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
             context,
             MaterialPageRoute(
               builder: (context) =>
-                  PaymentAuthenticationView(mPin: mPinReceived),
+                  PaymentAuthenticationView(mPinResult: mPinReceived),
             ),
           );
         }
