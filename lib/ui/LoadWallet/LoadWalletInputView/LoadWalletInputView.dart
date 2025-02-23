@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ffi';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,6 +8,7 @@ import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/LoadWallet/LoadWalletInputView/Repository/LoadWalletInputViewRepository.dart';
 import 'package:mbank_app_flutter/ui/LoadWallet/LoadWalletInputView/bloc/LoadWalletInputViewBloc.dart';
@@ -25,7 +27,9 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LoadWalletInputView extends StatefulWidget {
   final LoadWalletResponseDetails loadWalletResponseDetails;
-  const LoadWalletInputView({Key? key, required this.loadWalletResponseDetails}) : super(key: key);
+  const LoadWalletInputView({Key? key, required this.loadWalletResponseDetails}) :
+super(key:
+  key);
 
   @override
   State<LoadWalletInputView> createState() => _LoadWalletInputViewState();
@@ -108,27 +112,31 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
             LoadingDialog.hide(context);
             // Ensure state.data is of type DefaultResponse for validation
             if (state is ValidationApiSuccessState<DefaultResponse>) {
-              DefaultResponse responseData = state.data!;
-              showConfirmView(responseData);
-              validationResponse = responseData;
+              final responseData = state.data;
+              if (responseData != null) {
+                showConfirmView(responseData);
+                validationResponse = responseData;
+              }
             }else if (state is PaymentApiSuccessState<DefaultResponse>) {
-              DefaultResponse responseData = state.data!;
-              Navigator.push(context, MaterialPageRoute(builder: (context) {
-                String message = responseData.message ?? "";
-                String transId = responseData.details_TransactionIdentifier ?? "";
-                Map<String, String> data = {
-                  'Transaction Id': transId,
-                  'Service Name': "${loadWalletDetails.name}",
-                  'Service To': walletNumberController.text.toString(),
-                  'Amount': amountController.text.toString(),
-                  'Remarks': remarksController.text.toString()
-                };
-                return TransactionSuccessView(
-                  data: data,
-                  transactionId: transId,
-                  message: message,
-                );
-              }));
+              final responseData = state.data;
+              if (responseData != null) {
+                Navigator.push(context, MaterialPageRoute(builder: (context) {
+                  String message = responseData.message ?? "";
+                  String transId = responseData.details_TransactionIdentifier ?? "";
+                  Map<String, String> data = {
+                    'Transaction Id': transId,
+                    'Service Name': "${loadWalletDetails.name}",
+                    'Service To': walletNumberController.text.toString(),
+                    'Amount': amountController.text.toString(),
+                    'Remarks': remarksController.text.toString()
+                  };
+                  return TransactionSuccessView(
+                    data: data,
+                    transactionId: transId,
+                    message: message,
+                  );
+                }));
+              }
             }
             } else {
             LoadingDialog.hide(context);
@@ -251,9 +259,44 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
   }
 
   bool validateData() {
+    final amountText = amountController.text;
+    final amount = double.tryParse(amountText);
+    final minAmount = loadWalletDetails.minAmount ?? 0;
+    final maxAmount = loadWalletDetails.maxAmount ?? 0;
+
     if (!formKey.currentState!.validate()) {
       return false;
     }
+    if (loadWalletDetails.descTwoFixedLength == true){
+      if (remarksController.text.toString().length > (loadWalletDetails
+          .descTwoMaxLength ?? 0)){
+        Toastutils.showToast("Remarks should be less than ${loadWalletDetails.descTwoMaxLength ?? 0} text.");
+          return false;
+      }
+    }
+    if (amount != null) {
+      if (minAmount != 0 && maxAmount != 0) {
+        if (amount < minAmount || amount > maxAmount) {
+          Toastutils.showToast(
+            "Amount must be between $minAmount and $maxAmount",
+          );
+          return false;
+        }
+      } else if (minAmount != 0 && amount < minAmount) {
+        Toastutils.showToast("Amount cannot be less than $minAmount");
+        return false;
+      } else if (maxAmount != 0 && amount > maxAmount) {
+        Toastutils.showToast("Amount cannot be greater than $maxAmount");
+        return false;
+      }
+      if (loadWalletDetails.name == "IMEPay"){
+        if (amount < 100){
+          Toastutils.showToast("Cannot load amount less then 100}");
+          return false;
+        }
+      }
+    }
+
     return true;
   }
   Widget walletNumberView() {

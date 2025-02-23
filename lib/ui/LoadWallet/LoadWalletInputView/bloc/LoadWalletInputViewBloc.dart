@@ -17,10 +17,9 @@ class LoadWalletInputBloc extends Bloc<LoadWalletInputViewEvent,
     on<LoadWalletInputPaymentRequest>(loadWalletPayment);
   }
 
-  loadWalletValidation(LoadWalletInputViewEvent event,
-      Emitter<LoadWalletInputState> emitter,) async {
+  loadWalletValidation(LoadWalletInputViewEvent event, Emitter<LoadWalletInputState> emitter,) async {
     if (event is LoadWalletInputValidationRequest) {
-      emitter(ApiLoadingState());
+      emitter(const ApiLoadingState());
 
       var params = {
         'walletUsername': event.walletNumber,
@@ -29,15 +28,10 @@ class LoadWalletInputBloc extends Bloc<LoadWalletInputViewEvent,
       };
 
       try {
-        ApiResult<DefaultResponse> defaultResponse =
-        await loadWalletInputRepository.walletValidation(params, null);
+        ApiResult<DefaultResponse> apiResult = await loadWalletInputRepository.walletValidation(params, null);
 
-        defaultResponse.when(
-          success: (DefaultResponse response) async {
-            emitter(ValidationApiSuccessState<DefaultResponse>(
-              data: response,
-              message: 'Validation successful.',
-            ));
+        apiResult.when(success: (DefaultResponse response) async {
+            emitter(ValidationApiSuccessState<DefaultResponse>(data: response, message: 'Validation successful.',));
           },
           failure: (AppException ex) async {
             emitter(ApiErrorState(exception: ex));
@@ -49,10 +43,9 @@ class LoadWalletInputBloc extends Bloc<LoadWalletInputViewEvent,
     }
   }
 
-  loadWalletPayment(LoadWalletInputViewEvent event,
-      Emitter<LoadWalletInputState> emitter,) async {
+  loadWalletPayment(LoadWalletInputViewEvent event, Emitter<LoadWalletInputState> emitter,) async {
     if (event is LoadWalletInputPaymentRequest) {
-      emitter(ApiLoadingState());
+      emitter(const ApiLoadingState());
 
       var params = {
         'amount': event.amount,
@@ -65,12 +58,10 @@ class LoadWalletInputBloc extends Bloc<LoadWalletInputViewEvent,
       };
 
       try {
-        ApiResult<DefaultResponse> defaultResponse =
-        await loadWalletInputRepository.walletPayment(params, null);
+        ApiResult<DefaultResponse> apiResult = await loadWalletInputRepository.walletPayment(params, null);
 
-        defaultResponse.when(
+        apiResult.when(
           success: (DefaultResponse response) async {
-            print("Payment response: ${response}");
             emitter(PaymentApiSuccessState<DefaultResponse>(data: response, message: 'Payment successful.',));
           },
           failure: (AppException ex) async {
