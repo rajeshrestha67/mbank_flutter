@@ -238,7 +238,7 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
         context,
         MaterialPageRoute(
             builder: (context) =>
-                PaymentAuthenticationView(mPin: mPinAuthenticated)),
+                PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
       );
     }
   }
