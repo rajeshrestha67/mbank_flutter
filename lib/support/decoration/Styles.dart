@@ -24,6 +24,14 @@ BoxDecoration border(Color color) {
       border: Border.all(color: color, width: borderWidth));
 }
 
+BoxDecoration strokeBorder(Color color, double radius) {
+  return BoxDecoration(
+      borderRadius:  BorderRadius.all(
+        Radius.circular(radius),
+      ),
+      border: Border.all(color: color, width: borderWidth));
+}
+
 BoxDecoration borderWithColor(Color color) {
   return BoxDecoration(
     borderRadius: const BorderRadius.all(

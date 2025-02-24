@@ -79,6 +79,7 @@ dependencies:
   flutter_widget_from_html_core: ^0.15.2
   url_launcher: ^6.1.11
 
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

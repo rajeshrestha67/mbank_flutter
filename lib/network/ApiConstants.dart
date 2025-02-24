@@ -34,8 +34,10 @@ class ApiConstants {
   static String offerAndServices = "get/serviceapp";
   static String revenueDetails = "api/governmentpayment/revenueDetail";
   static String qrMerchantLists = "get/qPayMerchantDetails";
-  static String dataPackPackage = "api/data_pack/packages"; //params: "service_identifier"
-  static String dataPackPay = "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin
+  static String dataPackPackage =
+      "api/data_pack/packages"; //params: "service_identifier"
+  static String dataPackPay =
+      "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin
   static String feedbackSuggestion = "api/addSuggestionBox";
   static String feedbackSubmitContactUs = "submitcontactus";
   static String serviceApp = "get/serviceapp"; // header client = clientId;
@@ -48,6 +50,9 @@ class ApiConstants {
   static String recentTransaction = "api/recentTransaction";
   static String otpRequest = "/api/otp/request";
   static String ipsTransfer = "api/ips/transfer";
+  static String qrPay = "api/qr/pay"; // e-teller qr
+  static String qPayPayment = "api/qpay/payment"; // regular qr payment
+  static String qPayPaymentMerchantDetails = "api/qpay/merchant_detail";
 }
 
 class UatCreds {

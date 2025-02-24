@@ -243,5 +243,7 @@
   "bankName": "Bank Name",
   "AccountNumber": "Account Number",
   "initiator":"Initiator",
-   "receiversAccountNumber":"Receiver's Account Number"
+  "receiversAccountNumber":"Receiver's Account Number",
+  "pleaseAlignQr_withinTheFrame":"Please align QR within the frame"
+
 }

@@ -130,7 +130,7 @@
   "lockSetUpDescription": "Now use your fingerprint scanner for quick and easy access of mBank app and its services",
   "scanQrForPayment": "Scan QR code for payment",
   "ourPartners": "Our Partners",
-  "showMyQr": "Show My QR",
+  "showMyQr": "SHOW MY QR CODE",
 
   "paymentSuccessful": "Payment Successful",
   "downloadPdf": "Download Pdf",
@@ -244,5 +244,6 @@
   "bankName": "Bank Name",
   "accountNumber": "Account Number",
   "initiator":"Initiator",
-  "receiversAccountNumber":"Receiver's Account Number"
+  "receiversAccountNumber":"Receiver's Account Number",
+  "pleaseAlignQr_withinTheFrame":"Please align QR within the frame"
 }
