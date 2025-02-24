@@ -244,9 +244,7 @@
   "AccountNumber": "Account Number",
   "initiator":"Initiator",
    "receiversAccountNumber":"Receiver's Account Number",
-   "loadWallet": "Load Wallet",
-  "pleaseAlignQr_withinTheFrame":"Please align QR within the frame"
-
+  "pleaseAlignQr_withinTheFrame":"Please align QR within the frame",
   "receiversAccountNumber":"Receiver's Account Number",
   "loadWallet": "Load Wallet",
   "mobileBanking": "Mobile Banking",

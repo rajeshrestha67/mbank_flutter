@@ -246,7 +246,6 @@
   "initiator":"Initiator",
   "receiversAccountNumber":"Receiver's Account Number",
   "pleaseAlignQr_withinTheFrame":"Please align QR within the frame",
-   "loadWallet": "Load Wallet"
    "loadWallet": "Load Wallet",
    "mobileBanking": "Mobile Banking",
    "mobileBankingDescription": "You can load fund instantly from mobile banking.",
