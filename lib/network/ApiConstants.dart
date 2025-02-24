@@ -45,11 +45,13 @@ class ApiConstants {
   static String productApp = "get/productapp";
   static String getPdf = "api/gettransactionreceiptpdf";
   static String cashback = "api/cashback/get";
-
+  static String loadWallet = "api/wallet/list";
   static String transactionHistory = "api/transactionhistory";
   static String recentTransaction = "api/recentTransaction";
   static String otpRequest = "/api/otp/request";
   static String ipsTransfer = "api/ips/transfer";
+  static String loadWalletValidations = "api/walletvalidate";
+  static String loadWalletPayment = "api/wallet/load";
   static String qrPay = "api/qr/pay"; // e-teller qr
   static String qPayPayment = "api/qpay/payment"; // regular qr payment
   static String qPayPaymentMerchantDetails = "api/qpay/merchant_detail";
