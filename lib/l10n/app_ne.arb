@@ -244,7 +244,7 @@
   "AccountNumber": "Account Number",
   "initiator":"Initiator",
    "receiversAccountNumber":"Receiver's Account Number",
-    "loadWallet": "Load Wallet"
+   "loadWallet": "Load Wallet",
   "pleaseAlignQr_withinTheFrame":"Please align QR within the frame"
 
 }

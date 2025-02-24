@@ -8,6 +8,7 @@ import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/LoadWallet/LoadWalletInputView/Repository/LoadWalletInputViewRepository.dart';
@@ -104,11 +105,11 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
 
   Widget build(BuildContext context){
     localizations = AppLocalizations.of(context)!;
-    return BlocListener<LoadWalletInputBloc, LoadWalletInputState>(
+    return BlocListener<LoadWalletInputBloc, GlobalApiResponseState>(
         listener: (context, state) {
-          if (state.status == LoadWalletStatus.loading) {
+          if (state.status == GlobalApiStatus.loading) {
             LoadingDialog.show(context, key: UniqueKey());
-          } else if (state.status == LoadWalletStatus.completed) {
+          } else if (state.status == GlobalApiStatus.completed) {
             LoadingDialog.hide(context);
             // Ensure state.data is of type DefaultResponse for validation
             if (state is ValidationApiSuccessState<DefaultResponse>) {

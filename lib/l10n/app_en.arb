@@ -245,6 +245,6 @@
   "accountNumber": "Account Number",
   "initiator":"Initiator",
   "receiversAccountNumber":"Receiver's Account Number",
-  "pleaseAlignQr_withinTheFrame":"Please align QR within the frame"
+  "pleaseAlignQr_withinTheFrame":"Please align QR within the frame",
    "loadWallet": "Load Wallet"
 }

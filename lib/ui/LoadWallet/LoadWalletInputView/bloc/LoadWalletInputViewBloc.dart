@@ -2,13 +2,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/LoadWallet/LoadWalletInputView/Repository/LoadWalletInputViewRepository.dart';
 import 'package:mbank_app_flutter/ui/LoadWallet/LoadWalletInputView/bloc/LoadWalletInputViewEvent.dart';
 import 'package:mbank_app_flutter/ui/LoadWallet/LoadWalletInputView/bloc/LoadWalletInputViewState.dart';
 
 class LoadWalletInputBloc extends Bloc<LoadWalletInputViewEvent,
-    LoadWalletInputState> {
+    GlobalApiResponseState> {
   final LoadWalletInputRepository loadWalletInputRepository;
 
   LoadWalletInputBloc({required this.loadWalletInputRepository})
@@ -17,7 +18,7 @@ class LoadWalletInputBloc extends Bloc<LoadWalletInputViewEvent,
     on<LoadWalletInputPaymentRequest>(loadWalletPayment);
   }
 
-  loadWalletValidation(LoadWalletInputViewEvent event, Emitter<LoadWalletInputState> emitter,) async {
+  loadWalletValidation(LoadWalletInputViewEvent event, Emitter<GlobalApiResponseState> emitter,) async {
     if (event is LoadWalletInputValidationRequest) {
       emitter(const ApiLoadingState());
 
@@ -43,7 +44,7 @@ class LoadWalletInputBloc extends Bloc<LoadWalletInputViewEvent,
     }
   }
 
-  loadWalletPayment(LoadWalletInputViewEvent event, Emitter<LoadWalletInputState> emitter,) async {
+  loadWalletPayment(LoadWalletInputViewEvent event, Emitter<GlobalApiResponseState> emitter,) async {
     if (event is LoadWalletInputPaymentRequest) {
       emitter(const ApiLoadingState());
 
