@@ -245,5 +245,14 @@
   "accountNumber": "Account Number",
   "initiator":"Initiator",
   "receiversAccountNumber":"Receiver's Account Number",
-   "loadWallet": "Load Wallet"
+   "loadWallet": "Load Wallet",
+   "mobileBanking": "Mobile Banking",
+   "mobileBankingDescription": "You can load fund instantly from mobile banking.",
+   "internetBanking": "Internet Banking",
+   "internetBankingDescription": "You can load fund instantly from internet banking.",
+   "loadViaCard": "Load via card",
+   "loadViaCardDescription": "You can load fund instantly from card.",
+   "loadFund": "Load Fund",
+   "connectIPS": "ConnectIPS",
+   "connectIPSDescription": "You can load fund instantly from connectIPS."
 }
