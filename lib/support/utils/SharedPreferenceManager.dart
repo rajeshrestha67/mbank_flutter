@@ -23,6 +23,7 @@ class SharedPreferenceManager {
   static const String pin = "pin";
   static const String mPin = "mpin";
   static const String customerDetails_key = "customerDetails";
+  static const String isLoadFundConnectIPS = "isLoadFundConnectIPS";
 
   static Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
 
@@ -128,6 +129,15 @@ class SharedPreferenceManager {
   static setUserNumber(String number) async {
     (await prefs).setString(userNumber, number);
   }
+
+  //Set Connect Ips Load Fund
+  static Future<bool> get getIsLoadFundConnectIPS async {
+    return (await prefs).getBool(isLoadFundConnectIPS) ?? false;
+  }
+  static setIsLoadFundConnectIPS(bool connectIps) async {
+    (await prefs).setBool(isLoadFundConnectIPS, connectIps);
+  }
+
 
   //setMpinString
 
