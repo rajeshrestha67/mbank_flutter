@@ -57,7 +57,7 @@ class NetworkService {
       AppLog.e(tag, "error string; $errorBody");
       handleError(errorBody);
     } on Exception catch (error) {
-      throw AppException(error);
+      throw AppException(error.toString());
     }
   }
 
@@ -79,7 +79,7 @@ class NetworkService {
       handleError(errorBody);
     } on Exception catch (error) {
       AppLog.e("Network service", "Error on post method : " + error.toString());
-      throw AppException(error);
+      throw AppException(error.toString());
     }
   }
 
@@ -109,40 +109,22 @@ class NetworkService {
     }
   }
 
-// Future<dynamic> postMultiPart(String endpointUrl, Map<String, dynamic>? headers, File image,) async {
-//     try {
-//       if (headers != null) {
-//         dioNetworkService.options.headers = headers;
-//       }
-//
-//       AppLog.i(tag, image.path);
-//       String fileName = image.path.split('/').last;
-//       FormData formData = FormData.fromMap({
-//         "image": await MultipartFile.fromFile(
-//           image.path,
-//           filename: fileName,
-//           // Important: Specify the filename for the uploaded file
-//           contentType:
-//               MediaType('image/*', 'png'), // Set the content type of the file
-//         ),
-//       });
-//
-//       Response response = await dioNetworkService.post(
-//         endpointUrl,
-//         data: formData,
-//       );
-//
-//       return handleResponse(response.data); // Assuming handleResponse takes response data
-//     } catch (e) {
-//       print("Error: $e"); // Print any error that occurs
-//       return null; // Return null or an appropriate value in case of an error
-//     }
-//   }
-
   dynamic handleResponse(Response response) {
     switch (response.statusCode) {
       case 200:
-        return response.data;
+        //return response.data;
+
+        Map<String, dynamic> jsonMap = response.data as Map<String, dynamic>;
+        String code = jsonMap['code']?.toString().toLowerCase() ?? '';
+        String status = jsonMap['status']?.toString().toLowerCase() ?? '';
+        if (code == "M0000" || status == "failure") {
+          // failure code
+          // handleError(response.data);
+          throw AppException("${jsonMap['message']}");
+        } else {
+          return response.data;
+        }
+
       case 400:
         return handleError(response.data);
       case 401:
@@ -201,7 +183,7 @@ class NetworkService {
       AppLog.d("NetworkService", "unable to parse Response error");
     }
 
-    String errorMsg = "";
+    String errorMsg = "This is error";
     if (oAuthError != null) {
       errorMsg = oAuthError.errorDescription;
     } else if (responseError != null) {

@@ -5,12 +5,12 @@ abstract class QrPaymentEvent extends Equatable {
   const QrPaymentEvent();
 }
 
-class QrEtellerPaymentEvent extends QrPaymentEvent {
+class QrETellerPaymentEvent extends QrPaymentEvent {
   final String mPin;
-  final QrEtellerPaymentPojo qrEtellerPaymentPojo;
+  final QrEtellerPaymentPojo qrETellerPaymentPojo;
 
-  const QrEtellerPaymentEvent(this.mPin, this.qrEtellerPaymentPojo);
+  const QrETellerPaymentEvent(this.mPin, this.qrETellerPaymentPojo);
 
   @override
-  List<Object?> get props => [mPin, qrEtellerPaymentPojo];
+  List<Object?> get props => [mPin, qrETellerPaymentPojo];
 }

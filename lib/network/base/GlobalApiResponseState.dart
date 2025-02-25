@@ -25,13 +25,11 @@ class ApiLoadingState<T> extends GlobalApiResponseState<T> {
       : super(status: GlobalApiStatus.loading, message: message);
 }
 
-
-
 class ApiErrorState extends GlobalApiResponseState<void> {
   ApiErrorState({AppException? exception})
       : super(
-    status: GlobalApiStatus.error,
-    message: exception?.message ?? 'Error! Please try again.',
-    exception: exception ?? AppException('Error! Please try again.'),
-  );
+          status: GlobalApiStatus.error,
+          message: exception?.message ?? 'Error! Please try again.',
+          exception: exception ?? AppException('Error! Please try again.'),
+        );
 }

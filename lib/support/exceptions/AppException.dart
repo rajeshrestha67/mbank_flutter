@@ -1,7 +1,7 @@
 class AppException implements Exception {
-  final message;
+  final String message;
 
-  AppException([this.message]);
+  AppException(this.message);
 
   String toString() {
     return "$message";

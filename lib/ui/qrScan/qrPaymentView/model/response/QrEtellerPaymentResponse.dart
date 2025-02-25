@@ -1,20 +1,23 @@
 class QrEtellerPaymentResponse {
   QrEtellerPaymentResponse({
-      this.code, 
-      this.detail, 
-      this.details, 
-      this.message, 
-      this.packages, 
-      this.status,});
+    this.code,
+    this.detail,
+    this.details,
+    this.message,
+    this.packages,
+    this.status,
+  });
 
   QrEtellerPaymentResponse.fromJson(dynamic json) {
     code = json['code'];
     detail = json['detail'];
-    details = json['details'] != null ? Details.fromJson(json['details']) : null;
+    details =
+        json['details'] != null ? Details.fromJson(json['details']) : null;
     message = json['message'];
     packages = json['packages'];
     status = json['status'];
   }
+
   String? code;
   dynamic detail;
   Details? details;
@@ -34,16 +37,16 @@ class QrEtellerPaymentResponse {
     map['status'] = status;
     return map;
   }
-
 }
 
 class Details {
   Details({
-      this.localMerchant, 
-      this.resultMessage, 
-      this.isoCode, 
-      this.status, 
-      this.transactionIdentifier,});
+    this.localMerchant,
+    this.resultMessage,
+    this.isoCode,
+    this.status,
+    this.transactionIdentifier,
+  });
 
   Details.fromJson(dynamic json) {
     localMerchant = json['Local Merchant'];
@@ -52,11 +55,12 @@ class Details {
     status = json['status'];
     transactionIdentifier = json['transactionIdentifier'];
   }
+
   String? localMerchant;
   String? resultMessage;
   dynamic isoCode;
   String? status;
-  int? transactionIdentifier;
+  String? transactionIdentifier;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -67,5 +71,4 @@ class Details {
     map['transactionIdentifier'] = transactionIdentifier;
     return map;
   }
-
 }

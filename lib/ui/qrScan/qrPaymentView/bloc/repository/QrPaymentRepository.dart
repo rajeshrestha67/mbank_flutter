@@ -9,11 +9,11 @@ class QrPaymentRepository {
 
   QrPaymentRepository();
 
-  Future<ApiResult<QrEtellerPaymentResponse>> qrEtellerPayment(
-      dynamic bodyParams) async {
+  Future<ApiResult<QrEtellerPaymentResponse>> qrETellerPayment(
+      dynamic params,dynamic bodyParams) async {
     try {
       final response =
-          await networkService.post(ApiConstants.qrPay, bodyParams, null, null);
+          await networkService.post(ApiConstants.qrPay, params, null, bodyParams);
       return ApiResult.success(
           data: QrEtellerPaymentResponse.fromJson(response));
     } on AppException catch (exception) {
