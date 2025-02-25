@@ -4,6 +4,7 @@ import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/ui/LoadFund/ChooseNLoadOptionView/ChooseNLoadOptionModel.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/LoadFund/ChooseNLoadOptionView/widget/nLoadOptionsListItem.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 
 class ChooseNLoadOptionView extends StatefulWidget {
@@ -80,13 +81,16 @@ class _ChooseNLoadOptionViewState extends State<ChooseNLoadOptionView> {
     Widget viewPage;
     switch (data.id) {
       case 0:
-        viewPage =  Container();
+        viewPage =  LoadFundView(loadFundOptionDetails: data,);
         break;
       case 1:
-        viewPage =  Container();
+        viewPage =  LoadFundView(loadFundOptionDetails: data,);
         break;
       case 2:
-        viewPage =  Container();
+        viewPage =  LoadFundView(loadFundOptionDetails: data,);
+        break;
+      case 3:
+        viewPage =  LoadFundView(loadFundOptionDetails: data,);
         break;
       default:
         viewPage =  Container();

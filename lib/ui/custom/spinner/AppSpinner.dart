@@ -12,25 +12,36 @@ class AppSpinner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-        height: 50,
-        decoration: border(Palette.borderColor),
-        child: Padding(
-          padding: const EdgeInsets.only(left: padding, right: padding),
-          child: Row(
-            children: [
-              Text(
+      constraints: const BoxConstraints(minHeight: 50), // Minimum height is 50
+      decoration: border(Palette.borderColor),
+      padding: const EdgeInsets.symmetric(horizontal: padding, vertical: 8),
+      child: IntrinsicHeight( // Adjusts height based on child content
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Text(
                 title,
                 style: regularTextStyle(Palette.textColor, false),
+                softWrap: true,
+                maxLines: null, // No line limit
+                overflow: TextOverflow.visible, // Prevent truncation
               ),
-              const Spacer(),
-              Image.asset(
+            ),
+            const SizedBox(width: 8),
+            Align(
+              alignment: Alignment.center,
+              child: Image.asset(
                 "assets/icons/ic_right_arrow.png",
                 height: 15,
                 width: 15,
                 color: Palette.hintTextColor,
-              )
-            ],
-          ),
-        ));
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
+
