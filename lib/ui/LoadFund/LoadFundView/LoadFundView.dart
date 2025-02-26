@@ -9,6 +9,7 @@ import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/LoadFund/ChooseNLoadOptionView/ChooseNLoadOptionModel.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundWebView.dart';
 import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/Model/LoadFundDetailsResponse.dart';
 import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/Model/LoadFundDetailsResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/bloc/LoadFundBloc.dart';
@@ -108,6 +109,9 @@ class _LoadFundViewsState extends State<LoadFundViews> {
   BankDetails? selectedBankDetails;
   int amountTappedIndex = -1;
 
+  String? minAmount;
+  String? maxAmount;
+
   LoadFundDetailsResponseDetails? loadFundDetails;
 
   @override
@@ -135,6 +139,8 @@ class _LoadFundViewsState extends State<LoadFundViews> {
                 if (responseData != null) {
                   setState(() {
                     loadFundDetails = responseData.details;
+                    minAmount = responseData.details?.minValue.toString();
+                    maxAmount = responseData.details?.maxValue.toString();
                   });
                 }
               }
@@ -229,17 +235,53 @@ class _LoadFundViewsState extends State<LoadFundViews> {
     return AppButton(
       text: localizations.proceed,
       onPressed: () {
+        if (validateData()) {
+
+          final loadFundURL = LoadFundViewRepository().constructLoadFundURL(
+            amount: amountController.text,
+            remarks: remarksController.text,
+            accountNo: selectedAccount.accountNumber ?? "",
+            bankCode: selectedBankDetails!.bankId.toString(),
+            paymentType: loadFundOptionDetails.paymentType ?? "",
+          );
+          if (loadFundURL != null) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => FundWebViewPage(webUrl: loadFundURL),
+              ),
+            );
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Invalid URL')),
+            );
+          }
+        }
       },
       // ),
     );
   }
   bool validateData() {
+    final amountText = amountController.text;
+    final amount = double.tryParse(amountText);
+    final minAmount = loadFundDetails?.minValue ?? 0;
+    final maxAmount = loadFundDetails?.maxValue ?? 0;
     if (!formKey.currentState!.validate()) {
       return false;
     }
     if (selectedBankDetails == null) {
       Toastutils.showToast("Please select bank");
       return false;
+    }
+    if (amount != null) {
+      if (amount < minAmount) {
+        Toastutils.showToast("Amount cannot be less than $minAmount");
+        return false;
+      }
+     if (amount > maxAmount) {
+        Toastutils.showToast("Amount cannot be greater than $maxAmount");
+        return false;
+      }
     }
     return true;
   }
@@ -363,7 +405,8 @@ class _LoadFundViewsState extends State<LoadFundViews> {
   }
 
   Widget amountList() {
-    List<String> amountList = ["1000", "2000","3000","4000", "5000"];
+    List<String> amountList = [if (minAmount != null) minAmount!,"1000", "2000","3000","4000", "5000"
+      ,if (maxAmount != null) maxAmount!];
     return SizedBox(
       height: 40,
       child: ListView.builder(

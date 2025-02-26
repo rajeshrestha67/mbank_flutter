@@ -6,13 +6,15 @@ class ChooseNLoadOptionModelPojo {
   String? image;
   String? subTitle;
   String? optionType;
+  String? paymentType;
 
   ChooseNLoadOptionModelPojo({
     this.id,
     this.name,
     this.image,
     this.subTitle,
-    this.optionType
+    this.optionType,
+    this.paymentType
   });
 
   static Future<List<ChooseNLoadOptionModelPojo>> getLoadFund() async {
@@ -24,7 +26,8 @@ class ChooseNLoadOptionModelPojo {
       name: "Mobile Banking",
       image: "assets/icons/ic_mobile_banking.png",
       subTitle: "You can load fund instantly from mobile banking.",
-      optionType: "mbanks"
+      optionType: "mbanks",
+        paymentType: "mobilecheckout"
     );
 
     var category1 = ChooseNLoadOptionModelPojo(
@@ -32,7 +35,8 @@ class ChooseNLoadOptionModelPojo {
       name: "Internet Banking",
       image: "assets/icons/ic_internet_banking.png",
       subTitle: "You can load fund instantly from internet banking.",
-      optionType: "ebanks"
+      optionType: "ebanks",
+        paymentType: ""
     );
 
     var category2 = ChooseNLoadOptionModelPojo(
@@ -40,7 +44,8 @@ class ChooseNLoadOptionModelPojo {
       name: "Load via card",
       image: "assets/icons/ic_via_card.png",
       subTitle: "You can load fund instantly from card.",
-      optionType: "sct"
+      optionType: "sct",
+        paymentType: ""
     );
 
     var category3 = ChooseNLoadOptionModelPojo(
@@ -48,7 +53,8 @@ class ChooseNLoadOptionModelPojo {
       name: "ConnectIPS",
       image: "assets/icons/ic_connectIps.png",
       subTitle: "You can load fund instantly from connectIPS.",
-      optionType: "connectIps"
+      optionType: "connectIps",
+        paymentType: ""
     );
 
     // Add categories to the list
