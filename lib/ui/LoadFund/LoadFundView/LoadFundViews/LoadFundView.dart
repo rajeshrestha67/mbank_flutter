@@ -2,27 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
-import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
-import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/BankListApiResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/LoadFund/ChooseNLoadOptionView/ChooseNLoadOptionModel.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundWebView.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/Model/LoadFundDetailsResponse.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/Model/LoadFundDetailsResponseDetails.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/bloc/LoadFundBloc.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/bloc/LoadFundEvent.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/bloc/LoadFundState.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/bloc/Repository/LoadFundViewRepository.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundBankListView/LoadFundBankListView.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundBankListView/Model/LoadFundBankListDetails.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/LoadFundWebView.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/Model/LoadFundDetailsResponse.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/Model/LoadFundDetailsResponseDetails.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/bloc/LoadFundBloc.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/bloc/LoadFundEvent.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/bloc/LoadFundState.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/bloc/Repository/LoadFundViewRepository.dart';
 import 'package:mbank_app_flutter/ui/ServiceCharge/Model/ServiceChargeResponse.dart';
 import 'package:mbank_app_flutter/ui/ServiceCharge/bloc/Repository/ServiceChargeRepository.dart';
 import 'package:mbank_app_flutter/ui/ServiceCharge/bloc/SerciceChargeState.dart';
 import 'package:mbank_app_flutter/ui/ServiceCharge/bloc/ServiceChargeBloc.dart';
 import 'package:mbank_app_flutter/ui/ServiceCharge/bloc/ServiceChargeEvent.dart';
-import 'package:mbank_app_flutter/ui/bankTransfer/bankList/BankListView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
@@ -106,7 +105,7 @@ class _LoadFundViewsState extends State<LoadFundViews> {
 
   late AppLocalizations localizations;
   late ChooseNLoadOptionModelPojo loadFundOptionDetails;
-  BankDetails? selectedBankDetails;
+  LoadFundBankListDetails? selectedBankDetails;
   int amountTappedIndex = -1;
 
   String? minAmount;
@@ -213,7 +212,7 @@ class _LoadFundViewsState extends State<LoadFundViews> {
               selectedAccountError = false;
             }),
             const SizedBox(height: margin * 1.5),
-            selectBankView(),
+            if (loadFundOptionDetails.isBankSelectionRequired ?? false) selectBankView(),
             const SizedBox(height: margin),
             amountView(),
             const SizedBox(height: margin),
@@ -234,29 +233,35 @@ class _LoadFundViewsState extends State<LoadFundViews> {
   Widget proceedBtn() {
     return AppButton(
       text: localizations.proceed,
-      onPressed: () {
+      onPressed: () async {
         if (validateData()) {
+          Uri? loadFundURL;
+          final bankId = loadFundOptionDetails.isBankSelectionRequired == false
+              ? "SCT"
+              : selectedBankDetails!.bankCode.toString();
 
-          final loadFundURL = LoadFundViewRepository().constructLoadFundURL(
-            amount: amountController.text,
-            remarks: remarksController.text,
-            accountNo: selectedAccount.accountNumber ?? "",
-            bankCode: selectedBankDetails!.bankId.toString(),
-            paymentType: loadFundOptionDetails.paymentType ?? "",
-          );
-          if (loadFundURL != null) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => FundWebViewPage(webUrl: loadFundURL),
-              ),
+          if (loadFundOptionDetails.optionType == "connectIps"){
+             loadFundURL = await LoadFundViewRepository().constructLoadFundConnectIpsURLRequest(
+              amount: amountController.text,
+              remarks: remarksController.text,
+              accountNo: selectedAccount.accountNumber ?? "",
             );
-          } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Invalid URL')),
+          }else{
+             loadFundURL = await LoadFundViewRepository().constructLoadFundUrlRequest(
+              amount: amountController.text,
+              remarks: remarksController.text,
+              accountNo: selectedAccount.accountNumber ?? "",
+              bankCode: bankId,
+              paymentType: loadFundOptionDetails.paymentType ?? "",
             );
           }
-        }
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => FundWebViewPage(webUrl: loadFundURL!, loadFundOptionDetails: loadFundOptionDetails,),
+            ),
+          );
+                }
       },
       // ),
     );
@@ -269,9 +274,11 @@ class _LoadFundViewsState extends State<LoadFundViews> {
     if (!formKey.currentState!.validate()) {
       return false;
     }
-    if (selectedBankDetails == null) {
-      Toastutils.showToast("Please select bank");
-      return false;
+    if (loadFundOptionDetails.isBankSelectionRequired == true){
+      if (selectedBankDetails == null) {
+        Toastutils.showToast("Please select bank");
+        return false;
+      }
     }
     if (amount != null) {
       if (amount < minAmount) {
@@ -292,8 +299,8 @@ class _LoadFundViewsState extends State<LoadFundViews> {
         GestureDetector(
           onTap: () {
             Navigator.push(context, MaterialPageRoute(builder: (context) {
-              return BankListView(
-                bankDetailsResult: bankDetailsResult,
+              return LoadFundBankListView(
+                bankDetailsResult: bankDetailsResult, type: loadFundOptionDetails.optionType.toString(),
               );
             }));
           },
@@ -312,7 +319,7 @@ class _LoadFundViewsState extends State<LoadFundViews> {
       ],
     );
   }
-  void bankDetailsResult(BankDetails bankDetails) {
+  void bankDetailsResult(LoadFundBankListDetails bankDetails) {
     setState(() {
       this.selectedBankDetails = bankDetails;
     });
@@ -358,7 +365,7 @@ class _LoadFundViewsState extends State<LoadFundViews> {
       isEnabled: false,
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return localizations.amountIsRequired;
+          return localizations.charge;
         }
         return null;
       },

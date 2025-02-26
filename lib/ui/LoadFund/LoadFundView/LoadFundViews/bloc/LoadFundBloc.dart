@@ -2,10 +2,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/Model/LoadFundDetailsResponse.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/bloc/LoadFundEvent.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/bloc/LoadFundState.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/bloc/Repository/LoadFundViewRepository.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/Model/LoadFundDetailsResponse.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/bloc/LoadFundEvent.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/bloc/LoadFundState.dart';
+import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundViews/bloc/Repository/LoadFundViewRepository.dart';
+
 
 class LoadFundViewBloc extends Bloc<LoadFundViewEvent,
     GlobalApiResponseState> {
