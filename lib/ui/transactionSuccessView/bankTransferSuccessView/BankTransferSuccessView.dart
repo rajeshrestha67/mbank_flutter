@@ -28,7 +28,7 @@ class BankTransferSuccessView extends StatelessWidget {
   Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     return PopScope(
-      canPop: true,
+      canPop: false,
       child: SafeArea(
         child: Scaffold(
           body: Container(

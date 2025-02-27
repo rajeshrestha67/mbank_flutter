@@ -1,4 +1,3 @@
-
 class BeneficiaryResponseDetails {
   BeneficiaryResponseDetails({
     int? id,
@@ -8,8 +7,9 @@ class BeneficiaryResponseDetails {
     String? bankBranchName,
     String? branchCode,
     int? bankId,
-    int? bankBranchId,
-    bool? beneficiaryFlag,}){
+    String? bankBranchId,
+    bool? beneficiaryFlag,
+  }) {
     _id = id;
     _name = name;
     _accountNumber = accountNumber;
@@ -32,6 +32,7 @@ class BeneficiaryResponseDetails {
     _bankBranchId = json['bankBranchId'];
     _beneficiaryFlag = json['beneficiaryFlag'];
   }
+
   int? _id;
   String? _name;
   String? _accountNumber;
@@ -39,35 +40,48 @@ class BeneficiaryResponseDetails {
   String? _bankBranchName;
   String? _branchCode;
   int? _bankId;
-  int? _bankBranchId;
+  String? _bankBranchId;
   bool? _beneficiaryFlag;
-  BeneficiaryResponseDetails copyWith({  int? id,
+
+  BeneficiaryResponseDetails copyWith({
+    int? id,
     String? name,
     String? accountNumber,
     String? bankName,
     String? bankBranchName,
     String? branchCode,
     int? bankId,
-    int? bankBranchId,
+    String? bankBranchId,
     bool? beneficiaryFlag,
-  }) => BeneficiaryResponseDetails(  id: id ?? _id,
-    name: name ?? _name,
-    accountNumber: accountNumber ?? _accountNumber,
-    bankName: bankName ?? _bankName,
-    bankBranchName: bankBranchName ?? _bankBranchName,
-    branchCode: branchCode ?? _branchCode,
-    bankId: bankId ?? _bankId,
-    bankBranchId: bankBranchId ?? _bankBranchId,
-    beneficiaryFlag: beneficiaryFlag ?? _beneficiaryFlag,
-  );
+  }) =>
+      BeneficiaryResponseDetails(
+        id: id ?? _id,
+        name: name ?? _name,
+        accountNumber: accountNumber ?? _accountNumber,
+        bankName: bankName ?? _bankName,
+        bankBranchName: bankBranchName ?? _bankBranchName,
+        branchCode: branchCode ?? _branchCode,
+        bankId: bankId ?? _bankId,
+        bankBranchId: bankBranchId ?? _bankBranchId,
+        beneficiaryFlag: beneficiaryFlag ?? _beneficiaryFlag,
+      );
+
   int? get id => _id;
+
   String? get name => _name;
+
   String? get accountNumber => _accountNumber;
+
   String? get bankName => _bankName;
+
   String? get bankBranchName => _bankBranchName;
+
   String? get branchCode => _branchCode;
+
   int? get bankId => _bankId;
-  int? get bankBranchId => _bankBranchId;
+
+  String? get bankBranchId => _bankBranchId;
+
   bool? get beneficiaryFlag => _beneficiaryFlag;
 
   Map<String, dynamic> toJson() {
@@ -83,5 +97,4 @@ class BeneficiaryResponseDetails {
     map['beneficiaryFlag'] = _beneficiaryFlag;
     return map;
   }
-
 }

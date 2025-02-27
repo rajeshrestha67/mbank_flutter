@@ -15,13 +15,7 @@ class ConfirmView extends StatefulWidget {
   final Map<String, String> data;
   final Function(bool) confirmed;
 
-  const ConfirmView(
-      {required Key? key,
-      required this.title,
-      required this.message,
-      required this.data,
-      required this.confirmed})
-      : super(key: key);
+  const ConfirmView({required Key? key, required this.title, required this.message, required this.data, required this.confirmed}) : super(key: key);
 
   @override
   State<ConfirmView> createState() => _ConfirmViewState();
@@ -47,11 +41,12 @@ class _ConfirmViewState extends State<ConfirmView> {
   }
 
   Widget detailView() {
+    String colorCode = widget.data['colorCode'] ?? "green";
+
     return Padding(
       padding: const EdgeInsets.all(halfMargin),
       child: Card(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(cardRadius)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
         child: Padding(
           padding: const EdgeInsets.all(padding),
           child: Column(
@@ -63,15 +58,14 @@ class _ConfirmViewState extends State<ConfirmView> {
                   itemCount: widget.data.length,
                   itemBuilder: (BuildContext context, int index) {
                     String key = widget.data.keys.elementAt(index);
-                    return ConfirmDataItem(
-                        title: key, detail: "${widget.data[key]}");
+                    return ConfirmDataItem(title: key, detail: "${widget.data[key]}");
                   }),
               const SizedBox(height: margin),
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
                   widget.message,
-                  style: regularTextStyle(Palette.green, false),
+                  style: regularTextStyle(colorCode == "green" ? Palette.green : Palette.red, false),
                 ),
               ),
               const SizedBox(height: margin),

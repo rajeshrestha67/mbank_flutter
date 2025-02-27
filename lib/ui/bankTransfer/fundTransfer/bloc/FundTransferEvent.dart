@@ -1,50 +1,42 @@
+import 'package:equatable/equatable.dart';
+import 'package:mbank_app_flutter/ui/bankTransfer/fundTransfer/model/AccountValidationPojo.dart';
+import 'package:mbank_app_flutter/ui/bankTransfer/interBankTransfer/model/OtpRequestPojo.dart';
 
-
-abstract class FundTransferEvent{
-
+abstract class FundTransferEvent extends Equatable {
   const FundTransferEvent();
+}
 
- }
+class FundTransferValidation extends FundTransferEvent {
+  final AccountValidationPojo accountValidationPojo;
 
+  const FundTransferValidation({required this.accountValidationPojo});
 
- class FundTransferValidation extends FundTransferEvent{
+  @override
+  List<Object?> get props => [accountValidationPojo];
+}
+
+class FundTransferOtpRequestEvent extends FundTransferEvent {
+  OtpRequestPojo otpRequestPojo;
+
+  FundTransferOtpRequestEvent(this.otpRequestPojo);
+
+  @override
+  List<Object?> get props => [otpRequestPojo];
+}
+
+class FundTransferPayment extends FundTransferEvent {
   final String accountNumber;
+  final String targetAccountNumber;
+  final String branchId;
   final String accountHolderName;
-  final int bankId;
-  final int branchId;
+  final String amount;
+  final String mPin;
+  final String remarks;
+  final String? otpReceived;
 
-
-  FundTransferValidation(this.accountNumber, this.accountHolderName, this.bankId, this.branchId);
+  FundTransferPayment(
+      this.accountNumber, this.targetAccountNumber, this.branchId, this.accountHolderName, this.amount, this.mPin, this.remarks, this.otpReceived);
 
   @override
   List<Object?> get props => [];
 }
-
-
-class RequestOtp extends FundTransferEvent{
- final String serviceInfo;
- final int associatedId;
- final int amount;
- RequestOtp(this.serviceInfo, this.associatedId, this.amount);
-
- @override
- List<Object?> get props => [];
-
-
-}
-
-
-class FundTransferPayment extends FundTransferEvent{
- final String accountNumber;
- final String targetAccountNumber;
- final int branchId;
- final String accountHolderName;
- final String amount;
- final String mPin;
- final String remarks;
- final String otpReceived;
-
- FundTransferPayment(this.accountNumber, this.targetAccountNumber, this.branchId, this.accountHolderName, this.amount, this.mPin, this.remarks, this.otpReceived);
-  @override
-   List<Object?> get props=>[];
- }

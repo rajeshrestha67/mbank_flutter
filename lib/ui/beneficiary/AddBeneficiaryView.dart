@@ -26,16 +26,13 @@ class AddBeneficiaryView extends StatefulWidget {
   final bool edit;
   final BeneficiaryResponseDetails? editBeneficiaryItem;
 
-  const AddBeneficiaryView({Key? key, required this.addedBeneficiaryDetail, required this.edit,  this.editBeneficiaryItem}) : super(key: key);
-
-
+  const AddBeneficiaryView({Key? key, required this.addedBeneficiaryDetail, required this.edit, this.editBeneficiaryItem}) : super(key: key);
 
   @override
   State<AddBeneficiaryView> createState() => _AddBeneficiaryViewState();
 }
 
 class _AddBeneficiaryViewState extends State<AddBeneficiaryView> {
-
   @override
   void initState() {
     super.initState();
@@ -46,22 +43,19 @@ class _AddBeneficiaryViewState extends State<AddBeneficiaryView> {
     return Scaffold(
       body: MultiRepositoryProvider(
           providers: [
-            RepositoryProvider<BeneficiaryRepository>(
-                create: (context) => BeneficiaryRepository()),
+            RepositoryProvider<BeneficiaryRepository>(create: (context) => BeneficiaryRepository()),
           ],
           child: MultiBlocProvider(
             providers: [
-              BlocProvider<AddBeneficiaryBloc>(
-                  create: (context) => BeneficiaryBloc(
-                      beneficiaryRepository:
-                          context.read<BeneficiaryRepository>())),
-
+              BlocProvider<AddBeneficiaryBloc>(create: (context) => BeneficiaryBloc(beneficiaryRepository: context.read<BeneficiaryRepository>())),
               BlocProvider<UpdatedBeneficiaryBloc>(
-                  create: (context) => BeneficiaryBloc(
-                      beneficiaryRepository:
-                      context.read<BeneficiaryRepository>())),
+                  create: (context) => BeneficiaryBloc(beneficiaryRepository: context.read<BeneficiaryRepository>())),
             ],
-            child: AddUpdateBeneficiaryPage(addedBeneficiaryDetail: widget.addedBeneficiaryDetail,edit: widget.edit,editBeneficiaryItem: widget.editBeneficiaryItem,),
+            child: AddUpdateBeneficiaryPage(
+              addedBeneficiaryDetail: widget.addedBeneficiaryDetail,
+              edit: widget.edit,
+              editBeneficiaryItem: widget.editBeneficiaryItem,
+            ),
           )),
     );
   }
@@ -69,18 +63,13 @@ class _AddBeneficiaryViewState extends State<AddBeneficiaryView> {
 
 class AddUpdateBeneficiaryPage extends StatefulWidget {
   final Function(List<BeneficiaryResponseDetails>) addedBeneficiaryDetail;
-   final bool edit;
+  final bool edit;
   final BeneficiaryResponseDetails? editBeneficiaryItem;
 
-
-
-  const AddUpdateBeneficiaryPage(
-      {Key? key,  required this.addedBeneficiaryDetail, required this.edit,  this.editBeneficiaryItem})
-      : super(key: key);
+  const AddUpdateBeneficiaryPage({Key? key, required this.addedBeneficiaryDetail, required this.edit, this.editBeneficiaryItem}) : super(key: key);
 
   @override
-  State<AddUpdateBeneficiaryPage> createState() =>
-      _AddUpdateBeneficiaryPageState();
+  State<AddUpdateBeneficiaryPage> createState() => _AddUpdateBeneficiaryPageState();
 }
 
 class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
@@ -107,10 +96,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
 
   late BeneficiaryResponseDetails beneficiaryDetail;
 
-
-  List<BeneficiaryResponseDetails> beneficiaryResponseDetails=[];
-
-
+  List<BeneficiaryResponseDetails> beneficiaryResponseDetails = [];
 
   bool nameValidation(String name) {
     if (name.isEmpty) {
@@ -123,7 +109,6 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
       return true;
     }
   }
-  
 
   bool accountNumberValidation(String accountNumber) {
     if (accountNumber.isEmpty) {
@@ -136,90 +121,74 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     if (widget.editBeneficiaryItem != null) {
       beneficiaryEditDetails = widget.editBeneficiaryItem!;
       nameController.text = beneficiaryEditDetails.name.toString();
       accountNumberController.text = beneficiaryEditDetails.accountNumber.toString();
       branchName = beneficiaryEditDetails.bankBranchName.toString();
-
     }
-
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<AddBeneficiaryBloc,ApiResponseState>(
-      listener: (context,state){
+    return BlocListener<AddBeneficiaryBloc, ApiResponseState>(
+      listener: (context, state) {
         switch (state.status) {
           case Status.loading:
-            LoadingDialog.show(context,
-                key: const ObjectKey("Adding.."));
+            LoadingDialog.show(context, key: const ObjectKey("Adding.."));
             break;
           case Status.completed:
             LoadingDialog.hide(context);
             showDialog(
                 context: context,
                 builder: (context) => Padding(
-                  padding: const EdgeInsets.all(15.0),
-                  child: AlertDialog(
-                    insetPadding: EdgeInsets.zero,
-                    shape: const RoundedRectangleBorder(
-                        borderRadius:
-                        BorderRadius.all(Radius.circular(8))),
-                    title: const Text(
-                      "Beneficiary Added/Updated",
-                      style: TextStyle(
-                          fontSize: mediumTextSize,
-                          fontFamily: Strings.fontFamily,
-                          fontWeight: FontWeight.bold),
-                    ),
-                    content: Builder(builder: (context) {
-                      var width =
-                          MediaQuery.of(context).size.width;
+                      padding: const EdgeInsets.all(15.0),
+                      child: AlertDialog(
+                        insetPadding: EdgeInsets.zero,
+                        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+                        title: const Text(
+                          "Beneficiary Added/Updated",
+                          style: TextStyle(fontSize: mediumTextSize, fontFamily: Strings.fontFamily, fontWeight: FontWeight.bold),
+                        ),
+                        content: Builder(builder: (context) {
+                          var width = MediaQuery.of(context).size.width;
 
-                      return SizedBox(
-                          width: width,
-                          child: const Text(
-                            'Beneficiary Added/Updated Successfully',
-                            style: TextStyle(
-                                fontSize: smallTextSize,
-                                fontFamily: Strings.fontFamily,
-                                fontWeight: FontWeight.normal),
-                          ));
-                    }),
-                    actions: [
-                      TextButton(
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                            setState(() {
-                              addBeneficiary(state.data);
-                              print('success');
-                              // BeneficiaryResponse beneficiaryResponse= state.data;
-                              // List<BeneficiaryResponseDetails> beneficiaryDetails=beneficiaryResponse.details!;
-                              // beneficiaryDetails
-                              //     .add(BeneficiaryResponseDetails(
-                              //   name: nameText,
-                              //   accountNumber: accountNumberText,
-                              //   bankBranchName: branchName,
-                              //   bankName:bankBranchResponseDetails.bank
-                              //
-                              // ));
-                              nameController.clear();
-                              accountNumberController.clear();
-                            });
-                          },
-                          child: Text(
-                            Strings.ok,
-                            style: const TextStyle(
-                                fontSize: smallTextSize,
-                                fontFamily: Strings.fontFamily,
-                                fontWeight: FontWeight.normal),
-                          ))
-                    ],
-                  ),
-                ));
+                          return SizedBox(
+                              width: width,
+                              child: const Text(
+                                'Beneficiary Added/Updated Successfully',
+                                style: TextStyle(fontSize: smallTextSize, fontFamily: Strings.fontFamily, fontWeight: FontWeight.normal),
+                              ));
+                        }),
+                        actions: [
+                          TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                                setState(() {
+                                  addBeneficiary(state.data);
+                                  print('success');
+                                  // BeneficiaryResponse beneficiaryResponse= state.data;
+                                  // List<BeneficiaryResponseDetails> beneficiaryDetails=beneficiaryResponse.details!;
+                                  // beneficiaryDetails
+                                  //     .add(BeneficiaryResponseDetails(
+                                  //   name: nameText,
+                                  //   accountNumber: accountNumberText,
+                                  //   bankBranchName: branchName,
+                                  //   bankName:bankBranchResponseDetails.bank
+                                  //
+                                  // ));
+                                  nameController.clear();
+                                  accountNumberController.clear();
+                                });
+                              },
+                              child: Text(
+                                Strings.ok,
+                                style: const TextStyle(fontSize: smallTextSize, fontFamily: Strings.fontFamily, fontWeight: FontWeight.normal),
+                              ))
+                        ],
+                      ),
+                    ));
             break;
 
           case Status.error:
@@ -232,97 +201,82 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
             LoadingDialog.hide(context);
         }
       },
-        child: SafeArea(
-              child: Container(
-                color: Palette.getBackgroundColorWithOpacity(),
-                child: Expanded(
-                  child: Column(
-                    children: [
-                      AppToolbarView(
-                        titleName: AppLocalizations.of(context)!.addBeneficiary,
-                      ),
-                      Expanded(child: SingleChildScrollView(child: mainView())),
-                    ],
-                  ),
+      child: SafeArea(
+        child: Container(
+          color: Palette.getBackgroundColorWithOpacity(),
+          child: Expanded(
+            child: Column(
+              children: [
+                AppToolbarView(
+                  titleName: AppLocalizations.of(context)!.addBeneficiary,
                 ),
-              ),
-
+                Expanded(child: SingleChildScrollView(child: mainView())),
+              ],
+            ),
+          ),
         ),
-
+      ),
     );
   }
 
   Widget mainView() {
-    return BlocListener<UpdatedBeneficiaryBloc,ApiResponseState>(
-      listener: (context,state){
+    return BlocListener<UpdatedBeneficiaryBloc, ApiResponseState>(
+      listener: (context, state) {
         switch (state.status) {
           case Status.loading:
-            LoadingDialog.show(context,
-                key: const ObjectKey("Adding.."));
+            LoadingDialog.show(context, key: const ObjectKey("Adding.."));
             break;
           case Status.completed:
             LoadingDialog.hide(context);
             showDialog(
                 context: context,
                 builder: (context) => Padding(
-                  padding: const EdgeInsets.all(15.0),
-                  child: AlertDialog(
-                    insetPadding: EdgeInsets.zero,
-                    shape: const RoundedRectangleBorder(
-                        borderRadius:
-                        BorderRadius.all(Radius.circular(8))),
-                    title: const Text(
-                      "Beneficiary Added/Updated",
-                      style: TextStyle(
-                          fontSize: mediumTextSize,
-                          fontFamily: Strings.fontFamily,
-                          fontWeight: FontWeight.bold),
-                    ),
-                    content: Builder(builder: (context) {
-                      var width =
-                          MediaQuery.of(context).size.width;
+                      padding: const EdgeInsets.all(15.0),
+                      child: AlertDialog(
+                        insetPadding: EdgeInsets.zero,
+                        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+                        title: const Text(
+                          "Beneficiary Added/Updated",
+                          style: TextStyle(fontSize: mediumTextSize, fontFamily: Strings.fontFamily, fontWeight: FontWeight.bold),
+                        ),
+                        content: Builder(builder: (context) {
+                          var width = MediaQuery.of(context).size.width;
 
-                      return SizedBox(
-                          width: width,
-                          child: const Text(
-                            'Beneficiary Added/Updated Successfully',
-                            style: TextStyle(
-                                fontSize: smallTextSize,
-                                fontFamily: Strings.fontFamily,
-                                fontWeight: FontWeight.normal),
-                          ));
-                    }),
-                    actions: [
-                      TextButton(
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                            setState(() {
-                              addBeneficiary(state.data);
-                              print('success');
-                              // BeneficiaryResponse beneficiaryResponse= state.data;
-                              // List<BeneficiaryResponseDetails> beneficiaryDetails=beneficiaryResponse.details!;
-                              // beneficiaryDetails
-                              //     .add(BeneficiaryResponseDetails(
-                              //   name: nameText,
-                              //   accountNumber: accountNumberText,
-                              //   bankBranchName: branchName,
-                              //   bankName:bankBranchResponseDetails.bank
-                              //
-                              // ));
-                              nameController.clear();
-                              accountNumberController.clear();
-                            });
-                          },
-                          child: Text(
-                            AppLocalizations.of(context)!.ok,
-                            style: const TextStyle(
-                                fontSize: smallTextSize,
-                                fontFamily: Strings.fontFamily,
-                                fontWeight: FontWeight.normal),
-                          ))
-                    ],
-                  ),
-                ));
+                          return SizedBox(
+                              width: width,
+                              child: const Text(
+                                'Beneficiary Added/Updated Successfully',
+                                style: TextStyle(fontSize: smallTextSize, fontFamily: Strings.fontFamily, fontWeight: FontWeight.normal),
+                              ));
+                        }),
+                        actions: [
+                          TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                                setState(() {
+                                  addBeneficiary(state.data);
+                                  print('success');
+                                  // BeneficiaryResponse beneficiaryResponse= state.data;
+                                  // List<BeneficiaryResponseDetails> beneficiaryDetails=beneficiaryResponse.details!;
+                                  // beneficiaryDetails
+                                  //     .add(BeneficiaryResponseDetails(
+                                  //   name: nameText,
+                                  //   accountNumber: accountNumberText,
+                                  //   bankBranchName: branchName,
+                                  //   bankName:bankBranchResponseDetails.bank
+                                  //
+                                  // ));
+                                  nameController.clear();
+                                  accountNumberController.clear();
+                                });
+                              },
+                              child: Text(
+                                AppLocalizations.of(context)!.ok,
+                                style: const TextStyle(fontSize: smallTextSize, fontFamily: Strings.fontFamily, fontWeight: FontWeight.normal),
+                              ))
+                        ],
+                      ),
+                    ));
             break;
 
           case Status.error:
@@ -340,24 +294,21 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
         child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.8,
           child: Card(
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(8))),
-              child: Padding(
-                padding: const EdgeInsets.all(halfMargin),
-                  child: Column(
-                    children: [
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      accountHolderNameField(),
-                      accountNumberField(),
-                      selectBranchField(),
-                      submitButton(),
-                    ],
+            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+            child: Padding(
+              padding: const EdgeInsets.all(halfMargin),
+              child: Column(
+                children: [
+                  const SizedBox(
+                    height: 20,
                   ),
-
+                  accountHolderNameField(),
+                  accountNumberField(),
+                  selectBranchField(),
+                  submitButton(),
+                ],
               ),
-
+            ),
           ),
         ),
       ),
@@ -437,7 +388,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      branchName??"",
+                      branchName ?? "",
                       maxLines: 1,
                       style: const TextStyle(
                         fontFamily: Strings.fontFamily,
@@ -467,81 +418,63 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
 
   branchSelected(CoopBranchResponseDetails data) {
     setState(() {
-      coopBranchResponseDetails=data;
-      branchName = coopBranchResponseDetails.name??"";
+      coopBranchResponseDetails = data;
+      branchName = coopBranchResponseDetails.name ?? "";
     });
   }
 
-  Widget submitButton(){
-    return BlocBuilder<AddBeneficiaryBloc,ApiResponseState>(builder: (context,state){
-      return GestureDetector(
-        onTap: () {
-          setState(() {
-            nameHolderError = !nameValidation(nameController.text.toString());
-            accountNumberError = !accountNumberValidation(accountNumberController.text.toString());
+  Widget submitButton() {
+    return BlocBuilder<AddBeneficiaryBloc, ApiResponseState>(
+      builder: (context, state) {
+        return GestureDetector(
+          onTap: () {
+            setState(() {
+              nameHolderError = !nameValidation(nameController.text.toString());
+              accountNumberError = !accountNumberValidation(accountNumberController.text.toString());
 
-            if (!nameHolderError && !accountNumberError) {
-              if (branchName == "Select Branch") {
-                Toastutils.showToast("Branch not selected");
-              } else {
-
-
-
-                if(widget.edit){
-
-                  beneficiaryDetail=BeneficiaryResponseDetails(
-                    name: nameText,
-                    accountNumber: accountNumberText,
-                    bankBranchId: coopBranchResponseDetails.id as int,
-                    id: beneficiaryEditDetails.id,
-                    bankName: beneficiaryEditDetails.bankName,
-                    bankBranchName: coopBranchResponseDetails.name,
-                    branchCode: coopBranchResponseDetails.branchCode,
-                    bankId: coopBranchResponseDetails.bankId as int,
-
-                  );
-                      context
-                          .read<UpdatedBeneficiaryBloc>()
-                          .add(UpdateBeneficiary(beneficiaryDetail));
-
-
-
-                }else{
-                  beneficiaryDetail=BeneficiaryResponseDetails(
-                      name: nameController.text,accountNumber: accountNumberController.text,bankBranchId: coopBranchResponseDetails.id as int
-                  );
-                  context
-                      .read<AddBeneficiaryBloc>()
-                      .add(AddBeneficiary(beneficiaryDetail));
+              if (!nameHolderError && !accountNumberError) {
+                if (branchName == "Select Branch") {
+                  Toastutils.showToast("Branch not selected");
+                } else {
+                  if (widget.edit) {
+                    beneficiaryDetail = BeneficiaryResponseDetails(
+                      name: nameText,
+                      accountNumber: accountNumberText,
+                      bankBranchId: coopBranchResponseDetails.id.toString(),
+                      id: beneficiaryEditDetails.id,
+                      bankName: beneficiaryEditDetails.bankName,
+                      bankBranchName: coopBranchResponseDetails.name,
+                      branchCode: coopBranchResponseDetails.branchCode,
+                      bankId: coopBranchResponseDetails.bankId,
+                    );
+                    context.read<UpdatedBeneficiaryBloc>().add(UpdateBeneficiary(beneficiaryDetail));
+                  } else {
+                    beneficiaryDetail = BeneficiaryResponseDetails(
+                        name: nameController.text,
+                        accountNumber: accountNumberController.text,
+                        bankBranchId: coopBranchResponseDetails.id.toString());
+                    context.read<AddBeneficiaryBloc>().add(AddBeneficiary(beneficiaryDetail));
+                  }
                 }
-
-
-
+              } else {
+                print('invalid');
               }
-
-            } else {
-              print('invalid');
-            }
-          });
-        },
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: CustomButton(
-            titleName: widget.edit ?Strings.update:Strings.submit,
+            });
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: CustomButton(
+              titleName: widget.edit ? Strings.update : Strings.submit,
+            ),
           ),
-        ),
-      );
-    },
-
+        );
+      },
     );
   }
 
   void addBeneficiary(BeneficiaryResponse data) {
-    beneficiaryResponseDetails=data.details!;
+    beneficiaryResponseDetails = data.details!;
     widget.addedBeneficiaryDetail(beneficiaryResponseDetails);
     Navigator.of(context).pop();
-
   }
-
-
 }

@@ -1,6 +1,6 @@
 class CoopBranchResponseDetails {
   CoopBranchResponseDetails({
-    num? id,
+    int? id,
     String? name,
     String? address,
     String? branchCode,
@@ -9,7 +9,7 @@ class CoopBranchResponseDetails {
     bool? checker,
     bool? maker,
     String? state,
-    num? bankId,
+    int? bankId,
     String? bankCode,
     String? cbsBranchCode,
     String? email,
@@ -70,7 +70,7 @@ class CoopBranchResponseDetails {
     _branchManager = json['branchManager'];
     _createdDate = json['createdDate'];
   }
-  num? _id;
+  int? _id;
   String? _name;
   String? _address;
   String? _branchCode;
@@ -79,7 +79,7 @@ class CoopBranchResponseDetails {
   bool? _checker;
   bool? _maker;
   String? _state;
-  num? _bankId;
+  int? _bankId;
   String? _bankCode;
   String? _cbsBranchCode;
   String? _email;
@@ -92,7 +92,7 @@ class CoopBranchResponseDetails {
   String? _telephoneNumber;
   String? _branchManager;
   String? _createdDate;
-  CoopBranchResponseDetails copyWith({  num? id,
+  CoopBranchResponseDetails copyWith({  int? id,
     String? name,
     String? address,
     String? branchCode,
@@ -101,7 +101,7 @@ class CoopBranchResponseDetails {
     bool? checker,
     bool? maker,
     String? state,
-    num? bankId,
+    int? bankId,
     String? bankCode,
     String? cbsBranchCode,
     String? email,
@@ -137,7 +137,7 @@ class CoopBranchResponseDetails {
     branchManager: branchManager ?? _branchManager,
     createdDate: createdDate ?? _createdDate,
   );
-  num? get id => _id;
+  int? get id => _id;
   String? get name => _name;
   String? get address => _address;
   String? get branchCode => _branchCode;
@@ -146,7 +146,7 @@ class CoopBranchResponseDetails {
   bool? get checker => _checker;
   bool? get maker => _maker;
   String? get state => _state;
-  num? get bankId => _bankId;
+  int? get bankId => _bankId;
   String? get bankCode => _bankCode;
   String? get cbsBranchCode => _cbsBranchCode;
   String? get email => _email;
