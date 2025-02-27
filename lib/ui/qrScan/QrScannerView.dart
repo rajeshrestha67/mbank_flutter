@@ -3,22 +3,30 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/qrScan/pojo/QrPayload.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/QrPaymentView.dart';
+import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentBloc.dart';
+import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentEvent.dart';
+import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentState.dart';
+import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/repository/QrPaymentRepository.dart';
+import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/response/QPayMerchantDetailResponse.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
-import 'QrScanSucessView.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
 class QrScannerView extends StatefulWidget {
@@ -29,6 +37,40 @@ class QrScannerView extends StatefulWidget {
 }
 
 class _QrScannerViewState extends State<QrScannerView> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: MultiRepositoryProvider(
+          providers: [
+            RepositoryProvider<QrPaymentRepository>(
+              create: (context) => QrPaymentRepository(),
+            ),
+          ],
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<QrPaymentBloc>(
+                create: (context) => QrPaymentBloc(
+                  repository: context.read<QrPaymentRepository>(),
+                ),
+              ),
+            ],
+            child: const QrScanner(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class QrScanner extends StatefulWidget {
+  const QrScanner({super.key});
+
+  @override
+  State<QrScanner> createState() => _QrScannerState();
+}
+
+class _QrScannerState extends State<QrScanner> {
   final String TAG = "QrScannerView";
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
   QRViewController? controller;
@@ -53,101 +95,110 @@ class _QrScannerViewState extends State<QrScannerView> {
   @override
   Widget build(BuildContext context) {
     localizations = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            QRView(
-              key: qrKey,
-              onQRViewCreated: onQRViewCreated,
-              overlay: QrScannerOverlayShape(
-                borderColor: Colors.white,
-                cutOutSize: MediaQuery.of(context).size.width * 0.7,
-                borderRadius: 1,
-                borderWidth: 3,
-                borderLength: 30,
+    return BlocListener<QrPaymentBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        if (state.status == GlobalApiStatus.loading) {
+          LoadingDialog.show(context, key: UniqueKey());
+        } else if (state.status == GlobalApiStatus.completed) {
+          LoadingDialog.hide(context);
+          if (state is QPayDetailFetchApiSuccessState) {
+            QPayMerchantDetailResponse response = state.data;
+            handleResponse(response);
+          }
+        } else {
+          LoadingDialog.hide(context);
+          if (state.exception != null) {
+            ErrorHandler.handleError(state.exception!); // Handle error properly
+          }
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: Stack(
+            children: [
+              QRView(
+                key: qrKey,
+                onQRViewCreated: onQRViewCreated,
+                overlay: QrScannerOverlayShape(
+                  borderColor: Colors.white,
+                  cutOutSize: MediaQuery.of(context).size.width * 0.7,
+                  borderRadius: 1,
+                  borderWidth: 3,
+                  borderLength: 30,
+                ),
               ),
-            ),
-            Align(
-              alignment: Alignment.topCenter,
-              child: Column(
-                children: [
-                  backButton(),
-                  const SizedBox(height: 40),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Image.asset(
-                      'assets/images/img_coop_logo.png',
-                      height: 80,
-                      width: 80,
-                    ),
-                  ),
-                  const SizedBox(height: margin),
-                  Text(
-                    localizations.pleaseAlignQr_withinTheFrame,
-                    style: regularTextStyle(Palette.white, false),
-                  ),
-                ],
-              ),
-            ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: SingleChildScrollView(
+              Align(
+                alignment: Alignment.topCenter,
                 child: Column(
                   children: [
-                    loadQrFromGallery(),
-                    const SizedBox(height: margin),
-                    const Text(
-                      Strings.ourPartners,
-                      style: TextStyle(
-                          color: Palette.white,
-                          fontSize: 16,
-                          fontFamily: Strings.fontFamily,
-                          fontWeight: FontWeight.normal),
-                    ),
-                    const SizedBox(height: 20),
-                    Image.asset(
-                      'assets/images/img_coop_logo.png',
-                      height: 60,
-                      width: 60,
-                    ),
-                    const SizedBox(height: 10),
-                    Container(
-                      width: 180,
-                      height: 40,
-                      margin: const EdgeInsets.all(20),
-                      decoration: const BoxDecoration(
-                          color: Palette.white,
-                          borderRadius: BorderRadius.all(Radius.circular(4))),
-                      child: Center(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset(
-                              'assets/icons/ic_scan_and_pay.png',
-                              height: 20,
-                              width: 20,
-                              color: Palette.primaryColor,
-                            ),
-                            const SizedBox(width: halfPadding),
-                            Text(
-                              localizations.showMyQr,
-                              style: TextStyle(
-                                  color: Palette.primaryColor,
-                                  fontFamily: Strings.fontFamily,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14),
-                            ),
-                          ],
-                        ),
+                    backButton(),
+                    const SizedBox(height: 40),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Image.asset(
+                        'assets/images/img_coop_logo.png',
+                        height: 80,
+                        width: 80,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: margin),
+                    Text(
+                      localizations.pleaseAlignQr_withinTheFrame,
+                      style: regularTextStyle(Palette.white, false),
+                    ),
                   ],
                 ),
               ),
-            ),
-          ],
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      loadQrFromGallery(),
+                      const SizedBox(height: margin),
+                      const Text(
+                        Strings.ourPartners,
+                        style: TextStyle(color: Palette.white, fontSize: 16, fontFamily: Strings.fontFamily, fontWeight: FontWeight.normal),
+                      ),
+                      const SizedBox(height: 20),
+                      Image.asset(
+                        'assets/images/img_coop_logo.png',
+                        height: 60,
+                        width: 60,
+                      ),
+                      const SizedBox(height: 10),
+                      Container(
+                        width: 180,
+                        height: 40,
+                        margin: const EdgeInsets.all(20),
+                        decoration: const BoxDecoration(color: Palette.white, borderRadius: BorderRadius.all(Radius.circular(4))),
+                        child: Center(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                'assets/icons/ic_scan_and_pay.png',
+                                height: 20,
+                                width: 20,
+                                color: Palette.primaryColor,
+                              ),
+                              const SizedBox(width: halfPadding),
+                              Text(
+                                localizations.showMyQr,
+                                style:
+                                    TextStyle(color: Palette.primaryColor, fontFamily: Strings.fontFamily, fontWeight: FontWeight.bold, fontSize: 14),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -193,15 +244,17 @@ class _QrScannerViewState extends State<QrScannerView> {
         String? decryptedData = decrypt(qrCodeResult!, AppConstants.clientId);
         AppLog.i(TAG, "decrypted data: $decryptedData");
         if (decryptedData != null) {
+          Toastutils.showToast("service: " + "ETeller");
           Map<String, dynamic> jsonMap = jsonDecode(decryptedData);
           QrPayload qrPayload = QrPayload.fromJson(jsonMap);
-
-          Navigator.of(context).push(MaterialPageRoute(
-              builder: (context) => QrPaymentView(qrPayload: qrPayload)));
-        }else{
-          Toastutils.showToast("Hit the api");
+          Navigator.of(context).push(MaterialPageRoute(builder: (context) => QrPaymentView(qrPayload: qrPayload)));
+        } else {
+          if (qrCodeResult != null) {
+            if (context.mounted) {
+              context.read<QrPaymentBloc>().add(QrPaymentDetailsFetchEvent(qrCodeResult!));
+            }
+          }
         }
-
       }
     });
   }
@@ -248,15 +301,29 @@ class _QrScannerViewState extends State<QrScannerView> {
       secretKey = (secretKey + secretKey).substring(0, 16);
       final keyBytes = utf8.encode(secretKey);
       final iv = encrypt.IV(Uint8List.fromList(keyBytes));
-      final encrypter = encrypt.Encrypter(encrypt.AES(
-          encrypt.Key(Uint8List.fromList(keyBytes)),
-          mode: encrypt.AESMode.cbc));
+      final encrypter = encrypt.Encrypter(encrypt.AES(encrypt.Key(Uint8List.fromList(keyBytes)), mode: encrypt.AESMode.cbc));
 
       final decrypted = encrypter.decrypt64(rawText, iv: iv);
       return decrypted;
     } catch (e) {
       print('Decryption error: $e');
       return null;
+    }
+  }
+
+  void handleResponse(QPayMerchantDetailResponse response) {
+    Toastutils.showToast("got response");
+    if (response.details != null) {
+      Details merchantDetails = response.details!;
+      if (merchantDetails.bankTransfer != null && merchantDetails.bankTransfer!) {
+        Toastutils.showToast("service: " + "bank transfer");
+      } else if (merchantDetails.internalFundTransfer != null && merchantDetails.internalFundTransfer!) {
+        Toastutils.showToast("service: " + "internal bank transfer");
+      } else if (merchantDetails.loadWallet != null && merchantDetails.loadWallet!) {
+        Toastutils.showToast("service: " + "Load wallet");
+      } else {
+        Toastutils.showToast("service: " + "Fone Pay");
+      }
     }
   }
 }

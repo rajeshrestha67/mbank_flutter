@@ -93,7 +93,9 @@ class _QrPaymentState extends State<QrPayment> {
           LoadingDialog.show(context, key: UniqueKey());
         } else if (state.status == GlobalApiStatus.completed) {
           LoadingDialog.hide(context);
-          if (state is QrPaymentApiSuccessState) {}
+          if (state is QrPaymentApiSuccessState) {
+            //handle success case
+          }
         } else {
           LoadingDialog.hide(context);
           if (state.exception != null) {
@@ -114,11 +116,7 @@ class _QrPaymentState extends State<QrPayment> {
         children: [
           CurvedToolBar(titleName: "Qr Payment"),
           Padding(
-            padding: const EdgeInsets.only(
-                left: padding,
-                right: padding,
-                bottom: padding,
-                top: curvedToolbarBottomMargin),
+            padding: const EdgeInsets.only(left: padding, right: padding, bottom: padding, top: curvedToolbarBottomMargin),
             child: inputFormView(),
           )
         ],
@@ -133,9 +131,7 @@ class _QrPaymentState extends State<QrPayment> {
           child: Column(
             children: [
               Card(
-                shape: const RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.all(Radius.circular(cardRadius))),
+                shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(cardRadius))),
                 child: Padding(
                   padding: const EdgeInsets.all(padding),
                   child: Column(
@@ -165,8 +161,7 @@ class _QrPaymentState extends State<QrPayment> {
                         style: regularTextStyle(Palette.textColor, true),
                       )),
                       const SizedBox(height: 20),
-                      AccountSpinnerView(
-                          onAccountSelected: (AccountDetail accountDetails) {
+                      AccountSpinnerView(onAccountSelected: (AccountDetail accountDetails) {
                         selectedAccount = accountDetails;
                         selectedAccountError = false;
                       }),
@@ -235,8 +230,7 @@ class _QrPaymentState extends State<QrPayment> {
       "Receiver's Name": widget.qrPayload.name,
       localizations.mobileNumber: widget.qrPayload.mobileNumber,
       localizations.email: widget.qrPayload.email,
-      localizations.amount:
-          "${localizations.currency} ${amountController.text.toString()}",
+      localizations.amount: "${localizations.currency} ${amountController.text.toString()}",
       localizations.remarks: remarksController.text.toString()
     };
 
@@ -254,21 +248,14 @@ class _QrPaymentState extends State<QrPayment> {
   void proceedToAuthorization(bool confirmed) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-          builder: (context) =>
-              PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
+      MaterialPageRoute(builder: (context) => PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
     );
   }
 
   void mPinAuthenticated(String mPin) {
     QrEtellerPaymentPojo qrETellerPaymentPojo = QrEtellerPaymentPojo(
-        widget.qrPayload.code,
-        selectedAccount.accountNumber ?? "",
-        amountController.text.toString(),
-        remarksController.text.toString());
-    context
-        .read<QrPaymentBloc>()
-        .add(QrETellerPaymentEvent(mPin, qrETellerPaymentPojo));
+        widget.qrPayload.code, selectedAccount.accountNumber ?? "", amountController.text.toString(), remarksController.text.toString());
+    context.read<QrPaymentBloc>().add(QrETellerPaymentEvent(mPin, qrETellerPaymentPojo));
   }
 
   bool validateData() {

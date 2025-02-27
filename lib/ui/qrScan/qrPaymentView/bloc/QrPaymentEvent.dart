@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:mbank_app_flutter/ui/qrScan/pojo/QrPayload.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/QrEtellerPaymentPojo.dart';
 
 abstract class QrPaymentEvent extends Equatable {
@@ -13,4 +14,13 @@ class QrETellerPaymentEvent extends QrPaymentEvent {
 
   @override
   List<Object?> get props => [mPin, qrETellerPaymentPojo];
+}
+
+class QrPaymentDetailsFetchEvent extends QrPaymentEvent {
+  String qrPayload;
+
+  QrPaymentDetailsFetchEvent(this.qrPayload);
+
+  @override
+  List<Object?> get props => [qrPayload];
 }

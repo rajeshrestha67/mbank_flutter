@@ -99,8 +99,7 @@ class _BankTransferViewState extends State<BankTransferView> {
   final remarksKey = GlobalKey<FormFieldState>();
 
   TextEditingController accountHoldersNameController = TextEditingController();
-  TextEditingController destinationAccountNumberController =
-      TextEditingController();
+  TextEditingController destinationAccountNumberController = TextEditingController();
   TextEditingController amountController = TextEditingController();
   TextEditingController remarksController = TextEditingController();
 
@@ -125,8 +124,7 @@ class _BankTransferViewState extends State<BankTransferView> {
                   LoadingDialog.show(context, key: UniqueKey());
                 } else if (state.status == Status.completed) {
                   LoadingDialog.hide(context);
-                  OtpRequestResponse otpCheckResponse =
-                      state.data as OtpRequestResponse;
+                  OtpRequestResponse otpCheckResponse = state.data as OtpRequestResponse;
                   if (otpCheckResponse.detail?.otpRequired == true) {
                     // Navigate to OTP Verification View
                     Toastutils.showToast("show otp view");
@@ -142,13 +140,11 @@ class _BankTransferViewState extends State<BankTransferView> {
                 children: [
                   CurvedToolBar(titleName: localizations.bankTransfer),
                   Padding(
-                    padding:
-                        const EdgeInsets.only(top: curvedToolbarBottomMargin),
+                    padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
                     child: Padding(
                       padding: const EdgeInsets.all(halfPadding),
                       child: Card(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(cardRadius)),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
                         child: Padding(
                           padding: const EdgeInsets.all(padding),
                           child: SingleChildScrollView(child: inputFormView()),
@@ -166,17 +162,13 @@ class _BankTransferViewState extends State<BankTransferView> {
                 } else if (state.status == Status.completed) {
                   LoadingDialog.hide(context);
                   InterBankTransferResponse responseData = state.data;
-                  if (responseData.detail != null &&
-                      responseData.detail?.status != null) {
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (context) {
+                  if (responseData.detail != null && responseData.detail?.status != null) {
+                    Navigator.push(context, MaterialPageRoute(builder: (context) {
                       String message = responseData.message ?? "";
-                      String transId =
-                          responseData.detail?.transactionIdentifier ?? "";
+                      String transId = responseData.detail?.transactionIdentifier ?? "";
 
                       DateTime now = DateTime.now();
-                      String formattedDate =
-                          DateFormat('EEE d MMM kk:mm:ss').format(now);
+                      String formattedDate = DateFormat('EEE d MMM kk:mm:ss').format(now);
 
                       /**
                            * transaction data
@@ -185,16 +177,11 @@ class _BankTransferViewState extends State<BankTransferView> {
                         localizations.transactionId: transId,
                         localizations.transactionTime: formattedDate,
                         localizations.service: localizations.bankTransfer,
-                        localizations.transactionAmount:
-                            "${localizations.currency} ${amountController.text.toString()}",
-                        localizations.charge:
-                            (ipsChargeResponse?.details ?? "").toString(),
-                        localizations.bankName:
-                            selectedBankDetails?.bankName ?? "",
-                        localizations.receiversAccountNumber:
-                            destinationAccountNumberController.text.toString(),
-                        localizations.initiator:
-                            selectedAccount.accountNumber ?? "",
+                        localizations.transactionAmount: "${localizations.currency} ${amountController.text.toString()}",
+                        localizations.charge: (ipsChargeResponse?.details ?? "").toString(),
+                        localizations.bankName: selectedBankDetails?.bankName ?? "",
+                        localizations.receiversAccountNumber: destinationAccountNumberController.text.toString(),
+                        localizations.initiator: selectedAccount.accountNumber ?? "",
                         localizations.remarks: remarksController.text.toString()
                       };
 
@@ -236,7 +223,7 @@ class _BankTransferViewState extends State<BankTransferView> {
           const SizedBox(height: margin),
           amountView(),
           const SizedBox(height: margin),
-         /* amountList(),
+          /* amountList(),
           const SizedBox(height: margin),*/
           remarksField(),
           const SizedBox(height: margin),
@@ -282,8 +269,7 @@ class _BankTransferViewState extends State<BankTransferView> {
                 );
 
                 var accountPojo = AccountValidationPojo(
-                  accountNumber:
-                      destinationAccountNumberController.text.toString(),
+                  accountNumber: destinationAccountNumberController.text.toString(),
                   accountHolder: accountHoldersNameController.text.toString(),
                   bankId: selectedBankDetails?.bankId ?? "",
                   isCoop: false,
@@ -322,8 +308,7 @@ class _BankTransferViewState extends State<BankTransferView> {
               );
             }));
           },
-          child: AppSpinner(
-              title: selectedBankDetails?.bankName ?? localizations.selectBank),
+          child: AppSpinner(title: selectedBankDetails?.bankName ?? localizations.selectBank),
         ),
         /*Visibility(
             visible: (selectedBankDetails == null),
@@ -436,8 +421,7 @@ class _BankTransferViewState extends State<BankTransferView> {
   }
 
   getCustomerDetails() async {
-    CustomerDetails? customerDetails =
-        await SharedPreferenceManager.getCustomerDetails();
+    CustomerDetails? customerDetails = await SharedPreferenceManager.getCustomerDetails();
     setState(() {
       this.customerDetails = customerDetails;
     });
@@ -447,12 +431,10 @@ class _BankTransferViewState extends State<BankTransferView> {
     Map<String, String> data = {
       "From Account": selectedAccount.accountNumber ?? "",
       "Bank": selectedBankDetails?.bankName ?? "",
-      "Receiver's Account Number":
-          destinationAccountNumberController.text.toString(),
+      "Receiver's Account Number": destinationAccountNumberController.text.toString(),
       "Receiver's Name": accountHoldersNameController.text.toString(),
       "Amount": "${localizations.currency} ${amountController.text.toString()}",
-      "Charge":
-          "${localizations.currency} ${pojo.ipsChargeResponse.details.toString()}",
+      "Charge": "${localizations.currency} ${pojo.ipsChargeResponse.details.toString()}",
       "Remarks": remarksController.text.toString()
     };
 
@@ -471,22 +453,17 @@ class _BankTransferViewState extends State<BankTransferView> {
     /**
      * check otp requirement and proceed to payment
      */
-    var otpRequestPojo = OtpRequestPojo(
-        "CONNECT_IPS", "0", amountController.text.toString(), false);
+    var otpRequestPojo = OtpRequestPojo("CONNECT_IPS", "0", amountController.text.toString(), false);
 
     if (confirmed) {
-      context
-          .read<OtpRequestBloc>()
-          .add(CheckOtpRequiredEvent(otpRequestPojo: otpRequestPojo));
+      context.read<OtpRequestBloc>().add(CheckOtpRequiredEvent(otpRequestPojo: otpRequestPojo));
     }
   }
 
   void navigateToAuthenticationView() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-          builder: (context) =>
-              PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
+      MaterialPageRoute(builder: (context) => PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
     );
   }
 
@@ -501,8 +478,7 @@ class _BankTransferViewState extends State<BankTransferView> {
         //destinationBranchId: "destinationBranchId",
         //destinationBranchName: "destinationBranchName",
         destinationName: accountHoldersNameController.text.toString(),
-        destinationAccountNumber:
-            destinationAccountNumberController.text.toString(),
+        destinationAccountNumber: destinationAccountNumberController.text.toString(),
         remarks: remarksController.text.toString(),
         mPin: mPin,
         otp: "",
@@ -510,9 +486,7 @@ class _BankTransferViewState extends State<BankTransferView> {
         isCoop: false,
       );
 
-      context
-          .read<BankTransferBloc>()
-          .add(BankTransferEvent(bankTransferPojo: bankTransferPojo));
+      context.read<BankTransferBloc>().add(BankTransferEvent(bankTransferPojo: bankTransferPojo));
     }
   }
 }
