@@ -18,7 +18,7 @@ class ApiConstants {
   static String requestOtp = "api/otp/request";
   static String fundTransferPay = "api/fundtransfer";
   static String amountLimit = "api/limit";
-
+  static String loadFundBankList = "api/load_from_bank";
   static String bankList = "api/ips/bank";
   static String ipsCharge = "api/ips/scheme/charge";
 
@@ -55,6 +55,11 @@ class ApiConstants {
   static String qrPay = "api/qr/pay"; // e-teller qr
   static String qPayPayment = "api/qpay/payment"; // regular qr payment
   static String qPayPaymentMerchantDetails = "api/qpay/merchant_detail";
+  static String getLoadFundDetails = "api/load_from_bank/details";
+  static String getLoadFundUrl = "api/load_from_bank/payment";
+  static String getLoadFundConnectIpsUrl = "api/load_from_connectips/payment";
+  static String getLoadFundUrlConectIps = "api/load_from_connectips/payment";
+  static String getServiceCharge = "api/services/charge/get";
 }
 
 class UatCreds {

@@ -25,12 +25,14 @@ class AppTextField extends StatefulWidget {
   final GlobalKey<FormFieldState>? formFieldKey;
 
   final Function onChanged;
+  final VoidCallback? onEditingComplete;
 
   const AppTextField({
     Key? key,
     this.label = '',
     required this.controller,
     required this.onChanged,
+    this.onEditingComplete,
     this.errorText,
     this.textInputAction = TextInputAction.done,
     this.formFieldKey,
@@ -79,6 +81,7 @@ class AppTextFieldState extends State<AppTextField> {
           maxLines: widget.maxLines,
           validator: widget.validator,
           key: widget.formFieldKey,
+          onEditingComplete: widget.onEditingComplete,
           onChanged: (text) {
             widget.onChanged(text);
             if (widget.formFieldKey != null) {
