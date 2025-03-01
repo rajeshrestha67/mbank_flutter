@@ -20,9 +20,9 @@ class CategoryServiceListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: Container(
+    return Scaffold(
+      body: SafeArea(
+        child: Container(
           color: Palette.getBackgroundColorWithOpacity(),
           child: Column(
             children: [
@@ -58,9 +58,11 @@ class CategoryServiceListView extends StatelessWidget {
           return GestureDetector(
             child: ServiceItemView(service: service),
             onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) {
-                return CategoryServiceView(services: service);
-              }));
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => CategoryServiceView(services: service),
+                ),
+              );
             },
           );
         }));

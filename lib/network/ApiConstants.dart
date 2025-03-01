@@ -60,6 +60,7 @@ class ApiConstants {
   static String getLoadFundConnectIpsUrl = "api/load_from_connectips/payment";
   static String getLoadFundUrlConectIps = "api/load_from_connectips/payment";
   static String getServiceCharge = "api/services/charge/get";
+  static String getKhanepaniBill = "api/getkhanepanibill";
 }
 
 class UatCreds {

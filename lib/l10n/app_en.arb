@@ -255,5 +255,8 @@
    "loadViaCardDescription": "You can load fund instantly from card.",
    "loadFund": "Load Fund",
    "connectIPS": "ConnectIPS",
-   "connectIPSDescription": "You can load fund instantly from connectIPS."
+   "connectIPSDescription": "You can load fund instantly from connectIPS.",
+   "selectCounter": "Select Counter",
+   "enterCustomerId": "Enter Customer Id",
+   "selectMonth": "Select Month"
 }

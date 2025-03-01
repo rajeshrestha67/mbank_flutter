@@ -75,16 +75,16 @@ class _QuickPaymentState extends State<QuickPayment> {
         crossAxisCount: 4,
         shrinkWrap: true,
         physics: const PageScrollPhysics(),
-        children: List.generate(8, (index) {
+        children: List.generate(categoryDetailsList.length, (index) {
           CategoryDetails categoryDetails = categoryDetailsList[index];
           return GestureDetector(
             child: CategoryItemView(categoryDetails: categoryDetails),
             onTap: () {
-              switch (categoryDetails.name!.toLowerCase()) {
+              switch (categoryDetails.uniqueIdentifier!.toLowerCase()) {
                 case "category":
                 case "mobile top-up":
                 case "mobile -top up":
-                case "top up":
+                case "topup":
                   Navigator.push(context, MaterialPageRoute(builder: (context) {
                     return MobileTopUpView(
                       categoryDetails: categoryDetails/*,

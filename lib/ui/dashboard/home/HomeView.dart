@@ -118,8 +118,6 @@ class _HomePageState extends State<HomePage> {
             const EventView(),
             const SizedBox(height: 12),
             const IncomeAndExpensesView(),
-
-            //quickPaymentView(context),
             const QuickPayment(),
             const SizedBox(height: 12),
             FooterBannerView(type: BannerType.WithOutType),
@@ -129,108 +127,6 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget quickPaymentView(BuildContext context) {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
-    return Container(
-      color: Theme.of(context).colorScheme.onBackground,
-      child: Column(
-        children: [
-          Padding(
-            padding:
-                const EdgeInsets.only(left: padding, right: padding, top: 24),
-            child: Row(
-              children: [
-                Text(
-                  AppLocalizations.of(context)!.quickPayments,
-                  // style: mediumHeadingStyle(Palette.textColor),
-                  style: mediumHeadingStyle(textColor!),
-                ),
-                const Spacer(),
-                GestureDetector(
-                  onTap: () {},
-                  child: Text(AppLocalizations.of(context)!.viewAll),
-                ),
-              ],
-            ),
-          ),
-          BlocBuilder<CategoryBloc, ApiResponseState>(
-            builder: (context, state) {
-              if (state.status == Status.completed) {
-                return loadCategories(state.data);
-              } else {
-                return Container();
-              }
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget loadCategories(List<CategoryDetails> categoryDetailsList) {
-    return Padding(
-      padding: const EdgeInsets.only(
-        top: padding,
-        left: halfPadding,
-        right: halfPadding,
-      ),
-      child: GridView.count(
-        crossAxisCount: 4,
-        shrinkWrap: true,
-        physics: const PageScrollPhysics(),
-        children: List.generate(8, (index) {
-          CategoryDetails categoryDetails = categoryDetailsList[index];
-          return GestureDetector(
-            child: CategoryItemView(categoryDetails: categoryDetails),
-            onTap: () {
-              switch (categoryDetails.name!.toLowerCase()) {
-                case "category":
-                case "mobile top-up":
-                case "mobile -top up":
-                case "top up":
-                  Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    return MobileTopUpView(
-                        categoryDetails:
-                            categoryDetails /*,
-                      customerDetails: customerDetails,*/
-                        );
-                  }));
-                  break;
-                case "nea_online_topup":
-                  break;
-                case "bus_sewa":
-                  break;
-                case "broker_payment":
-                  break;
-                case "airlines":
-                  break;
-                default:
-                  //if (categoryDetails.services != null && categoryDetails.services!.length > 1) {
-                  List<Services> serviceList = categoryDetails.services!;
-                  Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    return CategoryServiceListView(
-                        title: categoryDetails.name ?? '',
-                        serviceList: serviceList);
-                  }));
-                  /* } else {
-                    if (categoryDetails.services != null && categoryDetails.services!.isNotEmpty) {
-                      Services services = categoryDetails.services![0];
-                      Navigator.push(context,
-                          MaterialPageRoute(builder: (context) {
-                        return CategoryServiceView(services: services);
-                      }));
-                    }
-                  }*/
-                  break;
-              }
-            },
-          );
-        }),
-      ),
-      /*),*/
     );
   }
 
