@@ -8,7 +8,7 @@ abstract class BeneficiaryEvent{
 
 }
 
-class BeneficiaryRequest extends BeneficiaryEvent{
+class BeneficiaryFetchEvent extends BeneficiaryEvent{
   @override
   List<Object?> get props => [];
 }

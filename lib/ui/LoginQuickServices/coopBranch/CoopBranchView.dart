@@ -4,11 +4,12 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/CoopBranchRepository.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/coopBranch/bloc/coopBranchBloc.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/coopBranch/bloc/coopBranchState.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
-
 
 class CoopBranchView extends StatefulWidget {
   const CoopBranchView({super.key});
@@ -59,13 +60,16 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(extraSmallPadding),
-                child: BlocBuilder<CoopBranchBloc, ApiResponseState>(
+                child: BlocBuilder<CoopBranchBloc, GlobalApiResponseState>(
                   builder: (context, state) {
-                    if (state.status == Status.loading) {
+                    if (state.status case GlobalApiStatus.loading) {
                       return const Center(child: CircularProgressIndicator());
-                    } else if (state.status == Status.completed) {
-                      return coopBranchDetails(state.data);
-                    } else if (state.status == Status.error) {
+                    } else if (state.status case GlobalApiStatus.completed) {
+                      if (state is CoopBranchFetchSuccessState) {
+                        return coopBranchDetails(state.data);
+                      }
+                      return Container();
+                    } else if (state.status case GlobalApiStatus.error) {
                       return Text("Oops! ${state.message}");
                     }
                     return Container(); // Fallback if no condition matches
@@ -89,16 +93,12 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
       itemCount: coopBranchResponse.details!.length,
       itemBuilder: (context, index) {
         return Container(
-          margin: const EdgeInsets.only(
-              left: halfMargin, right: halfMargin, bottom: halfMargin),
+          margin: const EdgeInsets.only(left: halfMargin, right: halfMargin, bottom: halfMargin),
           padding: const EdgeInsets.all(padding),
           decoration: BoxDecoration(
               color: subBackgroundColor,
               borderRadius: BorderRadius.circular(20.0),
-              boxShadow: [
-                BoxShadow(
-                    blurRadius: 3, spreadRadius: 2, color: shadowColor)
-              ]),
+              boxShadow: [BoxShadow(blurRadius: 3, spreadRadius: 2, color: shadowColor)]),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -109,18 +109,15 @@ class _CoopBranchViewPageState extends State<CoopBranchViewPage> {
               const SizedBox(
                 height: 4,
               ),
-              Text(
-                  "Address: ${coopBranchResponse.details![index].address.toString()}"),
+              Text("Address: ${coopBranchResponse.details![index].address.toString()}"),
               const SizedBox(
                 height: 4,
               ),
-              Text(
-                  "Email: ${coopBranchResponse.details![index].email.toString()}"),
+              Text("Email: ${coopBranchResponse.details![index].email.toString()}"),
               const SizedBox(
                 height: 4,
               ),
-              Text(
-                  "Telephone Number:  ${coopBranchResponse.details![index].telephoneNumber.toString()}"),
+              Text("Telephone Number:  ${coopBranchResponse.details![index].telephoneNumber.toString()}"),
               const SizedBox(
                 height: 8,
               ),

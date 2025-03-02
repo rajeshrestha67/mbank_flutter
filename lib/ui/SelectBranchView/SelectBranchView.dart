@@ -6,30 +6,27 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponseDetails.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/CoopBranchRepository.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/DefaultToolBar.dart';
 import '../LoginQuickServices/coopBranch/bloc/coopBranchBloc.dart';
-
 
 class SelectBranchView extends StatefulWidget {
   final Function(CoopBranchResponseDetails) bankBranchDetails;
 
-  const SelectBranchView({Key? key,required this.bankBranchDetails}) : super(key: key);
+  const SelectBranchView({Key? key, required this.bankBranchDetails}) : super(key: key);
 
   @override
   State<SelectBranchView> createState() => _SelectBranchViewState();
 }
 
 class _SelectBranchViewState extends State<SelectBranchView> {
-
   @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider<CoopBranchRepository>(
-          create: (context) => CoopBranchRepository(),
-        )
+        RepositoryProvider<CoopBranchRepository>(create: (context) => CoopBranchRepository()),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -43,7 +40,6 @@ class _SelectBranchViewState extends State<SelectBranchView> {
       ),
     );
   }
-
 }
 
 class SelectBankBranchPage extends StatefulWidget {
@@ -51,55 +47,46 @@ class SelectBankBranchPage extends StatefulWidget {
 
   const SelectBankBranchPage({Key? key, required this.onBranchSeleted}) : super(key: key);
 
-
   @override
   State<SelectBankBranchPage> createState() => _SelectBankBranchPageState();
 }
 
 class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
-  String selectedBranch='';
-  // var selectBeneficiaryBranch = [
-  //   'Head Office',
-  //   'Dahachok Service Center',
-  //   'Shubhatara Service Center',
-  //   'Newroad Service Center',
-  //   'Dhunibesi Service Center',
-  // ];
+  String selectedBranch = '';
   List<CoopBranchResponseDetails> bankBranchResponseDetails = [];
-
-
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child:Column(
-          children: [
-            const DefaultToolBar(titleName: "Select Branch",),
-            const SizedBox(
-              height: 10,
-            ),
-            searchView(context),
-            const SizedBox(
-              height: 10,
-            ),
-            BlocBuilder<CoopBranchBloc,ApiResponseState>(
-              builder: (context, state){
-                if (state.status == Status.loading) {
-                  return const CircularProgressIndicator();
-                } else if (state.status == Status.completed) {
-                  return mainView(state.data);
-                } else if (state.status == Status.error) {
-                  ErrorHandler.handleError(state.exception);
-                  return Container();
-                } else {
-                  return Container();
-                }
-              },
-            ),
-          ],
-        )
-      ),
+          child: Column(
+        children: [
+          const DefaultToolBar(
+            titleName: "Select Branch",
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          searchView(context),
+          const SizedBox(
+            height: 10,
+          ),
+          BlocBuilder<CoopBranchBloc, GlobalApiResponseState>(
+            builder: (context, state) {
+              if (state.status case GlobalApiStatus.loading) {
+                return const CircularProgressIndicator();
+              } else if (state.status case GlobalApiStatus.completed) {
+                return mainView(state.data);
+              } else if (state.status case GlobalApiStatus.error) {
+                ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+                return Container();
+              } else {
+                return Container();
+              }
+            },
+          ),
+        ],
+      )),
     );
   }
 
@@ -110,15 +97,15 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
         margin: const EdgeInsets.all(10.0),
         height: 50,
         decoration: BoxDecoration(
-            border: Border.all(color: Palette.primaryColor),
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
-            color: Theme.of(context).colorScheme.secondary,
+          border: Border.all(color: Palette.primaryColor),
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          color: Theme.of(context).colorScheme.secondary,
         ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
-            children:  [
+            children: [
               Icon(
                 Icons.search_outlined,
                 color: Palette.primaryColor,
@@ -133,8 +120,7 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
                   maxLines: 1,
                   decoration: InputDecoration(
                       border: InputBorder.none,
-                      labelStyle:
-                      TextStyle(fontSize: 12, color: Palette.primaryColor),
+                      labelStyle: TextStyle(fontSize: 12, color: Palette.primaryColor),
                       contentPadding: EdgeInsets.zero,
                       isDense: true,
                       hintStyle: const TextStyle(
@@ -152,33 +138,31 @@ class _SelectBankBranchPageState extends State<SelectBankBranchPage> {
       ),
     );
   }
-  Widget mainView(CoopBranchResponse data){
-    bankBranchResponseDetails=data.details!;
+
+  Widget mainView(CoopBranchResponse data) {
+    bankBranchResponseDetails = data.details!;
     return Expanded(
       child: ListView.builder(
           shrinkWrap: true,
           itemCount: bankBranchResponseDetails.length,
-          itemBuilder: (BuildContext context,int index){
+          itemBuilder: (BuildContext context, int index) {
             return GestureDetector(
-              onTap: (){
+              onTap: () {
                 setState(() {
-                  selectedBranch=bankBranchResponseDetails[index].name??"";
+                  selectedBranch = bankBranchResponseDetails[index].name ?? "";
                   widget.onBranchSeleted(bankBranchResponseDetails[index]);
                   Navigator.of(context).pop();
                 });
               },
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: halfMargin,horizontal: padding),
+                padding: const EdgeInsets.symmetric(vertical: halfMargin, horizontal: padding),
                 child: Text(
-                  bankBranchResponseDetails[index].name?? "",
-
+                  bankBranchResponseDetails[index].name ?? "",
                   style: const TextStyle(fontSize: regularTextSize),
                 ),
               ),
             );
-          }
-      ),
+          }),
     );
   }
 }
-

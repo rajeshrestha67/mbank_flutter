@@ -5,13 +5,17 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/AddBeneficiaryView.dart';
+import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryState.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/widget/BeneficiaryListItem.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 
 import '../../configs/Palette.dart';
 import '../../network/ErrorHandler.dart';
@@ -40,24 +44,14 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider<BeneficiaryRepository>(
-            create: (context) => BeneficiaryRepository()),
+        RepositoryProvider<BeneficiaryRepository>(create: (context) => BeneficiaryRepository()),
       ],
-      child: MultiBlocProvider(
-          providers: [
-            BlocProvider<GetBeneficiaryBloc>(
-                create: (context) => BeneficiaryBloc(
-                  beneficiaryRepository:
-                  context.read<BeneficiaryRepository>(),
-                )..add(BeneficiaryRequest())),
-            BlocProvider<DeleteBeneficiaryBloc>(
-              create: (context) => BeneficiaryBloc(
-                beneficiaryRepository: context.read<BeneficiaryRepository>(),
-              ),
-            ),
-          ],
-          child:
-          BeneficiaryPage(beneficiaryCallback: widget.beneficiaryCallback)),
+      child: MultiBlocProvider(providers: [
+        BlocProvider<BeneficiaryBloc>(
+            create: (context) => BeneficiaryBloc(
+                  beneficiaryRepository: context.read<BeneficiaryRepository>(),
+                )..add(BeneficiaryFetchEvent())),
+      ], child: BeneficiaryPage(beneficiaryCallback: widget.beneficiaryCallback)),
     );
   }
 }
@@ -82,49 +76,67 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController accountNumberController = TextEditingController();
 
-  late List<BeneficiaryResponseDetails> beneficiaryResponseDetailsList;
+  late List<BeneficiaryResponseDetails> beneficiaryDetailsList;
   late List<BeneficiaryResponseDetails> addBeneficiaryList;
   late BeneficiaryResponseDetails selectedBeneficiary;
+  late AppLocalizations localizations;
 
   @override
   void initState() {
     super.initState();
-    beneficiaryResponseDetailsList = [];
+    beneficiaryDetailsList = [];
     addBeneficiaryList = [];
   }
 
   onAddBeneficiary(List<BeneficiaryResponseDetails> data) {
     setState(() {
-      beneficiaryResponseDetailsList.clear();
-      beneficiaryResponseDetailsList.addAll(data);
+      beneficiaryDetailsList.clear();
+      beneficiaryDetailsList.addAll(data);
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    localizations = AppLocalizations.of(context)!;
     return Scaffold(
         floatingActionButton: floatingActionView(),
         body: SafeArea(
           child: Container(
-            color: Palette.getBackgroundColorWithOpacity(),
-            child: Column(
-              children: [
-                AppToolbarView(titleName: AppLocalizations.of(context)!.selectBeneficiary),
-                beneficiaryListView()
-              ],
-            ),
-          ),
+              color: Palette.getBackgroundColorWithOpacity(),
+              child: SingleChildScrollView(
+                child: BlocListener<BeneficiaryBloc, GlobalApiResponseState>(
+                  listener: (context, state) {
+                    if (state.status case GlobalApiStatus.loading) {
+                      LoadingDialog.show(context, key: UniqueKey());
+                    } else if (state.status case GlobalApiStatus.completed) {
+                      LoadingDialog.hide(context);
+                      if (state is BeneficiaryFetchSuccessState) {
+                        BeneficiaryResponse beneficiaryResponse = state.data;
+                        setState(() {
+                          beneficiaryDetailsList = beneficiaryResponse.details ?? [];
+                        });
+                      }
+                    } else if (state.status case GlobalApiStatus.error) {
+                      LoadingDialog.hide(context);
+                      ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+                    } else {
+                      LoadingDialog.hide(context);
+                    }
+                  },
+                  child: beneficiaryMainView(),
+                ),
+              )),
         ));
   }
 
   Widget floatingActionView() {
     return FloatingActionButton(
       onPressed: () {
-        Navigator.of(context).push(MaterialPageRoute(
+        /*Navigator.of(context).push(MaterialPageRoute(
             builder: (context) => AddBeneficiaryView(
-              addedBeneficiaryDetail: onAddBeneficiary,
-              edit: false,
-            )));
+                  addedBeneficiaryDetail: onAddBeneficiary,
+                  edit: false,
+                )));*/
       },
       foregroundColor: Palette.white,
       child: const Icon(
@@ -145,7 +157,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
         padding: const EdgeInsets.all(8.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
-          children:  [
+          children: [
             Icon(
               Icons.search_outlined,
               color: Palette.primaryColor,
@@ -160,8 +172,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                 maxLines: 1,
                 decoration: InputDecoration(
                     border: InputBorder.none,
-                    labelStyle:
-                    TextStyle(fontSize: 12, color: Palette.primaryColor),
+                    labelStyle: TextStyle(fontSize: 12, color: Palette.primaryColor),
                     contentPadding: EdgeInsets.zero,
                     isDense: true,
                     hintStyle: const TextStyle(
@@ -170,7 +181,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                       fontFamily: Strings.fontFamily,
                       fontWeight: FontWeight.w300,
                     ),
-                    hintText: AppLocalizations.of(context)!.searchNameAndAccount),
+                    hintText: localizations.searchNameAndAccount),
               ),
             )
           ],
@@ -179,107 +190,63 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
     );
   }
 
-  Widget beneficiaryListView() {
-    return Padding(
-      padding: const EdgeInsets.all(halfPadding),
-      child: SizedBox(
-        height: MediaQuery.of(context).size.height * 0.8,
-        child: Card(
-          shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(halfMargin))),
-          child: Column(
-            children: [
-              searchView(),
-              Expanded(
-                child: BlocBuilder<GetBeneficiaryBloc, ApiResponseState>(
-                  builder: (context, state) {
-                    if (state.status == Status.loading) {
-                      return const Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    } else if (state.status == Status.completed) {
-                      return beneficiaryList(state.data);
-                    } else if (state.status == Status.error) {
-                      ErrorHandler.handleError(state.exception);
-                      LoadingDialog.hide(context);
-                      Toastutils.showToast(state.exception.message);
-                      return Container();
-                    } else {
-                      return Container();
-                    }
-                  },
-                ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-            ],
+  Widget beneficiaryMainView() {
+    return Stack(children: [
+      CurvedToolBar(titleName: localizations.selectBeneficiary),
+      Padding(
+        padding: const EdgeInsets.only(left:halfPadding, right: halfPadding, bottom: halfPadding, top: curvedToolbarBottomMargin),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height * 0.8,
+          child: Card(
+            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(halfMargin))),
+            child: Column(
+              children: [
+                searchView(),
+                beneficiaryList(),
+                const SizedBox(height: 20),
+              ],
+            ),
           ),
         ),
       ),
-    );
+    ]);
   }
 
-  Widget beneficiaryList(BeneficiaryResponse data) {
-    beneficiaryResponseDetailsList = data.details!;
-    return BlocListener<DeleteBeneficiaryBloc, ApiResponseState>(
-      listener: (context, state) {
-        if (state.status == Status.loading) {
-          LoadingDialog.show(context,
-              key: ObjectKey(AppLocalizations.of(context)!.deleteBeneficiaryMsg));
-        } else if (state.status == Status.completed) {
-          Toastutils.showToast(AppLocalizations.of(context)!.beneficiaryDeleted);
-          LoadingDialog.hide(context);
-          setState(() {
-            if (state.data != null) {
-              beneficiaryResponseDetailsList.clear();
-              beneficiaryResponseDetailsList.addAll(state.data);
-            }
-          });
-        } else if (state.status == Status.error) {
-          DialogManager.showErrorDialog(
-              title: "Error", description: AppLocalizations.of(context)!.unableToDeleteBeneficiary);
-          LoadingDialog.hide(context);
-          Toastutils.showToast(state.exception.message);
-          ErrorHandler.handleError(state.exception);
-        } else {}
-      },
-      child: Expanded(
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: ListView.builder(
-              itemCount: beneficiaryResponseDetailsList.length,
-              shrinkWrap: true,
-              physics: const AlwaysScrollableScrollPhysics(),
-              itemBuilder: (BuildContext context, int index) {
-                return GestureDetector(
-                  child: BeneficiaryListItemView(
-                    beneficiaryItem: beneficiaryResponseDetailsList[index],
-                    beneficiaryEvent: onBeneficiaryEventSelected,
-                  ),
-                  onTap: () {
-                    setState(() {
-                      selectedBeneficiary = beneficiaryResponseDetailsList[index];
-                      widget.beneficiaryCallback(selectedBeneficiary);
-                      //finish the view
-                      Navigator.of(context).pop();
-                    });
-                  },
-                );
-              }),
-        ),
+  Widget beneficiaryList() {
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: ListView.builder(
+            itemCount: beneficiaryDetailsList.length,
+            shrinkWrap: true,
+            physics: const AlwaysScrollableScrollPhysics(),
+            itemBuilder: (BuildContext context, int index) {
+              return GestureDetector(
+                child: BeneficiaryListItemView(
+                  beneficiaryItem: beneficiaryDetailsList[index],
+                  beneficiaryEvent: onBeneficiaryEventSelected,
+                ),
+                onTap: () {
+                  setState(() {
+                    selectedBeneficiary = beneficiaryDetailsList[index];
+                    widget.beneficiaryCallback(selectedBeneficiary);
+                    //finish the view
+                    Navigator.of(context).pop();
+                  });
+                },
+              );
+            }),
       ),
     );
   }
 
-  void onBeneficiaryEventSelected(
-      String event, BeneficiaryResponseDetails beneficiaryItem) {
+  void onBeneficiaryEventSelected(String event, BeneficiaryResponseDetails beneficiaryItem) {
     if (event == "edit") {
-      Navigator.of(context).push(MaterialPageRoute(
-          builder: (context) => AddBeneficiaryView(
-              addedBeneficiaryDetail: onAddBeneficiary,
-              edit: true,
-              editBeneficiaryItem: beneficiaryItem)));
+      /* Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => AddBeneficiaryView(addedBeneficiaryDetail: onAddBeneficiary, edit: true, editBeneficiaryItem: beneficiaryItem),
+        ),
+      );*/
     } else if (event == "delete") {
       if (beneficiaryItem.id != null) {
         DialogManager.showWarningDialog(
@@ -287,9 +254,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
             description: Strings.deleteBeneficaryWarning,
             callback: () {
               AppLog.i(tag, "deleting beneficiary");
-              context
-                  .read<DeleteBeneficiaryBloc>()
-                  .add(DeleteBeneficiary(beneficiaryItem.id!));
+              //context.read<DeleteBeneficiaryBloc>().add(DeleteBeneficiary(beneficiaryItem.id!));
               DialogManager.closeDialog();
             });
       }

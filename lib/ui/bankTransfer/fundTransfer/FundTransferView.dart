@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -5,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FundTransferPayResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FundTransferValidationResponse.dart';
@@ -13,10 +16,14 @@ import 'package:mbank_app_flutter/network/apiResponse/LimitResponseDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OtpRequestResponse/OtpRequestResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AmountLimitRepository.dart';
+import 'package:mbank_app_flutter/network/repository/CoopBranchRepository.dart';
 import 'package:mbank_app_flutter/network/repository/FundTransferRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/coopBranch/bloc/coopBranchBloc.dart';
+import 'package:mbank_app_flutter/ui/LoginQuickServices/coopBranch/bloc/coopBranchState.dart';
 import 'package:mbank_app_flutter/ui/SelectBranchView/SelectBranchView.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/AccountLimitViewDialog.dart';
 import 'package:mbank_app_flutter/ui/amountLimit/bloc/AmountLimitBloc.dart';
@@ -60,12 +67,23 @@ class _FundTransferViewState extends State<FundTransferView> {
             providers: [
               RepositoryProvider(create: (context) => FundTransferRepository()),
               RepositoryProvider(create: (context) => AmountLimitRepository()),
+              RepositoryProvider<CoopBranchRepository>(create: (context) => CoopBranchRepository()),
             ],
             child: MultiBlocProvider(providers: [
               BlocProvider<FundTransferBloc>(create: (context) => FundTransferBloc(fundTransferRepository: context.read<FundTransferRepository>())),
+              BlocProvider<CoopBranchBloc>(
+                create: (context) => CoopBranchBloc(
+                  coopBranchRepository: context.read<CoopBranchRepository>(),
+                ) /*..add(CoopBranchDetailFetchEvent())*/,
+              ),
             ], child: const FundTransferPage())),
       ),
     );
+  }
+
+  @override
+  void initState() {
+    super.initState();
   }
 }
 
@@ -108,11 +126,19 @@ class _FundTransferPageState extends State<FundTransferPage> {
   late LimitResponseDetail limitResponseDetail;
   late AppLocalizations localizations;
 
+  List<CoopBranchResponseDetails> coopBranchList = [];
+
   //branch selected from on click in branch field
   branchSelected(CoopBranchResponseDetails data) {
     setState(() {
       selectedBranch = data;
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<CoopBranchBloc>().add(CoopBranchDetailFetchEvent());
   }
 
   @override
@@ -126,43 +152,64 @@ class _FundTransferPageState extends State<FundTransferPage> {
           color: Palette.getBackgroundColorWithOpacity(),
           child: Expanded(
             child: SingleChildScrollView(
-              child: BlocListener<FundTransferBloc, GlobalApiResponseState>(
-                listener: (context, state) {
-                  if (state.status case GlobalApiStatus.loading) {
-                    LoadingDialog.show(context, key: UniqueKey());
-                  } else if (state.status case GlobalApiStatus.completed) {
-                    LoadingDialog.hide(context);
+              child: MultiBlocListener(
+                listeners: [
+                  BlocListener<FundTransferBloc, GlobalApiResponseState>(
+                    listener: (context, state) {
+                      if (state.status case GlobalApiStatus.loading) {
+                        LoadingDialog.show(context, key: UniqueKey());
+                      } else if (state.status case GlobalApiStatus.completed) {
+                        LoadingDialog.hide(context);
 
-                    //Account Validation Success
-                    if (state is AccountValidationSuccessState) {
-                      FundTransferValidationResponse validationResponse = state.data;
-                      Toastutils.showToast("account validated");
-                      showConfirmView(validationResponse);
-                    }
+                        //Account Validation Success
+                        if (state is AccountValidationSuccessState) {
+                          FundTransferValidationResponse validationResponse = state.data;
+                          showConfirmView(validationResponse);
+                        }
 
-                    //Otp Success
-                    else if (state is OtpCheckSuccessState) {
-                      OtpRequestResponse otpCheckResponse = state.data;
-                      if (otpCheckResponse.detail?.otpRequired == true) {
-                        // Navigate to OTP Verification View
-                        Toastutils.showToast("show otp view");
+                        //Otp Success
+                        else if (state is OtpCheckSuccessState) {
+                          OtpRequestResponse otpCheckResponse = state.data;
+                          if (otpCheckResponse.detail?.otpRequired == true) {
+                            // Navigate to OTP Verification View
+                            Toastutils.showToast("show otp view");
+                          } else {
+                            navigateToAuthenticationView(true);
+                          }
+                        }
+
+                        //Fund Transfer Success
+                        else if (state is FundTransferPaymentSuccessState) {
+                          FundTransferPayResponse response = state.data;
+                          navigateToTransactionDetailView(response);
+                        }
+                      } else if (state.status case GlobalApiStatus.error) {
+                        LoadingDialog.hide(context);
+                        ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
                       } else {
-                        navigateToAuthenticationView(true);
+                        LoadingDialog.hide(context);
                       }
-                    }
+                    },
+                  ),
+                  BlocListener<CoopBranchBloc, GlobalApiResponseState>(
+                    listener: (context, state) {
+                      if (state.status case GlobalApiStatus.loading) {
+                        LoadingDialog.show(context, key: UniqueKey());
+                      } else if (state.status case GlobalApiStatus.completed) {
+                        LoadingDialog.hide(context);
 
-                    //Fund Transfer Success
-                    else if (state is FundTransferPaymentSuccessState) {
-                      FundTransferPayResponse response = state.data;
-                      navigateToTransactionDetailView(response);
-                    }
-                  } else if (state.status case GlobalApiStatus.error) {
-                    LoadingDialog.hide(context);
-                    ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
-                  } else {
-                    LoadingDialog.hide(context);
-                  }
-                },
+                        //coop branch fetch success
+                        if (state is CoopBranchFetchSuccessState) {
+                          CoopBranchResponse coopBranchResponse = state.data;
+                          coopBranchList = coopBranchResponse.details ?? [];
+                        }
+                      } else {
+                        LoadingDialog.hide(context);
+                        ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+                      }
+                    },
+                  ),
+                ],
                 child: mainFundTransferView(),
               ),
             ),
@@ -354,9 +401,19 @@ class _FundTransferPageState extends State<FundTransferPage> {
   }
 
   void onBeneficiarySelected(BeneficiaryResponseDetails beneficiary) {
+    AppLog.i("fund transfer", "selected beneficiary: ${jsonEncode(beneficiary)}");
+    AppLog.i("fund transfer", "coop branch list size: ${coopBranchList.length}");
     setState(() {
       selectedBeneficiary = beneficiary;
       showBranchSelectorView = true;
+      destinationAccountNumberController.text = selectedBeneficiary?.accountNumber ?? "";
+      accountHoldersNameController.text = selectedBeneficiary?.name ?? "";
+      for (var branch in coopBranchList) {
+        if (beneficiary.branchCode == branch.branchCode) {
+          selectedBranch = branch;
+          break;
+        }
+      }
     });
   }
 
@@ -475,7 +532,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
         context.read<FundTransferBloc>().add(FundTransferPayment(
             selectedAccount.accountNumber.toString(),
             selectedBeneficiary?.accountNumber ?? "",
-            selectedBeneficiary?.bankBranchId ?? "",
+            selectedBeneficiary?.bankBranchId.toString() ?? "",
             selectedBeneficiary?.name ?? "",
             amountController.text.toString(),
             mPin,

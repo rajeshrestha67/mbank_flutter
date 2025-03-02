@@ -7,7 +7,7 @@ class BeneficiaryResponseDetails {
     String? bankBranchName,
     String? branchCode,
     int? bankId,
-    String? bankBranchId,
+    int? bankBranchId,
     bool? beneficiaryFlag,
   }) {
     _id = id;
@@ -40,7 +40,7 @@ class BeneficiaryResponseDetails {
   String? _bankBranchName;
   String? _branchCode;
   int? _bankId;
-  String? _bankBranchId;
+  int? _bankBranchId;
   bool? _beneficiaryFlag;
 
   BeneficiaryResponseDetails copyWith({
@@ -51,7 +51,7 @@ class BeneficiaryResponseDetails {
     String? bankBranchName,
     String? branchCode,
     int? bankId,
-    String? bankBranchId,
+    int? bankBranchId,
     bool? beneficiaryFlag,
   }) =>
       BeneficiaryResponseDetails(
@@ -80,7 +80,7 @@ class BeneficiaryResponseDetails {
 
   int? get bankId => _bankId;
 
-  String? get bankBranchId => _bankBranchId;
+  int? get bankBranchId => _bankBranchId;
 
   bool? get beneficiaryFlag => _beneficiaryFlag;
 
