@@ -9,6 +9,7 @@ import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponseDetails.
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/AddBeneficiaryView.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryState.dart';
@@ -25,7 +26,7 @@ import 'bloc/BeneficiaryEvent.dart';
 const String tag = "SelectBeneficiaryView";
 
 class SelectBeneficiaryView extends StatefulWidget {
-  final Function(BeneficiaryResponseDetails) beneficiaryCallback;
+  final Function(BeneficiaryDetails) beneficiaryCallback;
 
   const SelectBeneficiaryView({
     Key? key,
@@ -58,7 +59,7 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
 }
 
 class BeneficiaryPage extends StatefulWidget {
-  final Function(BeneficiaryResponseDetails) beneficiaryCallback;
+  final Function(BeneficiaryDetails) beneficiaryCallback;
 
   const BeneficiaryPage({
     Key? key,
@@ -74,22 +75,20 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   bool addBeneficiaryView = false;
   bool addFloatingActionButton = true;
 
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController accountNumberController = TextEditingController();
+  final TextEditingController searchTextController = TextEditingController();
 
-  late List<BeneficiaryResponseDetails> beneficiaryDetailsList;
-  late List<BeneficiaryResponseDetails> addBeneficiaryList;
-  late BeneficiaryResponseDetails selectedBeneficiary;
+  List<BeneficiaryDetails> beneficiaryDetailsList=[];
+  late BeneficiaryDetails selectedBeneficiary;
   late AppLocalizations localizations;
 
   @override
   void initState() {
     super.initState();
-    beneficiaryDetailsList = [];
-    addBeneficiaryList = [];
   }
 
-  onAddBeneficiary(List<BeneficiaryResponseDetails> data) {
+
+
+  onAddBeneficiary(List<BeneficiaryDetails> data) {
     setState(() {
       beneficiaryDetailsList.clear();
       beneficiaryDetailsList.addAll(data);
@@ -109,22 +108,28 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                   listener: (context, state) {
                     if (state.status case GlobalApiStatus.loading) {
                       LoadingDialog.show(context, key: UniqueKey());
-                    }
-                    else if (state.status case GlobalApiStatus.completed) {
+                    } else if (state.status case GlobalApiStatus.completed) {
                       LoadingDialog.hide(context);
                       //fetch beneficiary success
                       if (state is BeneficiaryFetchSuccessState) {
-                        BeneficiaryResponse beneficiaryResponse = state.data;
+                        // BeneficiaryResponse beneficiaryResponse = state.data;
                         setState(() {
-                          beneficiaryDetailsList = beneficiaryResponse.details ?? [];
+                          beneficiaryDetailsList = state.data ?? [];
                         });
                       }
 
                       // delete beneficiary success
-                      else if (state is BeneficiaryDeleteSuccessState){
-                        BeneficiaryResponse beneficiaryResponse = state.data;
+                      else if (state is BeneficiaryDeleteSuccessState) {
+                        Toastutils.showToast(localizations.beneficiaryDeleted);
                         setState(() {
-                          beneficiaryDetailsList = beneficiaryResponse.details ?? [];
+                          beneficiaryDetailsList =state.data ?? [];
+                        });
+                      }
+
+                      // search beneficiary success
+                      else if (state is BeneficiarySearchState) {
+                        setState(() {
+                          beneficiaryDetailsList = state.data ?? [];
                         });
                       }
                     } else if (state.status case GlobalApiStatus.error) {
@@ -157,48 +162,39 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   }
 
   Widget searchView() {
-    return Container(
-      margin: const EdgeInsets.all(10.0),
-      height: 35,
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(12)),
-        // color: Palette.liteGrey,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Icon(
-              Icons.search_outlined,
-              color: Palette.primaryColor,
-              size: 20,
+    return SizedBox(
+      height: 40,
+      child: TextField(
+          controller: searchTextController,
+          onChanged: (value) {
+            filterBeneficiaryList(value);
+          },
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: Palette.editTextBgColor,
+            prefixIcon: const Icon(Icons.search),
+            hintText: localizations.search,
+            hintStyle: const TextStyle(
+              color: Palette.hintTextColor,
+              fontFamily: Strings.fontFamily,
             ),
-            const SizedBox(
-              width: 10,
+            enabledBorder: OutlineInputBorder(
+              borderSide: const BorderSide(
+                  color: Palette.editTextStrokeColor, width: 0.6),
+              borderRadius: BorderRadius.circular(textFieldRadius),
             ),
-            Expanded(
-              child: TextField(
-                textAlign: TextAlign.start,
-                maxLines: 1,
-                decoration: InputDecoration(
-                    border: InputBorder.none,
-                    labelStyle: TextStyle(fontSize: 12, color: Palette.primaryColor),
-                    contentPadding: EdgeInsets.zero,
-                    isDense: true,
-                    hintStyle: const TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey,
-                      fontFamily: Strings.fontFamily,
-                      fontWeight: FontWeight.w300,
-                    ),
-                    hintText: localizations.searchNameAndAccount),
-              ),
-            )
-          ],
-        ),
-      ),
+            focusedBorder: OutlineInputBorder(
+              borderSide: const BorderSide(
+                  color: Palette.editTextStrokeColor, width: 0.6),
+              borderRadius: BorderRadius.circular(30.0),
+            ),
+            contentPadding: const EdgeInsets.all(0.0),
+          )),
     );
+  }
+
+  void filterBeneficiaryList(value) {
+    context.read<BeneficiaryBloc>().add(BeneficiaryListSearch(searchText: value));
   }
 
   Widget beneficiaryMainView() {
@@ -213,8 +209,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
             child: Column(
               children: [
                 searchView(),
-                beneficiaryList(),
-                const SizedBox(height: 20),
+                Expanded(child: beneficiaryList()),
               ],
             ),
           ),
@@ -224,34 +219,27 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   }
 
   Widget beneficiaryList() {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: ListView.builder(
-            itemCount: beneficiaryDetailsList.length,
-            shrinkWrap: true,
-            physics: const AlwaysScrollableScrollPhysics(),
-            itemBuilder: (BuildContext context, int index) {
-              return GestureDetector(
-                child: BeneficiaryListItemView(
-                  beneficiaryItem: beneficiaryDetailsList[index],
-                  beneficiaryEvent: onBeneficiaryEventSelected,
-                ),
-                onTap: () {
-                  setState(() {
-                    selectedBeneficiary = beneficiaryDetailsList[index];
-                    widget.beneficiaryCallback(selectedBeneficiary);
-                    //finish the view
-                    Navigator.of(context).pop();
-                  });
-                },
-              );
-            }),
-      ),
-    );
+    return ListView.builder(
+        itemCount: beneficiaryDetailsList.length,
+        itemBuilder: (BuildContext context, int index) {
+          return GestureDetector(
+            child: BeneficiaryListItemView(
+              beneficiaryItem: beneficiaryDetailsList[index],
+              beneficiaryEvent: onBeneficiaryEventSelected,
+            ),
+            onTap: () {
+              setState(() {
+                selectedBeneficiary = beneficiaryDetailsList[index];
+                widget.beneficiaryCallback(selectedBeneficiary);
+                //finish the view
+                Navigator.of(context).pop();
+              });
+            },
+          );
+        });
   }
 
-  void onBeneficiaryEventSelected(String event, BeneficiaryResponseDetails beneficiaryItem) {
+  void onBeneficiaryEventSelected(String event, BeneficiaryDetails beneficiaryItem) {
     if (event == "edit") {
       Navigator.of(context).push(
         MaterialPageRoute(

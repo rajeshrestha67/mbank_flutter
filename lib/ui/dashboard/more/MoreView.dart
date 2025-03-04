@@ -79,7 +79,7 @@ class _MorePageState extends State<MorePage> {
   bool isSelectBranch = false;
 
   //Object data from Beneficiary
-  late BeneficiaryResponseDetails selectedBeneficiary;
+  late BeneficiaryDetails selectedBeneficiary;
 
   // Text Controller
   TextEditingController accountNumberController = TextEditingController();
@@ -550,7 +550,7 @@ class _MorePageState extends State<MorePage> {
     );
   }
 
-  void onBeneficiarySelected(BeneficiaryResponseDetails beneficiary) {
+  void onBeneficiarySelected(BeneficiaryDetails beneficiary) {
     setState(() {
       selectedBeneficiary = beneficiary;
       isSelectBranch = true;

@@ -1,9 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryState.dart';
 
 import '../../../support/ConfigConstants/AppConstants.dart';
@@ -13,11 +15,14 @@ import 'BeneficiaryEvent.dart';
 class BeneficiaryBloc extends Bloc<BeneficiaryEvent, GlobalApiResponseState> {
   final BeneficiaryRepository beneficiaryRepository;
 
+  List<BeneficiaryDetails> allBeneficiaryList = [];
+
   BeneficiaryBloc({required this.beneficiaryRepository}) : super(const InitialState()) {
     on<BeneficiaryFetchEvent>(getBeneficiary);
     on<AddBeneficiary>(addBeneficiary);
     on<UpdateBeneficiary>(updateBeneficiary);
     on<DeleteBeneficiary>(deleteBeneficiary);
+    on<BeneficiaryListSearch>(filterBeneficiary);
   }
 
   getBeneficiary(BeneficiaryEvent event, Emitter<GlobalApiResponseState> emitter) async {
@@ -28,7 +33,8 @@ class BeneficiaryBloc extends Bloc<BeneficiaryEvent, GlobalApiResponseState> {
 
         ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.getBeneficiary(params);
         beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
-          emitter(BeneficiaryFetchSuccessState<BeneficiaryResponse>(data: beneficiaryResponse));
+          allBeneficiaryList = beneficiaryResponse.details ?? [];
+          emitter(BeneficiaryFetchSuccessState<List<BeneficiaryDetails>>(data: allBeneficiaryList));
         }, failure: (AppException ex) async {
           emitter(ApiErrorState(exception: ex));
         });
@@ -55,7 +61,8 @@ class BeneficiaryBloc extends Bloc<BeneficiaryEvent, GlobalApiResponseState> {
       try {
         ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.addBeneficiary(beneficiaryDetails);
         beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
-          emitter(BeneficiaryAddSuccessState<BeneficiaryResponse>(data: beneficiaryResponse));
+          allBeneficiaryList = beneficiaryResponse.details ?? [];
+          emitter(BeneficiaryAddSuccessState<List<BeneficiaryDetails>>(data: allBeneficiaryList));
         }, failure: (AppException ex) async {
           emitter(ApiErrorState(exception: ex));
         });
@@ -72,7 +79,8 @@ class BeneficiaryBloc extends Bloc<BeneficiaryEvent, GlobalApiResponseState> {
       try {
         ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.deleteBeneficiary(beneficiaryId);
         beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
-          emitter(BeneficiaryDeleteSuccessState<BeneficiaryResponse>(data: beneficiaryResponse));
+          allBeneficiaryList = beneficiaryResponse.details ?? [];
+          emitter(BeneficiaryDeleteSuccessState<List<BeneficiaryDetails>>(data: allBeneficiaryList));
         }, failure: (AppException ex) async {
           emitter(ApiErrorState(exception: ex));
         });
@@ -83,7 +91,7 @@ class BeneficiaryBloc extends Bloc<BeneficiaryEvent, GlobalApiResponseState> {
   }
 
   updateBeneficiary(BeneficiaryEvent event, Emitter<GlobalApiResponseState> emitter) async {
-    if(event is UpdateBeneficiary){
+    if (event is UpdateBeneficiary) {
       emitter(const ApiLoadingState());
       var beneficiaryDetails = {
         'id': event.beneficiaryDetails.id,
@@ -100,13 +108,23 @@ class BeneficiaryBloc extends Bloc<BeneficiaryEvent, GlobalApiResponseState> {
       try {
         ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.updateBeneficiary(beneficiaryDetails);
         beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
-          emitter(BeneficiaryUpdateSuccessState<BeneficiaryResponse>(data: beneficiaryResponse));
+          allBeneficiaryList = beneficiaryResponse.details ?? [];
+          emitter(BeneficiaryUpdateSuccessState<List<BeneficiaryDetails>>(data: allBeneficiaryList));
         }, failure: (AppException ex) async {
           emitter(ApiErrorState(exception: ex));
         });
       } on AppException catch (ex) {
         emitter(ApiErrorState(exception: ex));
       }
+    }
+  }
+
+  filterBeneficiary(BeneficiaryEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    if (event is BeneficiaryListSearch) {
+      AppLog.e("Beneficiary", event.searchText);
+      final filteredBeneficiaryList =
+          allBeneficiaryList.where((beneficiary) => (beneficiary.name?.toLowerCase() ?? '').contains(event.searchText.toLowerCase())).toList();
+      emitter(BeneficiarySearchState<List<BeneficiaryDetails>>(data: filteredBeneficiaryList));
     }
   }
 }

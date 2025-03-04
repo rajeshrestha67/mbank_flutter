@@ -14,7 +14,7 @@ class BeneficiaryFetchEvent extends BeneficiaryEvent{
 }
 
 class AddBeneficiary extends BeneficiaryEvent{
-  BeneficiaryResponseDetails beneficiaryDetails;
+  BeneficiaryDetails beneficiaryDetails;
 
   AddBeneficiary( this.beneficiaryDetails);
 
@@ -31,11 +31,16 @@ class DeleteBeneficiary extends BeneficiaryEvent{
   List<Object?> get props => [];
 }
 class UpdateBeneficiary extends BeneficiaryEvent{
-  BeneficiaryResponseDetails beneficiaryDetails;
+  BeneficiaryDetails beneficiaryDetails;
 
   UpdateBeneficiary( this.beneficiaryDetails);
 
   @override
   List<Object?> get props => [];
 
+}
+
+class BeneficiaryListSearch extends BeneficiaryEvent {
+  final String searchText;
+  BeneficiaryListSearch({required this.searchText});
 }

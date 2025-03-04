@@ -1,5 +1,5 @@
-class BeneficiaryResponseDetails {
-  BeneficiaryResponseDetails({
+class BeneficiaryDetails {
+  BeneficiaryDetails({
     int? id,
     String? name,
     String? accountNumber,
@@ -21,7 +21,7 @@ class BeneficiaryResponseDetails {
     _beneficiaryFlag = beneficiaryFlag;
   }
 
-  BeneficiaryResponseDetails.fromJson(dynamic json) {
+  BeneficiaryDetails.fromJson(dynamic json) {
     _id = json['id'];
     _name = json['name'];
     _accountNumber = json['accountNumber'];
@@ -43,7 +43,7 @@ class BeneficiaryResponseDetails {
   int? _bankBranchId;
   bool? _beneficiaryFlag;
 
-  BeneficiaryResponseDetails copyWith({
+  BeneficiaryDetails copyWith({
     int? id,
     String? name,
     String? accountNumber,
@@ -54,7 +54,7 @@ class BeneficiaryResponseDetails {
     int? bankBranchId,
     bool? beneficiaryFlag,
   }) =>
-      BeneficiaryResponseDetails(
+      BeneficiaryDetails(
         id: id ?? _id,
         name: name ?? _name,
         accountNumber: accountNumber ?? _accountNumber,

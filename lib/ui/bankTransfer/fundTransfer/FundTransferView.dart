@@ -117,7 +117,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
   TextEditingController remarksController = TextEditingController();
 
   //Object data from Beneficiary
-  BeneficiaryResponseDetails? selectedBeneficiary;
+  BeneficiaryDetails? selectedBeneficiary;
 
   //Object data from branch Selected
   CoopBranchResponseDetails? selectedBranch;
@@ -400,7 +400,7 @@ class _FundTransferPageState extends State<FundTransferPage> {
     );
   }
 
-  void onBeneficiarySelected(BeneficiaryResponseDetails beneficiary) {
+  void onBeneficiarySelected(BeneficiaryDetails beneficiary) {
     AppLog.i("fund transfer", "selected beneficiary: ${jsonEncode(beneficiary)}");
     AppLog.i("fund transfer", "coop branch list size: ${coopBranchList.length}");
     setState(() {

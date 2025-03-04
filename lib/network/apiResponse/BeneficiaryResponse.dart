@@ -6,7 +6,7 @@ class BeneficiaryResponse {
       String? status, 
       String? code, 
       String? message, 
-      List<BeneficiaryResponseDetails>? details,
+      List<BeneficiaryDetails>? details,
       dynamic detail,}){
     _status = status;
     _code = code;
@@ -22,7 +22,7 @@ class BeneficiaryResponse {
     if (json['details'] != null) {
       _details = [];
       json['details'].forEach((v) {
-        _details?.add(BeneficiaryResponseDetails.fromJson(v));
+        _details?.add(BeneficiaryDetails.fromJson(v));
       });
     }
     _detail = json['detail'];
@@ -30,12 +30,12 @@ class BeneficiaryResponse {
   String? _status;
   String? _code;
   String? _message;
-  List<BeneficiaryResponseDetails>? _details;
+  List<BeneficiaryDetails>? _details;
   dynamic _detail;
 BeneficiaryResponse copyWith({  String? status,
   String? code,
   String? message,
-  List<BeneficiaryResponseDetails>? details,
+  List<BeneficiaryDetails>? details,
   dynamic detail,
 }) => BeneficiaryResponse(  status: status ?? _status,
   code: code ?? _code,
@@ -46,7 +46,7 @@ BeneficiaryResponse copyWith({  String? status,
   String? get status => _status;
   String? get code => _code;
   String? get message => _message;
-  List<BeneficiaryResponseDetails>? get details => _details;
+  List<BeneficiaryDetails>? get details => _details;
   dynamic get detail => _detail;
 
   Map<String, dynamic> toJson() {

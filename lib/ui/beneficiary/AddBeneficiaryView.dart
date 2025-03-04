@@ -27,9 +27,9 @@ import '../custom/customButton/CustomButton.dart';
 import 'bloc/BeneficiaryEvent.dart';
 
 class AddBeneficiaryView extends StatefulWidget {
-  final Function(List<BeneficiaryResponseDetails>) addedBeneficiaryDetail;
+  final Function(List<BeneficiaryDetails>) addedBeneficiaryDetail;
   final bool edit;
-  final BeneficiaryResponseDetails? editBeneficiaryItem;
+  final BeneficiaryDetails? editBeneficiaryItem;
 
   const AddBeneficiaryView({
     Key? key,
@@ -76,9 +76,9 @@ class _AddBeneficiaryViewState extends State<AddBeneficiaryView> {
 }
 
 class AddUpdateBeneficiaryPage extends StatefulWidget {
-  final Function(List<BeneficiaryResponseDetails>) addedBeneficiaryDetail;
+  final Function(List<BeneficiaryDetails>) addedBeneficiaryDetail;
   final bool edit;
-  final BeneficiaryResponseDetails? editBeneficiaryItem;
+  final BeneficiaryDetails? editBeneficiaryItem;
 
   const AddUpdateBeneficiaryPage({
     Key? key,
@@ -96,7 +96,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   final TextEditingController accountNumberController = TextEditingController();
 
   //add Beneficiary View Data
-  late BeneficiaryResponseDetails beneficiaryEditDetails;
+  late BeneficiaryDetails beneficiaryEditDetails;
   String accountNumberText = '';
   String? branchName = 'Select Branch';
 
@@ -108,9 +108,9 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
   CoopBranchResponseDetails? selectedCoopBranch;
   List<CoopBranchResponseDetails> coopBranchList = [];
 
-  late BeneficiaryResponseDetails beneficiaryDetail;
+  late BeneficiaryDetails beneficiaryDetail;
 
-  List<BeneficiaryResponseDetails> beneficiaryResponseDetails = [];
+  List<BeneficiaryDetails> beneficiaryDetailsList = [];
 
   late AppLocalizations localizations;
 
@@ -148,14 +148,14 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
 
                       //beneficiary added
                       if (state is BeneficiaryAddSuccessState) {
-                        BeneficiaryResponse response = state.data;
-                        addBeneficiary(response);
+                        Toastutils.showToast(localizations.beneficiaryAdded);
+                        addBeneficiary(state.data);
                       }
 
                       //beneficiary updated
-                      if(state is BeneficiaryUpdateSuccessState){
-                        BeneficiaryResponse response = state.data;
-                        addBeneficiary(response);
+                      if (state is BeneficiaryUpdateSuccessState) {
+                        Toastutils.showToast(localizations.beneficiaryUpdated);
+                        addBeneficiary(state.data);
                       }
                     } else {
                       LoadingDialog.hide(context);
@@ -334,7 +334,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
               Toastutils.showToast("Branch not selected");
             } else {
               if (widget.edit) {
-                beneficiaryDetail = BeneficiaryResponseDetails(
+                beneficiaryDetail = BeneficiaryDetails(
                   name: nameController.text.toString(),
                   accountNumber: accountNumberController.text.toString(),
                   bankBranchId: selectedCoopBranch?.id ?? 0,
@@ -347,7 +347,7 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
 
                 context.read<BeneficiaryBloc>().add(UpdateBeneficiary(beneficiaryDetail));
               } else {
-                beneficiaryDetail = BeneficiaryResponseDetails(
+                beneficiaryDetail = BeneficiaryDetails(
                     name: nameController.text, accountNumber: accountNumberController.text, bankBranchId: selectedCoopBranch?.id ?? 0);
 
                 context.read<BeneficiaryBloc>().add(AddBeneficiary(beneficiaryDetail));
@@ -376,9 +376,9 @@ class _AddUpdateBeneficiaryPageState extends State<AddUpdateBeneficiaryPage> {
     return true;
   }
 
-  void addBeneficiary(BeneficiaryResponse data) {
-    beneficiaryResponseDetails = data.details!;
-    widget.addedBeneficiaryDetail(beneficiaryResponseDetails);
+  void addBeneficiary(List<BeneficiaryDetails> data) {
+    beneficiaryDetailsList = data;
+    widget.addedBeneficiaryDetail(beneficiaryDetailsList);
     Navigator.of(context).pop();
   }
 

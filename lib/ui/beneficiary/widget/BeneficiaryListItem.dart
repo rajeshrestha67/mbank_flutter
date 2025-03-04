@@ -106,8 +106,8 @@ class BeneficiaryListItemView extends StatelessWidget {
 */
 
 class BeneficiaryListItemView extends StatefulWidget {
-  final BeneficiaryResponseDetails beneficiaryItem;
-  final Function(String, BeneficiaryResponseDetails) beneficiaryEvent;
+  final BeneficiaryDetails beneficiaryItem;
+  final Function(String, BeneficiaryDetails) beneficiaryEvent;
 
   const BeneficiaryListItemView(
       {Key? key, required this.beneficiaryItem, required this.beneficiaryEvent})

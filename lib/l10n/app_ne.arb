@@ -255,5 +255,9 @@
   "loadViaCardDescription": "You can load fund instantly from card.",
   "loadFund": "Load Fund",
   "connectIPS": "ConnectIPS",
-   "connectIPSDescription": "You can load fund instantly from connectIPS."
+   "connectIPSDescription": "You can load fund instantly from connectIPS.",
+   "beneficiaryAdded": "Beneficiary added.",
+   "beneficiaryDeleted": "Beneficiary Deleted",
+   "beneficiaryUpdated": "Beneficiary Updated"
+
 }

@@ -30,4 +30,12 @@ class BeneficiaryUpdateSuccessState<T> extends GlobalApiResponseState<T> {
     T? data,
     String message = '',
   }) : super(status: GlobalApiStatus.completed, message: message, data: data);
+}//update
+
+
+class BeneficiarySearchState<T> extends GlobalApiResponseState<T> {
+  BeneficiarySearchState({
+    T? data,
+    String message = '',
+  }) : super(status: GlobalApiStatus.completed, message: message, data: data);
 }
