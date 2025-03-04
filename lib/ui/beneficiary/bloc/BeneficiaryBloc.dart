@@ -15,20 +15,20 @@ class BeneficiaryBloc extends Bloc<BeneficiaryEvent, GlobalApiResponseState> {
 
   BeneficiaryBloc({required this.beneficiaryRepository}) : super(const InitialState()) {
     on<BeneficiaryFetchEvent>(getBeneficiary);
-    // on<AddBeneficiary>(addBeneficiary);
-    // on<DeleteBeneficiary>(deleteBeneficiary);
-    // on<UpdateBeneficiary>(updateBeneficiary);
+    on<AddBeneficiary>(addBeneficiary);
+    on<UpdateBeneficiary>(updateBeneficiary);
+    on<DeleteBeneficiary>(deleteBeneficiary);
   }
 
   getBeneficiary(BeneficiaryEvent event, Emitter<GlobalApiResponseState> emitter) async {
-    if(event is BeneficiaryFetchEvent ){
+    if (event is BeneficiaryFetchEvent) {
       emitter(const ApiLoadingState());
       try {
         Map<String, String> params = {'client': AppConstants.clientId};
 
         ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.getBeneficiary(params);
         beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
-          emitter(BeneficiaryFetchSuccessState<BeneficiaryResponse>(data:  beneficiaryResponse));
+          emitter(BeneficiaryFetchSuccessState<BeneficiaryResponse>(data: beneficiaryResponse));
         }, failure: (AppException ex) async {
           emitter(ApiErrorState(exception: ex));
         });
@@ -36,71 +36,77 @@ class BeneficiaryBloc extends Bloc<BeneficiaryEvent, GlobalApiResponseState> {
         emitter(ApiErrorState(exception: ex));
       }
     }
-
   }
 
-  addBeneficiary(AddBeneficiary event, Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading("loading..."));
-    var beneficiaryDetails = {
-      'id': event.beneficiaryDetails.id,
-      'name': event.beneficiaryDetails.name,
-      'accountNumber': event.beneficiaryDetails.accountNumber,
-      'bankName': event.beneficiaryDetails.bankName,
-      'bankBranchName': event.beneficiaryDetails.bankBranchName,
-      'branchCode': event.beneficiaryDetails.branchCode,
-      'bankId': event.beneficiaryDetails.bankId,
-      'bankBranchId': event.beneficiaryDetails.bankBranchId,
-      'beneficiaryFlag': event.beneficiaryDetails.beneficiaryFlag,
-    };
-    try {
-      ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.addBeneficiary(beneficiaryDetails);
-      beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
-        emitter(ApiResponseState.completed(beneficiaryResponse));
-      }, failure: (AppException ex) async {
-        emitter(ApiResponseState.error(ex));
-      });
-    } on AppException catch (e) {
-      emitter(ApiResponseState.error(e));
+  addBeneficiary(BeneficiaryEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    if (event is AddBeneficiary) {
+      emitter(const ApiLoadingState());
+      var beneficiaryDetails = {
+        'id': event.beneficiaryDetails.id,
+        'name': event.beneficiaryDetails.name,
+        'accountNumber': event.beneficiaryDetails.accountNumber,
+        'bankName': event.beneficiaryDetails.bankName,
+        'bankBranchName': event.beneficiaryDetails.bankBranchName,
+        'branchCode': event.beneficiaryDetails.branchCode,
+        'bankId': event.beneficiaryDetails.bankId,
+        'bankBranchId': event.beneficiaryDetails.bankBranchId,
+        'beneficiaryFlag': event.beneficiaryDetails.beneficiaryFlag,
+      };
+      try {
+        ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.addBeneficiary(beneficiaryDetails);
+        beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
+          emitter(BeneficiaryAddSuccessState<BeneficiaryResponse>(data: beneficiaryResponse));
+        }, failure: (AppException ex) async {
+          emitter(ApiErrorState(exception: ex));
+        });
+      } on AppException catch (ex) {
+        emitter(ApiErrorState(exception: ex));
+      }
     }
   }
 
-  deleteBeneficiary(DeleteBeneficiary event, Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading("loading..."));
-    var beneficiaryId = {'benificiaryId': event.id};
-    try {
-      ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.deleteBeneficiary(beneficiaryId);
-      beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
-        emitter(ApiResponseState.completed(beneficiaryResponse.details));
-      }, failure: (AppException ex) async {
-        emitter(ApiResponseState.error(ex));
-      });
-    } on AppException catch (e) {
-      emitter(ApiResponseState.error(e));
+  deleteBeneficiary(BeneficiaryEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    if (event is DeleteBeneficiary) {
+      emitter(const ApiLoadingState());
+      var beneficiaryId = {'benificiaryId': event.id};
+      try {
+        ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.deleteBeneficiary(beneficiaryId);
+        beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
+          emitter(BeneficiaryDeleteSuccessState<BeneficiaryResponse>(data: beneficiaryResponse));
+        }, failure: (AppException ex) async {
+          emitter(ApiErrorState(exception: ex));
+        });
+      } on AppException catch (ex) {
+        emitter(ApiErrorState(exception: ex));
+      }
     }
   }
 
-  updateBeneficiary(UpdateBeneficiary event, Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading("loading..."));
-    var beneficiaryDetails = {
-      'id': event.beneficiaryDetails.id,
-      'name': event.beneficiaryDetails.name,
-      'accountNumber': event.beneficiaryDetails.accountNumber,
-      'bankName': event.beneficiaryDetails.bankName,
-      'bankBranchName': event.beneficiaryDetails.bankBranchName,
-      'branchCode': event.beneficiaryDetails.branchCode,
-      'bankId': event.beneficiaryDetails.bankId,
-      'bankBranchId': event.beneficiaryDetails.bankBranchId,
-      'beneficiaryFlag': event.beneficiaryDetails.beneficiaryFlag,
-    };
-    try {
-      ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.updateBeneficiary(beneficiaryDetails);
-      beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
-        emitter(ApiResponseState.completed(beneficiaryResponse));
-      }, failure: (AppException ex) async {
-        emitter(ApiResponseState.error(ex));
-      });
-    } on AppException catch (e) {
-      emitter(ApiResponseState.error(e));
+  updateBeneficiary(BeneficiaryEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    if(event is UpdateBeneficiary){
+      emitter(const ApiLoadingState());
+      var beneficiaryDetails = {
+        'id': event.beneficiaryDetails.id,
+        'name': event.beneficiaryDetails.name,
+        'accountNumber': event.beneficiaryDetails.accountNumber,
+        'bankName': event.beneficiaryDetails.bankName,
+        'bankBranchName': event.beneficiaryDetails.bankBranchName,
+        'branchCode': event.beneficiaryDetails.branchCode,
+        'bankId': event.beneficiaryDetails.bankId,
+        'bankBranchId': event.beneficiaryDetails.bankBranchId,
+        'beneficiaryFlag': event.beneficiaryDetails.beneficiaryFlag,
+      };
+
+      try {
+        ApiResult<BeneficiaryResponse> beneficiaryResponse = await beneficiaryRepository.updateBeneficiary(beneficiaryDetails);
+        beneficiaryResponse.when(success: (BeneficiaryResponse beneficiaryResponse) async {
+          emitter(BeneficiaryUpdateSuccessState<BeneficiaryResponse>(data: beneficiaryResponse));
+        }, failure: (AppException ex) async {
+          emitter(ApiErrorState(exception: ex));
+        });
+      } on AppException catch (ex) {
+        emitter(ApiErrorState(exception: ex));
+      }
     }
   }
 }

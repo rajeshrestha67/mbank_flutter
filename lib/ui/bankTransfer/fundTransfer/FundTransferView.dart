@@ -421,15 +421,13 @@ class _FundTransferPageState extends State<FundTransferPage> {
   Widget selectBeneficiaryIcon() {
     return GestureDetector(
       onTap: () {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => SelectBeneficiaryView(
-                beneficiaryCallback: onBeneficiarySelected,
-              ),
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => SelectBeneficiaryView(
+              beneficiaryCallback: onBeneficiarySelected,
             ),
-          );
-        });
+          ),
+        );
       },
       child: Icon(
         Icons.account_circle,

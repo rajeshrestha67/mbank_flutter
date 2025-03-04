@@ -1,27 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BeneficiaryResponseDetails.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/BeneficiaryRepository.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/AddBeneficiaryView.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryState.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/widget/BeneficiaryListItem.dart';
-
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 
 import '../../configs/Palette.dart';
 import '../../network/ErrorHandler.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
 import '../../support/utils/extensions/AppLog.dart';
-import '../custom/appToolbar/AppToolbar.dart';
 import 'bloc/BeneficiaryBloc.dart';
 import 'bloc/BeneficiaryEvent.dart';
 
@@ -46,12 +43,16 @@ class _SelectBeneficiaryViewState extends State<SelectBeneficiaryView> {
       providers: [
         RepositoryProvider<BeneficiaryRepository>(create: (context) => BeneficiaryRepository()),
       ],
-      child: MultiBlocProvider(providers: [
-        BlocProvider<BeneficiaryBloc>(
-            create: (context) => BeneficiaryBloc(
-                  beneficiaryRepository: context.read<BeneficiaryRepository>(),
-                )..add(BeneficiaryFetchEvent())),
-      ], child: BeneficiaryPage(beneficiaryCallback: widget.beneficiaryCallback)),
+      child: MultiBlocProvider(
+          providers: [
+            BlocProvider<BeneficiaryBloc>(
+                create: (context) => BeneficiaryBloc(
+                      beneficiaryRepository: context.read<BeneficiaryRepository>(),
+                    )..add(BeneficiaryFetchEvent())),
+          ],
+          child: BeneficiaryPage(
+            beneficiaryCallback: widget.beneficiaryCallback,
+          )),
     );
   }
 }
@@ -108,9 +109,19 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
                   listener: (context, state) {
                     if (state.status case GlobalApiStatus.loading) {
                       LoadingDialog.show(context, key: UniqueKey());
-                    } else if (state.status case GlobalApiStatus.completed) {
+                    }
+                    else if (state.status case GlobalApiStatus.completed) {
                       LoadingDialog.hide(context);
+                      //fetch beneficiary success
                       if (state is BeneficiaryFetchSuccessState) {
+                        BeneficiaryResponse beneficiaryResponse = state.data;
+                        setState(() {
+                          beneficiaryDetailsList = beneficiaryResponse.details ?? [];
+                        });
+                      }
+
+                      // delete beneficiary success
+                      else if (state is BeneficiaryDeleteSuccessState){
                         BeneficiaryResponse beneficiaryResponse = state.data;
                         setState(() {
                           beneficiaryDetailsList = beneficiaryResponse.details ?? [];
@@ -132,11 +143,11 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   Widget floatingActionView() {
     return FloatingActionButton(
       onPressed: () {
-        /*Navigator.of(context).push(MaterialPageRoute(
+        Navigator.of(context).push(MaterialPageRoute(
             builder: (context) => AddBeneficiaryView(
                   addedBeneficiaryDetail: onAddBeneficiary,
                   edit: false,
-                )));*/
+                )));
       },
       foregroundColor: Palette.white,
       child: const Icon(
@@ -194,7 +205,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
     return Stack(children: [
       CurvedToolBar(titleName: localizations.selectBeneficiary),
       Padding(
-        padding: const EdgeInsets.only(left:halfPadding, right: halfPadding, bottom: halfPadding, top: curvedToolbarBottomMargin),
+        padding: const EdgeInsets.only(left: halfPadding, right: halfPadding, bottom: halfPadding, top: curvedToolbarBottomMargin),
         child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.8,
           child: Card(
@@ -242,11 +253,15 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
 
   void onBeneficiaryEventSelected(String event, BeneficiaryResponseDetails beneficiaryItem) {
     if (event == "edit") {
-      /* Navigator.of(context).push(
+      Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (context) => AddBeneficiaryView(addedBeneficiaryDetail: onAddBeneficiary, edit: true, editBeneficiaryItem: beneficiaryItem),
+          builder: (context) => AddBeneficiaryView(
+            addedBeneficiaryDetail: onAddBeneficiary,
+            edit: true,
+            editBeneficiaryItem: beneficiaryItem,
+          ),
         ),
-      );*/
+      );
     } else if (event == "delete") {
       if (beneficiaryItem.id != null) {
         DialogManager.showWarningDialog(
@@ -254,7 +269,7 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
             description: Strings.deleteBeneficaryWarning,
             callback: () {
               AppLog.i(tag, "deleting beneficiary");
-              //context.read<DeleteBeneficiaryBloc>().add(DeleteBeneficiary(beneficiaryItem.id!));
+              context.read<BeneficiaryBloc>().add(DeleteBeneficiary(beneficiaryItem.id!));
               DialogManager.closeDialog();
             });
       }
