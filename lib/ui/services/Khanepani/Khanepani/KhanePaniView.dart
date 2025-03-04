@@ -5,17 +5,18 @@ import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Model/KhanepaniBillResponse.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/bloc/KhanePaniBloc.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/bloc/KhanepaniEvent.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/bloc/KhanepaniState.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/bloc/Repository/KhanepaniRepository.dart';
+import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/KhanepaniCounterView.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/Model/KhanepaniBillResponse.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/KhanePaniBloc.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/KhanepaniEvent.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/KhanepaniState.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/Repository/KhanepaniRepository.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
-import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
-import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
 class KhanePaniView extends StatefulWidget {
   final Services services;
@@ -76,6 +77,7 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
   TextEditingController monthController = TextEditingController();
 
   late Services services;
+  KhanepaniGetCounterResponseDetails? selectedCounterDetails;
 
   @override
   void initState() {
@@ -134,7 +136,7 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
         child: Column(
           children: [
             const SizedBox(height: margin),
-            counterViewFeild(),
+            selectCounterView(),
             const SizedBox(height: margin),
             customerNumberField(),
             const SizedBox(height: margin),
@@ -169,22 +171,37 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
     }
     return true;
   }
-  Widget counterViewFeild() {
-    return AppTextField(
-      label: localizations.selectCounter,
-      keyboardType: TextInputType.text,
-      controller: counterController,
-      hasError: counterError,
-      maxLines: 1,
-      formFieldKey: counterKey,
-      validator: (value) {
-        if (value == null || value.isEmpty) {
-          return localizations.selectCounter;
-        }
-        return null;
-      },
-      onChanged: (value) {},
+  Widget selectCounterView() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GestureDetector(
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) {
+              return KhanepaniCounterListView(
+                counterDetailsResult: selectCounterDetailsResult,
+              );
+            }));
+          },
+          child: AppSpinner(
+              title: selectedCounterDetails?.name ?? localizations.selectCounter),
+        ),
+        /*Visibility(
+            visible: (selectedBankDetails == null),
+            child: const Padding(
+              padding: EdgeInsets.only(left: 10),
+              child: Text(
+                "Please select destination bank",
+                style: TextStyle(color: Palette.red),
+              ),
+            ))*/
+      ],
     );
+  }
+  void selectCounterDetailsResult(KhanepaniGetCounterResponseDetails counterDetails) {
+    setState(() {
+      this.selectedCounterDetails = counterDetails;
+    });
   }
   Widget customerNumberField() {
     return AppTextField(

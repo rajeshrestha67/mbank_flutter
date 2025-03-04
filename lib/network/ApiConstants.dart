@@ -61,6 +61,8 @@ class ApiConstants {
   static String getLoadFundUrlConectIps = "api/load_from_connectips/payment";
   static String getServiceCharge = "api/services/charge/get";
   static String getKhanepaniBill = "api/getkhanepanibill";
+  static String getKhanepaniCounter = "get/khanepanicounters";
+
 }
 
 class UatCreds {
