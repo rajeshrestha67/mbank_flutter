@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/dataPack/DataPackPayResponse.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/dataPack/widget/dataPackPackageList.dart';
 import 'package:mbank_app_flutter/ui/widgets/CustomFormField.dart';
@@ -26,29 +27,38 @@ import '../transactionSuccessView/TransactionSuccessView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
 import 'bloc/dataPackPackageBloc/dataPackBloc.dart';
 
-class DataPackView extends StatelessWidget {
+class DataPackView extends StatefulWidget {
   final Services services;
 
   const DataPackView({super.key, required this.services});
 
   @override
+  State<DataPackView> createState() => _DataPackViewState();
+}
+
+class _DataPackViewState extends State<DataPackView> {
+  @override
   Widget build(BuildContext context) {
-    return MultiRepositoryProvider(
-      providers: [
-        RepositoryProvider<DataPackRepository>(
-          create: (context) => DataPackRepository(),
-        ),
-      ],
-      child: MultiBlocProvider(
-        providers: [
-          BlocProvider<DataPackBloc>(
-            create: (context) => DataPackBloc(
-              dataPackRepository: context.read<DataPackRepository>(),
+    return Scaffold(
+      body: SafeArea(
+        child: MultiRepositoryProvider(
+          providers: [
+            RepositoryProvider<DataPackRepository>(
+              create: (context) => DataPackRepository(),
+            ),
+          ],
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<DataPackBloc>(
+                create: (context) => DataPackBloc(
+                  dataPackRepository: context.read<DataPackRepository>(),
+                ),
+              ),
+            ],
+            child: DataPackViewPage(
+              services: widget.services,
             ),
           ),
-        ],
-        child: DataPackViewPage(
-          services: services,
         ),
       ),
     );
@@ -134,80 +144,87 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        FocusManager.instance.primaryFocus?.unfocus();
-      },
-      child: BlocListener<DataPackBloc, ApiResponseState>(
-        listener: (context, state) {
-          switch (state.status) {
-            case Status.loading:
-              LoadingDialog.show(
-                context,
-                key: const ObjectKey("requesting Data Pack.."),
-              );
-              break;
-
-            case Status.completed:
-              LoadingDialog.hide(context);
-              if (state.data is DataPackPayResponse) {
-                DataPackPayResponse responseData = state.data;
-                String message = responseData.message ?? "";
-                String transId = responseData.transactionIdentifier ?? "";
-
-                Map<String, String> data = {
-                  "Service :": "${widget.services.service}",
-                  "Transaction Id :": transId,
-                };
-
-                Navigator.push(context, MaterialPageRoute(builder: (context) {
-                  return TransactionSuccessView(
-                    data: data,
-                    transactionId: transId,
-                    message: message,
+    return Stack(
+      children: [
+        CurvedToolBar(titleName: widget.services.service),
+        Padding(
+          padding: const EdgeInsets.only(
+              top: curvedToolbarBottomMargin,
+              left: padding,
+              right: padding),
+          child:  BlocListener<DataPackBloc, ApiResponseState>(
+            listener: (context, state) {
+              switch (state.status) {
+                case Status.loading:
+                  LoadingDialog.show(
+                    context,
+                    key: const ObjectKey("requesting Data Pack.."),
                   );
-                }));
-              } else {
-                Toastutils.showToast('Unexpected response data');
+                  break;
+
+                case Status.completed:
+                  LoadingDialog.hide(context);
+                  if (state.data is DataPackPayResponse) {
+                    DataPackPayResponse responseData = state.data;
+                    String message = responseData.message ?? "";
+                    String transId = responseData.transactionIdentifier ?? "";
+
+                    Map<String, String> data = {
+                      "Service :": "${widget.services.service}",
+                      "Transaction Id :": transId,
+                    };
+
+                    Navigator.push(context, MaterialPageRoute(builder: (context) {
+                      return TransactionSuccessView(
+                        data: data,
+                        transactionId: transId,
+                        message: message,
+                      );
+                    }));
+                  } else {
+                    Toastutils.showToast('Unexpected response data');
+                  }
+                  break;
+
+                case Status.error:
+                  LoadingDialog.hide(context);
+                  Toastutils.showToast(state.exception.message);
+                  ErrorHandler.handleError(state.exception);
+                  break;
+
+                default:
+                  LoadingDialog.hide(context);
+                  break;
               }
-              break;
-
-            case Status.error:
-              LoadingDialog.hide(context);
-              Toastutils.showToast(state.exception.message);
-              ErrorHandler.handleError(state.exception);
-              break;
-
-            default:
-              LoadingDialog.hide(context);
-              break;
-          }
-        },
-        child: Padding(
-          padding: const EdgeInsets.all(padding),
-          child: Column(
-            children: [
-              Container(
-                width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.onBackground,
-                  borderRadius: BorderRadius.circular(20.0),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // dataPackHeader(),
-                    dataPackBody(),
-                    selectedPackageDetails(),
-                  ],
+            },
+            child: Container(
+              height: MediaQuery.of(context).size.height,
+              child: Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  elevation: 4,
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // dataPackHeader(),
+                          dataPackBody(),
+                          selectedPackageDetails(),
+                        ],
+                      ),
+                      const SizedBox(height: 32),
+                      buttons(),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: 32),
-              buttons(),
-            ],
+            ),
           ),
         ),
-      ),
+      ],
     );
   }
 

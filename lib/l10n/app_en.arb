@@ -261,4 +261,7 @@
    "enterMobileNumber": "Enter Mobile Number",
    "accountNumberIsRequired": "Account Number is Required",
    "mobileNumberIsRequired": "Mobile Number is Required"
+   "selectCounter": "Select Counter",
+   "enterCustomerId": "Enter Customer Id",
+   "selectMonth": "Select Month"
 }

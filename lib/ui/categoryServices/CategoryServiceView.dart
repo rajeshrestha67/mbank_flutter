@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dart';
-import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanePaniView.dart';
 import 'package:mbank_app_flutter/ui/dataPack/dataPackView.dart';
 import 'package:mbank_app_flutter/ui/revenuePayment/revenuePaymentView.dart';
 
@@ -11,35 +10,16 @@ import '../services/internetPayment/InternetPaymentView.dart';
 class CategoryServiceView extends StatelessWidget {
   final Services services;
 
-  const CategoryServiceView({Key? key, required this.services})
-      : super(key: key);
+  const CategoryServiceView({Key? key, required this.services}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    print('${services.service}');
-    return SafeArea(
-        child: Scaffold(
-      body: Container(
-        color: Palette.getBackgroundColorWithOpacity(),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              AppToolbarView(titleName: "${services.service}"),
-              loadServiceWidget(context),
-            ],
-          ),
-        ),
-      ),
-    ));
+    return _getServiceWidget(services);
   }
 
-  Widget loadServiceWidget(BuildContext context) {
-    debugPrint("CategoryServiceView : ${services.uniqueIdentifier}");
+  Widget _getServiceWidget(Services services) {
     CategoryServiceConstants serviceConstants =
-        CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
-
-    debugPrint("service constants name:: ${serviceConstants.name}");
-    debugPrint("service constants: $serviceConstants");
+    CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
 
     switch (serviceConstants) {
       case CategoryServiceConstants.arrownet_topup:
@@ -58,40 +38,25 @@ class CategoryServiceView extends StatelessWidget {
       case CategoryServiceConstants.websurfer_topup:
       case CategoryServiceConstants.skyinternet_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), InternetPaymentFragment1.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.worldlink_online_topup:
       case CategoryServiceConstants.vianet_online_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TopUpWlinkFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.cgnet_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), CGNetCustomerDetailFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.nea_online_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TopUpNeaFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.ARS:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), AirlinesTicketingFragment.airlinesTicketingInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.khanepani_online_topup:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), KhanePaniFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return KhanePaniView(services: services);
       case CategoryServiceConstants.movie_ticket_booking:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), MovieListFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
 
       case CategoryServiceConstants.nepal_life_insurance:
       case CategoryServiceConstants.prabhu_life_insurance:
@@ -100,9 +65,7 @@ class CategoryServiceView extends StatelessWidget {
       case CategoryServiceConstants.reliance_life_insurance:
       case CategoryServiceConstants.union_life_insurance:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), InsuranceViewFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.sagarmatha_insurance:
       case CategoryServiceConstants.nlg_insurance:
       case CategoryServiceConstants.premier_insurance:
@@ -111,42 +74,28 @@ class CategoryServiceView extends StatelessWidget {
       case CategoryServiceConstants.general_insurance:
       case CategoryServiceConstants.ajod_insurance:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), InsuranceViewFragment1.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
 
       case CategoryServiceConstants.tootle_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TootleFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.prabhu_insurance_non_life:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), InsuranceViewFragment2.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.hotel_booking:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), HotelBokkingFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.hetauda_kanipani:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), HetaudaKhanepaniFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.Sky_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TvPaymentFragment1.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.max_topup:
       case CategoryServiceConstants.mero_tv:
       case CategoryServiceConstants.prabhutv_ott_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TvPaymentFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.ncell_data_pack:
       //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), DataPackPaymentFragment.newInstance(serviceDetail)).commit();
       case CategoryServiceConstants.ntc_data_pack:
@@ -156,14 +105,10 @@ class CategoryServiceView extends StatelessWidget {
         );
       case CategoryServiceConstants.credit_card_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), new CreditCardFragment()).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.broker_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), new BrokerPaymentFragment()).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.prabhu_capital_demat:
       case CategoryServiceConstants.sunrise_capital_demat:
       case CategoryServiceConstants.laxmi_capital_demat:
@@ -187,9 +132,7 @@ class CategoryServiceView extends StatelessWidget {
       case CategoryServiceConstants.kcl_astute_capital_demat:
       case CategoryServiceConstants.bhrikuti_capital_demat:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), DematFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
 
       case CategoryServiceConstants.nabil_capital_demat:
       case CategoryServiceConstants.nibl_capital_demat:
@@ -199,9 +142,7 @@ class CategoryServiceView extends StatelessWidget {
       case CategoryServiceConstants.deevyaa_securities_demat:
       case CategoryServiceConstants.kumari_capital_demat:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), DematOnlineViewFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
 
       case CategoryServiceConstants.government_revenue_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
@@ -209,101 +150,80 @@ class CategoryServiceView extends StatelessWidget {
 
       case CategoryServiceConstants.government_teacher_service_commission:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants
             .government_department_of_consular_services_attestation_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.government_no_objection_letter:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants
             .government_department_of_information_and_broadcasting:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
 
       case CategoryServiceConstants.government_merokitta_survey_department:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.cit_pension_yojana:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), CitInquiryPaymentFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.social_welfare_council:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), SwcInquiryPaymentFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
 
       case CategoryServiceConstants.bluebook_renewal:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), BlueBookFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
 
       case CategoryServiceConstants.social_security_fund:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), SsfInquiryPaymentFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.bus_sewa:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), BusViewFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
 
       case CategoryServiceConstants.KUKL:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), KuklFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
-
+        return defaultView();
       case CategoryServiceConstants.traffic_fine_payments:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TrafficPaymentFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.watermark_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), WatermarkPaymentFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.pathao_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), PathaoFragment.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.school_fee_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), SelectSchoolTypeFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.fifa_worldcup_nettv:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), WorldcupFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       case CategoryServiceConstants.fifa_worldcup_dishhome:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), WorldcupDishHomeFragment.newInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
       default:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TopUpFragment1.getInstance(serviceDetail)).commit();
-        return Container(
-          child: Text(serviceConstants.toString()),
-        );
+        return defaultView();
     }
+  }
+  Widget defaultView(){
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Text(
+              services.service.toString(),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w200),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
