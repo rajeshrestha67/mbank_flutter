@@ -258,8 +258,7 @@
    "connectIPSDescription": "You can load fund instantly from connectIPS.",
    "beneficiaryAdded": "Beneficiary added.",
    "beneficiaryDeleted": "Beneficiary Deleted",
-   "beneficiaryUpdated": "Beneficiary Updated"
-
+   "beneficiaryUpdated": "Beneficiary Updated",
   "connectIPSDescription": "You can load fund instantly from connectIPS.",
   "selectCounter": "Select Counter",
   "enterCustomerId": "Enter Customer Id",
