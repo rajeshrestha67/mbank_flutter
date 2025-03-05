@@ -260,8 +260,12 @@
    "mPinResetDesc":"You can use your registered number for requesting OTP to reset your MPIN",
    "enterMobileNumber": "Enter Mobile Number",
    "accountNumberIsRequired": "Account Number is Required",
-   "mobileNumberIsRequired": "Mobile Number is Required"
+   "mobileNumberIsRequired": "Mobile Number is Required",
    "selectCounter": "Select Counter",
    "enterCustomerId": "Enter Customer Id",
-   "selectMonth": "Select Month"
+   "selectMonth": "Select Month",
+   "newPinIsRequired": "New pin is required",
+   "confirmPinIsRequired": "Confirm pin is required",
+   "confirmPinDoesNotMatch": "Confirm pin doesn't match",
+   "changePassword": "Change Password"
 }

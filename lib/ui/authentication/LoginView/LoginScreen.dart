@@ -12,7 +12,6 @@ import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/FeedbackView.dart';
-import 'package:mbank_app_flutter/ui/LoginQuickServices/ForgotPassword/ForgotPasswordView.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/LoginHelp/LoginHelp.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/QrMerchant/QrMerchantView.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/calendar/calenderView.dart';
@@ -23,6 +22,7 @@ import 'package:mbank_app_flutter/ui/LoginQuickServices/forex/forexView.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/maps/map.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/productAndServices/ProductAndServicesView.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/ForgotPasswordView.dart';
 import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/banner/BannerView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
@@ -82,8 +82,8 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   // final mobileNumberController = TextEditingController(text: "9861446290");
-  final mobileNumberController = TextEditingController();
-  final passwordController = TextEditingController();
+  final mobileNumberController = TextEditingController(text:"9840173991");
+  final passwordController = TextEditingController(text:"69692");
 
   /*final mobileNumberController = TextEditingController();
   final passwordController = TextEditingController();*/

@@ -171,8 +171,8 @@ class _BankTransferViewState extends State<BankTransferView> {
                       String formattedDate = DateFormat('EEE d MMM kk:mm:ss').format(now);
 
                       /**
-                           * transaction data
-                           */
+                       * transaction data
+                       */
                       Map<String, String> transactionData = {
                         localizations.transactionId: transId,
                         localizations.transactionTime: formattedDate,

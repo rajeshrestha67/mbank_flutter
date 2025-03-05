@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 
@@ -27,7 +28,7 @@ class AppTextField extends StatefulWidget {
   final Function onChanged;
   final VoidCallback? onEditingComplete;
 
-  const AppTextField({
+  AppTextField({
     Key? key,
     this.label = '',
     required this.controller,
@@ -64,6 +65,7 @@ class AppTextFieldState extends State<AppTextField> {
   void dispose() {
     super.dispose();
     focusNode.dispose();
+    widget.controller.dispose();
   }
 
   @override
@@ -100,11 +102,7 @@ class AppTextFieldState extends State<AppTextField> {
             labelText: widget.label ?? '',
             // hintStyle: const TextStyle(color: Palette.hintTextColor, fontFamily: Strings.fontFamily),
             labelStyle: TextStyle(
-                color: focusNode.hasFocus
-                    ? (widget.hasError
-                        ? Palette.editTextErrorColor
-                        : Palette.textColor)
-                    : Palette.hintTextColor,
+                color: focusNode.hasFocus ? (widget.hasError ? Palette.editTextErrorColor : Palette.textColor) : Palette.hintTextColor,
                 fontSize: smallTextSize),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(color: getBorderColor(), width: width),
@@ -118,8 +116,7 @@ class AppTextFieldState extends State<AppTextField> {
               borderSide: BorderSide(color: getBorderColor(), width: width),
               borderRadius: BorderRadius.circular(textFieldRadius),
             ),
-            contentPadding: const EdgeInsets.only(
-                left: padding, right: padding, top: padding),
+            contentPadding: const EdgeInsets.only(left: padding, right: padding, top: padding),
             errorText: widget.hasError ? widget.errorText : null,
           ),
         ),
