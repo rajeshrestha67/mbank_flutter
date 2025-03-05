@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponseDetails.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/ui/SelectBranchView/SelectBranchView.dart';
 import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
+
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 
 class ForgotPassword extends StatefulWidget {
   const ForgotPassword({super.key});
@@ -16,28 +22,43 @@ class ForgotPassword extends StatefulWidget {
 }
 
 class _ForgotPasswordState extends State<ForgotPassword> {
-  final mobileNUmberController = TextEditingController();
+  final mobileNumberController = TextEditingController();
   final accountNumberController = TextEditingController();
+
+  final formKey = GlobalKey<FormState>();
+  final mobileNumberKey = GlobalKey<FormFieldState>();
+  final accountNumberKey = GlobalKey<FormFieldState>();
+
   final selectBranchController = TextEditingController();
   bool emailError = false;
   String emailValue = '';
 
+  late AppLocalizations localizations;
+
+  CoopBranchResponseDetails? selectedBranch;
+
   @override
   Widget build(BuildContext context) {
+    localizations = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: SafeArea(
         child: Container(
           color: Palette.getBackgroundColorWithOpacity(),
-          child: Column(
+          child: Stack(
             children: [
-              AppToolbarView(titleName: 'Forgot Password',),
-              inputForm(),
+              CurvedToolBar(titleName: localizations.forgotPassword),
+              Padding(
+                padding: const EdgeInsets.only(left: halfPadding, right: halfPadding, bottom: halfPadding, top: curvedToolbarBottomMargin),
+                child: inputForm(),
+              ),
             ],
           ),
         ),
       ),
     );
   }
+
   Widget inputForm() {
     return Padding(
       padding: const EdgeInsets.all(padding),
@@ -45,72 +66,24 @@ class _ForgotPasswordState extends State<ForgotPassword> {
         decoration: BoxDecoration(
             color: Palette.white,
             borderRadius: BorderRadius.circular(15.0),
-            boxShadow: const [
-              BoxShadow(
-                  spreadRadius: 3,
-                  blurRadius: 3,
-                  color: Colors.black12
-              )
-            ]
-        ),
-        child:  Padding(
+            boxShadow: const [BoxShadow(spreadRadius: 3, blurRadius: 3, color: Colors.black12)]),
+        child: Padding(
           padding: const EdgeInsets.all(padding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "You can use your registered number for requesting OTP to "
-                    "reset your MPIN",
-                style: TextStyle(fontSize: 15.0, fontWeight: FontWeight.w500),
+              Text(
+                localizations.mPinResetDesc,
+                style: regularTextStyle(Palette.textColor, true),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 8,),
-              const Text("Enter Mobile Number *"),
-              const SizedBox(height: 8,),
-              AppTextField(
-                label: '',
-                keyboardType: TextInputType.text,
-                controller: mobileNUmberController,
-                maxLines: 1,
-                errorText: "",
-                onChanged: (value) {
-                  emailValue = value;
-                  setState(() {
-                    emailError = false;
-                  });
-                },
-              ),
-              const SizedBox(height:8),
-              const Text("Account Number *"),
-              const SizedBox(height: 8,),
-              AppTextField(
-                label: '',
-                keyboardType: TextInputType.text,
-                controller: accountNumberController,
-                maxLines: 1, errorText: '',
-                onChanged: (value) {
-                  emailValue = value;
-                  setState(() {
-                    emailError = false;
-                  });
-                },
-              ),
-              const SizedBox(height:8),
-              const Text("Select Branch *"),
-              const SizedBox(height: 8,),
-              AppTextField(
-                label: '',
-                keyboardType: TextInputType.text,
-                controller: accountNumberController,
-                maxLines: 1, errorText: '',
-                onChanged: (value) {
-                  emailValue = value;
-                  setState(() {
-                    emailError = false;
-                  });
-                },
-              ),
-              const SizedBox(height: 8,),
+              const SizedBox(height: halfMargin),
+              mobileNumberField(),
+              const SizedBox(height: halfMargin),
+              accountNumberField(),
+              const SizedBox(height: halfMargin),
+              selectBranchField(),
+              const SizedBox(height: 8),
               proceedBtn(),
             ],
           ),
@@ -118,6 +91,64 @@ class _ForgotPasswordState extends State<ForgotPassword> {
       ),
     );
   }
+
+  Widget mobileNumberField() {
+    return Padding(
+      padding: const EdgeInsets.all(halfMargin),
+      child: AppTextField(
+        label: localizations.mobileNumber,
+        keyboardType: TextInputType.text,
+        controller: mobileNumberController,
+        maxLines: 1,
+        key: mobileNumberKey,
+        onChanged: (value) {},
+        validator: (value) {
+          if (value == null || value.isEmpty) {
+            return localizations.mobileNumber;
+          }
+          return null;
+        },
+      ),
+    );
+  }
+
+  Widget accountNumberField() {
+    return Padding(
+      padding: const EdgeInsets.all(halfMargin),
+      child: AppTextField(
+        label: localizations.accountNumber,
+        keyboardType: TextInputType.text,
+        controller: accountNumberController,
+        maxLines: 1,
+        key: accountNumberKey,
+        onChanged: (value) {},
+        validator: (value) {
+          if (value == null || value.isEmpty) {
+            return localizations.accountNumberIsRequired;
+          }
+          return null;
+        },
+      ),
+    );
+  }
+
+  Widget selectBranchField() {
+    return GestureDetector(
+      onTap: () {
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (context) => SelectBranchView(
+                  bankBranchDetails: branchSelected,
+                )));
+      },
+      child: Column(
+        children: [
+          const SizedBox(height: margin),
+          AppSpinner(title: selectedBranch?.name ?? "Select Branch"),
+        ],
+      ),
+    );
+  }
+
   Widget proceedBtn() {
     return AppButton(
         text: "Proceed",
@@ -134,6 +165,14 @@ class _ForgotPasswordState extends State<ForgotPassword> {
           );
         });
   }
+
+  //branch selected from on click in branch field
+  branchSelected(CoopBranchResponseDetails data) {
+    setState(() {
+      selectedBranch = data;
+    });
+  }
+
   void proceed(String otp) {
     Toastutils.showToast(otp);
   }

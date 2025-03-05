@@ -258,6 +258,13 @@
    "connectIPSDescription": "You can load fund instantly from connectIPS.",
    "beneficiaryAdded": "Beneficiary added.",
    "beneficiaryDeleted": "Beneficiary Deleted",
-   "beneficiaryUpdated": "Beneficiary Updated"
+   "beneficiaryUpdated": "Beneficiary Updated",
+   "mPinResetDesc":"You can use your registered number for requesting OTP to reset your MPIN",
+   "enterMobileNumber": "Enter Mobile Number",
+   "accountNumberIsRequired": "Account Number is Required",
+   "mobileNumberIsRequired": "Mobile Number is Required"
+
+
+
 
 }

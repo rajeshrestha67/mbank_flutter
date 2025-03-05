@@ -56,8 +56,7 @@ class _LoginScreenState extends State<LoginScreen> {
         body: SafeArea(
           child: MultiRepositoryProvider(
             providers: [
-              RepositoryProvider<AuthRepository>(
-                  create: (context) => AuthRepository()),
+              RepositoryProvider<AuthRepository>(create: (context) => AuthRepository()),
             ],
             child: MultiBlocProvider(
               providers: [
@@ -82,8 +81,9 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final mobileNumberController = TextEditingController(text: "9861446290");
-  final passwordController = TextEditingController(text: "2287");
+  // final mobileNumberController = TextEditingController(text: "9861446290");
+  final mobileNumberController = TextEditingController();
+  final passwordController = TextEditingController();
 
   /*final mobileNumberController = TextEditingController();
   final passwordController = TextEditingController();*/
@@ -113,11 +113,7 @@ class _LoginPageState extends State<LoginPage> {
       'title': 'Branch',
       'destination': const CoopBranchView(),
     },
-    {
-      'icon': 'assets/icons/ic_map.png',
-      'title': 'Map',
-      'destination': const MapsView()
-    },
+    {'icon': 'assets/icons/ic_map.png', 'title': 'Map', 'destination': const MapsView()},
     {
       'icon': 'assets/icons/ic_phonebook.png',
       'title': 'Contact Us',
@@ -151,8 +147,7 @@ class _LoginPageState extends State<LoginPage> {
   ];
 
   retriveLoginWithBiometrics() async {
-    loginWithBiometric =
-        await SharedPreferenceManager.getFingerPrintLoginEnableClicked();
+    loginWithBiometric = await SharedPreferenceManager.getFingerPrintLoginEnableClicked();
     setState(() {
       loginWithBiometric;
     });
@@ -188,7 +183,7 @@ class _LoginPageState extends State<LoginPage> {
             },
             child: Column(
               children: [
-                actionButton(),
+                languageAndThemeControllerBtn(),
                 loginInputView(context),
                 quickServices(),
                 BannerView(
@@ -212,45 +207,29 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  Widget actionButton() {
+  Widget languageAndThemeControllerBtn() {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-          horizontal: padding, vertical: extraSmallPadding),
+      padding: const EdgeInsets.symmetric(horizontal: padding, vertical: extraSmallPadding),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           GestureDetector(
             onTap: () {
               final currentLocale = context.read<LocalizationBloc>().state;
-              final newLanguage = currentLocale == const Locale('en')
-                  ? AppLanguage.nepali
-                  : AppLanguage.english;
-              context
-                  .read<LocalizationBloc>()
-                  .add(LocalizationChanged(newLanguage));
-              // context.read<LocalizationBloc>().add(LocalizationChanged(AppLanguage.english));
-
-              AppLog.i("Home Screen", "$newLanguage");
+              final newLanguage = currentLocale == const Locale('en') ? AppLanguage.nepali : AppLanguage.english;
+              context.read<LocalizationBloc>().add(LocalizationChanged(newLanguage));
             },
             child: Image(
               height: 20,
-              image:
-                  AssetImage('${AssetsManager.getIconDir()}ic_translate.png'),
+              image: AssetImage('${AssetsManager.getIconDir()}ic_translate.png'),
             ),
           ),
-          const SizedBox(
-            width: 10,
-          ),
+          const SizedBox(width: 10),
           IconButton(
-            icon: Icon(
-              context.read<ThemeBloc>().state == ThemeMode.dark
-                  ? Icons.nights_stay
-                  : Icons.wb_sunny_rounded,
-            ),
+            icon: Icon(context.read<ThemeBloc>().state == ThemeMode.dark ? Icons.nights_stay : Icons.wb_sunny_rounded),
             color: Colors.white,
             onPressed: () {
-              final isDarkMode =
-                  context.read<ThemeBloc>().state == ThemeMode.dark;
+              final isDarkMode = context.read<ThemeBloc>().state == ThemeMode.dark;
               context.read<ThemeBloc>().add(ThemeChanged(!isDarkMode));
             },
           ),
@@ -269,8 +248,7 @@ class _LoginPageState extends State<LoginPage> {
             break;
           case Status.completed:
             LoadingDialog.hide(context);
-            Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (context) => const Dashboard()));
+            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const Dashboard()));
             break;
 
           case Status.error:
@@ -289,8 +267,7 @@ class _LoginPageState extends State<LoginPage> {
                     final otp = await Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) =>
-                            OtpVerificationView(onOtpVerified: (otp) {
+                        builder: (context) => OtpVerificationView(onOtpVerified: (otp) {
                           otp = otp;
                           print(otp);
                         }),
@@ -300,11 +277,7 @@ class _LoginPageState extends State<LoginPage> {
                       print("otp:-" + otp);
                       print("device Id:" + deviceId);
                       context.read<LoginBloc>().add(
-                            DoLogin(
-                                username: mobileNumberController.text,
-                                password: passwordController.text,
-                                otp: otp,
-                                deviceId: deviceId),
+                            DoLogin(username: mobileNumberController.text, password: passwordController.text, otp: otp, deviceId: deviceId),
                           );
                     } // using for verification Otp
                   });
@@ -315,8 +288,7 @@ class _LoginPageState extends State<LoginPage> {
         }
       },
       child: Padding(
-        padding: const EdgeInsets.only(
-            bottom: padding, left: padding, right: padding),
+        padding: const EdgeInsets.only(bottom: padding, left: padding, right: padding),
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Column(
@@ -329,10 +301,6 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  void proceed(String otp) {
-    Toastutils.showToast(otp);
-  }
-
   Widget loginForm(BuildContext context) {
     final textColor = Theme.of(context).textTheme.bodyLarge!.color;
 
@@ -341,13 +309,11 @@ class _LoginPageState extends State<LoginPage> {
         Container(
           decoration: roundEdges(Palette.white),
           child: Padding(
-            padding:
-                const EdgeInsets.only(left: halfPadding, right: halfPadding),
+            padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
             child: Image(
               height: 100,
               width: width,
-              image: AssetImage(
-                  '${AssetsManager.getAssetFilePath()}img_bank_banner.png'),
+              image: AssetImage('${AssetsManager.getAssetFilePath()}img_bank_banner.png'),
             ),
           ),
         ),
@@ -361,8 +327,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
         Card(
-          shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(cardRadius))),
+          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(cardRadius))),
           child: Padding(
             padding: const EdgeInsets.all(doublePadding),
             child: Column(
@@ -389,8 +354,7 @@ class _LoginPageState extends State<LoginPage> {
                 Form(
                   key: formKey,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 20.0, horizontal: 0.0),
+                    padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 0.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
@@ -414,9 +378,7 @@ class _LoginPageState extends State<LoginPage> {
 
                 Text(
                   AppLocalizations.of(context)!.signInConsent,
-                  style: const TextStyle(
-                      fontSize: smallTextSize,
-                      color: Palette.secondaryTextColor),
+                  style: const TextStyle(fontSize: smallTextSize, color: Palette.secondaryTextColor),
                 ),
 
                 const SizedBox(height: 20),
@@ -436,44 +398,28 @@ class _LoginPageState extends State<LoginPage> {
                       children: [
                         GestureDetector(
                           onTap: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) =>
-                                        const ForgotPassword()));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => const ForgotPassword()));
                           },
                           child: Text(
-                            AppLocalizations.of(context)!.password,
-                            style: const TextStyle(
-                                fontSize: smallTextSize,
-                                color: Palette.secondaryTextColor),
+                            AppLocalizations.of(context)!.forgotPassword,
+                            style: const TextStyle(fontSize: smallTextSize, color: Palette.secondaryTextColor),
                           ),
                         ),
                         //login help
                         GestureDetector(
                           onTap: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) =>
-                                        const LoginHelp(isFaq: false)));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginHelp(isFaq: false)));
                           },
                           child: Text(
                             AppLocalizations.of(context)!.loginHelp,
-                            style: const TextStyle(
-                                fontSize: smallTextSize,
-                                color: Palette.secondaryTextColor),
+                            style: const TextStyle(fontSize: smallTextSize, color: Palette.secondaryTextColor),
                           ),
                         ),
 
                         // FAQs
                         GestureDetector(
                           onTap: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) =>
-                                        const LoginHelp(isFaq: true)));
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginHelp(isFaq: true)));
                           },
                           child: Text(
                             AppLocalizations.of(context)!.faq,
@@ -507,14 +453,11 @@ class _LoginPageState extends State<LoginPage> {
               foregroundColor: Palette.white,
               backgroundColor: Palette.primaryColor,
               minimumSize: const Size.fromHeight(50),
-              shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(15)))),
+              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15)))),
           onPressed: () async {
             final uuid = Uuid();
-            String? storedUserNumber =
-                await SharedPreferenceManager.getUserNumber();
-            String? storedDeviceId =
-                await SharedPreferenceManager.getDeviceId();
+            String? storedUserNumber = await SharedPreferenceManager.getUserNumber();
+            String? storedDeviceId = await SharedPreferenceManager.getDeviceId();
             String inputNumber = mobileNumberController.text.trim();
             if (inputNumber != storedUserNumber) {
               deviceId = uuid.v4();
@@ -526,11 +469,7 @@ class _LoginPageState extends State<LoginPage> {
               }
             }
             print("device Id:" + deviceId);
-            context.read<LoginBloc>().add(DoLogin(
-                username: inputNumber,
-                password: passwordController.text,
-                otp: "",
-                deviceId: deviceId));
+            context.read<LoginBloc>().add(DoLogin(username: inputNumber, password: passwordController.text, otp: "", deviceId: deviceId));
           },
           child: const Text(Strings.login),
         );
@@ -551,10 +490,7 @@ class _LoginPageState extends State<LoginPage> {
               padding: const EdgeInsets.all(padding),
               child: Text(
                 AppLocalizations.of(context)!.quickService,
-                style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).textTheme.bodySmall!.color),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: Theme.of(context).textTheme.bodySmall!.color),
               ),
             ),
             quickServicesCategories(),
@@ -576,8 +512,7 @@ class _LoginPageState extends State<LoginPage> {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                    builder: (context) => category['destination']),
+                MaterialPageRoute(builder: (context) => category['destination']),
               );
             },
             child: Padding(
