@@ -15,6 +15,7 @@ import 'package:mbank_app_flutter/ui/beneficiary/AddBeneficiaryView.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/bloc/BeneficiaryState.dart';
 import 'package:mbank_app_flutter/ui/beneficiary/widget/BeneficiaryListItem.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
+import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
 
 import '../../configs/Palette.dart';
 import '../../network/ErrorHandler.dart';
@@ -86,8 +87,6 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
     super.initState();
   }
 
-
-
   onAddBeneficiary(List<BeneficiaryDetails> data) {
     setState(() {
       beneficiaryDetailsList.clear();
@@ -99,50 +98,73 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
   Widget build(BuildContext context) {
     localizations = AppLocalizations.of(context)!;
     return Scaffold(
-        floatingActionButton: floatingActionView(),
-        body: SafeArea(
-          child: Container(
-              color: Palette.getBackgroundColorWithOpacity(),
-              child: SingleChildScrollView(
-                child: BlocListener<BeneficiaryBloc, GlobalApiResponseState>(
-                  listener: (context, state) {
-                    if (state.status case GlobalApiStatus.loading) {
-                      LoadingDialog.show(context, key: UniqueKey());
-                    } else if (state.status case GlobalApiStatus.completed) {
-                      LoadingDialog.hide(context);
-                      //fetch beneficiary success
-                      if (state is BeneficiaryFetchSuccessState) {
-                        // BeneficiaryResponse beneficiaryResponse = state.data;
-                        setState(() {
-                          beneficiaryDetailsList = state.data ?? [];
-                        });
-                      }
-
-                      // delete beneficiary success
-                      else if (state is BeneficiaryDeleteSuccessState) {
-                        Toastutils.showToast(localizations.beneficiaryDeleted);
-                        setState(() {
-                          beneficiaryDetailsList =state.data ?? [];
-                        });
-                      }
-
-                      // search beneficiary success
-                      else if (state is BeneficiarySearchState) {
-                        setState(() {
-                          beneficiaryDetailsList = state.data ?? [];
-                        });
-                      }
-                    } else if (state.status case GlobalApiStatus.error) {
-                      LoadingDialog.hide(context);
-                      ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
-                    } else {
-                      LoadingDialog.hide(context);
-                    }
-                  },
-                  child: beneficiaryMainView(),
-                ),
-              )),
-        ));
+      // floatingActionButton: floatingActionView(),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            CurvedToolBar(
+              titleName: localizations.selectBeneficiary,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(
+                  left: halfPadding,
+                  right: halfPadding,
+                  top: curvedToolbarBottomMargin),
+              child: Card(
+                color: Palette.white,
+                child: beneficiaryListConsumer(),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+  Widget beneficiaryListConsumer() {
+    return BlocConsumer<BeneficiaryBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        if (state.status == GlobalApiStatus.loading) {
+          const Center(child: CircularProgressIndicator());
+        } else if (state.status == GlobalApiStatus.error) {
+          if (state.exception != null) {
+            ErrorHandler.handleError(state.exception!);
+          }
+        }
+      },
+      builder: (context, state) {
+        if (state.status == GlobalApiStatus.completed) {
+          if (state is BeneficiaryFetchSuccessState) {
+            beneficiaryDetailsList = state.data ?? [];
+          }
+          if (state is BeneficiaryFetchSuccessState) {
+              beneficiaryDetailsList = state.data ?? [];
+          }
+          // delete beneficiary success
+          else if (state is BeneficiaryDeleteSuccessState) {
+            Toastutils.showToast(localizations.beneficiaryDeleted);
+              beneficiaryDetailsList = state.data ?? [];
+          }
+          // search beneficiary success
+          else if (state is BeneficiarySearchState) {
+              beneficiaryDetailsList = state.data ?? [];
+          }
+          return beneficiaryLists();
+        }
+        return const SizedBox.shrink();
+      },
+    );
+  }
+  Widget beneficiaryLists() {
+    return Padding(
+      padding: const EdgeInsets.all(halfPadding),
+      child: Column(
+        children: [
+          searchView(),
+          Flexible(child: beneficiaryList())
+        ],
+      ),
+    );
+    // return bankListView(bankList);
   }
 
   Widget floatingActionView() {
@@ -197,29 +219,9 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
     context.read<BeneficiaryBloc>().add(BeneficiaryListSearch(searchText: value));
   }
 
-  Widget beneficiaryMainView() {
-    return Stack(children: [
-      CurvedToolBar(titleName: localizations.selectBeneficiary),
-      Padding(
-        padding: const EdgeInsets.only(left: halfPadding, right: halfPadding, bottom: halfPadding, top: curvedToolbarBottomMargin),
-        child: SizedBox(
-          height: MediaQuery.of(context).size.height * 0.8,
-          child: Card(
-            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(halfMargin))),
-            child: Column(
-              children: [
-                searchView(),
-                Expanded(child: beneficiaryList()),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ]);
-  }
-
   Widget beneficiaryList() {
-    return ListView.builder(
+    return (beneficiaryDetailsList.isNotEmpty)
+        ?ListView.builder(
         itemCount: beneficiaryDetailsList.length,
         itemBuilder: (BuildContext context, int index) {
           return GestureDetector(
@@ -236,7 +238,8 @@ class _BeneficiaryPageState extends State<BeneficiaryPage> {
               });
             },
           );
-        });
+        })
+        : const NoDataFoundView();
   }
 
   void onBeneficiaryEventSelected(String event, BeneficiaryDetails beneficiaryItem) {
