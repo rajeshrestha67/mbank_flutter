@@ -2,7 +2,7 @@ import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/Model/KhanepaniBillResponse.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/KhanepaniBillResponse.dart';
 
 class KhanepaniRepository {
   NetworkService networkService = NetworkService();

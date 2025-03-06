@@ -2,10 +2,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/Model/KhanepaniBillResponse.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/KhanepaniEvent.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/KhanepaniState.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/Repository/KhanepaniRepository.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/KhanepaniBillResponse.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/bloc/KhanepaniEvent.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/bloc/KhanepaniState.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/bloc/Repository/KhanepaniRepository.dart';
 
 class KhanepaniBloc extends Bloc<KhanepaniViewEvent,
     GlobalApiResponseState> {

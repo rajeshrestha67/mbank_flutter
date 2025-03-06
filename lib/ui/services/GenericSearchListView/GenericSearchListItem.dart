@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
+
+class GenericSearchListItem<T> extends StatelessWidget {
+  final T item;
+
+  const GenericSearchListItem({Key? key, required this.item}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    if (item is KhanepaniGetCounterResponseDetails) {
+      final details = item as KhanepaniGetCounterResponseDetails;
+      return displayView(details.name ?? '');
+    }else if (item is SelectMonthModelPojo){
+      final details = item as SelectMonthModelPojo;
+      return displayView(details.name ?? '');
+    }
+    else {
+      return const SizedBox.shrink(); // Handle unknown types
+    }
+  }
+  Widget displayView(String name){
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Row(
+        children: [
+          Flexible(
+            child: Text(
+              name ?? 'No Name',
+              style: const TextStyle(color: Colors.black),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget loadImage(String endpoints, double height, double width) {
+    return CachedNetworkImage(
+      width: width,
+      height: height,
+      imageUrl: endpoints,
+      placeholder: (context, url) => Image.asset('assets/icons/ic_image_placeholder.png'),
+      errorWidget: (context, url, error) => Image.asset('assets/icons/ic_image_placeholder.png'),
+    );
+  }
+}

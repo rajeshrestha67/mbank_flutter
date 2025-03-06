@@ -4,15 +4,21 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/KhanepaniCounterView.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/Model/KhanepaniBillResponse.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/KhanePaniBloc.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/KhanepaniEvent.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/KhanepaniState.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/bloc/Repository/KhanepaniRepository.dart';
+import 'package:mbank_app_flutter/ui/services/GenericSearchListView/GenericSearchListView.dart';
+import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListBloc.dart';
+import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListEvent.dart';
+import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/Repository/GenericSearchListRepository.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanepaniCounter/KhanepaniCounterView.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/KhanepaniBillResponse.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/bloc/KhanePaniBloc.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/bloc/KhanepaniEvent.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/bloc/KhanepaniState.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/bloc/Repository/KhanepaniRepository.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -78,6 +84,7 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
 
   late Services services;
   KhanepaniGetCounterResponseDetails? selectedCounterDetails;
+  SelectMonthModelPojo? selectedMonthDetails;
 
   @override
   void initState() {
@@ -171,7 +178,7 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
     }
     return true;
   }
-  Widget selectCounterView() {
+  Widget selectCounterViews() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -195,6 +202,39 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
                 style: TextStyle(color: Palette.red),
               ),
             ))*/
+      ],
+    );
+  }
+  Widget selectCounterView() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) {
+                  return BlocProvider(
+                    create: (context) => GenericSearchListBloc<KhanepaniGetCounterResponseDetails>(
+                      repository: GenericSearchListRepository(networkService: NetworkService(),
+                          fromJson: (json) => KhanepaniGetCounterResponseDetails.fromJson(json)
+                      ), // Provide your repository here
+                    )..add(GenericSelectCounterListFetchEvent()), // Trigger the initial fetch event
+                    child: GenericSearchListView<KhanepaniGetCounterResponseDetails>(
+                      onItemSelected: (item) {
+                        selectCounterDetailsResult(item);
+                      },
+                      listType: localizations.selectCounter,
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+          child: AppSpinner(
+              title: selectedCounterDetails?.name ?? localizations.selectCounter),
+        ),
       ],
     );
   }
@@ -224,23 +264,41 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
     );
   }
   Widget monthField() {
-    return AppTextField(
-      label: localizations.selectMonth,
-      keyboardType: TextInputType.text,
-      controller: customerIdController,
-      maxLines: 1,
-      hasError: scNumberError,
-      formFieldKey: scNumberKey,
-      onChanged: (value) {},
-      validator: (value) {
-        if (value == null || value.isEmpty) {
-          return localizations.selectMonth;
-        }
-        return null;
-      },
-      // onEditingComplete: (){
-      //   print("object");
-      // },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) {
+                  return BlocProvider(
+                    create: (context) => GenericSearchListBloc<SelectMonthModelPojo>(
+                      repository: GenericSearchListRepository(networkService: NetworkService(),
+                          fromJson: (json) => SelectMonthModelPojo.fromJson(json)
+                      ), // Provide your repository here
+                    )..add(GenericSelectMonthListFetchEvent()), // Trigger the initial fetch event
+                    child: GenericSearchListView<SelectMonthModelPojo>(
+                      onItemSelected: (item) {
+                        selectMonthsDetailsResult(item);
+                      },
+                      listType: localizations.selectMonth,
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+          child: AppSpinner(
+              title: selectedMonthDetails?.name ?? localizations.selectMonth),
+        ),
+      ],
     );
+  }
+  void selectMonthsDetailsResult(SelectMonthModelPojo details) {
+    setState(() {
+      selectedMonthDetails = details;
+    });
   }
 }

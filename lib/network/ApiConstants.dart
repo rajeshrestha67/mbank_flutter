@@ -62,6 +62,7 @@ class ApiConstants {
   static String getServiceCharge = "api/services/charge/get";
   static String getKhanepaniBill = "api/getkhanepanibill";
   static String getKhanepaniCounter = "get/khanepanicounters";
+  static String khanepaniPayment = "api/khanepanipay";
 
 }
 
