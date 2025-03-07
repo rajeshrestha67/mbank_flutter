@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/Extensions.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
 
@@ -26,6 +28,19 @@ class GenericSearchListItem<T> extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: Row(
         children: [
+          CircleAvatar(
+            radius: 18, // Avatar size
+            backgroundColor: Palette.primaryColor, // Background color
+            child: Text(
+              name.getLetterInitials(), // Using the extension
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          SizedBox(width: 8,),
           Flexible(
             child: Text(
               name ?? 'No Name',

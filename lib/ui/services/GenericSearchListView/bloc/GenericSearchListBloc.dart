@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListEvent.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericState.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/Repository/GenericSearchListRepository.dart';
@@ -20,7 +21,7 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
       final filteredItems = _filterItems(_allItems, event.searchText);
       emit(GenericListSuccessState<T>(data: filteredItems));
     } catch (e) {
-      emit(GenericApiResponse<List<T>>.error(exception: e is Exception ? e : Exception('Unknown error')));
+      emit(GenericApiResponse<List<T>>.error(exception: e is AppException ? e : AppException("")));
     }
   }
 
@@ -31,7 +32,7 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
       _allItems = await repository.fetchList();
       emit(GenericListSuccessState<T>(data: _allItems));
     } catch (e) {
-      emit(GenericApiResponse<List<T>>.error(exception: e is Exception ? e : Exception('Unknown error')));
+      emit(GenericApiResponse<List<T>>.error(exception: e is AppException ? e : AppException("")));
     }
   }
   Future<void> _monthfetchList(GenericSelectMonthListFetchEvent event, Emitter<GenericApiResponse<List<T>>> emit) async {
@@ -41,7 +42,7 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
       _allItems = await repository.monthFetchList();
       emit(GenericListSuccessState<T>(data: _allItems));
     } catch (e) {
-      emit(GenericApiResponse<List<T>>.error(exception: e is Exception ? e : Exception('Unknown error')));
+      emit(GenericApiResponse<List<T>>.error(exception: e is AppException ? e : AppException("")));
     }
   }
 

@@ -25,7 +25,7 @@ class KhanepaniPaymentBloc extends Bloc<KhanepaniPaymentViewEvent,
         'counter': event.counter,
         'account_number': event.accountNumber,
         'mPin':event.mPin,
-        'customer_code': event.customerCode
+        'amount':event.amount
       };
       try {
         ApiResult<DefaultResponse> apiResult = await khanepaniPaymentRepository.khanepaniPayment(params, null);

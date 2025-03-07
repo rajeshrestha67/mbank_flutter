@@ -1,3 +1,5 @@
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+
 enum GenericApiStatus {
   loading,
   completed,
@@ -8,7 +10,7 @@ class GenericApiResponse<T> {
   final GenericApiStatus status;
   final String message;
   final T? data;
-  final Exception? exception;
+  final AppException? exception;
 
   const GenericApiResponse({
     required this.status,
@@ -18,7 +20,7 @@ class GenericApiResponse<T> {
   });
 
   const factory GenericApiResponse.loading() = _LoadingState<T>;
-  const factory GenericApiResponse.error({Exception? exception}) = _ErrorState<T>;
+  const factory GenericApiResponse.error({AppException? exception}) = _ErrorState<T>;
 }
 
 class _LoadingState<T> extends GenericApiResponse<T> {
@@ -26,7 +28,7 @@ class _LoadingState<T> extends GenericApiResponse<T> {
 }
 
 class _ErrorState<T> extends GenericApiResponse<T> {
-  const _ErrorState({Exception? exception})
+  const _ErrorState({AppException? exception})
       : super(status: GenericApiStatus.error, exception: exception);
 }
 

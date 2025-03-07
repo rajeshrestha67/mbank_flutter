@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/GenericSearchListView.dart';
@@ -23,6 +24,7 @@ import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dar
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/KhanepaniPaymentView/KhanepaniPaymentView.dart';
 
 class KhanePaniView extends StatefulWidget {
   final Services services;
@@ -68,19 +70,11 @@ class KhanePaniViews extends StatefulWidget {
 
 class _KhanePaniViewsState extends State<KhanePaniViews> {
   late AppLocalizations localizations;
-
-  bool counterError = false;
   bool scNumberError = false;
-  bool monthError = false;
-
   final formKey = GlobalKey<FormState>();
-  final counterKey = GlobalKey<FormFieldState>();
   final scNumberKey = GlobalKey<FormFieldState>();
-  final monthKey = GlobalKey<FormFieldState>();
 
-  TextEditingController counterController = TextEditingController();
   TextEditingController customerIdController = TextEditingController();
-  TextEditingController monthController = TextEditingController();
 
   late Services services;
   KhanepaniGetCounterResponseDetails? selectedCounterDetails;
@@ -94,46 +88,52 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
 
   Widget build(BuildContext context) {
     localizations = AppLocalizations.of(context)!;
-    return Stack(
-        children: [
-          CurvedToolBar(titleName: services.service),
-          Padding(
-            padding: const EdgeInsets.only(
-                top: curvedToolbarBottomMargin,
-                left: padding,
-                right: padding),
-            child: BlocListener<KhanepaniBloc, GlobalApiResponseState>(
-              listener: (context, state) {
-                if (state.status == GlobalApiStatus.loading) {
-                  LoadingDialog.hide(context);
-                } else if (state.status == GlobalApiStatus.completed) {
-                if (state is KhanepaniBillApiSuccessState<KhanepaniBillResponse>) {
+    return BlocListener<KhanepaniBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        if (state.status == GlobalApiStatus.loading) {
+          LoadingDialog.show(context, key: UniqueKey());
+        } else if (state.status == GlobalApiStatus.completed) {
+          LoadingDialog.hide(context);
+          if (state is KhanepaniBillApiSuccessState<KhanepaniBillResponse>) {
+            final response = state.data?.details;
+            if (response != null){
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => KhanepaniPaymentView(billDetails: response,counter: selectedCounterDetails?.value ?? ""
+                    ,)));
+            }
+          }
+        } else if (state.status == GlobalApiStatus.error) {
+          LoadingDialog.hide(context);
+          if (state.exception != null) {
+            ErrorHandler.handleError(state.exception!); // Handle error properly
+          }
+        }
+      },
+      child: formView(),
+    );
+  }
 
-                }
-              } else if (state.status == GlobalApiStatus.error) {
-                  LoadingDialog.hide(context);
-                  if (state.exception != null) {
-                    ErrorHandler.handleError(state.exception!); // Handle error properly
-                  }
-                }
-              },
-              child: Container(
-                height: MediaQuery.of(context).size.height,
-                child: Card(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    elevation: 4,
-                    child: Padding(
-                      padding: const EdgeInsets.all(padding),
-                        child: inputFormView()
-                    )
-                ),
+  Widget formView(){
+    return Stack(
+      children: [
+        CurvedToolBar(titleName: services.service),
+        Padding(
+          padding:
+          const EdgeInsets.only(top: curvedToolbarBottomMargin),
+          child: Padding(
+            padding: const EdgeInsets.all(halfPadding),
+            child: Card(
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(cardRadius)),
+              child: Padding(
+                padding: const EdgeInsets.all(padding),
+                child: SingleChildScrollView(child: inputFormView()),
               ),
             ),
           ),
-        ],
-      );
+        )
+      ],
+    );
   }
 
   Widget inputFormView() {
@@ -162,9 +162,9 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
         if (validateData()) {
           context.read<KhanepaniBloc>().add(
             KhanepaniViewEventRequest(
-                customerCode: "3581",
-                counter: '6:attariya-khanepani',
-                monthId: '11'
+                customerCode: customerIdController.text ?? "",
+                counter: selectedCounterDetails?.value ?? "",
+                monthId: selectedMonthDetails?.id ?? ""
             ),
           );
         }
@@ -176,34 +176,15 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
     if (!formKey.currentState!.validate()) {
       return false;
     }
+    if (selectedCounterDetails == null) {
+      Toastutils.showToast("Please select counter");
+      return false;
+    }
+    if (selectedMonthDetails == null) {
+      Toastutils.showToast("Please select month");
+      return false;
+    }
     return true;
-  }
-  Widget selectCounterViews() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        GestureDetector(
-          onTap: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) {
-              return KhanepaniCounterListView(
-                counterDetailsResult: selectCounterDetailsResult,
-              );
-            }));
-          },
-          child: AppSpinner(
-              title: selectedCounterDetails?.name ?? localizations.selectCounter),
-        ),
-        /*Visibility(
-            visible: (selectedBankDetails == null),
-            child: const Padding(
-              padding: EdgeInsets.only(left: 10),
-              child: Text(
-                "Please select destination bank",
-                style: TextStyle(color: Palette.red),
-              ),
-            ))*/
-      ],
-    );
   }
   Widget selectCounterView() {
     return Column(
@@ -247,10 +228,10 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
     return AppTextField(
       label:localizations.enterCustomerId,
       keyboardType: TextInputType.text,
-      controller: monthController,
+      controller: customerIdController,
       maxLines: 1,
-      hasError: monthError,
-      formFieldKey: monthKey,
+      hasError: scNumberError,
+      formFieldKey: scNumberKey,
       onChanged: (value) {},
       validator: (value) {
         if (value == null || value.isEmpty) {
