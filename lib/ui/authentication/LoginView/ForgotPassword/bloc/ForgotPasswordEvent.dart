@@ -22,3 +22,14 @@ class VerifyOtpRequestEvent extends ForgotPasswordEvent {
   @override
   List<Object?> get props => [mobileNumber, otp];
 }
+
+class SetNewMPinRequestEvent extends ForgotPasswordEvent {
+  final String mobileNumber;
+  final String otp;
+  final String mPin;
+
+  const SetNewMPinRequestEvent(this.mobileNumber, this.otp, this.mPin);
+
+  @override
+  List<Object?> get props => [mobileNumber, otp, mPin];
+}

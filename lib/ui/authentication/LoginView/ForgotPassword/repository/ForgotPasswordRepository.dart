@@ -26,4 +26,16 @@ class ForgotPasswordRepository {
       return ApiResult.failure(error: e);
     }
   }
+
+  Future<ApiResult<OtpRequestResponse>> setNewMPin(Map<String, dynamic> params) async {
+    try {
+      final response = await networkService.post(ApiConstants.customerResetSetPin, params, null, null);
+      return ApiResult.success(data: OtpRequestResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
+
+
+
 }

@@ -14,6 +14,7 @@ class ForgotPasswordBloc extends Bloc<ForgotPasswordEvent, GlobalApiResponseStat
   ForgotPasswordBloc({required this.repository}) : super(const InitialState()) {
     on<ForgotPasswordOtpRequestEvent>(requestOtp);
     on<VerifyOtpRequestEvent>(verifyOtp);
+    on<SetNewMPinRequestEvent>(setNewMPin);
   }
 
   requestOtp(ForgotPasswordEvent event, Emitter<GlobalApiResponseState> emitter) async {
@@ -52,6 +53,29 @@ class ForgotPasswordBloc extends Bloc<ForgotPasswordEvent, GlobalApiResponseStat
         ApiResult<OtpRequestResponse> response = await repository.verifyOtp(params);
         response.when(success: (OtpRequestResponse requestOtpResponse) async {
           emitter(VerifyOtpSuccessState<OtpRequestResponse>(data: requestOtpResponse));
+        }, failure: (AppException ex) async {
+          emitter(ApiErrorState(exception: ex));
+        });
+      } on AppException catch (ex) {
+        emitter(ApiErrorState(exception: ex));
+      }
+    }
+  }
+
+  setNewMPin(ForgotPasswordEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    if (event is SetNewMPinRequestEvent) {
+      emitter(const ApiLoadingState());
+      try {
+        Map<String, String> params = {
+          'clientId': AppConstants.clientId,
+          'mobileNumber': event.mobileNumber,
+          'otp': event.otp,
+          'mPin': event.mPin,
+        };
+
+        ApiResult<OtpRequestResponse> response = await repository.setNewMPin(params);
+        response.when(success: (OtpRequestResponse requestOtpResponse) async {
+          emitter(SetNewMPinSuccessState<OtpRequestResponse>(data: requestOtpResponse));
         }, failure: (AppException ex) async {
           emitter(ApiErrorState(exception: ex));
         });

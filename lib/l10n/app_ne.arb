@@ -270,6 +270,17 @@
   "newPinIsRequired": "New pin is required",
   "confirmPinIsRequired": "Confirm pin is required",
   "confirmPinDoesNotMatch": "Confirm pin doesn't match",
-  "changePassword": "Change Password"
+  "changePassword": "Change Password",
+  "mPinChangedMsg": "mPin reset successfully. Please login with new pin",
+  "mPinLengthWarning": "PIN must be between 4 and 6 digits",
+  "mPinDoesntMatchWithNewPin":"Pin doesn't matched with new pin",
+  "pleaseSelectBranch":"Please select branch",
+  "otpVerified":"Otp verified",
+  "mPinLengthMsg":"Please enter your new mPin. It should be between 4 to 6 digits long."
+
+
+
+
+
 
 }

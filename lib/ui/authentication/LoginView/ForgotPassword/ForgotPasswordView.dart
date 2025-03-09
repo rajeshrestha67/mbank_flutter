@@ -11,6 +11,7 @@ import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/SelectBranchView/SelectBranchView.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/ForgotPasswordNewPin.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/bloc/ForgotPasswordBloc.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/bloc/ForgotPasswordEvent.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/bloc/ForgotPasswordState.dart';
@@ -65,11 +66,10 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
   final mobileNumberKey = GlobalKey<FormFieldState>();
   final accountNumberKey = GlobalKey<FormFieldState>();
 
-  final selectBranchController = TextEditingController();
-
   late AppLocalizations localizations;
 
   CoopBranchResponseDetails? selectedBranch;
+  String? otp;
 
   @override
   Widget build(BuildContext context) {
@@ -94,8 +94,9 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                         if (state is ForgotPasswordOtpRequestSuccessState) {
                           OtpRequestResponse response = state.data;
                           navigateToVerificationView();
-                        }else if (state is VerifyOtpSuccessState){
-                          Toastutils.showToast("otp verified");
+                        } else if (state is VerifyOtpSuccessState) {
+                          Toastutils.showToast(localizations.otpVerified);
+                          navigateToNewMPinView();
                         }
                       } else if (state.status == GlobalApiStatus.error) {
                         LoadingDialog.hide(context);
@@ -113,10 +114,11 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
     );
   }
 
-
   @override
   void dispose() {
-
+    mobileNumberController.dispose();
+    accountNumberController.dispose();
+    super.dispose();
   }
 
   Widget inputForm() {
@@ -182,8 +184,8 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
       onTap: () {
         Navigator.of(context).push(MaterialPageRoute(
             builder: (context) => SelectBranchView(
-              bankBranchDetails: branchSelected,
-            )));
+                  bankBranchDetails: branchSelected,
+                )));
       },
       child: AppSpinner(title: selectedBranch?.name ?? "Select Branch"),
     );
@@ -194,9 +196,11 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
         text: localizations.proceed,
         onPressed: () {
           if (validateData()) {
-            //api call
             ForgotPasswordPojo pojo = ForgotPasswordPojo(
                 mobileNumberController.text.toString(), (selectedBranch?.branchCode ?? " ") + accountNumberController.text.toString());
+            /**
+             * requesting otp
+             */
             context.read<ForgotPasswordBloc>().add(ForgotPasswordOtpRequestEvent(pojo));
           }
         });
@@ -226,6 +230,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
       MaterialPageRoute(
         builder: (context) => OtpVerificationView(
           onOtpVerified: (otp) {
+            this.otp = otp;
             proceedToVerification(otp);
           },
         ),
@@ -235,5 +240,17 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
 
   void proceedToVerification(String otp) {
     context.read<ForgotPasswordBloc>().add(VerifyOtpRequestEvent(mobileNumberController.text.toString(), otp));
+  }
+
+  void navigateToNewMPinView() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ForgotPasswordNewPin(
+          mobileNumber: mobileNumberController.text.toString(),
+          otp: otp ?? "",
+        ),
+      ),
+    );
   }
 }

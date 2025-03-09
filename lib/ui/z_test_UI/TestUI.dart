@@ -21,7 +21,11 @@ class TestUI extends StatelessWidget {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => ForgotPasswordNewPin()),
+                  MaterialPageRoute(
+                      builder: (context) => ForgotPasswordNewPin(
+                            mobileNumber: "9840173991",
+                            otp: "123456",
+                          )),
                 );
               },
               child: Text(

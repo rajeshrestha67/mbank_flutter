@@ -5,17 +5,24 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/bloc/ForgotPasswordBloc.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/bloc/ForgotPasswordEvent.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/bloc/ForgotPasswordState.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/repository/ForgotPasswordRepository.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginScreen.dart';
 import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 
 class ForgotPasswordNewPin extends StatefulWidget {
-  const ForgotPasswordNewPin({super.key});
+  final String mobileNumber;
+  final String otp;
+
+  const ForgotPasswordNewPin({Key? key, required this.mobileNumber, required this.otp}) : super(key: key);
 
   @override
   State<ForgotPasswordNewPin> createState() => _ForgotPasswordNewPinState();
@@ -27,14 +34,12 @@ class _ForgotPasswordNewPinState extends State<ForgotPasswordNewPin> {
     return Scaffold(
       body: SafeArea(
         child: MultiBlocProvider(
-            providers: [
-              RepositoryProvider(create: (context) => ForgotPasswordRepository()),
-            ],
+            providers: [RepositoryProvider(create: (context) => ForgotPasswordRepository())],
             child: MultiBlocProvider(
               providers: [
                 BlocProvider<ForgotPasswordBloc>(create: (context) => ForgotPasswordBloc(repository: context.read<ForgotPasswordRepository>()))
               ],
-              child: const ForgotPasswordView(),
+              child: ForgotPasswordView(mobileNumber: widget.mobileNumber, otp: widget.otp),
             )),
       ),
     );
@@ -42,7 +47,10 @@ class _ForgotPasswordNewPinState extends State<ForgotPasswordNewPin> {
 }
 
 class ForgotPasswordView extends StatefulWidget {
-  const ForgotPasswordView({super.key});
+  final String mobileNumber;
+  final String otp;
+
+  const ForgotPasswordView({Key? key, required this.mobileNumber, required this.otp}) : super(key: key);
 
   @override
   State<ForgotPasswordView> createState() => _ForgotPasswordViewState();
@@ -78,6 +86,10 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                         LoadingDialog.show(context, key: UniqueKey());
                       } else if (state.status == GlobalApiStatus.completed) {
                         LoadingDialog.hide(context);
+                        if (state is SetNewMPinSuccessState) {
+                          Toastutils.showToast(localizations.mPinChangedMsg);
+                          navigateToLoginView();
+                        }
                       } else if (state.status == GlobalApiStatus.error) {
                         LoadingDialog.hide(context);
                         if (state.exception != null) {
@@ -98,6 +110,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
   void dispose() {
     newPinController.dispose();
     confirmPinController.dispose();
+    super.dispose();
   }
 
   Widget inputForm() {
@@ -106,6 +119,12 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const SizedBox(height: margin),
+          Text(
+            textAlign: TextAlign.center,
+            localizations.mPinLengthMsg,
+            style: regularTextStyle(Palette.textColor, true),
+          ),
           const SizedBox(height: margin),
           newPinField(),
           const SizedBox(height: margin),
@@ -129,7 +148,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
         if (value == null || value.isEmpty) {
           return localizations.newPinIsRequired;
         } else if (value.length < 4 || value.length > 6) {
-          return "PIN must be between 4 and 6 digits";
+          return localizations.mPinLengthWarning;
         }
         return null;
       },
@@ -146,14 +165,12 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
           controller: confirmPinController,
           maxLines: 1,
           key: confirmPinKey,
-          onChanged: (value) {
-
-          },
+          onChanged: (value) {},
           validator: (value) {
             if (value == null || value.isEmpty) {
               return localizations.confirmPinIsRequired;
-            }else if(value != newPinController.text.toString()){
-              return "Pin doesn't matched with new pin";
+            } else if (value != newPinController.text.toString()) {
+              return localizations.mPinDoesntMatchWithNewPin;
             }
             return null;
           },
@@ -167,8 +184,8 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
         text: localizations.proceed,
         onPressed: () {
           if (validateData()) {
-            //api call
-
+            //set new mPin api request
+            context.read<ForgotPasswordBloc>().add(SetNewMPinRequestEvent(widget.mobileNumber, widget.otp, newPinController.text.toString()));
           }
         });
   }
@@ -195,5 +212,12 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
 
   void proceedToVerification(String otp) {
     context.read<ForgotPasswordBloc>().add(VerifyOtpRequestEvent(newPinController.text.toString(), otp));
+  }
+
+  void navigateToLoginView() {
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
+      (Route<dynamic> route) => false, // Clears all previous routes
+    );
   }
 }
