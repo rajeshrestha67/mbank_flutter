@@ -5,28 +5,24 @@ import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/Inter
 import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/IpsChargeResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/interBankTransfer/bloc/BankEvent.dart';
+import 'package:mbank_app_flutter/ui/bankTransfer/interBankTransfer/bloc/BankTransferState.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/interBankTransfer/model/ChargeAndValidationPojo.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/interBankTransfer/repository/BankRepository.dart';
 
-mixin ValidationBloc on Bloc<BankEvent, ApiResponseState> {}
-mixin OtpRequestBloc on Bloc<BankEvent, ApiResponseState> {}
-mixin BankTransferBloc on Bloc<BankEvent, ApiResponseState> {}
-
-class BankBloc extends Bloc<BankEvent, ApiResponseState>
-    with ValidationBloc, OtpRequestBloc, BankTransferBloc {
+class BankBloc extends Bloc<BankEvent, GlobalApiResponseState> {
   final BankRepository repository;
 
-  BankBloc({required this.repository}) : super(ApiResponseState.loading('')) {
+  BankBloc({required this.repository}) : super(const InitialState()) {
     on<ValidateAndFetchIpsChargeEvent>(validateAndFetchIpsCharge);
     on<CheckOtpRequiredEvent>(checkOtpRequired);
     on<BankTransferEvent>(proceedToBankTransfer);
   }
 
-  validateAndFetchIpsCharge(ValidateAndFetchIpsChargeEvent event,
-      Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading("Validating Account..."));
+  validateAndFetchIpsCharge(ValidateAndFetchIpsChargeEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    emitter(const ApiLoadingState());
 
     //validating account
     var params = {
@@ -41,8 +37,7 @@ class BankBloc extends Bloc<BankEvent, ApiResponseState>
       AppException exceptionOnValidation = AppException("");
       AccountValidationApiResponse? validationApiResponse;
 
-      ApiResult<AccountValidationApiResponse> accountValidationApiResponse =
-          await repository.validateAccount(params);
+      ApiResult<AccountValidationApiResponse> accountValidationApiResponse = await repository.validateAccount(params);
       accountValidationApiResponse.when(
         success: (AccountValidationApiResponse response) async {
           validationApiResponse = response;
@@ -55,38 +50,31 @@ class BankBloc extends Bloc<BankEvent, ApiResponseState>
         },
         failure: (AppException exception) {
           exceptionOnValidation = exception;
-          emitter(ApiResponseState.error(exception));
+          emitter(ApiErrorState(exception: exception));
         },
       );
 
       if (!isAccountValid) {
-        emitter(ApiResponseState.error(exceptionOnValidation));
+        emitter(ApiErrorState(exception: exceptionOnValidation));
         return;
       }
 
-      var chargeParams = {
-        "amount": event.chargePojo.amount,
-        "destinationBankId": event.chargePojo.destinationBankId,
-        "coop": event.chargePojo.coop
-      };
+      var chargeParams = {"amount": event.chargePojo.amount, "destinationBankId": event.chargePojo.destinationBankId, "coop": event.chargePojo.coop};
 
-      ApiResult<IpsChargeResponse> ipsChargeResponse =
-          await repository.getIpsCharge(chargeParams);
+      ApiResult<IpsChargeResponse> ipsChargeResponse = await repository.getIpsCharge(chargeParams);
       ipsChargeResponse.when(success: (IpsChargeResponse response) async {
-        ChargeAndValidationPojo chargeAndValidationPojo =
-            ChargeAndValidationPojo(validationApiResponse, response);
-        emitter(ApiResponseState.completed(chargeAndValidationPojo));
-      }, failure: (AppException exception) {
-        emitter(ApiResponseState.error(exception));
+        ChargeAndValidationPojo chargeAndValidationPojo = ChargeAndValidationPojo(validationApiResponse, response);
+        emitter(ValidationAndFetchChargeSuccessState<ChargeAndValidationPojo>(data: chargeAndValidationPojo));
+      }, failure: (AppException ex) {
+        emitter(ApiErrorState(exception: ex));
       });
-    } on AppException catch (e) {
-      emitter(ApiResponseState.error(e));
+    } on AppException catch (ex) {
+      emitter(ApiErrorState(exception: ex));
     }
   }
 
-  void checkOtpRequired(
-      CheckOtpRequiredEvent event, Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading("Checking otp"));
+  void checkOtpRequired(CheckOtpRequiredEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    emitter(const ApiLoadingState());
     var params = {
       "serviceInfoType": event.otpRequestPojo.serviceInfo,
       "associatedId": event.otpRequestPojo.associatedID,
@@ -95,21 +83,19 @@ class BankBloc extends Bloc<BankEvent, ApiResponseState>
     };
 
     try {
-      ApiResult<OtpRequestResponse> otpRequestResponse =
-          await repository.isOtpRequired(params);
+      ApiResult<OtpRequestResponse> otpRequestResponse = await repository.isOtpRequired(params);
       otpRequestResponse.when(success: (OtpRequestResponse response) async {
-        emitter(ApiResponseState.completed(response));
-      }, failure: (AppException exception) {
-        emitter(ApiResponseState.error(exception));
+        emitter(CheckOtpSuccessState<OtpRequestResponse>(data: response));
+      }, failure: (AppException ex) {
+        emitter(ApiErrorState(exception: ex));
       });
-    } on AppException catch (e) {
-      emitter(ApiResponseState.error(e));
+    } on AppException catch (ex) {
+      emitter(ApiErrorState(exception: ex));
     }
   }
 
-  void proceedToBankTransfer(
-      BankTransferEvent event, Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading("Processing bank transfer"));
+  void proceedToBankTransfer(BankTransferEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    emitter(const ApiLoadingState());
 
     var bodyParams = {
       "account_number": event.bankTransferPojo.accountNumber,
@@ -120,24 +106,22 @@ class BankBloc extends Bloc<BankEvent, ApiResponseState>
       //"destination_branch_id": event.bankTransferPojo.destinationBranchId,
       //"destination_branch_name": event.bankTransferPojo.destinationBranchName,
       "destination_name": event.bankTransferPojo.destinationName,
-      "destination_account_number":
-          event.bankTransferPojo.destinationAccountNumber,
+      "destination_account_number": event.bankTransferPojo.destinationAccountNumber,
       "remarks": event.bankTransferPojo.remarks,
       "mPin": event.bankTransferPojo.mPin,
       "skipValidation": event.bankTransferPojo.skipValidation,
-      "coop": event.bankTransferPojo.isCoop
+      "coop": event.bankTransferPojo.isCoop,
+      "otp": event.bankTransferPojo.otp,
     };
     try {
-      ApiResult<InterBankTransferResponse> interBankTransferResponse =
-          await repository.transfer(bodyParams);
-      interBankTransferResponse.when(
-          success: (InterBankTransferResponse response) async {
-        emitter(ApiResponseState.completed(response));
-      }, failure: (AppException exception) {
-        emitter(ApiResponseState.error(exception));
+      ApiResult<InterBankTransferResponse> interBankTransferResponse = await repository.transfer(bodyParams);
+      interBankTransferResponse.when(success: (InterBankTransferResponse response) async {
+        emitter(BankTransferPaymentSuccessState<InterBankTransferResponse>(data: response));
+      }, failure: (AppException ex) {
+        emitter(ApiErrorState(exception: ex));
       });
-    } on AppException catch (e) {
-      emitter(ApiResponseState.error(e));
+    } on AppException catch (ex) {
+      emitter(ApiErrorState(exception: ex));
     }
   }
 }
