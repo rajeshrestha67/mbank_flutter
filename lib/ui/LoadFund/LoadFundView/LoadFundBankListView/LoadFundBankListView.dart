@@ -110,7 +110,7 @@ class _LoadFundBankListPageState extends State<LoadFundBankListPage> {
             return loadBankList(bankList);
           }
         }
-        return const SizedBox.shrink();
+        return const Center(child: CircularProgressIndicator());
       },
     );
   }

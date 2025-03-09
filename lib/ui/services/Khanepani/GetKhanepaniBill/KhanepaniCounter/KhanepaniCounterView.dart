@@ -7,12 +7,12 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/KhanepaniCounterListItem.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/bloc/KhanepaniCounterBloc.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/bloc/KhanepaniCounterEvent.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/bloc/KhanepaniCounterState.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/bloc/Repository/KhanepaniCounterRespository.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanepaniCounter/KhanepaniCounterListItem.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanepaniCounter/bloc/KhanepaniCounterBloc.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanepaniCounter/bloc/KhanepaniCounterEvent.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanepaniCounter/bloc/KhanepaniCounterState.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanepaniCounter/bloc/Repository/KhanepaniCounterRespository.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
 
 class KhanepaniCounterListView extends StatefulWidget {

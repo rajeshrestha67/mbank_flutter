@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 
 class KhanepaniCounterListItem extends StatelessWidget {
   final KhanepaniGetCounterResponseDetails counterDetails;
