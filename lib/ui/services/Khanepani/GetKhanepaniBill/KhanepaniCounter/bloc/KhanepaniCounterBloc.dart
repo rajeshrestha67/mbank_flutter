@@ -2,11 +2,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/Model/SelectCounterMode/KhanepaniGetCounterResponse.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/bloc/KhanepaniCounterEvent.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/bloc/KhanepaniCounterState.dart';
-import 'package:mbank_app_flutter/ui/services/Khanepani/Khanepani/KhanepaniCounter/bloc/Repository/KhanepaniCounterRespository.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanepaniCounter/bloc/KhanepaniCounterEvent.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanepaniCounter/bloc/KhanepaniCounterState.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanepaniCounter/bloc/Repository/KhanepaniCounterRespository.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponse.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 
 class KhanepaniCounterListBloc extends Bloc<KhanepaniCounterListEvent, GlobalApiResponseState> {
   final KhanepaniCounterRepository khanepaniCounterRepository;

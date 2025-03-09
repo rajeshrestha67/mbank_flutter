@@ -42,4 +42,12 @@ extension extString on String {
         '${['8', '9', 'a', 'b'][random.nextInt(4)]}${fourHexDigits().substring(1)}-' // variant bits
         '${fourHexDigits()}${fourHexDigits()}${fourHexDigits()}'; // 12 hex digits
   }
+  String getLetterInitials() {
+    List<String> nameParts = trim().split(" ");
+    if (nameParts.isEmpty) return "";
+    if (nameParts.length == 1) {
+      return nameParts[0][0].toUpperCase(); // Handle single-name cases
+    }
+    return nameParts[0][0].toUpperCase() + nameParts.last[0].toUpperCase();
+  }
 }

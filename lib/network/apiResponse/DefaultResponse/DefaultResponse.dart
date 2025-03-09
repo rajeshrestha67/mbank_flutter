@@ -5,6 +5,7 @@ class DefaultResponse {
       this.message, 
       this.details, 
       this.detail,
+    this.doubleDetails,
     this.transactionIdentifier,
     this.detail_CustomerName,
     this.detail_ValidationIdentifier,
@@ -15,14 +16,21 @@ class DefaultResponse {
     status = json['status'];
     code = json['code'];
     message = json['message'];
-    details = json['details'];
+
+    // Ensure `details` is assigned correctly
+    if (json['details'] is Map) {
+      details = json['details']; // Store as a map
+      details_TransactionIdentifier = json['details']?['transactionIdentifier'];
+    } else if (json['details'] is num) {
+      doubleDetails = (json['details'] as num).toDouble(); // Store as a double
+    }
+
     detail = json['detail'];
     detail_CustomerName = json['detail.customerName'];
     transactionIdentifier = json['transactionIdentifier'];
-    details_TransactionIdentifier = json['details']?['transactionIdentifier'];
     detail_ValidationIdentifier = json['detail']?['validationIdentifier'];
-
   }
+
   String? status;
   String? code;
   String? message;
@@ -30,6 +38,7 @@ class DefaultResponse {
   String? transactionIdentifier;
   String? details_TransactionIdentifier;
   String? detail_ValidationIdentifier;
+  double? doubleDetails;
   dynamic details;
   dynamic detail;
 
@@ -38,17 +47,27 @@ class DefaultResponse {
     map['status'] = status;
     map['code'] = code;
     map['message'] = message;
-    map['details'] = details;
+
+    if (details != null && details is Map) {
+      map['details'] = details;
+    } else {
+      map['details'] = doubleDetails; // Only store double if it's not a Map
+    }
+
     map['detail'] = detail;
     map['detail.customerName'] = detail_CustomerName;
     map['transactionIdentifier'] = transactionIdentifier;
-    map['details'] = {
-      'transactionIdentifier': details_TransactionIdentifier,
-    };
-    map['detail'] = {
-      'validationIdentifier': detail_ValidationIdentifier,
-    };
+
+    if (details is Map) {
+      map['details'] = {'transactionIdentifier': details_TransactionIdentifier};
+    }
+
+    if (detail is Map) {
+      map['detail'] = {'validationIdentifier': detail_ValidationIdentifier};
+    }
+
     return map;
   }
+
 
 }
