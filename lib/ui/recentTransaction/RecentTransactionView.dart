@@ -4,11 +4,13 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/RecentTransactionApiResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionItem.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionPojo.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/bloc/RecentTransactionBloc.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/bloc/RecentTransactionEvent.dart';
+import 'package:mbank_app_flutter/ui/recentTransaction/bloc/RecentTransactionState.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/repository/RecentTransactionRepository.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -44,11 +46,14 @@ class _RecentTransactionViewState extends State<RecentTransactionView> {
   }
 
   Widget RecentTransaction(context) {
-    return BlocBuilder<RecentTransactionBloc, ApiResponseState>(
+    return BlocBuilder<RecentTransactionBloc, GlobalApiResponseState>(
         builder: (context, state) {
-      if (state.status == Status.completed) {
-        if (state.data case var dataList) {
-          return loadRecentTransactions(context, dataList);
+      if (state.status == GlobalApiStatus.completed) {
+        if (state is RecentTransactionApiSuccessState<RecentTransactionApiResponse>) {
+          final response = state.data?.details;
+          return loadRecentTransactions(context, response);
+        }else{
+          return Container();
         }
       } else {
         return Container();

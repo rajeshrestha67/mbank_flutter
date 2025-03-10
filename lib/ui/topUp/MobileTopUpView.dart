@@ -220,7 +220,7 @@ class _TopupPageState extends State<TopupPage> {
                     RecentTransactionView(
                       recentTransactionPojo: RecentTransactionPojo(
                         serviceOf: "SERVICE",
-                        categoryId: categoryDetails.id,
+                        associatedId: categoryDetails.id,
                       ),
                       recentTransactionItem: recentItem,
                     )
