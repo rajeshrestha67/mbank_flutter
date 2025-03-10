@@ -21,6 +21,7 @@ import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmDataView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionPojo.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionView.dart';
@@ -207,31 +208,36 @@ class _TopupPageState extends State<TopupPage> {
             LoadingDialog.hide(context);
         }
       },
-      child: Container(
-        color: Palette.getBackgroundColorWithOpacity(),
-        child: Column(
-          children: [
-            AppToolbarView(titleName: AppLocalizations.of(context)!.topUp),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    inputFieldLayout(context),
-                    RecentTransactionView(
-                      recentTransactionPojo: RecentTransactionPojo(
-                        serviceOf: "SERVICE",
-                        associatedId: categoryDetails.id,
-                      ),
-                      recentTransactionItem: recentItem,
-                    )
-                    // recentTransactionView(),
-                  ],
-                ),
+      child: formView(),
+    );
+  }
+  Widget formView(){
+    return Stack(
+      children: [
+        CurvedToolBar(titleName: AppLocalizations.of(context)!.topUp),
+        Padding(
+          padding:
+          const EdgeInsets.only(top: curvedToolbarBottomMargin),
+          child: Padding(
+            padding: const EdgeInsets.all(halfPadding),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  inputFieldLayout(context),
+                  const SizedBox(height: halfMargin,),
+                  RecentTransactionView(
+                    recentTransactionPojo: RecentTransactionPojo(
+                      serviceOf: "SERVICE",
+                      associatedId: categoryDetails.id,
+                    ),
+                    recentTransactionItem: recentItem,
+                  )
+                ],
               ),
             ),
-          ],
-        ),
-      ),
+          ),
+        )
+      ],
     );
   }
 
