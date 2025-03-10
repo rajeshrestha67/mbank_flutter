@@ -3,6 +3,7 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/ui/balanceInfo/BalanceInquiry.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/BankTransferView.dart';
+import 'package:mbank_app_flutter/ui/chequeRequest/ChequeRequestView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/bank/model/BankingDetails.dart';
 import 'package:mbank_app_flutter/ui/loanInfo/LoanInfoView.dart';
 import 'package:mbank_app_flutter/ui/profileDetails/ProfileDetailsView.dart';
@@ -32,27 +33,11 @@ class _BankViewState extends State<BankView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       setState(() {
         details = [
-          BankingDetails(
-              image: 'assets/icons/ic_account_info.png',
-              name: AppLocalizations.of(context)!.accountInfo),
-          BankingDetails(
-              image: 'assets/icons/ic_statement.png',
-              name: AppLocalizations.of(context)!.statement),
-          BankingDetails(
-              image: 'assets/icons/ic_loan.png',
-              name: AppLocalizations.of(context)!.loan),
-          BankingDetails(
-              image: 'assets/icons/ic_cheque.png',
-              name: AppLocalizations.of(context)!.chequeRequest),
-          BankingDetails(
-              image: 'assets/icons/ic_balance_inquiry.png',
-              name: AppLocalizations.of(context)!.balanceInquiry),
-          BankingDetails(
-              image: 'assets/icons/ic_fund_transfer.png',
-              name: AppLocalizations.of(context)!.fundTransfer),
-          BankingDetails(
-              image: 'assets/icons/ic_remit.png',
-              name: AppLocalizations.of(context)!.requestRemit),
+          BankingDetails(image: 'assets/icons/ic_account_info.png', name: AppLocalizations.of(context)!.accountInfo),
+          BankingDetails(image: 'assets/icons/ic_statement.png', name: AppLocalizations.of(context)!.statement),
+          BankingDetails(image: 'assets/icons/ic_loan.png', name: AppLocalizations.of(context)!.loan),
+          BankingDetails(image: 'assets/icons/ic_cheque.png', name: AppLocalizations.of(context)!.chequeRequest),
+          BankingDetails(image: 'assets/icons/ic_fund_transfer.png', name: AppLocalizations.of(context)!.fundTransfer),
         ];
       });
     });
@@ -117,10 +102,6 @@ class _BankViewState extends State<BankView> {
   }
 
   Widget bankingDetailGridView(BuildContext context) {
-    // Check if details is initialized before building the GridView
-    if (details == null) {
-      return const Center(child: CircularProgressIndicator());
-    }
     return GridView.count(
       crossAxisCount: 3,
       crossAxisSpacing: 10,
@@ -129,11 +110,9 @@ class _BankViewState extends State<BankView> {
           onTap: () {
             _goToPage(index, context);
           },
-
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-
               Flexible(
                 child: CircleAvatar(
                   radius: 25,
@@ -177,8 +156,7 @@ class _BankViewState extends State<BankView> {
 
     switch (index) {
       case 0:
-        page = ProfileDetailsView(
-            titleName: AppLocalizations.of(context)!.accountInfo);
+        page = ProfileDetailsView(titleName: AppLocalizations.of(context)!.accountInfo);
         break;
       case 1:
         page = const StatementInfoView();
@@ -187,17 +165,12 @@ class _BankViewState extends State<BankView> {
         page = const LoanInfoView();
         break;
       case 3:
-        page = const QrScannerView();
+        page = const ChequeRequestView();
         break;
       case 4:
-        page = const BalanceInquiryView();
-        break;
-      case 5:
         page = const FundTransferView();
         break;
-      case 6:
-        page = const BankTransferView();
-        break;
+
       default:
         page = const BankView(); // default item when no matching category found
     }
