@@ -18,27 +18,17 @@ typedef OnAccountSelected = void Function(AccountDetail accountDetails);
 class SelectAccountWidget extends StatefulWidget {
   final OnAccountSelected onAccountSelected;
 
-  const SelectAccountWidget({Key? key, required this.onAccountSelected})
-      : super(key: key);
+  const SelectAccountWidget({Key? key, required this.onAccountSelected}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _AccountSelectorView();
 }
 
 class _AccountSelectorView extends State<SelectAccountWidget> {
-  bool _isObscure = false;
-  late IconData iconData;
-
   String selectAccountValue = '';
   late AccountDetail selectedAccount;
 
   _AccountSelectorView();
-
-  @override
-  void initState() {
-    super.initState();
-    iconData = _isObscure ? Icons.visibility_off : Icons.visibility;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,9 +41,8 @@ class _AccountSelectorView extends State<SelectAccountWidget> {
       child: MultiBlocProvider(
         providers: [
           BlocProvider<AccountBloc>(
-            create: (context) => AccountBloc(
-                accountRepository: context.read<AccountRepository>())
-            //   ..add(FetchAccount()))
+            create: (context) => AccountBloc(accountRepository: context.read<AccountRepository>())
+              //   ..add(FetchAccount()))
               ..add(
                 FetchCustomerDetails(),
               ),
@@ -81,77 +70,67 @@ class _AccountSelectorView extends State<SelectAccountWidget> {
     );
   }
 
-  // Widget accountSpinnerView(List<AccountDetail> accountDetailsList) {
   Widget accountSpinnerView(CustomerDetails customerDetails) {
     List<AccountDetail> accountDetailsList = customerDetails.accountDetail ?? [];
-
     List<String> accountNumberList = [];
 
     for (var element in accountDetailsList) {
       if ((element.accountType!) != loanAccount) {
         accountNumberList.add('${element.mainCode}');
       }
-      //accountNumberList.add('${element.mainCode}');
     }
     if (selectAccountValue.isEmpty) {
       selectedAccount = getPrimeryAccount(accountDetailsList);
       selectAccountValue = selectedAccount.mainCode!;
       widget.onAccountSelected(selectedAccount);
     }
-    return Container(
+    return SizedBox(
       height: MediaQuery.of(context).size.height * .1,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           accountFirstColumn(),
-          Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: Colors.black, // Choose your border color
-                  width: 1.0,         // Choose your border width
-                ),
-                borderRadius: BorderRadius.circular(16), // Optional: add border radius
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: Colors.black, // Choose your border color
+                width: .8, // Choose your border width
               ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton2(
-                  value: selectAccountValue,
-                  isExpanded: true,
-                  items: accountNumberList.map((String item) {
-                    return DropdownMenuItem(
-                      value: item,
-                      child: Text(
-                        item,
-                        style: const TextStyle(
-                            color: Palette.black,
-                            fontSize: regularTextSize,
-                            fontFamily: Strings.fontFamily,
-                            fontWeight: FontWeight.w600),
-                      ),
-                    );
-                  }).toList(),
-                  onChanged: (String? newValue) {
-                    setState(() {
-                      selectAccountValue = newValue!;
-                      selectedAccount = accountDetailsList[
-                      accountNumberList.indexOf(newValue)];
-                      widget.onAccountSelected(selectedAccount);
-                    });
-                  },
-                  dropdownStyleData: DropdownStyleData(
-                    decoration: BoxDecoration(
-                      color: Palette.white,
-                      borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(16), // Optional: add border radius
+            ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton2(
+                value: selectAccountValue,
+                isExpanded: true,
+                items: accountNumberList.map((String item) {
+                  return DropdownMenuItem(
+                    value: item,
+                    child: Text(
+                      item,
+                      style: const TextStyle(
+                          color: Palette.black, fontSize: regularTextSize, fontFamily: Strings.fontFamily, fontWeight: FontWeight.w400),
                     ),
+                  );
+                }).toList(),
+                onChanged: (String? newValue) {
+                  setState(() {
+                    selectAccountValue = newValue!;
+                    selectedAccount = accountDetailsList[accountNumberList.indexOf(newValue)];
+                    widget.onAccountSelected(selectedAccount);
+                  });
+                },
+                dropdownStyleData: DropdownStyleData(
+                  decoration: BoxDecoration(
+                    color: Palette.white,
+                    borderRadius: BorderRadius.circular(16),
                   ),
-                  iconStyleData: const IconStyleData(
-                    iconEnabledColor: Colors.black,
-                  ),
+                ),
+                iconStyleData: const IconStyleData(
+                  iconEnabledColor: Colors.black,
                 ),
               ),
             ),
           ),
-
         ],
       ),
     );
@@ -166,26 +145,6 @@ class _AccountSelectorView extends State<SelectAccountWidget> {
         ),
       ),
     );
-  }
-
-  String getBalance() {
-    if (_isObscure) {
-      return Strings.balanceInvisible;
-    }
-    return "${Strings.currency} ${selectedAccount.availableBalance!}";
-  }
-
-  String getAccountText(String item) {
-    if (_isObscure) {
-      return Strings.accountNumberInvisible;
-    }
-    return item;
-  }
-
-  void toggleObscure() {
-    setState(() {
-      _isObscure = !_isObscure;
-    });
   }
 
   AccountDetail getPrimeryAccount(List<AccountDetail> accountDetailsList) {

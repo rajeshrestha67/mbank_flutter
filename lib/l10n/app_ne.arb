@@ -276,7 +276,16 @@
   "mPinDoesntMatchWithNewPin":"Pin doesn't matched with new pin",
   "pleaseSelectBranch":"Please select branch",
   "otpVerified":"Otp verified",
-  "mPinLengthMsg":"Please enter your new mPin. It should be between 4 to 6 digits long."
+  "mPinLengthMsg":"Please enter your new mPin. It should be between 4 to 6 digits long.",
+  "somethingWentWrong":"Something went wrong",
+  "balanceOfDate":"Balance of Date",
+  "to":"to",
+  "openingBalance":"Opening Balance",
+  "closingBalance":"Closing Balance",
+  "debit":"Debit",
+  "credit":"Credit",
+  "date":"Date"
+
 
 
 

@@ -110,9 +110,9 @@ class AccountStatementDtos {
   AccountStatementDtos({
     String? transactionDate,
     String? remarks,
-    dynamic debit,
-    num? credit,
-    dynamic balance,}){
+    double? debit,
+    double? credit,
+    double? balance,}){
     _transactionDate = transactionDate;
     _remarks = remarks;
     _debit = debit;
@@ -129,14 +129,14 @@ class AccountStatementDtos {
   }
   String? _transactionDate;
   String? _remarks;
-  dynamic _debit;
-  num? _credit;
-  dynamic _balance;
+  double? _debit;
+  double? _credit;
+  double? _balance;
   AccountStatementDtos copyWith({  String? transactionDate,
     String? remarks,
-    dynamic debit,
-    num? credit,
-    dynamic balance,
+    double? debit,
+    double? credit,
+    double? balance,
   }) => AccountStatementDtos(  transactionDate: transactionDate ?? _transactionDate,
     remarks: remarks ?? _remarks,
     debit: debit ?? _debit,
@@ -145,8 +145,8 @@ class AccountStatementDtos {
   );
   String? get transactionDate => _transactionDate;
   String? get remarks => _remarks;
-  dynamic get debit => _debit;
-  num? get credit => _credit;
+  double? get debit => _debit;
+  double? get credit => _credit;
   dynamic get balance => _balance;
 
   Map<String, dynamic> toJson() {

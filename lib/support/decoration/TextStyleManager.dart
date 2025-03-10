@@ -7,7 +7,7 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import '../../../configs/Dimens.dart';
 
 const FontWeight regularText = FontWeight.w400;
-const FontWeight mediumFontWeight = FontWeight.w500;
+const FontWeight mediumFontWeight = FontWeight.w600;
 const FontWeight boldText = FontWeight.w800;
 
 /*

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/statementInfo/fullStatement/widget/accountStatement.dart';
 import 'package:mbank_app_flutter/ui/statementInfo/fullStatement/widget/customFilterButton.dart';
 import '../../../configs/Dimens.dart';
@@ -20,16 +21,11 @@ class FullStatementView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
-      providers: [
-        RepositoryProvider<FullStatementRepository>(
-            create: (context) => FullStatementRepository()),
-      ],
+      providers: [RepositoryProvider<FullStatementRepository>(create: (context) => FullStatementRepository())],
       child: MultiBlocProvider(
         providers: [
           BlocProvider<FullStatementBloc>(
-            create: (context) => FullStatementBloc(
-              fullStatementRepository: context.read<FullStatementRepository>(),
-            ),
+            create: (context) => FullStatementBloc(fullStatementRepository: context.read<FullStatementRepository>()),
           ),
         ],
         child: const FullStatementViewPage(),
@@ -46,7 +42,7 @@ class FullStatementViewPage extends StatefulWidget {
 }
 
 class _FullStatementViewPageState extends State<FullStatementViewPage> {
-  AccountDetail? selectedAccount; // Changed to nullable
+  AccountDetail? selectedAccount;
   bool selectedAccountError = false;
 
   String selectedDuration = "7 Days";
@@ -68,41 +64,26 @@ class _FullStatementViewPageState extends State<FullStatementViewPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
+        child: Stack(
           children: [
-            AppToolbarView(
-              titleName: Strings.fullStatement,
-            ),
-            const SizedBox(height: 20),
+            CurvedToolBar(titleName: Strings.fullStatement),
             Padding(
-              padding: const EdgeInsets.all(halfPadding),
-              child: Column(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8.0),
-                        color: Theme.of(context).colorScheme.onPrimaryContainer,
-                        boxShadow: [
-                          BoxShadow(
-                              spreadRadius: 0,
-                              blurRadius: 5,
-                              color: Theme.of(context).shadowColor)
-                        ]),
-                    child: selectAccount(),
-                  ),
-                  const SizedBox(height: 24),
-                  days(),
-                  const SizedBox(height: 24),
-                  selectedAccount == null
-                      ? const Center(child: Text('Please select an account.'))
-                      : AccountStatement(
-                    selectedAccount:
-                    selectedAccount!.accountNumber.toString(),
-                    fromDate: DateFormat('yyyy-MM-dd').format(fromDate!),
-                    toDate: DateFormat('yyyy-MM-dd').format(toDate!),
-                  ),
-
-                ],
+              padding: const EdgeInsets.only(left: halfPadding, right: halfPadding, top: curvedToolbarBottomMargin),
+              child: Card(
+                child: Column(
+                  children: [
+                    selectAccount(),
+                    days(),
+                    const SizedBox(height: margin),
+                    selectedAccount == null
+                        ? const Center(child: Text('Please select an account.'))
+                        : AccountStatement(
+                            selectedAccount: selectedAccount!.accountNumber.toString(),
+                            fromDate: DateFormat('yyyy-MM-dd').format(fromDate!),
+                            toDate: DateFormat('yyyy-MM-dd').format(toDate!),
+                          ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -202,7 +183,6 @@ class _FullStatementViewPageState extends State<FullStatementViewPage> {
           title: "Filter",
           isSelected: selectedDuration == "Filter",
           onTap: () {
-
             showFilterCalendar(context);
           },
         ),
@@ -215,13 +195,12 @@ class _FullStatementViewPageState extends State<FullStatementViewPage> {
       String toDateFormatted = DateFormat('yyyy-MM-dd').format(toDate!);
       String fromDateFormatted = DateFormat('yyyy-MM-dd').format(fromDate!);
       context.read<FullStatementBloc>().add(
-        FetchFullStatement(
-          selectedAccountNumber:
-          selectedAccount!.accountNumber.toString(),
-          fromDate: fromDateFormatted,
-          toDate: toDateFormatted,
-        ),
-      );
+            FetchFullStatement(
+              selectedAccountNumber: selectedAccount!.accountNumber.toString(),
+              fromDate: fromDateFormatted,
+              toDate: toDateFormatted,
+            ),
+          );
     }
   }
 
@@ -268,8 +247,7 @@ class _FullStatementViewPageState extends State<FullStatementViewPage> {
                               labelText: "Date",
                               floatingLabelAlignment: FloatingLabelAlignment.center,
                               filled: true,
-                              prefixIcon:
-                              const Icon(Icons.calendar_today_rounded),
+                              prefixIcon: const Icon(Icons.calendar_today_rounded),
                               enabledBorder: const OutlineInputBorder(
                                 borderSide: BorderSide.none,
                               ),
@@ -301,8 +279,7 @@ class _FullStatementViewPageState extends State<FullStatementViewPage> {
                               labelText: "Date",
                               floatingLabelAlignment: FloatingLabelAlignment.center,
                               filled: true,
-                              prefixIcon:
-                              const Icon(Icons.calendar_today_rounded),
+                              prefixIcon: const Icon(Icons.calendar_today_rounded),
                               enabledBorder: const OutlineInputBorder(
                                 borderSide: BorderSide.none,
                               ),
@@ -326,12 +303,8 @@ class _FullStatementViewPageState extends State<FullStatementViewPage> {
               GestureDetector(
                 onTap: () {
                   Navigator.pop(context);
-                  toDate = toDateController.text.isNotEmpty
-                      ? DateTime.tryParse(toDateController.text)
-                      : null;
-                  fromDate = fromDateController.text.isNotEmpty
-                      ? DateTime.tryParse(fromDateController.text)
-                      : null;
+                  toDate = toDateController.text.isNotEmpty ? DateTime.tryParse(toDateController.text) : null;
+                  fromDate = fromDateController.text.isNotEmpty ? DateTime.tryParse(fromDateController.text) : null;
                   if (toDate != null && fromDate != null && selectedAccount != null) {
                     _fetchStatement();
                     setState(() {
@@ -393,7 +366,7 @@ class _FullStatementViewPageState extends State<FullStatementViewPage> {
     }
   }
 
-  Widget loadingDialog(){
+  Widget loadingDialog() {
     return const AlertDialog(
       content: SizedBox(
         height: 100,
@@ -401,7 +374,10 @@ class _FullStatementViewPageState extends State<FullStatementViewPage> {
           children: [
             Padding(
               padding: EdgeInsets.all(padding),
-              child: Text("Please Wait", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),),
+              child: Text(
+                "Please Wait",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              ),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -416,4 +392,3 @@ class _FullStatementViewPageState extends State<FullStatementViewPage> {
     );
   }
 }
-

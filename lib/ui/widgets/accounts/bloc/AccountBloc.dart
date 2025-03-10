@@ -20,8 +20,7 @@ class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
   String tag = "AccountBloc";
   AccountRepository accountRepository;
 
-  AccountBloc({required this.accountRepository})
-      : super(ApiResponseState.loading('')) {
+  AccountBloc({required this.accountRepository}) : super(ApiResponseState.loading('')) {
     on<FetchAccount>(fetchAccount);
     on<FetchCustomerDetails>(fetchCustomerDetails);
   }
@@ -29,14 +28,10 @@ class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
   fetchAccount(FetchAccount event, Emitter<ApiResponseState> emitter) async {
     emitter(ApiResponseState.loading('Loading...'));
     try {
-      Map<String, String> params = {
-        'additionalDetails': 'true',
-        'client': AppConstants.clientId
-      };
+      Map<String, String> params = {'additionalDetails': 'true', 'client': AppConstants.clientId};
 
       //load from api
-      ApiResult<AccountResponse> apiResult =
-          await accountRepository.getAccount(params);
+      ApiResult<AccountResponse> apiResult = await accountRepository.getAccount(params);
       apiResult.when(success: (AccountResponse accountResponse) async {
         emitter(ApiResponseState.completed(accountResponse.details));
       }, failure: (AppException ex) async {
@@ -47,19 +42,14 @@ class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
     }
   }
 
-  fetchCustomerDetails(
-      FetchCustomerDetails event, Emitter<ApiResponseState> emitter) async {
+  fetchCustomerDetails(FetchCustomerDetails event, Emitter<ApiResponseState> emitter) async {
     //emitter(ApiResponseState.loading('Loading...'));
     try {
-      Map<String, String> params = {
-        'additionalDetails': 'true',
-        'getBalanceOfPrimaryOnly': 'true'
-      };
+      Map<String, String> params = {'additionalDetails': 'true', 'getBalanceOfPrimaryOnly': 'true'};
 
       ///Load from database
       debugPrint("$tag Loading userdetails from db");
-      CustomerDetails? customerDetails =
-          await accountRepository.getCustomerDetailsFromDB();
+      CustomerDetails? customerDetails = await accountRepository.getCustomerDetailsFromDB();
       if (customerDetails != null) {
         print("user detail from db: ${jsonEncode(customerDetails)}");
         emitter(ApiResponseState.completed(customerDetails));
@@ -70,14 +60,11 @@ class AccountBloc extends Bloc<AccountEvent, ApiResponseState> {
       /// Load from Api
       print("Loading userdetails from network");
 
-      ApiResult<CustomerDetailResponse> apiResult =
-          await accountRepository.getCustomerDetail(params);
+      ApiResult<CustomerDetailResponse> apiResult = await accountRepository.getCustomerDetail(params);
 
-      apiResult.when(
-          success: (CustomerDetailResponse customerDetailResponse) async {
+      apiResult.when(success: (CustomerDetailResponse customerDetailResponse) async {
         if (customerDetailResponse.details != null) {
-          SharedPreferenceManager.setCustomerDetails(
-              customerDetailResponse.details!);
+          SharedPreferenceManager.setCustomerDetails(customerDetailResponse.details!);
         }
         emitter(ApiResponseState.completed(customerDetailResponse.details));
       }, failure: (AppException ex) async {
