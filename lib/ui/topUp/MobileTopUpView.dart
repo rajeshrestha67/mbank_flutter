@@ -254,46 +254,43 @@ class _TopupPageState extends State<TopupPage> {
   }
 
   Widget inputFieldLayout(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(10.0),
-      child: Container(
-        margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(15)),
-          color: Theme.of(context).colorScheme.onPrimaryContainer,
-        ),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(10.0),
-              child: Container(
-                color: Theme.of(context).colorScheme.secondary,
-                height: 100,
-                child: AccountSpinnerView(
-                  onAccountSelected: (AccountDetail accountDetails) {
-                    //setState(() {
-                    selectedAccount = accountDetails;
-                    selectedAccountError = false;
-                    //});
-                  },
-                ),
+    return Container(
+      margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(15)),
+        color: Theme.of(context).colorScheme.onPrimaryContainer,
+      ),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: Container(
+              color: Theme.of(context).colorScheme.secondary,
+              height: 100,
+              child: AccountSpinnerView(
+                onAccountSelected: (AccountDetail accountDetails) {
+                  //setState(() {
+                  selectedAccount = accountDetails;
+                  selectedAccountError = false;
+                  //});
+                },
               ),
             ),
-            Column(
-              children: [
-                mobileNumberField(),
-                servicesTypes(),
-                // disclaimerContactText(),
-                const SizedBox(
-                  height: 10,
-                ),
-                amountView(),
-                proceedBtn(),
-              ],
-            ),
-          ],
-        ),
+          ),
+          Column(
+            children: [
+              mobileNumberField(),
+              servicesTypes(),
+              // disclaimerContactText(),
+              const SizedBox(
+                height: 10,
+              ),
+              amountView(),
+              proceedBtn(),
+            ],
+          ),
+        ],
       ),
     );
   }
