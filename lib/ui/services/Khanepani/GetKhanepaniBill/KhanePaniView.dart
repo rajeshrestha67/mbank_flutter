@@ -8,6 +8,8 @@ import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
+import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionPojo.dart';
+import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionView.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/GenericSearchListView.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListBloc.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListEvent.dart';
@@ -25,6 +27,8 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/KhanepaniPaymentView/KhanepaniPaymentView.dart';
+
+import '../../../../network/apiResponse/RecentTransactionApiResponse.dart';
 
 class KhanePaniView extends StatefulWidget {
   final Services services;
@@ -122,12 +126,26 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
           const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Padding(
             padding: const EdgeInsets.all(halfPadding),
-            child: Card(
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(cardRadius)),
-              child: Padding(
-                padding: const EdgeInsets.all(padding),
-                child: SingleChildScrollView(child: inputFormView()),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Card(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
+                    child: Padding(
+                      padding: const EdgeInsets.all(padding),
+                      child: SingleChildScrollView(child: inputFormView()),
+                    ),
+                  ),
+                  SizedBox(height: halfMargin,),
+                  RecentTransactionView(
+                    recentTransactionPojo: RecentTransactionPojo(
+                      serviceOf: "SERVICE",
+                      categoryId: services.id,
+                      associatedId: services.id
+                    ),
+                    recentTransactionItem: recentItem,
+                  )
+                ],
               ),
             ),
           ),
@@ -137,21 +155,19 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
   }
 
   Widget inputFormView() {
-    return SingleChildScrollView(
-      child: Form(
-        key: formKey,
-        child: Column(
-          children: [
-            const SizedBox(height: margin),
-            selectCounterView(),
-            const SizedBox(height: margin),
-            customerNumberField(),
-            const SizedBox(height: margin),
-            monthField(),
-            const SizedBox(height: margin),
-            proceedBtn(),
-          ],
-        ),
+    return Form(
+      key: formKey,
+      child: Column(
+        children: [
+          const SizedBox(height: margin),
+          selectCounterView(),
+          const SizedBox(height: margin),
+          customerNumberField(),
+          const SizedBox(height: margin),
+          monthField(),
+          const SizedBox(height: margin),
+          proceedBtn(),
+        ],
       ),
     );
   }
@@ -162,7 +178,7 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
         if (validateData()) {
           context.read<KhanepaniBloc>().add(
             KhanepaniViewEventRequest(
-                customerCode: customerIdController.text ?? "",
+                customerCode: customerIdController.text,
                 counter: selectedCounterDetails?.value ?? "",
                 monthId: selectedMonthDetails?.id ?? ""
             ),
@@ -172,16 +188,21 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
       // ),
     );
   }
+  void recentItem(Details item) {
+    setState(() {
+      customerIdController.text = item.serviceTo.toString();
+    });
+  }
   bool validateData() {
     if (!formKey.currentState!.validate()) {
       return false;
     }
     if (selectedCounterDetails == null) {
-      Toastutils.showToast("Please select counter");
+      Toastutils.showToast("Please ${localizations.selectCounter}");
       return false;
     }
     if (selectedMonthDetails == null) {
-      Toastutils.showToast("Please select month");
+      Toastutils.showToast("Please ${localizations.selectMonth}");
       return false;
     }
     return true;

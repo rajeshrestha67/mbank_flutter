@@ -8,16 +8,14 @@ class RecentTransactionRepository {
   NetworkService networkService = NetworkService();
 
   RecentTransactionRepository();
-
-  Future<ApiResult<RecentTransactionApiResponse>> fetchRecentTransaction(
-      dynamic queryParamsArgs) async {
+  Future<ApiResult<RecentTransactionApiResponse>> fetchRecentTransaction(dynamic queryParamsArgs) async {
     try {
-      final response = await networkService.post(
-          ApiConstants.recentTransaction, queryParamsArgs, null, null);
-      return ApiResult.success(
-          data: RecentTransactionApiResponse.fromJson(response));
-    } on AppException catch (error) {
-      return ApiResult.failure(error: error);
+      final response =
+      await networkService.get(
+          ApiConstants.recentTransaction, queryParamsArgs, null);
+      return ApiResult.success(data: RecentTransactionApiResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
     }
   }
 }

@@ -1,6 +1,6 @@
 class RecentTransactionPojo {
   final String serviceOf;
-  final double? associatedId;
+  final num? associatedId;
   final num? categoryId;
 
   RecentTransactionPojo({
