@@ -281,5 +281,10 @@
    "closingBalance":"Closing Balance",
    "debit":"Debit",
    "credit":"Credit",
-   "date":"Date"
+   "date":"Date",
+   "scNumber":"SC Number",
+   "counter":"Counter",
+   "consumerID":"Consumer ID",
+   "scNumberIsRequired":"SC Number is Required",
+   "consumerIdIsRequired":"Consumer ID is Required"
 }

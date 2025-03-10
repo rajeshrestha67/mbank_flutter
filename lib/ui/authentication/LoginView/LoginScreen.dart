@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/l10n/localizatoinBloc/localization_bloc.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
@@ -280,6 +281,8 @@ class _LoginPageState extends State<LoginPage> {
                           );
                     } // using for verification Otp
                   });
+            }else{
+              ErrorHandler.handleError(state.exception);
             }
             break;
           default:

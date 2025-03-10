@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
+import 'package:mbank_app_flutter/ui/profileDetails/ProfileDetailsView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
@@ -32,13 +33,14 @@ Widget bannerParentView(BuildContext context) {
         padding: const EdgeInsets.all(8.0),
         child: GestureDetector(
           onTap: () {
-            Navigator.of(context)
-                .push(MaterialPageRoute(builder: (context) => TestUI()));
+            /* Navigator.of(context)
+                .push(MaterialPageRoute(builder: (context) => TestUI()));*/
+
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) => ProfileDetailsView(titleName: "Account Info")));
           },
           child: SizedBox(
             height: 35,
-            child: ImageManager().loadUserImage(
-                'https://mf.b37mrtl.ru/rbthmedia/images/2023.01/article/63c54448fa390f007f458924.jpg'),
+            child: ImageManager().loadUserImage('https://mf.b37mrtl.ru/rbthmedia/images/2023.01/article/63c54448fa390f007f458924.jpg'),
           ),
         ),
       ),

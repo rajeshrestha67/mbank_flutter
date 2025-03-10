@@ -67,6 +67,8 @@ class ApiConstants {
   static String customerResetSend = "/customer/reset/send"; //request otp on forgot password
   static String customerResetVerify = "/customer/reset/verify"; //verify otp on forgot password
   static String customerResetSetPin = "/customer/reset/setPin"; //set new mPin
+
+static String neaCounters = "get/neaofficecode";
 }
 
 
