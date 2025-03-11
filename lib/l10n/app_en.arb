@@ -281,5 +281,7 @@
    "closingBalance":"Closing Balance",
    "debit":"Debit",
    "credit":"Credit",
-   "date":"Date"
+   "date":"Date",
+   "nophonenumberavailable": "No phone number available",
+   "countryExtensionCodePhoneNumber": "+977"
 }

@@ -3,6 +3,7 @@ import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dar
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
 import 'package:mbank_app_flutter/ui/dataPack/dataPackView.dart';
 import 'package:mbank_app_flutter/ui/revenuePayment/revenuePaymentView.dart';
+import 'package:mbank_app_flutter/ui/services/Landline/LandlineTopUpView.dart';
 
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../services/internetPayment/InternetPaymentView.dart';
@@ -54,6 +55,8 @@ class CategoryServiceView extends StatelessWidget {
         return defaultView();
       case CategoryServiceConstants.khanepani_online_topup:
         return KhanePaniView(services: services);
+      case CategoryServiceConstants.pstn_online_topup:
+        return LandlineTopUpView(services: services);
       case CategoryServiceConstants.movie_ticket_booking:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), MovieListFragment.getInstance(serviceDetail)).commit();
         return defaultView();

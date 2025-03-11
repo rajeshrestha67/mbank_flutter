@@ -9,6 +9,8 @@
     </dict>
     <key>NSCameraUsageDescription</key>
      <string>Need camera access</string>
+     <key>NSContactsUsageDescription</key>
+     <string>We need access to your contacts to display them in the app.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>Need microphone access</string>
     <key>NSPhoneNumbersUsageDescription</key>
