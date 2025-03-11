@@ -64,8 +64,8 @@ class AppTextFieldState extends State<AppTextField> {
   @override
   void dispose() {
     super.dispose();
-    focusNode.dispose();
-    widget.controller.dispose();
+    /*focusNode.dispose();
+    widget.controller.dispose();*/
   }
 
   @override

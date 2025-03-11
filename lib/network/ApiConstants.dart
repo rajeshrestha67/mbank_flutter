@@ -55,6 +55,7 @@ class ApiConstants {
   static String qrPay = "api/qr/pay"; // e-teller qr
   static String qPayPayment = "api/qpay/payment"; // regular qr payment
   static String qPayPaymentMerchantDetails = "api/qpay/merchant_detail";
+
   static String getLoadFundDetails = "api/load_from_bank/details";
   static String getLoadFundUrl = "api/load_from_bank/payment";
   static String getLoadFundConnectIpsUrl = "api/load_from_connectips/payment";
