@@ -289,7 +289,7 @@
   "counter":"Counter",
   "consumerID":"Consumer ID",
   "scNumberIsRequired":"SC Number is Required",
-  "consumerIdIsRequired":"Consumer ID is Required"
+  "consumerIdIsRequired":"Consumer ID is Required",
   "date":"Date",
   "nophonenumberavailable": "No phone number available",
   "countryExtensionCodePhoneNumber": "+977"
