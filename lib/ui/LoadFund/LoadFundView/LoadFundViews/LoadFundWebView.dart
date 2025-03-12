@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/ui/LoadFund/ChooseNLoadOptionView/ChooseNLoadOptionModel.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 
@@ -50,34 +51,37 @@ class _FundWebViewPageState extends State<FundWebViewPage> {
                         elevation: 4, // Add shadow
                         child: Padding(
                           padding: const EdgeInsets.all(padding),
-                          child: InAppWebView(
-                            initialUrlRequest: URLRequest(url: WebUri(widget.webUrl.toString())),
-                            onWebViewCreated: (controller) {
-                              webViewController = controller; // Assign controller
-                            },
-                            onLoadStart: (controller, url) async {
-                            // Handle different URL conditions here;
-                            if (url?.toString().contains("exitme/failure") == true) {
-                              Navigator.pop(context);
-                            }
+                          child: Container(
+                            color: Palette.white,
+                            child: InAppWebView(
+                              initialUrlRequest: URLRequest(url: WebUri(widget.webUrl.toString())),
+                              onWebViewCreated: (controller) {
+                                webViewController = controller; // Assign controller
+                              },
+                              onLoadStart: (controller, url) async {
+                              // Handle different URL conditions here;
+                              if (url?.toString().contains("exitme/failure") == true) {
+                                Navigator.pop(context);
+                              }
 
-                            if (url?.toString().contains("exitme/ambitious") == true) {
-                              Navigator.pop(context);
-                            }
+                              if (url?.toString().contains("exitme/ambitious") == true) {
+                                Navigator.pop(context);
+                              }
 
-                            if (url?.toString().contains("exitme/success") == true) {
-                              _showSuccessAlert();
-                            }
-                          },
-                            onLoadStop: (controller, url) {
-                              // You can perform further actions when the page finishes loading
-                              print("Finished loading: ${url?.toString()}");
+                              if (url?.toString().contains("exitme/success") == true) {
+                                _showSuccessAlert();
+                              }
                             },
-                            onProgressChanged: (controller, progressValue) {
-                              setState(() {
-                                progress = progressValue / 100; // Update progress
-                              });
-                            },
+                              onLoadStop: (controller, url) {
+                                // You can perform further actions when the page finishes loading
+                                print("Finished loading: ${url?.toString()}");
+                              },
+                              onProgressChanged: (controller, progressValue) {
+                                setState(() {
+                                  progress = progressValue / 100; // Update progress
+                                });
+                              },
+                            ),
                           ),
                         ),
                       ),
