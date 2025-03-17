@@ -203,15 +203,17 @@ class _TopupPageState extends State<TopupPage> {
           padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Padding(
             padding: const EdgeInsets.all(halfPadding),
-            child: Column(
-              children: [
-                inputFieldLayout(context),
-                const SizedBox(height: halfMargin),
-                RecentTransactionView(
-                  recentTransactionPojo: RecentTransactionPojo(serviceOf: "SERVICE", associatedId: categoryDetails.id),
-                  recentTransactionItem: recentItem,
-                )
-              ],
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  inputFieldLayout(context),
+                  const SizedBox(height: halfMargin),
+                  RecentTransactionView(
+                    recentTransactionPojo: RecentTransactionPojo(serviceOf: "SERVICE", associatedId: categoryDetails.id),
+                    recentTransactionItem: recentItem,
+                  )
+                ],
+              ),
             ),
           ),
         )
@@ -276,6 +278,7 @@ class _TopupPageState extends State<TopupPage> {
           const SizedBox(height: 5),
           //Textfield and contact access icon
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               mobileNumberField(),
               const SizedBox(width: 5),

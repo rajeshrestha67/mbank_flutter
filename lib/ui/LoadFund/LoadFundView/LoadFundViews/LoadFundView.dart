@@ -31,6 +31,7 @@ import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
 class LoadFundView extends StatefulWidget {
   final ChooseNLoadOptionModelPojo loadFundOptionDetails;
+
   const LoadFundView({Key? key, required this.loadFundOptionDetails}) : super(key: key);
 
   @override
@@ -39,44 +40,42 @@ class LoadFundView extends StatefulWidget {
 
 class _LoadFundViewState extends State<LoadFundView> {
   late ChooseNLoadOptionModelPojo loadFundOptionDetails;
+
   void initState() {
     super.initState();
     loadFundOptionDetails = widget.loadFundOptionDetails;
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: MultiRepositoryProvider(
             providers: [
-              RepositoryProvider<LoadFundViewRepository>(
-                  create: (context) => LoadFundViewRepository()
-              ),
-              RepositoryProvider<ServiceChargeRepository>(
-                create: (context) => ServiceChargeRepository(),
-              ),
+              RepositoryProvider<LoadFundViewRepository>(create: (context) => LoadFundViewRepository()),
+              RepositoryProvider<ServiceChargeRepository>(create: (context) => ServiceChargeRepository()),
             ],
             child: MultiBlocProvider(
               providers: [
                 BlocProvider<LoadFundViewBloc>(
-                  create: (context) => LoadFundViewBloc(
-                    loadFundViewRepository: context.read<LoadFundViewRepository>(),
-                  ),
-                ),BlocProvider<ServiceChargeBloc>(
-                  create: (context) => ServiceChargeBloc(
-                    serviceChargeRepository: context.read<ServiceChargeRepository>(),
-                  ),
+                  create: (context) => LoadFundViewBloc(loadFundViewRepository: context.read<LoadFundViewRepository>()),
+                ),
+                BlocProvider<ServiceChargeBloc>(
+                  create: (context) => ServiceChargeBloc(serviceChargeRepository: context.read<ServiceChargeRepository>()),
                 ),
               ],
-              child: LoadFundViews(loadFundOptionDetails: loadFundOptionDetails,),
-            )
-        ),
+              child: LoadFundViews(
+                loadFundOptionDetails: loadFundOptionDetails,
+              ),
+            )),
       ),
     );
   }
 }
+
 class LoadFundViews extends StatefulWidget {
   final ChooseNLoadOptionModelPojo loadFundOptionDetails;
+
   const LoadFundViews({Key? key, required this.loadFundOptionDetails}) : super(key: key);
 
   @override
@@ -84,7 +83,6 @@ class LoadFundViews extends StatefulWidget {
 }
 
 class _LoadFundViewsState extends State<LoadFundViews> {
-
   late AccountDetail selectedAccount;
   bool selectedAccountError = false;
   bool walletNumberError = false;
@@ -97,8 +95,7 @@ class _LoadFundViewsState extends State<LoadFundViews> {
   final chargeKey = GlobalKey<FormFieldState>();
   final remarksKey = GlobalKey<FormFieldState>();
 
-  TextEditingController walletNumberController =
-  TextEditingController();
+  TextEditingController walletNumberController = TextEditingController();
   TextEditingController amountController = TextEditingController();
   TextEditingController chargeController = TextEditingController();
   TextEditingController remarksController = TextEditingController();
@@ -114,82 +111,74 @@ class _LoadFundViewsState extends State<LoadFundViews> {
   LoadFundDetailsResponseDetails? loadFundDetails;
 
   @override
-
   void initState() {
     super.initState();
     loadFundOptionDetails = widget.loadFundOptionDetails;
     context.read<LoadFundViewBloc>().add(
-      LoadFundViewEventDetailsFetch(),
-    );
+          LoadFundViewEventDetailsFetch(),
+        );
   }
 
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     localizations = AppLocalizations.of(context)!;
     return MultiBlocListener(listeners: [
-        BlocListener<LoadFundViewBloc, GlobalApiResponseState>(
-          listener: (context, state) {
-            if (state.status == GlobalApiStatus.loading) {
-              LoadingDialog.show(context, key: UniqueKey());
-            } else if (state.status == GlobalApiStatus.completed) {
-              LoadingDialog.hide(context);
-              // Ensure state.data is of type DefaultResponse for validation
-              if (state is LoadFundDetailsApiSuccessState<LoadFundDetailsResponse>) {
-                final responseData = state.data;
-                if (responseData != null) {
-                  setState(() {
-                    loadFundDetails = responseData.details;
-                    minAmount = responseData.details?.minValue.toString();
-                    maxAmount = responseData.details?.maxValue.toString();
-                  });
-                }
-              }
-            } else {
-              LoadingDialog.hide(context);
-              if (state.exception != null) {
-                ErrorHandler.handleError(state.exception!); // Handle error properly
-              }
+      BlocListener<LoadFundViewBloc, GlobalApiResponseState>(listener: (context, state) {
+        if (state.status == GlobalApiStatus.loading) {
+          LoadingDialog.show(context, key: UniqueKey());
+        } else if (state.status == GlobalApiStatus.completed) {
+          LoadingDialog.hide(context);
+          // Ensure state.data is of type DefaultResponse for validation
+          if (state is LoadFundDetailsApiSuccessState<LoadFundDetailsResponse>) {
+            final responseData = state.data;
+            if (responseData != null) {
+              setState(() {
+                loadFundDetails = responseData.details;
+                minAmount = responseData.details?.minValue.toString();
+                maxAmount = responseData.details?.maxValue.toString();
+              });
             }
           }
-      ),
-      BlocListener<ServiceChargeBloc, GlobalApiResponseState>(
-          listener: (context, state) {
-              if (state.status == GlobalApiStatus.completed) {
-               if (state is ServiceChargeApiSuccessState<ServiceChargeResponse>){
-                final responseData = state.data;
-                if (responseData != null) {
-                  setState(() {
-                    chargeController.text = responseData.details.toString();
-                  });
-                }
-              }
-            } else {
-              if (state.exception != null) {
-                ErrorHandler.handleError(state.exception!); // Handle error properly
-              }
+        } else {
+          LoadingDialog.hide(context);
+          if (state.exception != null) {
+            ErrorHandler.handleError(state.exception!); // Handle error properly
+          }
+        }
+      }),
+      BlocListener<ServiceChargeBloc, GlobalApiResponseState>(listener: (context, state) {
+        if (state.status == GlobalApiStatus.completed) {
+          if (state is ServiceChargeApiSuccessState<ServiceChargeResponse>) {
+            final responseData = state.data;
+            if (responseData != null) {
+              setState(() {
+                chargeController.text = responseData.details.toString();
+              });
             }
           }
-      )
-    ],
-        child: formView()
-    );
+        } else {
+          if (state.exception != null) {
+            ErrorHandler.handleError(state.exception!); // Handle error properly
+          }
+        }
+      })
+    ], child: formView());
   }
-  Widget formView(){
+
+  Widget formView() {
     localizations = AppLocalizations.of(context)!;
     return GestureDetector(
-      onTap: (){
+      onTap: () {
         FocusScope.of(context).unfocus();
       },
       child: Stack(
         children: [
           CurvedToolBar(titleName: loadFundOptionDetails.name),
           Padding(
-            padding:
-            const EdgeInsets.only(top: curvedToolbarBottomMargin),
+            padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
             child: Padding(
               padding: const EdgeInsets.all(halfPadding),
               child: Card(
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(cardRadius)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
                 child: Padding(
                   padding: const EdgeInsets.all(padding),
                   child: inputFormView(),
@@ -201,6 +190,7 @@ class _LoadFundViewsState extends State<LoadFundViews> {
       ),
     );
   }
+
   Widget inputFormView() {
     return SingleChildScrollView(
       child: Form(
@@ -230,24 +220,23 @@ class _LoadFundViewsState extends State<LoadFundViews> {
       ),
     );
   }
+
   Widget proceedBtn() {
     return AppButton(
       text: localizations.proceed,
       onPressed: () async {
         if (validateData()) {
           Uri? loadFundURL;
-          final bankId = loadFundOptionDetails.isBankSelectionRequired == false
-              ? "SCT"
-              : selectedBankDetails!.bankCode.toString();
+          final bankId = loadFundOptionDetails.isBankSelectionRequired == false ? "SCT" : selectedBankDetails!.bankCode.toString();
 
-          if (loadFundOptionDetails.optionType == "connectIps"){
-             loadFundURL = await LoadFundViewRepository().constructLoadFundConnectIpsURLRequest(
+          if (loadFundOptionDetails.optionType == "connectIps") {
+            loadFundURL = await LoadFundViewRepository().constructLoadFundConnectIpsURLRequest(
               amount: amountController.text,
               remarks: remarksController.text,
               accountNo: selectedAccount.accountNumber ?? "",
             );
-          }else{
-             loadFundURL = await LoadFundViewRepository().constructLoadFundUrlRequest(
+          } else {
+            loadFundURL = await LoadFundViewRepository().constructLoadFundUrlRequest(
               amount: amountController.text,
               remarks: remarksController.text,
               accountNo: selectedAccount.accountNumber ?? "",
@@ -258,14 +247,18 @@ class _LoadFundViewsState extends State<LoadFundViews> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => FundWebViewPage(webUrl: loadFundURL!, loadFundOptionDetails: loadFundOptionDetails,),
+              builder: (context) => FundWebViewPage(
+                webUrl: loadFundURL!,
+                loadFundOptionDetails: loadFundOptionDetails,
+              ),
             ),
           );
-                }
+        }
       },
       // ),
     );
   }
+
   bool validateData() {
     final amountText = amountController.text;
     final amount = double.tryParse(amountText);
@@ -274,7 +267,7 @@ class _LoadFundViewsState extends State<LoadFundViews> {
     if (!formKey.currentState!.validate()) {
       return false;
     }
-    if (loadFundOptionDetails.isBankSelectionRequired == true){
+    if (loadFundOptionDetails.isBankSelectionRequired == true) {
       if (selectedBankDetails == null) {
         Toastutils.showToast("Please select bank");
         return false;
@@ -285,13 +278,14 @@ class _LoadFundViewsState extends State<LoadFundViews> {
         Toastutils.showToast("Amount cannot be less than $minAmount");
         return false;
       }
-     if (amount > maxAmount) {
+      if (amount > maxAmount) {
         Toastutils.showToast("Amount cannot be greater than $maxAmount");
         return false;
       }
     }
     return true;
   }
+
   Widget selectBankView() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,12 +294,12 @@ class _LoadFundViewsState extends State<LoadFundViews> {
           onTap: () {
             Navigator.push(context, MaterialPageRoute(builder: (context) {
               return LoadFundBankListView(
-                bankDetailsResult: bankDetailsResult, type: loadFundOptionDetails.optionType.toString(),
+                bankDetailsResult: bankDetailsResult,
+                type: loadFundOptionDetails.optionType.toString(),
               );
             }));
           },
-          child: AppSpinner(
-              title: selectedBankDetails?.bankName ?? localizations.selectBank),
+          child: AppSpinner(title: selectedBankDetails?.bankName ?? localizations.selectBank),
         ),
         /*Visibility(
             visible: (selectedBankDetails == null),
@@ -319,11 +313,13 @@ class _LoadFundViewsState extends State<LoadFundViews> {
       ],
     );
   }
+
   void bankDetailsResult(LoadFundBankListDetails bankDetails) {
     setState(() {
       this.selectedBankDetails = bankDetails;
     });
   }
+
   Widget amountView() {
     return AppTextField(
       label: localizations.amount,
@@ -341,14 +337,8 @@ class _LoadFundViewsState extends State<LoadFundViews> {
       },
       onChanged: (value) {
         amountError = false;
-        if (amountController.text.isNotEmpty){
-          context
-              .read<ServiceChargeBloc>()
-              .add(ServiceChargeEventRequest(
-              amount: amountController.text.toString(),
-              id: "26",
-              serviceType: ""
-          ));
+        if (amountController.text.isNotEmpty) {
+          context.read<ServiceChargeBloc>().add(ServiceChargeEventRequest(amount: amountController.text.toString(), id: "26", serviceType: "SERVICE"));
         }
       },
     );
@@ -372,6 +362,7 @@ class _LoadFundViewsState extends State<LoadFundViews> {
       onChanged: (value) {},
     );
   }
+
   Widget remarksField() {
     return AppTextField(
       label: localizations.remarks,
@@ -391,6 +382,7 @@ class _LoadFundViewsState extends State<LoadFundViews> {
       // },
     );
   }
+
 //${loadFundDetails.minValue ?? 0}
   Widget MinMaxAmount() {
     return Visibility(
@@ -399,12 +391,8 @@ class _LoadFundViewsState extends State<LoadFundViews> {
         alignment: Alignment.centerRight,
         child: Column(
           children: [
-            Text("Note: Minimum amount Npr.${loadFundDetails?.minValue ?? 0}",
-                style:
-            TextStyle(color: Colors
-                .red,fontSize: 10.0)),
-            Text("Note: Maximum amount Npr. ${loadFundDetails?.maxValue ?? 0}",style: TextStyle(color: Colors
-                .red,fontSize: 10.0)),
+            Text("Note: Minimum amount Npr.${loadFundDetails?.minValue ?? 0}", style: TextStyle(color: Colors.red, fontSize: 10.0)),
+            Text("Note: Maximum amount Npr. ${loadFundDetails?.maxValue ?? 0}", style: TextStyle(color: Colors.red, fontSize: 10.0)),
           ],
         ),
       ),
@@ -412,8 +400,7 @@ class _LoadFundViewsState extends State<LoadFundViews> {
   }
 
   Widget amountList() {
-    List<String> amountList = [if (minAmount != null) minAmount!,"1000", "2000","3000","4000", "5000"
-      ,if (maxAmount != null) maxAmount!];
+    List<String> amountList = [if (minAmount != null) minAmount!, "1000", "2000", "3000", "4000", "5000", if (maxAmount != null) maxAmount!];
     return SizedBox(
       height: 40,
       child: ListView.builder(
@@ -429,17 +416,10 @@ class _LoadFundViewsState extends State<LoadFundViews> {
                 setState(() {
                   amountTappedIndex = index;
                 });
-                context
-                    .read<ServiceChargeBloc>()
-                    .add(ServiceChargeEventRequest(
-                    amount: amountList[index].toString(),
-                    id: "26",
-                    serviceType: ""
-                ));
+                context.read<ServiceChargeBloc>().add(ServiceChargeEventRequest(amount: amountList[index].toString(), id: "26", serviceType: "SERVICE"));
               },
             );
           }),
     );
   }
 }
-

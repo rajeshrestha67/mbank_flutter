@@ -4,6 +4,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
 import '../../network/ErrorHandler.dart';
@@ -108,22 +110,21 @@ class _AccountInfoViewPageState extends State<AccountInfoViewPage>
     );
   }
   Widget mainProfileView() {
-    return BlocListener<AccountBloc, ApiResponseState>(
+    return BlocListener<AccountBloc, GlobalApiResponseState>(
       listener: (context, state) {
         switch (state.status) {
-          case Status.loading:
+          case GlobalApiStatus.loading:
             LoadingDialog.show(context, key: const ObjectKey("requesting AccountInfo.."));
             break;
-          case Status.completed:
+          case GlobalApiStatus.completed:
             LoadingDialog.hide(context);
             //CustomerDetailResponse customerDetailResponse=state.data;
             customerDetails=state.data!;
             break;
 
-          case Status.error:
+          case GlobalApiStatus.error:
             LoadingDialog.hide(context);
-            Toastutils.showToast(state.exception.message);
-            ErrorHandler.handleError(state.exception);
+            ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
             break;
 
           default:

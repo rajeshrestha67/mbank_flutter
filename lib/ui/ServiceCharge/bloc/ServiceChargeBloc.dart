@@ -23,7 +23,7 @@ class ServiceChargeBloc extends Bloc<ServiceChargeEvent,
       var params = {
         'amount': event.amount,
         'associatedId': event.id,
-        "serviceChargeOf": "SERVICE"
+        "serviceChargeOf": event.serviceType
       };
       try {
         ApiResult<ServiceChargeResponse> apiResult = await serviceChargeRepository.getServiceCharge

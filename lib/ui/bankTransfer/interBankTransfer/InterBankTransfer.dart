@@ -81,7 +81,6 @@ class BankTransferView extends StatefulWidget {
 
 class _BankTransferViewState extends State<BankTransferView> {
   late AccountDetail selectedAccount;
-  bool selectedAccountError = false;
   bool destinationAccountNumberError = false;
   bool accountHoldersNameError = false;
   bool amountError = false;
@@ -186,7 +185,6 @@ class _BankTransferViewState extends State<BankTransferView> {
         children: [
           AccountSpinnerView(onAccountSelected: (AccountDetail accountDetails) {
             selectedAccount = accountDetails;
-            selectedAccountError = false;
           }),
           const SizedBox(height: margin * 1.5),
           selectBankView(),

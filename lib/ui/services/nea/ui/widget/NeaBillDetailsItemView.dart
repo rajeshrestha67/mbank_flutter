@@ -1,0 +1,56 @@
+import 'package:flutter/cupertino.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/ui/services/nea/model/NeaBillDetailResponse.dart';
+
+class NeaBillDetailsItemView extends StatelessWidget {
+  final NeaPaymentDetails neaPaymentDetails;
+
+  const NeaBillDetailsItemView({Key? key, required this.neaPaymentDetails}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 1,
+            child: Text(
+              (neaPaymentDetails.description?.trim().isEmpty ?? true)
+                  ? "Text is null or empty"
+                  : neaPaymentDetails.description!.trim().split(RegExp(r'\s+')).last,
+              textAlign: TextAlign.start,
+              style: regularTextStyle(Palette.textColor, false),
+            ),
+          ),
+          Expanded(
+            flex: 1,
+            child: Text(
+              neaPaymentDetails.amount ?? "",
+              textAlign: TextAlign.center,
+              style: regularTextStyle(Palette.black, false),
+            ),
+          ),
+          Expanded(
+            flex: 1,
+            child: Text(
+              neaPaymentDetails.status ?? "",
+              textAlign: TextAlign.center,
+              style: regularTextStyle(Palette.black, false),
+            ),
+          ),
+          Expanded(
+            flex: 1,
+            child: Text(
+              neaPaymentDetails.billAmount ?? "",
+              textAlign: TextAlign.center,
+              style: regularTextStyle(Palette.black, false),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

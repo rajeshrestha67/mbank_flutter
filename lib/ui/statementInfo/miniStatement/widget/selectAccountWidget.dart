@@ -2,6 +2,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/constants/AccountType.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountEvent.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountRepository.dart';
@@ -54,15 +55,15 @@ class _AccountSelectorView extends State<SelectAccountWidget> {
   }
 
   Widget spinner() {
-    return BlocBuilder<AccountBloc, ApiResponseState>(
+    return BlocBuilder<AccountBloc, GlobalApiResponseState>(
       builder: (context, state) {
-        if (state.status == Status.loading) {
+        if (state.status == GlobalApiStatus.loading) {
           //return const CircularProgressIndicator();
           return Container();
-        } else if (state.status == Status.completed) {
+        } else if (state.status == GlobalApiStatus.completed) {
           return accountSpinnerView(state.data);
-        } else if (state.status == Status.error) {
-          return const Text("There is an error");
+        } else if (state.status == GlobalApiStatus.error) {
+          return Container();
         } else {
           return Container();
         }
