@@ -8,7 +8,7 @@ import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RecentTransactionItem extends StatelessWidget {
-  final Details item;
+  final RecentTransactionDetails item;
 
   const RecentTransactionItem({Key? key, required this.item}) : super(key: key);
 
@@ -57,7 +57,7 @@ class RecentTransactionItem extends StatelessWidget {
     );
   }
 
-  Widget showStatus(Details item) {
+  Widget showStatus(RecentTransactionDetails item) {
     if (item.status case var status) {
       if (status == "complete") {
         return Text(

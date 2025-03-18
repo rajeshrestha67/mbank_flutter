@@ -4,6 +4,7 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/RecentTransactionApiResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
@@ -15,6 +16,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
+import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionPojo.dart';
+import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionView.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/GenericSearchListView.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListBloc.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListEvent.dart';
@@ -125,11 +128,18 @@ class _NeaInputDetailsViewState extends State<NeaInputDetailsView> {
             child: Card(
               child: Padding(
                 padding: const EdgeInsets.all(padding),
-                child: Column(
-                  children: [
-                    noticeView(),
-                    inputView(),
-                  ],
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      noticeView(),
+                      inputView(),
+                      const SizedBox(height: padding),
+                      RecentTransactionView(
+                        recentTransactionPojo: RecentTransactionPojo(serviceOf: "SERVICE", associatedId: neaService.id),
+                        recentTransactionItem: recentItem,
+                      )
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -171,10 +181,17 @@ class _NeaInputDetailsViewState extends State<NeaInputDetailsView> {
           const SizedBox(height: padding),
           consumerIdView(),
           const SizedBox(height: padding),
-          getDetailsBtn()
+          getDetailsBtn(),
         ],
       ),
     );
+  }
+
+  void recentItem(RecentTransactionDetails item) {
+    setState(() {
+      scNumberController.text = item.serviceTo.toString();
+      consumerIdController.text = item.requestDetail?.customerId ?? "";
+    });
   }
 
   Widget selectCounterView() {

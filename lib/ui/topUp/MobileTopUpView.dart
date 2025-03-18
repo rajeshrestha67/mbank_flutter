@@ -96,7 +96,7 @@ class TopupPage extends StatefulWidget {
 class _TopupPageState extends State<TopupPage> {
   late CategoryDetails categoryDetails;
   late Services service;
-  Details? recentTransactionDetails;
+  RecentTransactionDetails? recentTransactionDetails;
 
   List<Services> serviceDetailList = [];
   late Map<String, String> topUpParams;
@@ -642,27 +642,7 @@ class _TopupPageState extends State<TopupPage> {
     Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (BuildContext context) => const Dashboard()), (Route<dynamic> route) => false);
   }
 
-  Widget recentTransactionView() {
-    return Padding(
-      padding: const EdgeInsets.all(10.0),
-      child: Container(
-        height: 500,
-        margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              AppLocalizations.of(context)!.recentTransactions,
-              style: const TextStyle(fontFamily: Strings.fontFamily),
-            ),
-            const Divider(color: Colors.black)
-          ],
-        ),
-      ),
-    );
-  }
-
-  void recentItem(Details item) {
+  void recentItem(RecentTransactionDetails item) {
     setState(() {
       showServicesTypes = true;
       showAmountView = true;

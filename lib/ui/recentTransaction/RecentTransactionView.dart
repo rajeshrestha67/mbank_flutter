@@ -17,7 +17,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class RecentTransactionView extends StatefulWidget {
   final RecentTransactionPojo recentTransactionPojo;
 
-  final Function(Details) recentTransactionItem;
+  final Function(RecentTransactionDetails) recentTransactionItem;
 
   const RecentTransactionView(
       {Key? key,

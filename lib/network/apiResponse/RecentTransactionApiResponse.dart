@@ -6,17 +6,18 @@
 
 class RecentTransactionApiResponse {
   RecentTransactionApiResponse({
-      String? status, 
-      String? code, 
-      String? message, 
-      List<Details>? details, 
-      dynamic detail,}){
+    String? status,
+    String? code,
+    String? message,
+    List<RecentTransactionDetails>? details,
+    dynamic detail,
+  }) {
     _status = status;
     _code = code;
     _message = message;
     _details = details;
     _detail = detail;
-}
+  }
 
   RecentTransactionApiResponse.fromJson(dynamic json) {
     _status = json['status'];
@@ -25,31 +26,41 @@ class RecentTransactionApiResponse {
     if (json['details'] != null) {
       _details = [];
       json['details'].forEach((v) {
-        _details?.add(Details.fromJson(v));
+        _details?.add(RecentTransactionDetails.fromJson(v));
       });
     }
     _detail = json['detail'];
   }
+
   String? _status;
   String? _code;
   String? _message;
-  List<Details>? _details;
+  List<RecentTransactionDetails>? _details;
   dynamic _detail;
-RecentTransactionApiResponse copyWith({  String? status,
-  String? code,
-  String? message,
-  List<Details>? details,
-  dynamic detail,
-}) => RecentTransactionApiResponse(  status: status ?? _status,
-  code: code ?? _code,
-  message: message ?? _message,
-  details: details ?? _details,
-  detail: detail ?? _detail,
-);
+
+  RecentTransactionApiResponse copyWith({
+    String? status,
+    String? code,
+    String? message,
+    List<RecentTransactionDetails>? details,
+    dynamic detail,
+  }) =>
+      RecentTransactionApiResponse(
+        status: status ?? _status,
+        code: code ?? _code,
+        message: message ?? _message,
+        details: details ?? _details,
+        detail: detail ?? _detail,
+      );
+
   String? get status => _status;
+
   String? get code => _code;
+
   String? get message => _message;
-  List<Details>? get details => _details;
+
+  List<RecentTransactionDetails>? get details => _details;
+
   dynamic get detail => _detail;
 
   Map<String, dynamic> toJson() {
@@ -63,7 +74,6 @@ RecentTransactionApiResponse copyWith({  String? status,
     map['detail'] = _detail;
     return map;
   }
-
 }
 
 /// amount : 100.00
@@ -84,25 +94,44 @@ RecentTransactionApiResponse copyWith({  String? status,
 /// responseDetail : {}
 /// iconUrl : "/mbank/serviceIcon/1616497865749390c3291-bc7b-45f0-8dc3-ea87ffbea740.png"
 
-class Details {
-  Details({
-      num? amount, 
-      String? service, 
-      String? serviceTo, 
-      String? accountNumber, 
-      String? transactionIdentifier, 
-      String? date, 
-      String? status, 
-      dynamic airlinesPdfUrl, 
-      dynamic sessionId, 
-      num? id, 
-      String? createdDate, 
-      String? destination, 
-      num? charge, 
-      num? totalAmount, 
-      dynamic requestDetail, 
-      dynamic responseDetail, 
-      String? iconUrl,}){
+class RecentTransactionDetails {
+  num? _amount;
+  String? _service;
+  String? _serviceTo;
+  String? _accountNumber;
+  String? _transactionIdentifier;
+  String? _date;
+  String? _status;
+  dynamic _airlinesPdfUrl;
+  dynamic _sessionId;
+  num? _id;
+  String? _createdDate;
+  String? _destination;
+  num? _charge;
+  num? _totalAmount;
+  RequestDetail? _requestDetail;
+  dynamic _responseDetail;
+  String? _iconUrl;
+
+  RecentTransactionDetails({
+    num? amount,
+    String? service,
+    String? serviceTo,
+    String? accountNumber,
+    String? transactionIdentifier,
+    String? date,
+    String? status,
+    dynamic airlinesPdfUrl,
+    dynamic sessionId,
+    num? id,
+    String? createdDate,
+    String? destination,
+    num? charge,
+    num? totalAmount,
+    RequestDetail? requestDetail,
+    dynamic responseDetail,
+    String? iconUrl,
+  }) {
     _amount = amount;
     _service = service;
     _serviceTo = serviceTo;
@@ -120,9 +149,9 @@ class Details {
     _requestDetail = requestDetail;
     _responseDetail = responseDetail;
     _iconUrl = iconUrl;
-}
+  }
 
-  Details.fromJson(dynamic json) {
+  RecentTransactionDetails.fromJson(dynamic json) {
     _amount = json['amount'];
     _service = json['service'];
     _serviceTo = json['serviceTo'];
@@ -137,78 +166,82 @@ class Details {
     _destination = json['destination'];
     _charge = json['charge'];
     _totalAmount = json['totalAmount'];
-    _requestDetail = json['requestDetail'];
+    _requestDetail = json['requestDetail'] != null ? RequestDetail.fromJson(json['requestDetail']) : null;
     _responseDetail = json['responseDetail'];
     _iconUrl = json['iconUrl'];
   }
-  num? _amount;
-  String? _service;
-  String? _serviceTo;
-  String? _accountNumber;
-  String? _transactionIdentifier;
-  String? _date;
-  String? _status;
-  dynamic _airlinesPdfUrl;
-  dynamic _sessionId;
-  num? _id;
-  String? _createdDate;
-  String? _destination;
-  num? _charge;
-  num? _totalAmount;
-  dynamic _requestDetail;
-  dynamic _responseDetail;
-  String? _iconUrl;
-Details copyWith({  num? amount,
-  String? service,
-  String? serviceTo,
-  String? accountNumber,
-  String? transactionIdentifier,
-  String? date,
-  String? status,
-  dynamic airlinesPdfUrl,
-  dynamic sessionId,
-  num? id,
-  String? createdDate,
-  String? destination,
-  num? charge,
-  num? totalAmount,
-  dynamic requestDetail,
-  dynamic responseDetail,
-  String? iconUrl,
-}) => Details(  amount: amount ?? _amount,
-  service: service ?? _service,
-  serviceTo: serviceTo ?? _serviceTo,
-  accountNumber: accountNumber ?? _accountNumber,
-  transactionIdentifier: transactionIdentifier ?? _transactionIdentifier,
-  date: date ?? _date,
-  status: status ?? _status,
-  airlinesPdfUrl: airlinesPdfUrl ?? _airlinesPdfUrl,
-  sessionId: sessionId ?? _sessionId,
-  id: id ?? _id,
-  createdDate: createdDate ?? _createdDate,
-  destination: destination ?? _destination,
-  charge: charge ?? _charge,
-  totalAmount: totalAmount ?? _totalAmount,
-  requestDetail: requestDetail ?? _requestDetail,
-  responseDetail: responseDetail ?? _responseDetail,
-  iconUrl: iconUrl ?? _iconUrl,
-);
+
+  RecentTransactionDetails copyWith({
+    num? amount,
+    String? service,
+    String? serviceTo,
+    String? accountNumber,
+    String? transactionIdentifier,
+    String? date,
+    String? status,
+    dynamic airlinesPdfUrl,
+    dynamic sessionId,
+    num? id,
+    String? createdDate,
+    String? destination,
+    num? charge,
+    num? totalAmount,
+    RequestDetail? requestDetail,
+    dynamic responseDetail,
+    String? iconUrl,
+  }) =>
+      RecentTransactionDetails(
+        amount: amount ?? _amount,
+        service: service ?? _service,
+        serviceTo: serviceTo ?? _serviceTo,
+        accountNumber: accountNumber ?? _accountNumber,
+        transactionIdentifier: transactionIdentifier ?? _transactionIdentifier,
+        date: date ?? _date,
+        status: status ?? _status,
+        airlinesPdfUrl: airlinesPdfUrl ?? _airlinesPdfUrl,
+        sessionId: sessionId ?? _sessionId,
+        id: id ?? _id,
+        createdDate: createdDate ?? _createdDate,
+        destination: destination ?? _destination,
+        charge: charge ?? _charge,
+        totalAmount: totalAmount ?? _totalAmount,
+        requestDetail: requestDetail ?? _requestDetail,
+        responseDetail: responseDetail ?? _responseDetail,
+        iconUrl: iconUrl ?? _iconUrl,
+      );
+
   num? get amount => _amount;
+
   String? get service => _service;
+
   String? get serviceTo => _serviceTo;
+
   String? get accountNumber => _accountNumber;
+
   String? get transactionIdentifier => _transactionIdentifier;
+
   String? get date => _date;
+
   String? get status => _status;
+
   dynamic get airlinesPdfUrl => _airlinesPdfUrl;
+
   dynamic get sessionId => _sessionId;
+
   num? get id => _id;
+
   String? get createdDate => _createdDate;
+
   String? get destination => _destination;
+
   num? get charge => _charge;
+
   num? get totalAmount => _totalAmount;
-  dynamic get requestDetail => _requestDetail;
+
+  RequestDetail? get requestDetail => _requestDetail;
+
   dynamic get responseDetail => _responseDetail;
+
   String? get iconUrl => _iconUrl;
 
   Map<String, dynamic> toJson() {
@@ -227,10 +260,57 @@ Details copyWith({  num? amount,
     map['destination'] = _destination;
     map['charge'] = _charge;
     map['totalAmount'] = _totalAmount;
-    map['requestDetail'] = _requestDetail;
+    if (requestDetail != null) {
+      map['requestDetail'] = requestDetail?.toJson();
+    }
     map['responseDetail'] = _responseDetail;
     map['iconUrl'] = _iconUrl;
     return map;
   }
+}
 
+class RequestDetail {
+  RequestDetail({
+    this.customerAddress,
+    this.amount,
+    this.customerId,
+    this.officeCode,
+    this.mobileNumber,
+    this.serviceId,
+    this.serviceTo,
+    this.customerName,
+  });
+
+  RequestDetail.fromJson(dynamic json) {
+    customerAddress = json['customer_address'];
+    amount = json['amount'];
+    customerId = json['customerId'];
+    officeCode = json['officeCode'];
+    mobileNumber = json['mobile_number'];
+    serviceId = json['serviceId'];
+    serviceTo = json['serviceTo'];
+    customerName = json['customerName'];
+  }
+
+  String? customerAddress;
+  String? amount;
+  String? customerId;
+  String? officeCode;
+  String? mobileNumber;
+  String? serviceId;
+  String? serviceTo;
+  String? customerName;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['customer_address'] = customerAddress;
+    map['amount'] = amount;
+    map['customerId'] = customerId;
+    map['officeCode'] = officeCode;
+    map['mobile_number'] = mobileNumber;
+    map['serviceId'] = serviceId;
+    map['serviceTo'] = serviceTo;
+    map['customerName'] = customerName;
+    return map;
+  }
 }

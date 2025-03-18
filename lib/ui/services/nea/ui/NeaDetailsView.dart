@@ -215,15 +215,6 @@ class _NeaDetailsViewsState extends State<NeaDetailsViews> {
                       const SizedBox(height: margin),
                       advancePayCheckbox(),
                       proceedBtn(),
-
-                      /*RecentTransactionView(
-                          recentTransactionPojo: RecentTransactionPojo(
-                              serviceOf: "",
-                              hasAssociatedId: false,
-                              hasCategoryId: false,
-                              associatedId: 0,
-                              categoryId: 0),
-                        )*/
                     ],
                   ),
                 )),
@@ -452,7 +443,7 @@ class _NeaDetailsViewsState extends State<NeaDetailsViews> {
   Widget advanceAmountTextView() {
     return AppTextField(
       label: localizations.amount,
-      keyboardType: TextInputType.text,
+      keyboardType: TextInputType.number,
       controller: advanceAmountController,
       maxLines: 1,
       formFieldKey: advanceAmountKey,
