@@ -92,7 +92,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
       widget.onAccountSelected(selectedAccount);
     }
     return Container(
-      height: 90,
+      // height: 90,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(accountSpinnerCardRadius),
         border: Border.all(color: Palette.black, width: 1),
@@ -101,39 +101,40 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          balanceAndAccountTypeView(),
-          Expanded(
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton2(
-                value: selectAccountValue,
-                isExpanded: true,
-                items: accountNumberList.map((String item) {
-                  return DropdownMenuItem(
-                    value: item,
-                    child: Text(
-                      item,
-                      style: regularTextStyle(Palette.black, true),
-                    ),
-                  );
-                }).toList(),
-                onChanged: (String? newValue) {
-                  setState(
-                    () {
-                      selectAccountValue = newValue!;
-                      selectedAccount = accountDetailsList[accountNumberList.indexOf(newValue)];
-                      widget.onAccountSelected(selectedAccount);
-                    },
-                  );
-                },
-                dropdownStyleData: DropdownStyleData(
-                  decoration: BoxDecoration(
-                    color: Palette.textColor,
-                    borderRadius: BorderRadius.circular(16),
+          Padding(
+            padding: const EdgeInsets.only(left: halfPadding, top: halfPadding, right: halfPadding),
+            child: balanceAndAccountTypeView(),
+          ),
+          DropdownButtonHideUnderline(
+            child: DropdownButton2(
+              value: selectAccountValue,
+              isExpanded: true,
+              items: accountNumberList.map((String item) {
+                return DropdownMenuItem(
+                  value: item,
+                  child: Text(
+                    item,
+                    style: regularTextStyle(Palette.black, true),
                   ),
+                );
+              }).toList(),
+              onChanged: (String? newValue) {
+                setState(
+                  () {
+                    selectAccountValue = newValue!;
+                    selectedAccount = accountDetailsList[accountNumberList.indexOf(newValue)];
+                    widget.onAccountSelected(selectedAccount);
+                  },
+                );
+              },
+              dropdownStyleData: DropdownStyleData(
+                decoration: BoxDecoration(
+                  color: Palette.textColor,
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                iconStyleData: const IconStyleData(iconEnabledColor: Colors.white),
-                style: regularTextStyle(Palette.textColor, false),
               ),
+              iconStyleData: const IconStyleData(iconEnabledColor: Colors.white),
+              style: regularTextStyle(Palette.textColor, false),
             ),
           ),
         ],

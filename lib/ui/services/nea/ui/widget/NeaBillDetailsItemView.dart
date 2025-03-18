@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/services/nea/model/NeaBillDetailResponse.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class NeaBillDetailsItemView extends StatelessWidget {
   final NeaPaymentDetails neaPaymentDetails;
@@ -28,7 +29,7 @@ class NeaBillDetailsItemView extends StatelessWidget {
           Expanded(
             flex: 1,
             child: Text(
-              neaPaymentDetails.amount ?? "",
+              "${AppLocalizations.of(context)!.currency} ${getNeaBillAmount(neaPaymentDetails.amount)}",
               textAlign: TextAlign.center,
               style: regularTextStyle(Palette.black, false),
             ),
@@ -44,7 +45,7 @@ class NeaBillDetailsItemView extends StatelessWidget {
           Expanded(
             flex: 1,
             child: Text(
-              neaPaymentDetails.billAmount ?? "",
+              "${AppLocalizations.of(context)!.currency} ${getNeaBillAmount(neaPaymentDetails.billAmount)}",
               textAlign: TextAlign.center,
               style: regularTextStyle(Palette.black, false),
             ),
@@ -52,5 +53,11 @@ class NeaBillDetailsItemView extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String getNeaBillAmount(String? amount) {
+    double amt = double.parse(amount ?? "0.0");
+    amt = amt / 100;
+    return amt.toString();
   }
 }

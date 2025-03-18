@@ -253,7 +253,6 @@ class _TopupPageState extends State<TopupPage> {
       padding: const EdgeInsets.all(10.0),
       child: Container(
         color: Theme.of(context).colorScheme.secondary,
-        height: 100,
         child: AccountSpinnerView(
           onAccountSelected: (AccountDetail accountDetails) {
             //setState(() {
