@@ -17,6 +17,7 @@ import 'package:mbank_app_flutter/ui/ServiceCharge/bloc/SerciceChargeState.dart'
 import 'package:mbank_app_flutter/ui/ServiceCharge/bloc/ServiceChargeBloc.dart';
 import 'package:mbank_app_flutter/ui/ServiceCharge/bloc/ServiceChargeEvent.dart';
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmView.dart';
+import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/custom/divider/DottedDivider.dart';
@@ -26,11 +27,14 @@ import 'package:mbank_app_flutter/ui/services/nea/bloc/nea_event.dart';
 import 'package:mbank_app_flutter/ui/services/nea/bloc/nea_state.dart';
 import 'package:mbank_app_flutter/ui/services/nea/bloc/repository/NeaRepository.dart';
 import 'package:mbank_app_flutter/ui/services/nea/model/NeaBillDetailResponse.dart';
+import 'package:mbank_app_flutter/ui/services/nea/model/NeaBillPaymentResponse.dart';
 import 'package:mbank_app_flutter/ui/services/nea/model/NeaCountersResponse.dart';
 import 'package:mbank_app_flutter/ui/services/nea/model/pojo/NeaBillPaymentPojo.dart';
 import 'package:mbank_app_flutter/ui/services/nea/ui/widget/NeaBillDetailsItemView.dart';
 import 'package:mbank_app_flutter/ui/services/nea/ui/widget/NeaDetailsItemView.dart';
+import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../configs/Dimens.dart';
 
@@ -55,8 +59,12 @@ class NeaDetailsView extends StatefulWidget {
 }
 
 class _NeaDetailsViewState extends State<NeaDetailsView> {
+  late AppLocalizations localizations;
+
   @override
   Widget build(BuildContext context) {
+    localizations = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: SafeArea(
         child: MultiRepositoryProvider(
@@ -105,6 +113,12 @@ class NeaDetailsViews extends StatefulWidget {
 class _NeaDetailsViewsState extends State<NeaDetailsViews> {
   late AppLocalizations localizations;
   late AccountDetail selectedAccount;
+  bool isAdvancePayChecked = false;
+
+  TextEditingController advanceAmountController = TextEditingController();
+
+  final formKey = GlobalKey<FormState>();
+  final advanceAmountKey = GlobalKey<FormFieldState>();
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +136,7 @@ class _NeaDetailsViewsState extends State<NeaDetailsViews> {
                   case GlobalApiStatus.completed:
                     LoadingDialog.hide(context);
                     if (state is NeaBillPaymentSuccessState) {
-                      Toastutils.showToast("Bill paid");
+                      navigateToTxnSuccessView(state.data);
                     }
                     break;
                   case GlobalApiStatus.error:
@@ -164,7 +178,7 @@ class _NeaDetailsViewsState extends State<NeaDetailsViews> {
   Widget detailView() {
     return Stack(
       children: [
-        CurvedToolBar(titleName: "Electricity"),
+        CurvedToolBar(titleName: widget.neaService.serviceCategoryName),
         Padding(
           padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Padding(
@@ -174,40 +188,44 @@ class _NeaDetailsViewsState extends State<NeaDetailsViews> {
               child: Padding(
                 padding: const EdgeInsets.all(padding),
                 child: SingleChildScrollView(
-                    child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AccountSpinnerView(onAccountSelected: (AccountDetail accountDetails) {
-                      selectedAccount = accountDetails;
-                    }),
-                    const SizedBox(height: margin),
-                    Padding(
-                      padding: const EdgeInsets.only(left: halfMargin),
-                      child: Text("Customer Details", style: regularTextStyle(Palette.textColorBlack, true)),
-                    ),
-                    const SizedBox(height: halfMargin),
-                    const DottedDivider(color: Palette.dividerColor),
-                    const SizedBox(height: halfMargin),
-                    showDetail(),
-                    const SizedBox(height: margin),
-                    Padding(
-                      padding: const EdgeInsets.only(left: halfMargin),
-                      child: Text("Bill Details", style: regularTextStyle(Palette.textColorBlack, true)),
-                    ),
-                    const SizedBox(height: halfMargin),
-                    showBillDetails(),
-                    const SizedBox(height: margin),
-                    proceedBtn(),
+                    child: Form(
+                  key: formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AccountSpinnerView(onAccountSelected: (AccountDetail accountDetails) {
+                        selectedAccount = accountDetails;
+                      }),
+                      const SizedBox(height: margin),
+                      Padding(
+                        padding: const EdgeInsets.only(left: halfMargin),
+                        child: Text("Customer Details", style: regularTextStyle(Palette.textColorBlack, true)),
+                      ),
+                      const SizedBox(height: halfMargin),
+                      const DottedDivider(color: Palette.dividerColor),
+                      const SizedBox(height: halfMargin),
+                      showDetail(),
+                      const SizedBox(height: margin),
+                      Padding(
+                        padding: const EdgeInsets.only(left: halfMargin),
+                        child: Text("Bill Details", style: regularTextStyle(Palette.textColorBlack, true)),
+                      ),
+                      const SizedBox(height: halfMargin),
+                      showBillDetails(),
+                      const SizedBox(height: margin),
+                      advancePayCheckbox(),
+                      proceedBtn(),
 
-                    /*RecentTransactionView(
-                        recentTransactionPojo: RecentTransactionPojo(
-                            serviceOf: "",
-                            hasAssociatedId: false,
-                            hasCategoryId: false,
-                            associatedId: 0,
-                            categoryId: 0),
-                      )*/
-                  ],
+                      /*RecentTransactionView(
+                          recentTransactionPojo: RecentTransactionPojo(
+                              serviceOf: "",
+                              hasAssociatedId: false,
+                              hasCategoryId: false,
+                              associatedId: 0,
+                              categoryId: 0),
+                        )*/
+                    ],
+                  ),
                 )),
               ),
             ),
@@ -221,15 +239,11 @@ class _NeaDetailsViewsState extends State<NeaDetailsViews> {
     return AppButton(
         text: localizations.proceed,
         onPressed: () {
-          try {
-            context.read<ServiceChargeBloc>().add(ServiceChargeEventRequest(
-                  amount: double.parse(widget.neaBillDetails.details?.hashResponse?["Amount"] ?? "0.0").toString(),
-                  id: widget.neaService.id.toString(),
-                  serviceType: "SERVICE",
-                ));
-          } on Exception {
-            AppLog.e("Error", "Error: ");
-          }
+          context.read<ServiceChargeBloc>().add(ServiceChargeEventRequest(
+                amount: getPayableBillAmount(),
+                id: widget.neaService.id.toString(),
+                serviceType: "SERVICE",
+              ));
         });
   }
 
@@ -301,7 +315,7 @@ class _NeaDetailsViewsState extends State<NeaDetailsViews> {
           Expanded(
             flex: 1,
             child: Text(
-              "Status",
+              "Rebate(R)\nFine(F)",
               textAlign: TextAlign.center,
               style: regularTextStyle(Palette.textColorBlack, true),
             ),
@@ -320,30 +334,52 @@ class _NeaDetailsViewsState extends State<NeaDetailsViews> {
   }
 
   void showConfirmView(ServiceChargeResponse responseData) {
-    Map<String, String> data = {
-      "From Account": selectedAccount.accountNumber ?? "",
-      "Sc Number": widget.scNumber,
-      "Customer Id": widget.customerId,
-      "Customer Name": widget.neaBillDetails.details?.hashResponse?["Customer Name"] ?? "",
-      "Counter Branch": widget.neaCounter.office ?? "",
-      "Payable Amount": "${localizations.currency} ${getNeaBillAmount()}",
-      "Charge": "${localizations.currency} ${responseData.details.toString()}",
-    };
+    try {
+      double billAmt = double.parse(getPayableBillAmount()) / 100;
+      Map<String, String> data = {
+        "From Account": selectedAccount.accountNumber ?? "",
+        "Sc Number": widget.scNumber,
+        "Customer Id": widget.customerId,
+        "Customer Name": widget.neaBillDetails.details?.hashResponse?["Customer Name"] ?? "",
+        "Counter Branch": widget.neaCounter.office ?? "",
+        "Payable Amount": "${localizations.currency} $billAmt",
+        "Charge": "${localizations.currency} ${responseData.details.toString()}",
+      };
 
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
-      return ConfirmView(
-        key: const ObjectKey("Confirm data"),
-        title: "Confirmation",
-        message: "",
-        data: data,
-        confirmed: proceedToAuthorization,
-      );
-    }));
+      Navigator.push(context, MaterialPageRoute(builder: (context) {
+        return ConfirmView(
+          key: const ObjectKey("Confirm data"),
+          title: "Confirmation",
+          message: "",
+          data: data,
+          confirmed: proceedToAuthorization,
+        );
+      }));
+    } on Exception {
+      AppLog.e("Error", "Error: ");
+    }
   }
 
-  String getNeaBillAmount() {
-    double amount = double.parse(widget.neaBillDetails.details?.hashResponse?["Amount"] ?? "0.0");
-    amount = amount / 100;
+  double getAdvanceAmount() {
+    try {
+      return double.parse(advanceAmountController.text.toString()) * 100;
+    } catch (e) {
+      AppLog.e("NeaDetailsView", "error: ${e.toString()}");
+      return 0.0;
+    }
+  }
+
+  String getPayableBillAmount() {
+    double amount = 0.0;
+    try {
+      if (isAdvancePayChecked) {
+        amount = getAdvanceAmount();
+      } else {
+        amount = double.parse(widget.neaBillDetails.details?.hashResponse?["Amount"] ?? "0.0");
+      }
+    } on Exception {
+      AppLog.e("Error", "Error: ");
+    }
     return amount.toString();
   }
 
@@ -361,11 +397,79 @@ class _NeaDetailsViewsState extends State<NeaDetailsViews> {
       officeCode: widget.neaCounter.officeCode ?? "",
       customerId: widget.customerId,
       customerName: widget.neaBillDetails.details?.hashResponse?["Customer Name"] ?? "",
-      amount: double.parse(widget.neaBillDetails.details?.hashResponse?["Amount"] ?? "0.0").toString(),
+      amount: getPayableBillAmount(),
       hashResponse: widget.neaBillDetails.details?.hashResponse ?? {},
       accountNumber: selectedAccount.accountNumber ?? "",
       mPin: mPin,
     );
     context.read<NeaBloc>().add(NeaBillPaymentEvent(neaBillPaymentPojo: neaBillPaymentPojo));
+  }
+
+  void navigateToTxnSuccessView(NeaBillPaymentResponse responseData) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      String message = responseData.message ?? "";
+      String transId = responseData.transactionIdentifier ?? "";
+      Map<String, String> data = {localizations.service: "${widget.neaService.serviceCategoryName}", localizations.transactionId: transId};
+
+      return TransactionSuccessView(
+        data: data,
+        transactionId: transId,
+        message: message,
+      );
+    }));
+  }
+
+  Widget advancePayCheckbox() {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Checkbox(
+              splashRadius: 0,
+              activeColor: Colors.green,
+              value: isAdvancePayChecked,
+              onChanged: (bool? value) {
+                setState(() {
+                  isAdvancePayChecked = value ?? false;
+                });
+              },
+            ),
+            Text(
+              localizations.makeAdvancePayment,
+              style: regularTextStyle(Palette.textColor, false),
+            ),
+          ],
+        ),
+        if (isAdvancePayChecked) // Show TextField if checked
+          Padding(
+            padding: const EdgeInsets.only(bottom: padding),
+            child: advanceAmountTextView(),
+          )
+      ],
+    );
+  }
+
+  Widget advanceAmountTextView() {
+    return AppTextField(
+      label: localizations.amount,
+      keyboardType: TextInputType.text,
+      controller: advanceAmountController,
+      maxLines: 1,
+      formFieldKey: advanceAmountKey,
+      onChanged: (value) {},
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return localizations.advanceAmountIsEmpty;
+        }
+        return null;
+      },
+    );
+  }
+
+  bool validateInputFields() {
+    if (!formKey.currentState!.validate()) {
+      return false;
+    }
+    return true;
   }
 }

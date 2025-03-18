@@ -292,7 +292,9 @@
   "consumerIdIsRequired":"Consumer ID is Required",
   "date":"Date",
   "nophonenumberavailable": "No phone number available",
-  "countryExtensionCodePhoneNumber": "+977"
+  "countryExtensionCodePhoneNumber": "+977",
+  "makeAdvancePayment":"Make Advance Payment",
+  "advanceAmountIsEmpty":"Advance amount is empty"
 
 
 
