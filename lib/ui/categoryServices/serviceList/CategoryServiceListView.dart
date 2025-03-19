@@ -1,48 +1,66 @@
 import 'package:flutter/material.dart';
-import '../../../configs/Dimens.dart';import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/widget/ServiceItemView.dart';
-import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/searchView/SearchView.dart';
 
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import '../../../configs/Palette.dart';
+import '../../../configs/Dimens.dart';
 import '../../../network/apiResponse/CategoryResponse.dart';
 import '../CategoryServiceView.dart';
 
-class CategoryServiceListView extends StatelessWidget {
+class CategoryServiceListView extends StatefulWidget {
   final List<Services> serviceList;
   final String title;
 
-  const CategoryServiceListView(
-      {Key? key, required this.title, required this.serviceList})
-      : super(key: key);
+  const CategoryServiceListView({Key? key, required this.title, required this.serviceList}) : super(key: key);
 
-  //final searchFilterController = TextEditingController(text: "9861446290");
+  @override
+  State<CategoryServiceListView> createState() => _CategoryServiceListViewState();
+}
+
+class _CategoryServiceListViewState extends State<CategoryServiceListView> {
+  late AppLocalizations localizations;
+  TextEditingController searchController = TextEditingController();
+  final searchKey = GlobalKey<FormFieldState>();
+
+  late List<Services> _filteredServiceList;
+
+  @override
+  void initState() {
+    super.initState();
+    _filteredServiceList = widget.serviceList;
+  }
 
   @override
   Widget build(BuildContext context) {
+    localizations = context.localizations;
     return Scaffold(
       body: SafeArea(
         child: Container(
-          color: Palette.getBackgroundColorWithOpacity(),
-          child: Column(
+          child: Stack(
             children: [
-              AppToolbarView(titleName: title),
-              const SizedBox(height: margin),
+              CurvedToolBar(titleName: widget.title),
               Padding(
-                padding: const EdgeInsets.only(left: 12, right: 12),
-                child: searchServiceField(context),
-              ),
-              const SizedBox(height: halfMargin),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Card(
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(cardRadius)),
-                    child: loadServiceList(context),
+                padding: const EdgeInsets.only(left: halfPadding, right: halfPadding, top: curvedToolbarBottomMargin),
+                child: Card(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: margin),
+                      searchView(),
+                      const SizedBox(height: halfMargin),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Card(
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
+                            child: loadServiceList(context),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
+              )
             ],
           ),
         ),
@@ -50,11 +68,38 @@ class CategoryServiceListView extends StatelessWidget {
     );
   }
 
+  Widget searchView() {
+    return Padding(
+      padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
+      child: SearchView(
+        label: localizations.search,
+        keyboardType: TextInputType.text,
+        controller: searchController,
+        maxLines: 1,
+        formFieldKey: searchKey,
+        onChanged: (value) {
+          filterCategoryServices(value);
+        },
+      ),
+    );
+  }
+
+  void filterCategoryServices(String query) {
+    setState(() {
+      if (query.isEmpty) {
+        _filteredServiceList = widget.serviceList;
+      } else {
+        _filteredServiceList =
+            widget.serviceList.where((service) => (service.service ?? "").toLowerCase().contains(query.toLowerCase())).toList();
+      }
+    });
+  }
+
   Widget loadServiceList(BuildContext context) {
     return GridView.count(
         crossAxisCount: 3,
-        children: List.generate(serviceList.length, (index) {
-          Services service = serviceList[index];
+        children: List.generate(_filteredServiceList.length, (index) {
+          Services service = _filteredServiceList[index];
           return GestureDetector(
             child: ServiceItemView(service: service),
             onTap: () {
@@ -66,31 +111,5 @@ class CategoryServiceListView extends StatelessWidget {
             },
           );
         }));
-  }
-
-  Widget searchServiceField(BuildContext context) {
-    return TextField(
-        //controller: searchFieldController,
-        decoration: InputDecoration(
-      filled: true,
-      fillColor: Palette.editTextBgColor,
-      prefixIcon: const Icon(Icons.search),
-      hintText: AppLocalizations.of(context)!.searchForServicesOrCategory,
-      hintStyle: const TextStyle(
-        color: Palette.hintTextColor,
-        fontFamily: Strings.fontFamily,
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderSide:
-            const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
-        borderRadius: BorderRadius.circular(30),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderSide:
-            const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
-        borderRadius: BorderRadius.circular(30.0),
-      ),
-      contentPadding: const EdgeInsets.all(0.0),
-    ));
   }
 }

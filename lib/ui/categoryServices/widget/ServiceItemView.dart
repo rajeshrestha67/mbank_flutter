@@ -13,33 +13,26 @@ class ServiceItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String imageUrl =
-        AppConstants.baseUrl + AppConstants.serviceImage + (service.icon ?? '');
-    print('image url $imageUrl');
+    String imageUrl = AppConstants.baseUrl + AppConstants.serviceImage + (service.icon ?? '');
     return Container(
       height: 90,
       width: 90,
       child: Column(
         children: [
           Card(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(15),
-            ),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
             child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: CachedNetworkImage(
                   imageUrl: imageUrl,
                   height: 60,
                   width: 60,
-                  placeholder: (context, url) =>
-                      Image.asset('assets/icons/ic_image_placeholder.png'),
-                  errorWidget: (context, url, error) =>
-                      Image.asset('assets/icons/ic_image_placeholder.png'),
+                  placeholder: (context, url) => Image.asset('assets/icons/ic_image_placeholder.png'),
+                  errorWidget: (context, url, error) => Image.asset('assets/icons/ic_image_placeholder.png'),
                 )),
           ),
           Padding(
-            padding:
-                const EdgeInsets.only(left: 4, right: 4, top: 2, bottom: 5),
+            padding: const EdgeInsets.only(left: 4, right: 4, top: 2, bottom: 5),
             child: Text(
               service.service ?? '',
               maxLines: 2,

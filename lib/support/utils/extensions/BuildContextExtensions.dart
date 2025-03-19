@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+export 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 extension BuildContextExtensions on BuildContext{
+  AppLocalizations get localizations => AppLocalizations.of(this)!;
+
   DefaultTextStyle get defaultTextStyle => DefaultTextStyle.of(this);
 
   MediaQueryData get mediaQuery => MediaQuery.of(this);
