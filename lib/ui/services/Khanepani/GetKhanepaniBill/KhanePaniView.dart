@@ -188,7 +188,7 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
       // ),
     );
   }
-  void recentItem(Details item) {
+  void recentItem(RecentTransactionDetails item) {
     setState(() {
       customerIdController.text = item.serviceTo.toString();
     });

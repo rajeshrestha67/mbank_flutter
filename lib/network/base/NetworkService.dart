@@ -41,8 +41,7 @@ class NetworkService {
             ),
           ]);
 
-  Future<dynamic> get(String endpointUrl, Map<String, dynamic>? params,
-      Map<String, dynamic>? headers) async {
+  Future<dynamic> get(String endpointUrl, Map<String, dynamic>? params, Map<String, dynamic>? headers) async {
     if (headers != null) {
       dioNetworkService.options.headers = headers;
     }
@@ -71,8 +70,11 @@ class NetworkService {
       dioNetworkService.options.headers = headers;
     }
     try {
-      final response = await dioNetworkService.post(endpointUrl,
-          queryParameters: params, data: bodyParams);
+      final response = await dioNetworkService.post(
+        endpointUrl,
+        queryParameters: params,
+        data: bodyParams,
+      );
       return handleResponse(response);
     } on DioException catch (error) {
       String errorBody = "${error.response}";
@@ -133,8 +135,7 @@ class NetworkService {
       case 500:
         throw InternalServerException(response.data.toString());
       default:
-        throw FetchDataException(
-            'Error occured while connecting with Server with StatusCode : ${response.statusCode}');
+        throw FetchDataException('Error occured while connecting with Server with StatusCode : ${response.statusCode}');
     }
   }
 
@@ -202,9 +203,7 @@ class NetworkService {
       throw BadRequestException(errorMsg);
     } else if (errorMsg.contains("unauthorized device.")) {
       throw UnauthorisedException(errorMsg);
-    } else if (errorMsg.contains("Access token expired") ||
-        errorMsg.contains("Invalid access token") ||
-        errorMsg.contains("invalid_token")) {
+    } else if (errorMsg.contains("Access token expired") || errorMsg.contains("Invalid access token") || errorMsg.contains("invalid_token")) {
       throw AccessTokenExpiredException("Access token expired");
     } else {
       throw AppException(errorMsg);

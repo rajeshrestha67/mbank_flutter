@@ -96,7 +96,7 @@ class TopupPage extends StatefulWidget {
 class _TopupPageState extends State<TopupPage> {
   late CategoryDetails categoryDetails;
   late Services service;
-  Details? recentTransactionDetails;
+  RecentTransactionDetails? recentTransactionDetails;
 
   List<Services> serviceDetailList = [];
   late Map<String, String> topUpParams;
@@ -203,15 +203,17 @@ class _TopupPageState extends State<TopupPage> {
           padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Padding(
             padding: const EdgeInsets.all(halfPadding),
-            child: Column(
-              children: [
-                inputFieldLayout(context),
-                const SizedBox(height: halfMargin),
-                RecentTransactionView(
-                  recentTransactionPojo: RecentTransactionPojo(serviceOf: "SERVICE", associatedId: categoryDetails.id),
-                  recentTransactionItem: recentItem,
-                )
-              ],
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  inputFieldLayout(context),
+                  const SizedBox(height: halfMargin),
+                  RecentTransactionView(
+                    recentTransactionPojo: RecentTransactionPojo(serviceOf: "SERVICE", associatedId: categoryDetails.id),
+                    recentTransactionItem: recentItem,
+                  )
+                ],
+              ),
             ),
           ),
         )
@@ -251,7 +253,6 @@ class _TopupPageState extends State<TopupPage> {
       padding: const EdgeInsets.all(10.0),
       child: Container(
         color: Theme.of(context).colorScheme.secondary,
-        height: 100,
         child: AccountSpinnerView(
           onAccountSelected: (AccountDetail accountDetails) {
             //setState(() {
@@ -276,6 +277,7 @@ class _TopupPageState extends State<TopupPage> {
           const SizedBox(height: 5),
           //Textfield and contact access icon
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               mobileNumberField(),
               const SizedBox(width: 5),
@@ -640,27 +642,7 @@ class _TopupPageState extends State<TopupPage> {
     Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (BuildContext context) => const Dashboard()), (Route<dynamic> route) => false);
   }
 
-  Widget recentTransactionView() {
-    return Padding(
-      padding: const EdgeInsets.all(10.0),
-      child: Container(
-        height: 500,
-        margin: const EdgeInsets.only(left: 5.0, right: 5.0, bottom: 10.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              AppLocalizations.of(context)!.recentTransactions,
-              style: const TextStyle(fontFamily: Strings.fontFamily),
-            ),
-            const Divider(color: Colors.black)
-          ],
-        ),
-      ),
-    );
-  }
-
-  void recentItem(Details item) {
+  void recentItem(RecentTransactionDetails item) {
     setState(() {
       showServicesTypes = true;
       showAmountView = true;

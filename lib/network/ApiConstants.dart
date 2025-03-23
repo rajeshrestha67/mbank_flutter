@@ -34,10 +34,8 @@ class ApiConstants {
   static String offerAndServices = "get/serviceapp";
   static String revenueDetails = "api/governmentpayment/revenueDetail";
   static String qrMerchantLists = "get/qPayMerchantDetails";
-  static String dataPackPackage =
-      "api/data_pack/packages"; //params: "service_identifier"
-  static String dataPackPay =
-      "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin
+  static String dataPackPackage = "api/data_pack/packages"; //params: "service_identifier"
+  static String dataPackPay = "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin
   static String feedbackSuggestion = "api/addSuggestionBox";
   static String feedbackSubmitContactUs = "submitcontactus";
   static String serviceApp = "get/serviceapp"; // header client = clientId;
@@ -69,9 +67,10 @@ class ApiConstants {
   static String customerResetVerify = "/customer/reset/verify"; //verify otp on forgot password
   static String customerResetSetPin = "/customer/reset/setPin"; //set new mPin
 
-static String neaCounters = "get/neaofficecode";
+  static String neaCounters = "get/neaofficecode";
+  static String neaBill = "api/getneabill";
+  static String neaPay = "api/neapay";
 }
-
 
 class UatCreds {
   // static String baseUrl = "http://172.16.55.3:9091/";

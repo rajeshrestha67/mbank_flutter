@@ -44,6 +44,8 @@ class Palette {
   static const Color ltGrey = Color(0xFFd3d3d3);
 
   static const Color borderColor = Color(0xFF8A8A8A);
+  static const Color dividerColor = Color(0x1F000000);
+
 
   static const Color iconBackground = Color(0xFFF9F7FD);
 

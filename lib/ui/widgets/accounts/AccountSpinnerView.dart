@@ -2,7 +2,9 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/constants/AccountType.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountEvent.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountRepository.dart';
 
@@ -20,8 +22,7 @@ typedef OnAccountSelected = void Function(AccountDetail accountDetails);
 class AccountSpinnerView extends StatefulWidget {
   final OnAccountSelected onAccountSelected;
 
-  const AccountSpinnerView({Key? key, required this.onAccountSelected})
-      : super(key: key);
+  const AccountSpinnerView({Key? key, required this.onAccountSelected}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _AccountSelectorView();
@@ -46,20 +47,12 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider<AccountRepository>(
-          create: (context) => AccountRepository(),
-        ),
+        RepositoryProvider<AccountRepository>(create: (context) => AccountRepository()),
       ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider<AccountBloc>(
-            create: (context) => AccountBloc(
-                accountRepository: context.read<AccountRepository>())
-              //   ..add(FetchAccount()))
-              ..add(
-                FetchCustomerDetails(),
-              ),
-          ),
+              create: (context) => AccountBloc(accountRepository: context.read<AccountRepository>())..add(FetchCustomerDetails())),
         ],
         child: spinner(),
       ),
@@ -67,15 +60,15 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
   }
 
   Widget spinner() {
-    return BlocBuilder<AccountBloc, ApiResponseState>(
+    return BlocBuilder<AccountBloc, GlobalApiResponseState>(
       builder: (context, state) {
-        if (state.status == Status.loading) {
+        if (state.status == GlobalApiStatus.loading) {
           //return const CircularProgressIndicator();
           return Container();
-        } else if (state.status == Status.completed) {
-          return accountSpinnerView(state.data);
-        } else if (state.status == Status.error) {
-          return const Text("There is an error");
+        } else if (state.status == GlobalApiStatus.completed) {
+          return accountView(state.data);
+        } else if (state.status == GlobalApiStatus.error) {
+          return Container();
         } else {
           return Container();
         }
@@ -83,11 +76,8 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
     );
   }
 
-  // Widget accountSpinnerView(List<AccountDetail> accountDetailsList) {
-  Widget accountSpinnerView(CustomerDetails customerDetails) {
-    List<AccountDetail> accountDetailsList =
-        customerDetails.accountDetail ?? [];
-
+  Widget accountView(CustomerDetails customerDetails) {
+    List<AccountDetail> accountDetailsList = customerDetails.accountDetail ?? [];
     List<String> accountNumberList = [];
 
     for (var element in accountDetailsList) {
@@ -102,54 +92,49 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
       widget.onAccountSelected(selectedAccount);
     }
     return Container(
-      height: 90,
-      // margin: const EdgeInsets.symmetric(vertical: 10.0),
+      // height: 90,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(accountSpinnerCardRadius),
-        color: Theme.of(context).colorScheme.primary,
+        border: Border.all(color: Palette.black, width: 1),
+        color: Palette.white,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          accountFirstColumn(),
-          Expanded(
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton2(
-                value: selectAccountValue,
-                isExpanded: true,
-                items: accountNumberList.map((String item) {
-                  return DropdownMenuItem(
-                    value: item,
-                    child: Text(
-                      item,
-                      style: const TextStyle(
-                          color: Palette.white,
-                          fontSize: regularTextSize,
-                          fontFamily: Strings.fontFamily,
-                          fontWeight: FontWeight.w600),
-                    ),
-                  );
-                }).toList(),
-                onChanged: (String? newValue) {
-                  setState(
-                    () {
-                      selectAccountValue = newValue!;
-                      selectedAccount = accountDetailsList[
-                          accountNumberList.indexOf(newValue)];
-                      widget.onAccountSelected(selectedAccount);
-                    },
-                  );
-                },
-                dropdownStyleData: DropdownStyleData(
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).primaryColor,
-                    borderRadius: BorderRadius.circular(16),
+          Padding(
+            padding: const EdgeInsets.only(left: halfPadding, top: halfPadding, right: halfPadding),
+            child: balanceAndAccountTypeView(),
+          ),
+          DropdownButtonHideUnderline(
+            child: DropdownButton2(
+              value: selectAccountValue,
+              isExpanded: true,
+              items: accountNumberList.map((String item) {
+                return DropdownMenuItem(
+                  value: item,
+                  child: Text(
+                    item,
+                    style: regularTextStyle(Palette.black, true),
                   ),
-                ),
-                iconStyleData: const IconStyleData(
-                  iconEnabledColor: Colors.white,
+                );
+              }).toList(),
+              onChanged: (String? newValue) {
+                setState(
+                  () {
+                    selectAccountValue = newValue!;
+                    selectedAccount = accountDetailsList[accountNumberList.indexOf(newValue)];
+                    widget.onAccountSelected(selectedAccount);
+                  },
+                );
+              },
+              dropdownStyleData: DropdownStyleData(
+                decoration: BoxDecoration(
+                  color: Palette.textColor,
+                  borderRadius: BorderRadius.circular(16),
                 ),
               ),
+              iconStyleData: const IconStyleData(iconEnabledColor: Colors.white),
+              style: regularTextStyle(Palette.textColor, false),
             ),
           ),
         ],
@@ -157,37 +142,25 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
     );
   }
 
-  Widget accountFirstColumn() {
+  Widget balanceAndAccountTypeView() {
     return Expanded(
       child: Container(
-        margin: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0),
         child: Row(
           children: [
             Expanded(
               child: Row(
                 children: [
-                  SizedBox(
-                    width: 130,
-                    child: Text(
-                      _isObscure
-                          ? Strings.balanceInvisible
-                          : "${Strings.currency} ${selectedAccount.availableBalance!}",
-                      style: const TextStyle(
-                          color: Palette.white,
-                          fontSize: mediumTextSize,
-                          fontFamily: Strings.fontFamily,
-                          fontWeight: FontWeight.w500),
-                    ),
+                  Text(
+                    _isObscure ? Strings.balanceInvisible : "${Strings.currency} ${selectedAccount.availableBalance!}",
+                    style: regularTextStyle(Palette.textColor, true),
                   ),
-                  const SizedBox(
-                    width: 5,
-                  ),
+                  const SizedBox(width: 5),
                   GestureDetector(
                     onTap: toggleObscure,
                     child: Icon(
                       iconData,
                       size: 20,
-                      color: Palette.white,
+                      color: Palette.textColor,
                     ),
                   ),
                 ],
@@ -198,11 +171,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                 padding: const EdgeInsets.only(left: 10.0, right: 10.0),
                 child: Text(
                   AppLocalizations.of(context)!.primary,
-                  style: const TextStyle(
-                      color: Palette.white,
-                      fontSize: regularTextSize,
-                      fontFamily: Strings.fontFamily,
-                      fontWeight: FontWeight.bold),
+                  style: regularTextStyle(Palette.textColor, true),
                 ),
               ),
             ),

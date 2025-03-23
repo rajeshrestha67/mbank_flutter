@@ -11,14 +11,12 @@ extension extString on String {
   }
 
   bool get isValidName {
-    final nameRegExp =
-        new RegExp(r"^\s*([A-Za-z]{1,}([\.,] |[-']| ))+[A-Za-z]+\.?\s*$");
+    final nameRegExp = new RegExp(r"^\s*([A-Za-z]{1,}([\.,] |[-']| ))+[A-Za-z]+\.?\s*$");
     return nameRegExp.hasMatch(this);
   }
 
   bool get isValidPassword {
-    final passwordRegExp = RegExp(
-        r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\><*~]).{8,}/pre>');
+    final passwordRegExp = RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\><*~]).{8,}/pre>');
     return passwordRegExp.hasMatch(this);
   }
 
@@ -37,11 +35,12 @@ extension extString on String {
     String fourHexDigits() => random.nextInt(0x10000).toRadixString(16).padLeft(4, '0');
 
     return '${fourHexDigits()}${fourHexDigits()}-' // 8 hex digits
-        '${fourHexDigits()}-'                   // 4 hex digits
-        '4${fourHexDigits().substring(1)}-'     // 4 hex digits, starting with '4' for UUID version 4
+        '${fourHexDigits()}-' // 4 hex digits
+        '4${fourHexDigits().substring(1)}-' // 4 hex digits, starting with '4' for UUID version 4
         '${['8', '9', 'a', 'b'][random.nextInt(4)]}${fourHexDigits().substring(1)}-' // variant bits
         '${fourHexDigits()}${fourHexDigits()}${fourHexDigits()}'; // 12 hex digits
   }
+
   String getLetterInitials() {
     List<String> nameParts = trim().split(" ");
     if (nameParts.isEmpty) return "";

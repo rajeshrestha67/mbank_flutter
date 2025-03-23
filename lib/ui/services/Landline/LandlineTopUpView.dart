@@ -298,7 +298,7 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
     }
     return true;
   }
-  void recentItem(Details item) {
+  void recentItem(RecentTransactionDetails item) {
     setState(() {
       numberController.text = item.serviceTo.toString();
       amountController.text = item.amount.toString();

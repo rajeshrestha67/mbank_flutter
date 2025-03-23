@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LimitResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 
 import '../../configs/Dimens.dart';
@@ -122,11 +123,10 @@ class _AmountLimitViewPageState extends State<AmountLimitViewPage> {
   }
 
   // Listener for Customer details state changes
-  void _onCustomDetailsStateChange(BuildContext context, ApiResponseState state) {
-    AppLog.d("CustomerState123", "State: ${state.status}");
-    if (state.status == Status.loading) {
+  void _onCustomDetailsStateChange(BuildContext context, GlobalApiResponseState state) {
+    if (state.status == GlobalApiStatus.loading) {
       AppLog.d("CustomerState", "Loading customer details...");
-    } else if (state.status == Status.completed) {
+    } else if (state.status == GlobalApiStatus.completed) {
       AppLog.d("CustomerState123", "Completed with data: ${state.data}");
       if (state.data is CustomerDetails) {
         final fetchCustomerDetails = state.data as CustomerDetails;
@@ -143,7 +143,7 @@ class _AmountLimitViewPageState extends State<AmountLimitViewPage> {
           AppLog.d("CustomerState123", "Account details are null");
         }
       }
-    } else if (state.status == Status.error) {
+    } else if (state.status == GlobalApiStatus.error) {
       Toastutils.showToast("Error fetching customer data: ${state.message}");
     }
   }
@@ -169,7 +169,7 @@ class _AmountLimitViewPageState extends State<AmountLimitViewPage> {
                 BlocListener<AmountLimitBloc, ApiResponseState>(
                   listener: _onAccountStateChange,
                 ),
-                BlocListener<AccountBloc, ApiResponseState>(
+                BlocListener<AccountBloc, GlobalApiResponseState>(
                   listener: _onCustomDetailsStateChange,
                 ),
               ],

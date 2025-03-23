@@ -4,6 +4,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/Extensions.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
+import 'package:mbank_app_flutter/ui/services/nea/model/NeaCountersResponse.dart';
 
 class GenericSearchListItem<T> extends StatelessWidget {
   final T item;
@@ -15,15 +16,18 @@ class GenericSearchListItem<T> extends StatelessWidget {
     if (item is KhanepaniGetCounterResponseDetails) {
       final details = item as KhanepaniGetCounterResponseDetails;
       return displayView(details.name ?? '');
-    }else if (item is SelectMonthModelPojo){
+    } else if (item is SelectMonthModelPojo) {
       final details = item as SelectMonthModelPojo;
       return displayView(details.name ?? '');
-    }
-    else {
+    } else if (item is NeaCountersDetails) {
+      final details = item as NeaCountersDetails;
+      return displayView(details.office ?? '');
+    } else {
       return const SizedBox.shrink(); // Handle unknown types
     }
   }
-  Widget displayView(String name){
+
+  Widget displayView(String name) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Row(
@@ -40,7 +44,7 @@ class GenericSearchListItem<T> extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 8,),
+          const SizedBox(width: 8),
           Flexible(
             child: Text(
               name ?? 'No Name',

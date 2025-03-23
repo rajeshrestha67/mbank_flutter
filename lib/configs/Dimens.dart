@@ -1,7 +1,7 @@
 const double extraSmallTextSize = 10;
 const double smallTextSize = 12;
-const double regularTextSize = 13;
-const double ltMediumTextSize = 13;
+const double regularTextSize = 14;
+const double ltMediumTextSize = 14;
 const double semiMediumTextSize = 15;
 const double mediumTextSize = 18;
 const double largeTextSize = 20;
