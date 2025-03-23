@@ -167,7 +167,7 @@ class _BankTransferViewState extends State<BankTransferView> {
               child: Card(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
                 child: Padding(
-                  padding: const EdgeInsets.all(padding),
+                  padding: const EdgeInsets.all(halfPadding),
                   child: SingleChildScrollView(child: inputFormView()),
                 ),
               ),

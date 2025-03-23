@@ -3,50 +3,43 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/dataPack/DataPackPackageResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/DataPackRepository.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/ui/dataPack/bloc/dataPackPackageBloc/dataPackState.dart';
 
 import '../../../../network/apiResponse/dataPack/DataPackPayResponse.dart';
 
 part 'dataPackEvent.dart';
 
-class DataPackBloc extends Bloc<DataPackEvent, ApiResponseState> {
+class DataPackBloc extends Bloc<DataPackEvent, GlobalApiResponseState> {
   final DataPackRepository dataPackRepository;
 
-  DataPackBloc({required this.dataPackRepository}) :
-        super(ApiResponseState.loading("")) {
-    on<FetchDataPackPackage>(fetchDataPackPackage);
-    on<FetchDataPackPayDetails>(fetchDataPackPayDetail);
+  DataPackBloc({required this.dataPackRepository}) : super(const InitialState()) {
+    on<DataPackPackageFetchEvent>(fetchDataPackPackage);
+    on<DataPackPayEvent>(dataPackPayment);
   }
 
-  void fetchDataPackPackage(FetchDataPackPackage event,
-      Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading('loading data package'));
-    AppLog.e('DataPackBloc', 'Loading Data Pack Package');
+  void fetchDataPackPackage(DataPackPackageFetchEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    emitter(const ApiLoadingState());
     var paramsArgs = {
       'service_identifier': event.serviceIdentifier,
     };
-    try{
+    try {
       ApiResult<DataPackPackageResponse> apiResult = await dataPackRepository.fetchDataPackPackage(paramsArgs);
-      apiResult.when(success: (DataPackPackageResponse dataPackPackageResponse) async{
-        emitter(ApiResponseState.completed(dataPackPackageResponse));
-        AppLog.e('DataPackBloc', 'Fetch Successfully');
-      }, failure: (AppException ex) async{
-        emitter(ApiResponseState.error(ex));
-        AppLog.e('DataPackBloc', 'some went wrong \n $ex');
+      apiResult.when(success: (DataPackPackageResponse dataPackPackageResponse) async {
+        emitter(DataPackFetchPackagesSuccessState<DataPackPackageResponse>(data: dataPackPackageResponse));
+      }, failure: (AppException ex) async {
+        emitter(ApiErrorState(exception: ex));
       });
-    } on AppException catch (e){
-      emitter(ApiResponseState.error(e));
-      AppLog.e('DataPackBloc', 'some went wrong \n $e');
+    } on AppException catch (ex) {
+      emitter(ApiErrorState(exception: ex));
     }
-
   }
 
-   fetchDataPackPayDetail(FetchDataPackPayDetails event,
-      Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading('loading Data Pack Pay'));
-    AppLog.e('DataPackPayBloc', 'Loading Data Pack Pay');
+  dataPackPayment(DataPackPayEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    emitter(const ApiLoadingState());
     var paramsArgs = {
       'service_identifier': event.serviceIdentifier,
       'account_number': event.accountNumber,
@@ -60,20 +53,16 @@ class DataPackBloc extends Bloc<DataPackEvent, ApiResponseState> {
       'category': event.category,
       'status': event.status,
     };
-    try{
+    try {
       ApiResult<DataPackPayResponse> apiResult = await dataPackRepository.fetchDataPackPayDetails(paramsArgs, bodyParams);
-      apiResult.when(success: (DataPackPayResponse dataPackPayResponse) async{
-        emitter(ApiResponseState.completed(dataPackPayResponse));
+      apiResult.when(success: (DataPackPayResponse dataPackPayResponse) async {
+        emitter(DataPackPaymentSuccessState<DataPackPayResponse>(data: dataPackPayResponse));
         AppLog.e('DataPackPayBloc', 'Fetch Successfully');
-      }, failure: (AppException ex) async{
-        emitter(ApiResponseState.error(ex));
-        AppLog.e('DataPackPayBloc', 'some went wrong \n $ex');
+      }, failure: (AppException ex) async {
+        emitter(ApiErrorState(exception: ex));
       });
-    } on AppException catch (e){
-      emitter(ApiResponseState.error(e));
-      AppLog.e('DataPackPayBloc', 'some went wrong \n $e');
+    } on AppException catch (ex) {
+      emitter(ApiErrorState(exception: ex));
     }
-
   }
-
 }

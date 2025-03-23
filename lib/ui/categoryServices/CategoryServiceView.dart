@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dart';
+import 'package:mbank_app_flutter/ui/dataPack/DataPackPagkagesView.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
 import 'package:mbank_app_flutter/ui/dataPack/dataPackView.dart';
 import 'package:mbank_app_flutter/ui/revenuePayment/revenuePaymentView.dart';
@@ -100,10 +101,12 @@ class CategoryServiceView extends StatelessWidget {
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TvPaymentFragment.newInstance(serviceDetail)).commit();
         return defaultView();
       case CategoryServiceConstants.ncell_data_pack:
-      //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), DataPackPaymentFragment.newInstance(serviceDetail)).commit();
       case CategoryServiceConstants.ntc_data_pack:
-      //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), DataPackPaymentFragment.newInstance(serviceDetail)).commit();
-        return DataPackView(
+        /*return DataPackView(
+          services: services,
+        );*/
+
+        return DataPackPackagesView(
           services: services,
         );
       case CategoryServiceConstants.credit_card_payment:

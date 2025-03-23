@@ -29,6 +29,7 @@ import '../../../network/apiResponse/RecentTransactionApiResponse.dart';
 
 class LandlineTopUpView extends StatefulWidget {
   final Services services;
+
   const LandlineTopUpView({Key? key, required this.services}) : super(key: key);
 
   @override
@@ -42,9 +43,7 @@ class _LandlineTopUpViewState extends State<LandlineTopUpView> {
       body: SafeArea(
         child: MultiRepositoryProvider(
             providers: [
-              RepositoryProvider<LandlineTopUpRepository>(
-                  create: (context) => LandlineTopUpRepository()
-              ),
+              RepositoryProvider<LandlineTopUpRepository>(create: (context) => LandlineTopUpRepository()),
             ],
             child: MultiBlocProvider(
               providers: [
@@ -54,15 +53,18 @@ class _LandlineTopUpViewState extends State<LandlineTopUpView> {
                   ),
                 )
               ],
-              child:LandlineTopViews(services: widget.services,),
-            )
-        ),
+              child: LandlineTopViews(
+                services: widget.services,
+              ),
+            )),
       ),
     );
   }
 }
+
 class LandlineTopViews extends StatefulWidget {
   final Services services;
+
   const LandlineTopViews({Key? key, required this.services}) : super(key: key);
 
   @override
@@ -91,6 +93,7 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
     super.initState();
     services = widget.services;
   }
+
   void dispose() {
     // Step 2: Dispose of the TextEditingController
     numberController.dispose();
@@ -109,7 +112,7 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
           LoadingDialog.hide(context);
           if (state is LandLineTopUpApiSuccessState<DefaultResponse>) {
             final response = state.data;
-            if (response != null){
+            if (response != null) {
               navigateToSuccesView(response);
             }
           }
@@ -123,13 +126,13 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
       child: formView(),
     );
   }
-  Widget formView(){
+
+  Widget formView() {
     return Stack(
       children: [
         CurvedToolBar(titleName: services.service),
         Padding(
-          padding:
-          const EdgeInsets.only(top: curvedToolbarBottomMargin),
+          padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Padding(
             padding: const EdgeInsets.all(halfPadding),
             child: SingleChildScrollView(
@@ -142,12 +145,9 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
                       child: SingleChildScrollView(child: inputFormView()),
                     ),
                   ),
-                  SizedBox(height: halfMargin,),
+                  SizedBox(height: halfMargin),
                   RecentTransactionView(
-                    recentTransactionPojo: RecentTransactionPojo(
-                        serviceOf: "SERVICE",
-                        associatedId: services.id
-                    ),
+                    recentTransactionPojo: RecentTransactionPojo(serviceOf: "SERVICE", associatedId: services.id),
                     recentTransactionItem: recentItem,
                   )
                 ],
@@ -158,8 +158,8 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
       ],
     );
   }
-  Widget inputFormView() {
 
+  Widget inputFormView() {
     return Form(
       key: formKey,
       child: Column(
@@ -191,8 +191,7 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
                 child: Container(
                   height: 48,
                   width: 45,
-                  decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primary, borderRadius: const BorderRadius.all(Radius.circular(8))),
+                  decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary, borderRadius: const BorderRadius.all(Radius.circular(8))),
                   child: Center(
                     child: Image.asset(
                       'assets/icons/ic_new_phonebook.png',
@@ -214,6 +213,7 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
       ),
     );
   }
+
   void _onNumberSelected(String selectedNumber) {
     setState(() {
       this.numberController.text = selectedNumber;
@@ -229,8 +229,7 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
             localizations.service: "${services.service}",
             localizations.accountNo: selectedAccount.mainCode!,
             localizations.mobileNumber: numberController.text,
-            localizations.amount:
-            "${localizations.currency} ${amountController.text}",
+            localizations.amount: "${localizations.currency} ${amountController.text}",
           };
           showGeneralDialog(
             context: context,
@@ -242,9 +241,7 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
                 sizeFactor: a1,
                 child: ConfirmDataView(
                   key: const ObjectKey("Confirm data"),
-                  title: (services.service != null)
-                      ? services.service!
-                      : "",
+                  title: (services.service != null) ? services.service! : "",
                   data: data,
                   confirmed: proceed,
                 ),
@@ -256,25 +253,26 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
       // ),
     );
   }
+
   void proceed(bool confirmed) {
     if (confirmed) {
       Navigator.push(
         context,
-        MaterialPageRoute(
-            builder: (context) =>
-                PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
+        MaterialPageRoute(builder: (context) => PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
       );
     }
   }
+
   void mPinAuthenticated(String mPin) {
     context.read<LandlineTopUpBloc>().add(LandlineTopupRequest(
-      servicesIdentifier: services.uniqueIdentifier.toString(),
-      amount: amountController.text,
-      mobileNumber: numberController.text,
-      accountNumber: selectedAccount.accountNumber!,
-      mPin: mPin,
-    ));
+          servicesIdentifier: services.uniqueIdentifier.toString(),
+          amount: amountController.text,
+          mobileNumber: numberController.text,
+          accountNumber: selectedAccount.accountNumber!,
+          mPin: mPin,
+        ));
   }
+
   void navigateToSuccesView(DefaultResponse response) {
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       String message = response.message ?? "";
@@ -292,21 +290,24 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
       );
     }));
   }
+
   bool validateData() {
     if (!formKey.currentState!.validate()) {
       return false;
     }
     return true;
   }
+
   void recentItem(RecentTransactionDetails item) {
     setState(() {
       numberController.text = item.serviceTo.toString();
       amountController.text = item.amount.toString();
     });
   }
+
   Widget phoneNumberField() {
     return AppTextField(
-      label:services.labelName ?? "Phone Number",
+      label: services.labelName ?? "Phone Number",
       keyboardType: TextInputType.number,
       controller: numberController,
       maxLines: 1,
@@ -324,9 +325,10 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
       // },
     );
   }
+
   Widget amountField() {
     return AppTextField(
-      label:localizations.amount,
+      label: localizations.amount,
       keyboardType: TextInputType.number,
       controller: amountController,
       maxLines: 1,
