@@ -13,3 +13,8 @@ class FetchCustomerDetails extends AccountEvent{
   @override
   List<Object?> get props => [];
 }
+
+class FetchCustomerDetailsFromDB extends AccountEvent{
+  @override
+  List<Object?> get props => [];
+}

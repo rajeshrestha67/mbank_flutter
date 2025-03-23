@@ -5,16 +5,16 @@ abstract class DataPackEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class FetchDataPackPackage extends DataPackEvent {
+class DataPackPackageFetchEvent extends DataPackEvent {
   final String serviceIdentifier;
 
-  FetchDataPackPackage({required this.serviceIdentifier});
+  DataPackPackageFetchEvent({required this.serviceIdentifier});
 
   @override
   List<Object?> get props => [];
 }
 
-class FetchDataPackPayDetails extends DataPackEvent{
+class DataPackPayEvent extends DataPackEvent{
   final String? serviceIdentifier;
   final String? accountNumber;
   final String? mobileNumber;
@@ -26,7 +26,7 @@ class FetchDataPackPayDetails extends DataPackEvent{
   final String? category;
   final String? status;
 
-  FetchDataPackPayDetails({
+  DataPackPayEvent({
     this.serviceIdentifier,
     this.accountNumber,
     this.mobileNumber,

@@ -25,6 +25,7 @@ class AccountBloc extends Bloc<AccountEvent, GlobalApiResponseState> {
   AccountBloc({required this.accountRepository}) : super(const InitialState()) {
     on<FetchAccount>(fetchAccount);
     on<FetchCustomerDetails>(fetchCustomerDetails);
+    on<FetchCustomerDetailsFromDB>(fetchCustomerDetailsFromDB);
   }
 
   fetchAccount(FetchAccount event, Emitter<GlobalApiResponseState> emitter) async {
@@ -66,6 +67,18 @@ class AccountBloc extends Bloc<AccountEvent, GlobalApiResponseState> {
       }, failure: (AppException ex) async {
         emitter(ApiErrorState(exception: ex));
       });
+    } on AppException catch (ex) {
+      emitter(ApiErrorState(exception: ex));
+    }
+  }
+
+  fetchCustomerDetailsFromDB(FetchCustomerDetailsFromDB event, Emitter<GlobalApiResponseState> emitter) async {
+    try {
+      ///Load from database
+      CustomerDetails? customerDetails = await accountRepository.getCustomerDetailsFromDB();
+      if (customerDetails != null) {
+        emitter(FetchCustomerDetailsSuccessState<CustomerDetails>(data: customerDetails));
+      }
     } on AppException catch (ex) {
       emitter(ApiErrorState(exception: ex));
     }

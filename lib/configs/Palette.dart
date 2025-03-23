@@ -16,6 +16,7 @@ class Palette {
 
   static const Color textColor = Color(0xFF555555);
   static const Color textColorBlack = Color(0xFF000000);
+  static const Color textColorWhite = Color(0xFFFFFFFF);
   static const Color secondaryTextColor = Color(0xFF9d9d9d);
   static const Color hintTextColor = Color(0xFF9d9d9d);
 

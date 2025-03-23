@@ -52,7 +52,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
       child: MultiBlocProvider(
         providers: [
           BlocProvider<AccountBloc>(
-              create: (context) => AccountBloc(accountRepository: context.read<AccountRepository>())..add(FetchCustomerDetails())),
+              create: (context) => AccountBloc(accountRepository: context.read<AccountRepository>())..add(FetchCustomerDetailsFromDB())),
         ],
         child: spinner(),
       ),

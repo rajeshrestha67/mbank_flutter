@@ -36,33 +36,31 @@ class _CategoryServiceListViewState extends State<CategoryServiceListView> {
     localizations = context.localizations;
     return Scaffold(
       body: SafeArea(
-        child: Container(
-          child: Stack(
-            children: [
-              CurvedToolBar(titleName: widget.title),
-              Padding(
-                padding: const EdgeInsets.only(left: halfPadding, right: halfPadding, top: curvedToolbarBottomMargin),
-                child: Card(
-                  child: Column(
-                    children: [
-                      const SizedBox(height: margin),
-                      searchView(),
-                      const SizedBox(height: halfMargin),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: Card(
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
-                            child: loadServiceList(context),
-                          ),
+        child: Stack(
+          children: [
+            CurvedToolBar(titleName: widget.title),
+            Padding(
+              padding: const EdgeInsets.only(left: halfPadding, right: halfPadding, top: curvedToolbarBottomMargin),
+              child: Card(
+                child: Column(
+                  children: [
+                    const SizedBox(height: margin),
+                    searchView(),
+                    const SizedBox(height: halfMargin),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Card(
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
+                          child: loadServiceList(context),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              )
-            ],
-          ),
+              ),
+            )
+          ],
         ),
       ),
     );
@@ -89,8 +87,7 @@ class _CategoryServiceListViewState extends State<CategoryServiceListView> {
       if (query.isEmpty) {
         _filteredServiceList = widget.serviceList;
       } else {
-        _filteredServiceList =
-            widget.serviceList.where((service) => (service.service ?? "").toLowerCase().contains(query.toLowerCase())).toList();
+        _filteredServiceList = widget.serviceList.where((service) => (service.service ?? "").toLowerCase().contains(query.toLowerCase())).toList();
       }
     });
   }
