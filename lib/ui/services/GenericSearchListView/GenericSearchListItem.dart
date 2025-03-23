@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/Extensions.dart';
+import 'package:mbank_app_flutter/ui/services/Broker/Model/BrokerListResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
 import 'package:mbank_app_flutter/ui/services/nea/model/NeaCountersResponse.dart';
@@ -22,6 +23,9 @@ class GenericSearchListItem<T> extends StatelessWidget {
     } else if (item is NeaCountersDetails) {
       final details = item as NeaCountersDetails;
       return displayView(details.office ?? '');
+    } else if (item is BrokerListResponseDetails) {
+      final details = item as BrokerListResponseDetails;
+      return displayView(details.name ?? '');
     } else {
       return const SizedBox.shrink(); // Handle unknown types
     }

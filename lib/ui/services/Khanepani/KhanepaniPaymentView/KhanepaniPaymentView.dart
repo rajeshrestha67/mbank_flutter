@@ -173,13 +173,13 @@ class _KhanepaniPaymentViewsState extends State<KhanepaniPaymentViews> {
           const SizedBox(height: halfMargin),
           Column(
             children: [
-              AppButton(
-                  text: localizations.cancel,
-                  buttonStyle: ButtonStyleEnum.stroke,
-                  onPressed: () {
-                    Navigator.pop(context);
-                  }),
-              const SizedBox(height: halfMargin),
+              // AppButton(
+              //     text: localizations.cancel,
+              //     buttonStyle: ButtonStyleEnum.stroke,
+              //     onPressed: () {
+              //       Navigator.pop(context);
+              //     }),
+              // const SizedBox(height: halfMargin),
               proceedBtn(),
             ],
           )
