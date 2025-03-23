@@ -1,5 +1,5 @@
-class DataPackPackageResponseDetailsPackages {
-  DataPackPackageResponseDetailsPackages({
+class DataPackPackages {
+  DataPackPackages({
       this.code, 
       this.name, 
       this.description, 
@@ -9,7 +9,7 @@ class DataPackPackageResponseDetailsPackages {
       this.subscriberType, 
       this.imagePath,});
 
-  DataPackPackageResponseDetailsPackages.fromJson(dynamic json) {
+  DataPackPackages.fromJson(dynamic json) {
     code = json['code'];
     name = json['name'];
     description = json['description'];

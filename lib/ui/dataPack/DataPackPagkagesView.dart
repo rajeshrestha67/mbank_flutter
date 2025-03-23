@@ -1,27 +1,20 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
-import 'package:mbank_app_flutter/network/apiResponse/dataPack/DataPackPackageResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
-import 'package:mbank_app_flutter/network/repository/DataPackRepository.dart';
+import 'package:mbank_app_flutter/ui/dataPack/repository/DataPackRepository.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
-import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
-import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
-import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
-import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
-import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
-import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
+import 'package:mbank_app_flutter/ui/dataPack/DataPackPurchaseView.dart';
 import 'package:mbank_app_flutter/ui/dataPack/bloc/dataPackPackageBloc/dataPackBloc.dart';
 import 'package:mbank_app_flutter/ui/dataPack/bloc/dataPackPackageBloc/dataPackState.dart';
+import 'package:mbank_app_flutter/ui/dataPack/model/DataPackPackageResponse.dart';
+import 'package:mbank_app_flutter/ui/dataPack/model/DataPackPackages.dart';
 
 class DataPackPackagesView extends StatefulWidget {
   final Services services;
@@ -117,69 +110,20 @@ class _DataPackPackagePageState extends State<DataPackPackagePage> with TickerPr
             labelStyle: semiMediumTextStyle(Palette.textColor, false),
             tabs: categories.map((category) => Tab(text: category)).toList(),
           ),
+          const SizedBox(height: halfPadding),
           Expanded(
             child: TabBarView(
               controller: tabController,
               children: categories.map((category) {
                 final packages = dataPackResponse.details!.packages!.where((package) => package.category == category).toList();
                 final categoryIndex = categories.indexOf(category);
-
                 return ListView.builder(
                   itemCount: packages.length,
                   shrinkWrap: true,
                   physics: const AlwaysScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     final package = packages[index];
-                    return Padding(
-                      padding: const EdgeInsets.all(halfPadding),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          loadImage(package.imagePath),
-                          const SizedBox(width: halfPadding),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  package.name.toString(),
-                                  style: semiMediumTextStyle(Palette.primaryColor, true),
-                                ),
-                                const SizedBox(height: extraSmallPadding),
-                                Text(package.description.toString()),
-                                const SizedBox(height: 4),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          '${context.localizations.currency} ${package.amount.toString()}',
-                                          style: semiMediumTextStyle(Palette.textColorBlack, false),
-                                        ),
-                                        Text(
-                                          'View Details',
-                                          style: semiMediumTextStyle(Palette.hintTextColor, false),
-                                        ),
-                                      ],
-                                    ),
-                                    ElevatedButton(
-                                      style: filledStyle(),
-                                      onPressed: () {},
-                                      child: Text(
-                                        "Buy Now",
-                                        style: semiMediumTextStyle(Palette.textColorWhite, false),
-                                      ),
-                                    )
-                                  ],
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
+                    return dataPackItem(package);
                   },
                 );
               }).toList(),
@@ -210,6 +154,69 @@ class _DataPackPackagePageState extends State<DataPackPackagePage> with TickerPr
       ),
       errorWidget: (context, url, error) => Image.asset(
         'assets/icons/ic_image_placeholder.png',
+      ),
+    );
+  }
+
+  Widget dataPackItem(DataPackPackages package) {
+    return Padding(
+      padding: const EdgeInsets.all(halfPadding),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          loadImage(package.imagePath),
+          const SizedBox(width: padding),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  package.name.toString(),
+                  style: semiMediumTextStyle(Palette.primaryColor, true),
+                ),
+                const SizedBox(height: halfPadding),
+                Text(package.description.toString()),
+                const SizedBox(height: 4),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${context.localizations.currency} ${package.amount.toString()}',
+                          style: semiMediumTextStyle(Palette.textColorBlack, false),
+                        ),
+                        Text(
+                          'View Details',
+                          style: semiMediumTextStyle(Palette.hintTextColor, false),
+                        ),
+                      ],
+                    ),
+                    ElevatedButton(
+                      style: filledStyle(),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => DataPackPurchaseView(
+                              services: widget.services,
+                              dataPackPackage: package,
+                            ),
+                          ),
+                        );
+                      },
+                      child: Text(
+                        "Buy Now",
+                        style: semiMediumTextStyle(Palette.textColorWhite, false),
+                      ),
+                    )
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

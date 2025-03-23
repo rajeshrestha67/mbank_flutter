@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dart';
 import 'package:mbank_app_flutter/ui/dataPack/DataPackPagkagesView.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
-import 'package:mbank_app_flutter/ui/dataPack/dataPackView.dart';
+import 'package:mbank_app_flutter/ui/dataPack/DataPackPurchaseView.dart';
 import 'package:mbank_app_flutter/ui/revenuePayment/revenuePaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/Landline/LandlineTopUpView.dart';
 

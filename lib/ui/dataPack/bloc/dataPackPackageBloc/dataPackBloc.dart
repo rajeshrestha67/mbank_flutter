@@ -1,15 +1,13 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbank_app_flutter/network/apiResponse/dataPack/DataPackPackageResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
-import 'package:mbank_app_flutter/network/repository/DataPackRepository.dart';
+import 'package:mbank_app_flutter/ui/dataPack/repository/DataPackRepository.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/dataPack/bloc/dataPackPackageBloc/dataPackState.dart';
-
-import '../../../../network/apiResponse/dataPack/DataPackPayResponse.dart';
+import 'package:mbank_app_flutter/ui/dataPack/model/DataPackPackageResponse.dart';
+import 'package:mbank_app_flutter/ui/dataPack/model/DataPackPayResponse.dart';
 
 part 'dataPackEvent.dart';
 

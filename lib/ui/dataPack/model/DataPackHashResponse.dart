@@ -1,9 +1,9 @@
-class DataPackPackageResponseDetailsHashResponse {
-  DataPackPackageResponseDetailsHashResponse({
+class DataPackHashResponse {
+  DataPackHashResponse({
       this.resultMessage, 
       this.status,});
 
-  DataPackPackageResponseDetailsHashResponse.fromJson(dynamic json) {
+  DataPackHashResponse.fromJson(dynamic json) {
     resultMessage = json['Result Message'];
     status = json['status'];
   }

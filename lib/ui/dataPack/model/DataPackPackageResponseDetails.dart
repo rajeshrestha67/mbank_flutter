@@ -1,5 +1,5 @@
-import 'DataPackPackageResponseDetailsHashResponse.dart';
-import 'DataPackPackageResponseDetailsPackages.dart';
+import 'DataPackHashResponse.dart';
+import 'DataPackPackages.dart';
 
 class DataPackPackageResponseDetails {
   DataPackPackageResponseDetails({
@@ -7,16 +7,16 @@ class DataPackPackageResponseDetails {
       this.packages,});
 
   DataPackPackageResponseDetails.fromJson(dynamic json) {
-    hashResponse = json['hashResponse'] != null ? DataPackPackageResponseDetailsHashResponse.fromJson(json['hashResponse']) : null;
+    hashResponse = json['hashResponse'] != null ? DataPackHashResponse.fromJson(json['hashResponse']) : null;
     if (json['packages'] != null) {
       packages = [];
       json['packages'].forEach((v) {
-        packages?.add(DataPackPackageResponseDetailsPackages.fromJson(v));
+        packages?.add(DataPackPackages.fromJson(v));
       });
     }
   }
-  DataPackPackageResponseDetailsHashResponse? hashResponse;
-  List<DataPackPackageResponseDetailsPackages>? packages;
+  DataPackHashResponse? hashResponse;
+  List<DataPackPackages>? packages;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

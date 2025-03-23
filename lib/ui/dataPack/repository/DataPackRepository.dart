@@ -1,9 +1,9 @@
-import 'package:mbank_app_flutter/network/apiResponse/dataPack/DataPackPackageResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
-import '../../support/exceptions/AppException.dart';
-import '../ApiConstants.dart';
-import '../apiResponse/dataPack/DataPackPayResponse.dart';
+import 'package:mbank_app_flutter/ui/dataPack/model/DataPackPackageResponse.dart';
+import 'package:mbank_app_flutter/ui/dataPack/model/DataPackPayResponse.dart';
+import '../../../support/exceptions/AppException.dart';
+import '../../../network/ApiConstants.dart';
 
 class DataPackRepository {
   NetworkService networkService = NetworkService();
