@@ -14,29 +14,27 @@ class DataPackPackageFetchEvent extends DataPackEvent {
   List<Object?> get props => [];
 }
 
-class DataPackPayEvent extends DataPackEvent{
-  final String? serviceIdentifier;
-  final String? accountNumber;
-  final String? mobileNumber;
-  final double? amount;
-  final String? mPin;
+class DataPackPayEvent extends DataPackEvent {
+  final String serviceIdentifier;
+  final String accountNumber;
+  final String mobileNumber;
+  final double amount;
+  final String mPin;
 
-  final String? resultMessage;
-  final String? code;
-  final String? category;
-  final String? status;
+  final String code;
+  final String category;
+
+  final DataPackHashResponse hashResponse;
 
   DataPackPayEvent({
-    this.serviceIdentifier,
-    this.accountNumber,
-    this.mobileNumber,
-    this.amount,
-    this.mPin,
-
-    this.resultMessage,
-    this.code,
-    this.category,
-    this.status,
+    required this.serviceIdentifier,
+    required this.accountNumber,
+    required this.mobileNumber,
+    required this.amount,
+    required this.code,
+    required this.category,
+    required this.mPin,
+    required this.hashResponse,
   });
 
   @override

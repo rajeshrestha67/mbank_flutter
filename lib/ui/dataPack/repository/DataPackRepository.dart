@@ -19,7 +19,7 @@ class DataPackRepository {
       return ApiResult.failure(error: e);
     }
   }
-  Future<ApiResult<DataPackPayResponse>> fetchDataPackPayDetails(Map<String, dynamic>? params, Map<String, dynamic>? bodyParams) async {
+  Future<ApiResult<DataPackPayResponse>> dataPackPay(Map<String, dynamic>? params, Map<String, dynamic>? bodyParams) async {
     try {
       final response =
       await networkService.post(ApiConstants.dataPackPay, params, null, bodyParams);

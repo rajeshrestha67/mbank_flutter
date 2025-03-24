@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/dataPack/repository/DataPackRepository.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
@@ -123,7 +124,7 @@ class _DataPackPackagePageState extends State<DataPackPackagePage> with TickerPr
                   physics: const AlwaysScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     final package = packages[index];
-                    return dataPackItem(package);
+                    return dataPackItem(package, dataPackResponse);
                   },
                 );
               }).toList(),
@@ -158,7 +159,7 @@ class _DataPackPackagePageState extends State<DataPackPackagePage> with TickerPr
     );
   }
 
-  Widget dataPackItem(DataPackPackages package) {
+  Widget dataPackItem(DataPackPackages package, DataPackPackageResponse dataPackResponse) {
     return Padding(
       padding: const EdgeInsets.all(halfPadding),
       child: Row(
@@ -196,15 +197,20 @@ class _DataPackPackagePageState extends State<DataPackPackagePage> with TickerPr
                     ElevatedButton(
                       style: filledStyle(),
                       onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => DataPackPurchaseView(
-                              services: widget.services,
-                              dataPackPackage: package,
+                        try {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => DataPackPurchaseView(
+                                services: widget.services,
+                                dataPackPackage: package,
+                                dataPackHashResponse: dataPackResponse.details!.hashResponse!,
+                              ),
                             ),
-                          ),
-                        );
+                          );
+                        } on Exception catch (e) {
+                          AppLog.e("DataPackPackagesView", "Error: $e");
+                        }
                       },
                       child: Text(
                         "Buy Now",

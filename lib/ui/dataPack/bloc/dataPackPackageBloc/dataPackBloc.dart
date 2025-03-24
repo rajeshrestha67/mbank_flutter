@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/ui/dataPack/model/DataPackHashResponse.dart';
 import 'package:mbank_app_flutter/ui/dataPack/repository/DataPackRepository.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
@@ -45,17 +46,15 @@ class DataPackBloc extends Bloc<DataPackEvent, GlobalApiResponseState> {
       'amount': event.amount,
       'mPin': event.mPin,
     };
-    var bodyParams = {
-      'Result Message': event.resultMessage,
-      'code': event.code,
-      'category': event.category,
-      'status': event.status,
-    };
+
+    Map<String, dynamic> body = event.hashResponse.toJson();
+    body["code"] = event.code;
+    body["category"] = event.category;
+
     try {
-      ApiResult<DataPackPayResponse> apiResult = await dataPackRepository.fetchDataPackPayDetails(paramsArgs, bodyParams);
+      ApiResult<DataPackPayResponse> apiResult = await dataPackRepository.dataPackPay(paramsArgs, body);
       apiResult.when(success: (DataPackPayResponse dataPackPayResponse) async {
         emitter(DataPackPaymentSuccessState<DataPackPayResponse>(data: dataPackPayResponse));
-        AppLog.e('DataPackPayBloc', 'Fetch Successfully');
       }, failure: (AppException ex) async {
         emitter(ApiErrorState(exception: ex));
       });

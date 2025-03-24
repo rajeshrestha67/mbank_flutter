@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmView.dart';
@@ -32,8 +33,9 @@ import '../widgets/accounts/AccountSpinnerView.dart';
 class DataPackPurchaseView extends StatefulWidget {
   final Services services;
   final DataPackPackages dataPackPackage;
+  final DataPackHashResponse dataPackHashResponse;
 
-  const DataPackPurchaseView({super.key, required this.services, required this.dataPackPackage});
+  const DataPackPurchaseView({super.key, required this.services, required this.dataPackPackage, required this.dataPackHashResponse});
 
   @override
   State<DataPackPurchaseView> createState() => _DataPackPurchaseViewState();
@@ -56,6 +58,8 @@ class _DataPackPurchaseViewState extends State<DataPackPurchaseView> {
             ],
             child: DataPackViewPage(
               services: widget.services,
+              dataPackPackage: widget.dataPackPackage,
+              dataPackHashResponse: widget.dataPackHashResponse,
             ),
           ),
         ),
@@ -66,8 +70,10 @@ class _DataPackPurchaseViewState extends State<DataPackPurchaseView> {
 
 class DataPackViewPage extends StatefulWidget {
   final Services services;
+  final DataPackPackages dataPackPackage;
+  final DataPackHashResponse dataPackHashResponse;
 
-  const DataPackViewPage({super.key, required this.services});
+  const DataPackViewPage({super.key, required this.services, required this.dataPackPackage, required this.dataPackHashResponse});
 
   @override
   State<DataPackViewPage> createState() => _DataPackViewPageState();
@@ -78,11 +84,6 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
 
   late AccountDetail selectedAccount;
   CustomerDetails? customerDetails;
-  DataPackPackages? selectedDataPackPackage;
-  DataPackHashResponse selectedHashResponse = DataPackHashResponse();
-
-  bool isDataVisible = false;
-  bool showAmountView = false;
 
   TextEditingController mobileNumberTextController = TextEditingController();
 
@@ -120,13 +121,6 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     });
   }
 
-  void resetALl() {
-    setState(() {
-      mobileNumberTextController.clear();
-      isDataVisible = false;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocListener<DataPackBloc, GlobalApiResponseState>(
@@ -144,8 +138,10 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
               String transId = responseData.transactionIdentifier ?? "";
 
               Map<String, String> data = {
-                "Service :": "${widget.services.service}",
-                "Transaction Id :": transId,
+                "Transaction Id": transId,
+                "Service": "${widget.services.service}",
+                "Package": "${widget.dataPackPackage.name}",
+                "Amount": "${context.localizations.currency} ${widget.dataPackPackage.amount}",
               };
 
               Navigator.push(context, MaterialPageRoute(builder: (context) {
@@ -155,8 +151,6 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
                   message: message,
                 );
               }));
-            } else {
-              Toastutils.showToast('Unexpected response data');
             }
             break;
 
@@ -185,22 +179,24 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
           child: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.all(padding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AccountSpinnerView(
-                    onAccountSelected: (AccountDetail accountDetails) {
-                      selectedAccount = accountDetails;
-                    },
-                  ),
-                  const SizedBox(height: margin),
-                  mobileNumberFieldAndContactView(),
-                  const SizedBox(height: margin),
-                  selectDataPackView(),
-                  selectedPackageDetails(),
-                  const SizedBox(height: margin),
-                  proceedBtn(),
-                ],
+              child: Form(
+                key: formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AccountSpinnerView(
+                      onAccountSelected: (AccountDetail accountDetails) {
+                        selectedAccount = accountDetails;
+                      },
+                    ),
+                    const SizedBox(height: margin),
+                    selectedPackageDetails(),
+                    const SizedBox(height: margin),
+                    mobileNumberFieldAndContactView(),
+                    const SizedBox(height: margin),
+                    proceedBtn(),
+                  ],
+                ),
               ),
             ),
           ),
@@ -213,19 +209,25 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     return AppButton(
         text: context.localizations.proceed,
         onPressed: () {
-          if (mobileNumberTextController.text.length != 10) {
-            showMobileNumberErrorDialog('Please enter a valid mobile number');
-          } else {
+          if (validateData()) {
             showConfirmView();
           }
         });
   }
 
+  bool validateData() {
+    if (!formKey.currentState!.validate()) {
+      return false;
+    }
+    return true;
+  }
+
   void showConfirmView() {
     Map<String, String> data = {
-      "Service Name": widget.services.service ?? "",
       "Account Number": selectedAccount.accountNumber ?? "",
-      "Amount":"some amount",
+      "Service Name": widget.services.service ?? "",
+      "Package": widget.dataPackPackage.name ?? "",
+      "Amount": "${context.localizations.currency} ${widget.dataPackPackage.amount}",
     };
 
     Navigator.push(context, MaterialPageRoute(builder: (context) {
@@ -247,7 +249,7 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            mobileNumberField(),
+            Expanded(child: mobileNumberField()),
             const SizedBox(width: 5),
             selfMobileNumberIcon(),
           ],
@@ -257,29 +259,19 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
   }
 
   Widget mobileNumberField() {
-    return Expanded(
-      child: AppTextField(
-        label: context.localizations.mobileNumber,
-        keyboardType: TextInputType.number,
-        controller: mobileNumberTextController,
-        maxLines: 1,
-        formFieldKey: mobileNumberKey,
-        onChanged: (value) {
-          setState(() {
-            if (value.isNotEmpty) {
-              showAmountView = true;
-            } else {
-              showAmountView = false;
-            }
-          });
-        },
-        validator: (value) {
-          if (value == null || value.isEmpty) {
-            return context.localizations.mobileNumberIsRequired;
-          }
-          return null;
-        },
-      ),
+    return AppTextField(
+      label: context.localizations.mobileNumber,
+      keyboardType: TextInputType.number,
+      controller: mobileNumberTextController,
+      maxLines: 1,
+      formFieldKey: mobileNumberKey,
+      onChanged: (value) {},
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return context.localizations.mobileNumberIsRequired;
+        }
+        return null;
+      },
     );
   }
 
@@ -287,8 +279,7 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     return GestureDetector(
       onTap: () {
         setState(() {
-          mobileNumberTextController.text = customerDetails?.mobileNumber ?? "";
-          showAmountView = true;
+          mobileNumberTextController.text = customerDetails?.mobileNumber ?? "123";
         });
       },
       child: Container(
@@ -308,47 +299,34 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     );
   }
 
-  Widget selectDataPackView() {
-    return Container();
-    /* return GestureDetector(
-      onTap: () {
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => DataPackPackageList(
-              hashResponseCallBack: onHashResponse,
-              dataPackCallBack: onDataPackSelected,
-              serviceIdentifier: widget.services.uniqueIdentifier!,
-            ),
-          ),
-        );
-      },
-      child: AppSpinner(title: selectedDataPackPackage?.name ?? "Select package"),
-    );*/
-  }
-
   Widget selectedPackageDetails() {
-    return Padding(
-      padding: const EdgeInsets.only(left: doublePadding, bottom: doublePadding),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Visibility(
-            visible: isDataVisible,
-            child: Text("selectedDataPackPackage.description.toString()"),
-          ),
-          const SizedBox(height: 8),
-          const SizedBox(height: 8),
-          Visibility(
-            visible: isDataVisible,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    return Card(
+      color: Palette.backgroundColor,
+      child: Padding(
+        padding: const EdgeInsets.all(halfPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Payment Amount:'),
-                Text("some amount Rs."),
+                Text("Package Name", style: regularTextStyle(Palette.textColor, false)),
+                Expanded(
+                  child: Text(textAlign: TextAlign.right, widget.dataPackPackage.name ?? "", style: regularTextStyle(Palette.textColorBlack, true)),
+                ),
               ],
             ),
-          ),
-        ],
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(context.localizations.amount, style: regularTextStyle(Palette.textColor, false)),
+                const SizedBox(height: halfPadding),
+                Text("${context.localizations.currency} ${widget.dataPackPackage.amount}", style: regularTextStyle(Palette.textColorBlack, true)),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -362,74 +340,8 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     }
   }
 
-  void showErrorMessageDialog() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          content: const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Icon(
-                Icons.warning,
-                size: 40,
-              ),
-              Text(
-                'Fill the given details',
-                style: TextStyle(fontSize: 20),
-              ),
-            ],
-          ),
-          actions: <Widget>[
-            TextButton(
-              child: const Text('OK'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  void showMobileNumberErrorDialog(String errorMessage) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          content: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Icon(
-                Icons.warning,
-                size: 40,
-              ),
-              const SizedBox(
-                width: 50,
-              ),
-              Expanded(
-                  child: Text(
-                errorMessage,
-                style: const TextStyle(fontSize: 20),
-              )),
-            ],
-          ),
-          actions: <Widget>[
-            TextButton(
-              child: const Text('OK'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   void proceedToAuthorization(bool confirmed) {
-    if(confirmed){
+    if (confirmed) {
       Navigator.push(
         context,
         MaterialPageRoute(
@@ -439,30 +351,18 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     }
   }
 
-  void mPinReceived(String mPinData) {
-    AppLog.i(tag, "mPin on callback: $mPinData");
-
-    if (selectedHashResponse.status == "success") {
-      dataPackRequest(mPinData);
-    } else {
-      AppLog.e("Data Pack View", "DataPackPackageResponse is null");
-    }
-  }
-
-  void dataPackRequest(String mPin) {
-    /*Navigator.pop(context);
+  void mPinReceived(String mPin) {
     context.read<DataPackBloc>().add(
           DataPackPayEvent(
             serviceIdentifier: widget.services.uniqueIdentifier!,
             accountNumber: selectedAccount.accountNumber!,
-            mobileNumber: mobileNumber,
-            amount: selectedDataPackPackage.amount,
+            mobileNumber: mobileNumberTextController.text.toString(),
+            amount: widget.dataPackPackage.amount ?? 0.0,
+            code: widget.dataPackPackage.code ?? "",
+            category: widget.dataPackPackage.category ?? "",
             mPin: mPin,
-            resultMessage: selectedHashResponse.resultMessage,
-            code: selectedDataPackPackage.code,
-            category: selectedDataPackPackage.category,
-            status: selectedHashResponse.status,
+            hashResponse: widget.dataPackHashResponse,
           ),
-        );*/
+        );
   }
 }
