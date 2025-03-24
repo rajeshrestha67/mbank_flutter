@@ -9,10 +9,12 @@ import 'package:mbank_app_flutter/network/apiResponse/RecentTransactionApiRespon
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/ButtonStyle.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
@@ -44,7 +46,7 @@ class BrokerView extends StatefulWidget {
 class _BrokerViewState extends State<BrokerView> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScaffoldWrapper(
       body: SafeArea(
         child: MultiRepositoryProvider(
             providers: [
@@ -119,8 +121,8 @@ class _BrokerViewsState extends State<BrokerViews> {
         if (state.status == GlobalApiStatus.loading) {
           LoadingDialog.show(context, key: UniqueKey());
         } else if (state.status == GlobalApiStatus.completed) {
+          LoadingDialog.hide(context);
           if (state is BrokerPaymentApiSuccessState<DefaultResponse>) {
-            LoadingDialog.hide(context);
             final response = state.data;
             if (response != null){
               successfullView(response);
@@ -128,9 +130,8 @@ class _BrokerViewsState extends State<BrokerViews> {
           }else if (state is BrokerServiceChargeApiSuccessState<DefaultResponse>) {
             final response = state.data;
             if (response != null){
-              // setState(() {
                 serviceCharge = response.doubleDetails.toString();
-              // });
+                showConfirmView(response.doubleDetails.toString());
             }
           }
         } else if (state.status == GlobalApiStatus.error) {
@@ -212,12 +213,13 @@ class _BrokerViewsState extends State<BrokerViews> {
       text:  context.localizations.proceed,
       onPressed: () async {
         if (validateData()) {
-          showConfirmView();
+            context.read<BrokerPaymentBloc>().add(BrokerServiceChargeEventRequest(amount: amountController.text.toString(),code:
+            selectedBrokerList?.code ?? ""));
         }
       },
     );
   }
-  void showConfirmView() {
+  void showConfirmView(String charge) {
     Map<String, String> data = {
       "Service Name": services.service ?? "",
       "Account Number": selectedAccount.mainCode ?? "",
@@ -226,19 +228,19 @@ class _BrokerViewsState extends State<BrokerViews> {
       "Client Id": clientIdController.text ?? "",
       "Mobile Number": mobileNumberController.text ?? "",
       "Amount":"${context.localizations.currency} ${amountController.text.toString()}",
-      'Charge': "${context.localizations.currency} ${serviceCharge}",
+      'Charge': "${context.localizations.currency} ${charge}",
       "Remarks": remarksController.text.toString()
     };
     final String message = context.localizations.doYouWantToContinue;
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
-      return ConfirmView(
-        key: const ObjectKey("Confirm data"),
-        title: "Confirmation",
-        message: message,
-        data: data,
-        confirmed: proceedToAuthorization,
-      );
-    }));
+    navigateToPage(
+        context,
+        ConfirmView(
+          key: const ObjectKey("Confirm data"),
+          title: "Confirmation",
+          message: message,
+          data: data,
+          confirmed: proceedToAuthorization,
+        ));
   }
   void proceedToAuthorization(bool confirmed) {
     if (confirmed) {
@@ -265,24 +267,22 @@ class _BrokerViewsState extends State<BrokerViews> {
     }
   }
   void successfullView(DefaultResponse responseData){
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
-      String message = responseData.message ?? "";
-      String transId = responseData.detail_TransactionIdentifier ?? "";
-      Map<String, String> data = {
-        'Transaction Id': transId,
-        'Service Name': "${services.service}",
-        'Broker Name':selectedBrokerList?.name ?? "",
-        'Clinet Name': clientNameController.text.toString(),
-        'Service To': clientIdController.text.toString(),
-        'Amount': "${context.localizations.currency} ${amountController.text.toString()}",
-        'Remarks': remarksController.text.toString()
-      };
-      return TransactionSuccessView(
-        data: data,
-        transactionId: transId,
-        message: message,
-      );
-    }));
+    String message = responseData.message ?? "";
+    String transId = responseData.detail_TransactionIdentifier ?? "";
+    Map<String, String> data = {
+      'Transaction Id': transId,
+      'Service Name': "${services.service}",
+      'Broker Name':selectedBrokerList?.name ?? "",
+      'Clinet Name': clientNameController.text.toString(),
+      'Service To': clientIdController.text.toString(),
+      'Amount': "${context.localizations.currency} ${amountController.text.toString()}",
+      'Remarks': remarksController.text.toString()
+    };
+    navigateToPage(context, TransactionSuccessView(
+      data: data,
+      transactionId: transId,
+      message: message,
+    ));
   }
   bool validateData() {
     if (selectedBrokerList == null) {
@@ -412,13 +412,7 @@ class _BrokerViewsState extends State<BrokerViews> {
         }
         return null;
       },
-      onChanged: (value) {
-        amountError = false;
-        if (amountController.text.isNotEmpty) {
-          context.read<BrokerPaymentBloc>().add(BrokerServiceChargeEventRequest(amount: amountController.text.toString(),code:
-          selectedBrokerList?.code ?? "", showLoading: false));
-        }
-      },
+      onChanged: (value) {},
     );
   }
   Widget remarksField() {

@@ -27,8 +27,8 @@ class DefaultResponse {
     }
 
     detail = json['detail'];
-    detail_CustomerName = json['detail.customerName'];
-    detail_TransactionIdentifier = json['detail.transactionIdentifier'];
+    detail_CustomerName = json['detail']?['customerName'];
+    detail_TransactionIdentifier = json['detail']?['transactionIdentifier'];
     transactionIdentifier = json['transactionIdentifier'];
     detail_ValidationIdentifier = json['detail']?['validationIdentifier'];
   }
@@ -58,8 +58,6 @@ class DefaultResponse {
     }
 
     map['detail'] = detail;
-    map['detail.customerName'] = detail_CustomerName;
-    map['detail.transactionIdentifier'] = detail_TransactionIdentifier;
     map['transactionIdentifier'] = transactionIdentifier;
 
     if (details is Map) {
@@ -69,7 +67,11 @@ class DefaultResponse {
     if (detail is Map) {
       map['detail'] = {'validationIdentifier': detail_ValidationIdentifier};
     }
-
+    map['detail'] = {
+      'customerName': detail_CustomerName,
+      'transactionIdentifier': detail_TransactionIdentifier,
+      'validationIdentifier': detail_ValidationIdentifier,
+    };
     return map;
   }
 

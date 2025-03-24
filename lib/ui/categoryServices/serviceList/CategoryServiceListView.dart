@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/widget/ServiceItemView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
@@ -100,11 +101,7 @@ class _CategoryServiceListViewState extends State<CategoryServiceListView> {
           return GestureDetector(
             child: ServiceItemView(service: service),
             onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) => CategoryServiceView(services: service),
-                ),
-              );
+              navigateToPage(context,CategoryServiceView(services: service));
             },
           );
         }));

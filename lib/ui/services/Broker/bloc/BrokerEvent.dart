@@ -27,11 +27,9 @@ class BrokerViewEventRequest extends BrokerViewEvent {
 class BrokerServiceChargeEventRequest extends BrokerViewEvent {
   final String amount;
   final String code;
-  final bool showLoading;
 
   BrokerServiceChargeEventRequest({
     required this.amount,
     required this.code,
-    required this.showLoading
   });
 }

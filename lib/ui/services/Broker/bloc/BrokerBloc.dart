@@ -52,9 +52,7 @@ class BrokerPaymentBloc extends Bloc<BrokerViewEvent,
   brokerServiceCharge(BrokerViewEvent event,
       Emitter<GlobalApiResponseState> emitter,) async {
     if (event is BrokerServiceChargeEventRequest) {
-      if (event.showLoading) {
         emitter(const ApiLoadingState());
-      }
       var params = {
         'amount': event.amount,
         'code': event.code,
