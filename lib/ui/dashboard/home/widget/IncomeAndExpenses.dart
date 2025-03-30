@@ -26,12 +26,9 @@ class IncomeAndExpensesView extends StatelessWidget {
       child: MultiBlocProvider(
         providers: [
           BlocProvider<TransactionAnalyticsBloc>(
-            create: (context) =>
-            TransactionAnalyticsBloc(
-              transactionAnalyticsRepository:
-              context.read<TransactionAnalyticsRepository>(),
-            )
-              ..add(FetchTransactionAnalyticsDetails()),
+            create: (context) => TransactionAnalyticsBloc(
+              transactionAnalyticsRepository: context.read<TransactionAnalyticsRepository>(),
+            )..add(FetchTransactionAnalyticsDetails()),
           ),
         ],
         child: const IncomeAndExpensesViewPage(),
@@ -44,8 +41,7 @@ class IncomeAndExpensesViewPage extends StatefulWidget {
   const IncomeAndExpensesViewPage({super.key});
 
   @override
-  State<IncomeAndExpensesViewPage> createState() =>
-      _IncomeAndExpensesViewPageState();
+  State<IncomeAndExpensesViewPage> createState() => _IncomeAndExpensesViewPageState();
 }
 
 class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
@@ -58,8 +54,7 @@ class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
     final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return GestureDetector(
       onTap: () {
-        Navigator.push(context,
-            customPageRouteBuilder(const TransactionAnalyticsView()));
+        Navigator.push(context, customPageRouteBuilder(const TransactionAnalyticsView()));
       },
       child: Container(
         // height: MediaQuery.of(context).size.height * .18,
@@ -100,20 +95,21 @@ class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
     );
   }
 
-  Widget incomeAndExpenses( TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails){
-
+  Widget incomeAndExpenses(TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         TransactionAnalyticsContainer(
           title: 'Income',
           icon: Icons.arrow_downward_rounded,
-          amount: transactionAnalyticsResponseDetails.incomingTotal!.toDouble(), color: Palette.primaryColor,
+          amount: transactionAnalyticsResponseDetails.incomingTotal!.toDouble(),
+          color: Palette.primaryColor,
         ),
         TransactionAnalyticsContainer(
           title: 'Expenses',
           icon: Icons.arrow_upward_rounded,
-          amount: transactionAnalyticsResponseDetails.outgoingTotal!.toDouble(), color: Palette.red,
+          amount: transactionAnalyticsResponseDetails.outgoingTotal!.toDouble(),
+          color: Palette.red,
         ),
       ],
     );
@@ -159,10 +155,15 @@ class TransactionAnalyticsContainer extends StatelessWidget {
             Row(
               children: [
                 Icon(icon),
-                Text(title, style: TextStyle(color: color),),
+                Text(
+                  title,
+                  style: TextStyle(color: color),
+                ),
               ],
             ),
             Text(
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               "${AppLocalizations.of(context)!.npr} $amount",
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),

@@ -1,21 +1,19 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/constants/AccountType.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
-import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountEvent.dart';
-import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountRepository.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../../configs/Strings.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import 'bloc/AccountBloc.dart';
-
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 typedef OnAccountSelected = void Function(AccountDetail accountDetails);
 
@@ -47,12 +45,14 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider<AccountRepository>(create: (context) => AccountRepository()),
+        RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()),
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider<AccountBloc>(
-              create: (context) => AccountBloc(accountRepository: context.read<AccountRepository>())..add(FetchCustomerDetailsFromDB())),
+          /* BlocProvider<AccountBloc>(
+              create: (context) => AccountBloc(accountRepository: context.read<AccountRepository>())..add(FetchCustomerDetailsFromDB())),*/
+          BlocProvider<CustomerDetailBloc>(
+              create: (context) => CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>())..add(FetchCustomerDetailFromDBEvent()))
         ],
         child: spinner(),
       ),
@@ -60,7 +60,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
   }
 
   Widget spinner() {
-    return BlocBuilder<AccountBloc, GlobalApiResponseState>(
+    return BlocBuilder<CustomerDetailBloc, GlobalApiResponseState>(
       builder: (context, state) {
         if (state.status == GlobalApiStatus.loading) {
           //return const CircularProgressIndicator();
