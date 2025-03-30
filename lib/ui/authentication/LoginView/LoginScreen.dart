@@ -81,8 +81,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final mobileNumberController = TextEditingController(text: "9840173991");
-  final passwordController = TextEditingController(text: "1991");
+  final mobileNumberController = TextEditingController(/*text: "9840173991"*/);
+  final passwordController = TextEditingController(/*text: "1991"*/);
 
   FocusNode mobileNumberFocusNode = FocusNode();
   FocusNode passwordFocusNode = FocusNode();
