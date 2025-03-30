@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
 import '../../../../network/apiResponse/CategoryResponse.dart';
@@ -39,11 +40,10 @@ class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
       };
 
       ///Load from database
-      print("Loading userdetails from db");
       CustomerDetails? customerDetails =
           await homeRepository.getCustomerDetailsFromDB();
       if (customerDetails != null) {
-        print("user detail from db: ${jsonEncode(customerDetails)}");
+        AppLog.i("HomeBloc", "customer details from db: ${jsonEncode(customerDetails)}");
         emitter(ApiResponseState.completed(customerDetails));
       } else {
         print("no user details at db");

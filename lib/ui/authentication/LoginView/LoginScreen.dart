@@ -37,7 +37,6 @@ import '../../../support/utils/AssetsManager.dart';
 import '../../../support/utils/SharedPreferenceManager.dart';
 import '../../../support/utils/ToastUtils.dart';
 import '../../../support/utils/Validation.dart';
-import '../../../support/utils/extensions/AppLog.dart';
 import '../../LoginQuickServices/offerAndServices/offerAndServicesView.dart';
 import '../../widgets/reusableWidget/custom_text_field.dart';
 import 'bloc/authBloc/login_bloc.dart';
@@ -83,10 +82,7 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   final mobileNumberController = TextEditingController(text: "9840173991");
-  final passwordController = TextEditingController(text:"1991");
-
-  /*final mobileNumberController = TextEditingController();
-  final passwordController = TextEditingController();*/
+  final passwordController = TextEditingController(text: "1991");
 
   FocusNode mobileNumberFocusNode = FocusNode();
   FocusNode passwordFocusNode = FocusNode();
@@ -190,11 +186,9 @@ class _LoginPageState extends State<LoginPage> {
                   type: BannerType.WithType,
                   bannerService: BannerService.LoginScreenImage,
                 ),
-                SizedBox(
-                  height: 8,
-                ),
+                const SizedBox(height: 8),
                 Padding(
-                    padding: EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(12),
                     child: Text(
                       AppConstants.copyRight,
                       textAlign: TextAlign.center,
@@ -281,7 +275,7 @@ class _LoginPageState extends State<LoginPage> {
                           );
                     } // using for verification Otp
                   });
-            }else{
+            } else {
               ErrorHandler.handleError(state.exception);
             }
             break;

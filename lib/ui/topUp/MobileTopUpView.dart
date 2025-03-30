@@ -141,7 +141,11 @@ class _TopupPageState extends State<TopupPage> {
   getCustomerDetails() async {
     final details = await SharedPreferenceManager.getCustomerDetails();
     if (mounted) {
-      setState(() => customerDetails = details);
+      setState(() {
+        customerDetails = details;
+        AppLog.i("MobileTopUp View", "customer details from prefs: ${jsonEncode(customerDetails)}");
+
+      });
     }
   }
 
@@ -325,7 +329,7 @@ class _TopupPageState extends State<TopupPage> {
     return GestureDetector(
       onTap: () {
         setState(() {
-          mobileNumberTextController.text = customerDetails?.mobileNumber ?? "";
+          mobileNumberTextController.text = customerDetails?.mobileNumber ?? "123";
           mobileNumberTypes();
           showServicesTypes = true;
           showAmountView = true;

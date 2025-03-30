@@ -68,7 +68,6 @@ class HomeRepository {
 
   /// handle
   /// database event here
-
   void saveCustomerDetailToDB(CustomerDetails? customerDetails) async {
     AppDatabase database = await AppDatabaseHelper().getDatabaseInstance();
     if (customerDetails != null) {
