@@ -34,8 +34,7 @@ import 'bloc/ProfileBloc.dart';
 class ProfileDetailsView extends StatefulWidget {
   final String titleName;
 
-  const ProfileDetailsView({Key? key, required this.titleName})
-      : super(key: key);
+  const ProfileDetailsView({Key? key, required this.titleName}) : super(key: key);
 
   @override
   State<ProfileDetailsView> createState() => _ProfileDetailsViewState();
@@ -61,10 +60,10 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView> {
             ],
             child: MultiBlocProvider(
               providers: [
-                BlocProvider<CustomerDetailBloc>(
+                /*BlocProvider<CustomerDetailBloc>(
                     create: (context) => HomeBloc(
                           homeRepository: context.read<HomeRepository>(),
-                        )..add(FetchUserDetail())),
+                        )..add(FetchUserDetail())),*/
                 BlocProvider<CoopContactDetailBloc>(
                     create: (context) => CoopContactBloc(
                           coopRepository: context.read<CoopRepository>(),
@@ -86,15 +85,13 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView> {
 class ProfileDetailsViewPage extends StatefulWidget {
   final String titleName;
 
-  const ProfileDetailsViewPage({Key? key, required this.titleName})
-      : super(key: key);
+  const ProfileDetailsViewPage({Key? key, required this.titleName}) : super(key: key);
 
   @override
   State<ProfileDetailsViewPage> createState() => _ProfileDetailsViewPageState();
 }
 
-class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
-    with TickerProviderStateMixin {
+class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with TickerProviderStateMixin {
   // XFile? pickedImage;
   final picker = ImagePicker();
 
@@ -128,8 +125,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
 
   Future getImageFromGallery() async {
     final ImagePicker picker = ImagePicker();
-    final XFile? imageFile =
-        await picker.pickImage(source: ImageSource.gallery);
+    final XFile? imageFile = await picker.pickImage(source: ImageSource.gallery);
     File file = File(imageFile!.path);
 
     context.read<ProfileBloc>().add(ProfileImage(file));
@@ -146,8 +142,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
   }
 
   void getExpandableView() async {
-    bool isExpandableView =
-        await SharedPreferenceManager.getExpandableLayoutHideShowView();
+    bool isExpandableView = await SharedPreferenceManager.getExpandableLayoutHideShowView();
     setState(() {
       if (isExpandableView) {
         isPersonalDetail = false;
@@ -182,7 +177,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
         children: [
           AppToolbarView(titleName: widget.titleName),
           Expanded(
-            child: BlocBuilder<CustomerDetailBloc, ApiResponseState>(
+            /*child: BlocBuilder<CustomerDetailBloc, ApiResponseState>(
               builder: (context, state) {
                 if (state.status == Status.loading) {
                   return const Center(
@@ -197,7 +192,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                   return Container();
                 }
               },
-            ),
+            ),*/
+            child: Text("Customer data"),
           ),
         ],
       ),
@@ -226,8 +222,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
       listener: (context, state) {
         switch (state.status) {
           case Status.loading:
-            LoadingDialog.show(context,
-                key: const ObjectKey("requesting topup.."));
+            LoadingDialog.show(context, key: const ObjectKey("requesting topup.."));
             break;
           case Status.completed:
             LoadingDialog.hide(context);
@@ -249,8 +244,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Container(
-          margin: const EdgeInsets.only(
-              top: 10.0, left: 20.0, right: 20.0, bottom: 10),
+          margin: const EdgeInsets.only(top: 10.0, left: 20.0, right: 20.0, bottom: 10),
           decoration: BoxDecoration(
             // color: Palette.white,
             color: Theme.of(context).colorScheme.secondary,
@@ -285,8 +279,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                               tag: 'Profile',
                               child: CircleAvatar(
                                 radius: 100,
-                                backgroundImage: AssetImage(
-                                    'assets/images/profile_img.jpeg'),
+                                backgroundImage: AssetImage('assets/images/profile_img.jpeg'),
                               ),
                             ),
                           ),
@@ -300,12 +293,9 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                               width: 20,
                               height: 20,
                               decoration: BoxDecoration(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(8)),
+                                  borderRadius: const BorderRadius.all(Radius.circular(8)),
                                   // color: Palette.white,
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onBackground,
+                                  color: Theme.of(context).colorScheme.onBackground,
                                   border: Border.all(
                                     color: Palette.primaryColor,
                                     // color: Theme.of(context).iconTheme.color,
@@ -341,8 +331,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                           Strings.showQr,
                           // style: TextStyle(fontSize: 12),
                           style: TextStyle(
-                            color:
-                            Theme.of(context).textTheme.bodySmall!.color,
+                            color: Theme.of(context).textTheme.bodySmall!.color,
                             fontSize: 12,
                           ),
                         ),
@@ -414,7 +403,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
               alignment: Alignment.center,
               child: TabBar(
                 controller: tabController,
-                labelColor: Palette.white ,
+                labelColor: Palette.white,
                 // labelColor: Theme.of(context).textTheme.bodySmall!.color,
                 isScrollable: false,
                 labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
@@ -422,8 +411,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                 indicatorColor: Theme.of(context).colorScheme.secondary,
                 indicatorSize: TabBarIndicatorSize.label,
                 // unselectedLabelColor: Palette.grey,
-                unselectedLabelColor:
-                    Theme.of(context).textTheme.bodyLarge!.color,
+                unselectedLabelColor: Theme.of(context).textTheme.bodyLarge!.color,
                 labelStyle: const TextStyle(fontSize: 12),
                 tabs: [
                   Tab(
@@ -478,8 +466,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          margin:
-              const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
+          margin: const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
           decoration: BoxDecoration(
             // color: Palette.white,
             color: Theme.of(context).colorScheme.onPrimaryContainer,
@@ -498,8 +485,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                   getExpandableView();
                 },
                 child: Padding(
-                  padding: const EdgeInsets.only(
-                      left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
+                  padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -527,10 +513,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                           children: [
                             Text(
                               AppLocalizations.of(context)!.personalDetails,
-                              style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.normal,
-                                  color: Palette.black),
+                              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.normal, color: Palette.black),
                             ),
                             const SizedBox(
                               height: 5,
@@ -541,10 +524,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                 fontSize: 12,
                                 fontWeight: FontWeight.normal,
                                 // color: Palette.grey,
-                                color: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall!
-                                    .color,
+                                color: Theme.of(context).textTheme.bodySmall!.color,
                               ),
                               maxLines: 4,
                             )
@@ -585,12 +565,9 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                   width: double.infinity,
                   decoration: BoxDecoration(
                       color: Palette.grey.withOpacity(0.2),
-                      borderRadius: const BorderRadius.only(
-                          bottomRight: Radius.circular(12),
-                          bottomLeft: Radius.circular(12))),
+                      borderRadius: const BorderRadius.only(bottomRight: Radius.circular(12), bottomLeft: Radius.circular(12))),
                   child: Padding(
-                    padding: const EdgeInsets.only(
-                        left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
+                    padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -617,8 +594,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Text(
-                            AppLocalizations.of(context)!.phoneNo +
-                                mobileNumber,
+                            AppLocalizations.of(context)!.phoneNo + mobileNumber,
                           ),
                         ),
                         const SizedBox(
@@ -657,8 +633,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
               ],
               borderRadius: const BorderRadius.all(Radius.circular(12))),
           child: Padding(
-            padding: const EdgeInsets.only(
-                left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
+            padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
             child: Row(
               children: [
                 Expanded(
@@ -727,8 +702,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
         itemCount: accountDetails.length,
         itemBuilder: (BuildContext context, int index) {
           return Container(
-            margin:
-                const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
+            margin: const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
             width: double.infinity,
             decoration: BoxDecoration(
                 // color: Palette.white,
@@ -744,21 +718,14 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                 Padding(
                   padding: const EdgeInsets.only(top: 8.0, left: 15, right: 15),
                   child: Text(
-                    accountDetails[index].primary.toString().toLowerCase() ==
-                            "true"
-                        ? "Primary Account"
-                        : "Secondary Account",
-                    style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Palette.black),
+                    accountDetails[index].primary.toString().toLowerCase() == "true" ? "Primary Account" : "Secondary Account",
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Palette.black),
                   ),
                 ),
                 Padding(
                   padding: const EdgeInsets.only(top: 8.0, left: 15, right: 15),
                   child: Text(
-                    AppLocalizations.of(context)!.accountNo +
-                        accountDetails[index].accountNumber.toString(),
+                    AppLocalizations.of(context)!.accountNo + accountDetails[index].accountNumber.toString(),
                     style: TextStyle(
                         // color: Palette.grey,
                         color: Theme.of(context).textTheme.bodySmall!.color,
@@ -766,11 +733,9 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(
-                      top: 8.0, left: 15, right: 15, bottom: 8.0),
+                  padding: const EdgeInsets.only(top: 8.0, left: 15, right: 15, bottom: 8.0),
                   child: Text(
-                    AppLocalizations.of(context)!.branch +
-                        accountDetails[index].branchCode.toString(),
+                    AppLocalizations.of(context)!.branch + accountDetails[index].branchCode.toString(),
                     style: TextStyle(
                         // color: Palette.grey,
                         color: Theme.of(context).textTheme.bodySmall!.color,
@@ -780,12 +745,9 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                 Container(
                   decoration: BoxDecoration(
                       color: Palette.grey.withOpacity(0.2),
-                      borderRadius: const BorderRadius.only(
-                          bottomRight: Radius.circular(12),
-                          bottomLeft: Radius.circular(12))),
+                      borderRadius: const BorderRadius.only(bottomRight: Radius.circular(12), bottomLeft: Radius.circular(12))),
                   child: Padding(
-                    padding: const EdgeInsets.only(
-                        left: 8.0, right: 8.0, top: 8.0, bottom: 20),
+                    padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 8.0, bottom: 20),
                     child: Row(
                       children: [
                         Expanded(
@@ -808,18 +770,13 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                       width: 8,
                                     ),
                                     Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          AppLocalizations.of(context)!
-                                              .accountType,
+                                          AppLocalizations.of(context)!.accountType,
                                           style: TextStyle(
                                               // color: Palette.grey,
-                                              color: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall!
-                                                  .color,
+                                              color: Theme.of(context).textTheme.bodySmall!.color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -827,9 +784,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                           height: 5,
                                         ),
                                         Text(
-                                          accountDetails[index]
-                                              .accountType
-                                              .toString(),
+                                          accountDetails[index].accountType.toString(),
                                           style: const TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.normal,
@@ -857,18 +812,13 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                       width: 8,
                                     ),
                                     Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          AppLocalizations.of(context)!
-                                              .accruedInterest,
+                                          AppLocalizations.of(context)!.accruedInterest,
                                           style: TextStyle(
                                               // color: Palette.grey,
-                                              color: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall!
-                                                  .color,
+                                              color: Theme.of(context).textTheme.bodySmall!.color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -876,13 +826,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                           height: 5,
                                         ),
                                         Text(
-                                          AppLocalizations.of(context)!.npr +
-                                              accountDetails[index]
-                                                  .accruedInterest
-                                                  .toString(),
-                                          style: const TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.normal),
+                                          AppLocalizations.of(context)!.npr + accountDetails[index].accruedInterest.toString(),
+                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
                                         ),
                                       ],
                                     ),
@@ -905,18 +850,13 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                       width: 8,
                                     ),
                                     Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          AppLocalizations.of(context)!
-                                              .actualBalance,
+                                          AppLocalizations.of(context)!.actualBalance,
                                           style: TextStyle(
                                               // color: Palette.grey,
-                                              color: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall!
-                                                  .color,
+                                              color: Theme.of(context).textTheme.bodySmall!.color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -924,13 +864,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                           height: 5,
                                         ),
                                         Text(
-                                          AppLocalizations.of(context)!.npr +
-                                              accountDetails[index]
-                                                  .actualBalance
-                                                  .toString(),
-                                          style: const TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.normal),
+                                          AppLocalizations.of(context)!.npr + accountDetails[index].actualBalance.toString(),
+                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
                                         ),
                                       ],
                                     ),
@@ -959,18 +894,13 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                       width: 8,
                                     ),
                                     Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          AppLocalizations.of(context)!
-                                              .clientCode,
+                                          AppLocalizations.of(context)!.clientCode,
                                           style: TextStyle(
                                               // color: Palette.grey,
-                                              color: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall!
-                                                  .color,
+                                              color: Theme.of(context).textTheme.bodySmall!.color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -978,12 +908,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                           height: 5,
                                         ),
                                         Text(
-                                          accountDetails[index]
-                                              .clientCode
-                                              .toString(),
-                                          style: const TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.normal),
+                                          accountDetails[index].clientCode.toString(),
+                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
                                         ),
                                       ],
                                     ),
@@ -1014,18 +940,13 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                       width: 8,
                                     ),
                                     Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          AppLocalizations.of(context)!
-                                              .interestRate,
+                                          AppLocalizations.of(context)!.interestRate,
                                           style: TextStyle(
                                               // color: Palette.grey,
-                                              color: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall!
-                                                  .color,
+                                              color: Theme.of(context).textTheme.bodySmall!.color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -1033,12 +954,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                           height: 5,
                                         ),
                                         Text(
-                                          accountDetails[index]
-                                              .interestRate
-                                              .toString(),
-                                          style: const TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.normal),
+                                          accountDetails[index].interestRate.toString(),
+                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
                                         ),
                                       ],
                                     ),
@@ -1061,18 +978,13 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                       width: 8,
                                     ),
                                     Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          AppLocalizations.of(context)!
-                                              .availableBalance,
+                                          AppLocalizations.of(context)!.availableBalance,
                                           style: TextStyle(
                                               // color: Palette.grey,
-                                              color: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall!
-                                                  .color,
+                                              color: Theme.of(context).textTheme.bodySmall!.color,
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal),
                                         ),
@@ -1080,13 +992,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                           height: 5,
                                         ),
                                         Text(
-                                          AppLocalizations.of(context)!.npr +
-                                              accountDetails[index]
-                                                  .availableBalance
-                                                  .toString(),
-                                          style: const TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.normal),
+                                          AppLocalizations.of(context)!.npr + accountDetails[index].availableBalance.toString(),
+                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
                                         ),
                                       ],
                                     ),
@@ -1115,8 +1022,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
     return Column(
       children: [
         Container(
-          margin:
-              const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
+          margin: const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
           width: double.infinity,
           decoration: BoxDecoration(
               // color: Palette.white,
@@ -1147,21 +1053,16 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                 height: 10,
               ),
               Container(
-                decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.only(
-                        bottomRight: Radius.circular(12),
-                        bottomLeft: Radius.circular(12))),
+                decoration: const BoxDecoration(borderRadius: BorderRadius.only(bottomRight: Radius.circular(12), bottomLeft: Radius.circular(12))),
                 child: Padding(
-                  padding: const EdgeInsets.only(
-                      left: 8.0, right: 8.0, top: 8.0, bottom: 20),
+                  padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 8.0, bottom: 20),
                   child: Row(
                     children: [
                       Expanded(
                         child: Column(
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(
-                                  top: 10.0, left: 5, right: 5),
+                              padding: const EdgeInsets.only(top: 10.0, left: 5, right: 5),
                               child: Row(
                                 children: [
                                   Container(
@@ -1169,11 +1070,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                       width: 20,
                                       decoration: BoxDecoration(
                                           color: Palette.white,
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(6)),
-                                          border: Border.all(
-                                              color: Palette.primaryColor,
-                                              width: 1)),
+                                          borderRadius: const BorderRadius.all(Radius.circular(6)),
+                                          border: Border.all(color: Palette.primaryColor, width: 1)),
                                       child: Icon(
                                         Icons.call,
                                         color: Palette.primaryColor,
@@ -1184,20 +1082,15 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                   ),
                                   Flexible(
                                     child: Text(
-                                      contactResponse.detail?.contactNumber ??
-                                          "",
-                                      style: const TextStyle(
-                                          color: Palette.grey,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.normal),
+                                      contactResponse.detail?.contactNumber ?? "",
+                                      style: const TextStyle(color: Palette.grey, fontSize: 12, fontWeight: FontWeight.normal),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(
-                                  top: 10.0, left: 5, right: 5),
+                              padding: const EdgeInsets.only(top: 10.0, left: 5, right: 5),
                               child: Row(
                                 children: [
                                   Center(
@@ -1206,12 +1099,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                           width: 20,
                                           decoration: BoxDecoration(
                                               color: Palette.white,
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(6)),
-                                              border: Border.all(
-                                                  color: Palette.primaryColor,
-                                                  width: 1)),
+                                              borderRadius: const BorderRadius.all(Radius.circular(6)),
+                                              border: Border.all(color: Palette.primaryColor, width: 1)),
                                           child: Icon(
                                             Icons.location_on,
                                             color: Palette.primaryColor,
@@ -1223,10 +1112,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                   Flexible(
                                     child: Text(
                                       contactResponse.detail?.address ?? "",
-                                      style: const TextStyle(
-                                          color: Palette.grey,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.normal),
+                                      style: const TextStyle(color: Palette.grey, fontSize: 12, fontWeight: FontWeight.normal),
                                     ),
                                   ),
                                 ],
@@ -1239,8 +1125,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                         child: Column(
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(
-                                  top: 10.0, left: 5, right: 5),
+                              padding: const EdgeInsets.only(top: 10.0, left: 5, right: 5),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -1250,12 +1135,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                           width: 20,
                                           decoration: BoxDecoration(
                                               color: Palette.white,
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(6)),
-                                              border: Border.all(
-                                                  color: Palette.primaryColor,
-                                                  width: 1)),
+                                              borderRadius: const BorderRadius.all(Radius.circular(6)),
+                                              border: Border.all(color: Palette.primaryColor, width: 1)),
                                           child: Icon(
                                             Icons.email_outlined,
                                             color: Palette.primaryColor,
@@ -1268,10 +1149,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                     child: Text(
                                       contactResponse.detail?.email ?? "",
                                       maxLines: 3,
-                                      style: const TextStyle(
-                                          color: Palette.grey,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.normal),
+                                      style: const TextStyle(color: Palette.grey, fontSize: 12, fontWeight: FontWeight.normal),
                                     ),
                                   ),
                                 ],
@@ -1280,8 +1158,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                             Visibility(
                               visible: isWeb,
                               child: Padding(
-                                padding: const EdgeInsets.only(
-                                    top: 10.0, left: 5, right: 5),
+                                padding: const EdgeInsets.only(top: 10.0, left: 5, right: 5),
                                 child: Row(
                                   children: [
                                     Center(
@@ -1290,12 +1167,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                             width: 20,
                                             decoration: BoxDecoration(
                                                 color: Palette.white,
-                                                borderRadius:
-                                                    const BorderRadius.all(
-                                                        Radius.circular(6)),
-                                                border: Border.all(
-                                                    color: Palette.primaryColor,
-                                                    width: 1)),
+                                                borderRadius: const BorderRadius.all(Radius.circular(6)),
+                                                border: Border.all(color: Palette.primaryColor, width: 1)),
                                             child: Center(
                                               child: Image.asset(
                                                 'assets/icons/ic_globe.png',
@@ -1310,10 +1183,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage>
                                     Flexible(
                                       child: Text(
                                         webLink,
-                                        style: const TextStyle(
-                                            color: Palette.grey,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.normal),
+                                        style: const TextStyle(color: Palette.grey, fontSize: 12, fontWeight: FontWeight.normal),
                                       ),
                                     ),
                                   ],

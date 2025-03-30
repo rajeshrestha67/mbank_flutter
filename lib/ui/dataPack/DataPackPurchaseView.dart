@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
@@ -11,6 +9,10 @@ import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_state.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
 import 'package:mbank_app_flutter/ui/dataPack/bloc/dataPackPackageBloc/dataPackBloc.dart';
 import 'package:mbank_app_flutter/ui/dataPack/model/DataPackHashResponse.dart';
 import 'package:mbank_app_flutter/ui/dataPack/model/DataPackPackages.dart';
@@ -21,14 +23,11 @@ import '../../network/ErrorHandler.dart';
 import '../../network/apiResponse/CategoryResponse.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import 'repository/DataPackRepository.dart';
-import '../../support/utils/SharedPreferenceManager.dart';
-import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
-import '../../support/utils/extensions/AppLog.dart';
 import '../paymentAuthentication/PaymentAuthenticationView.dart';
 import '../transactionSuccessView/TransactionSuccessView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
+import 'repository/DataPackRepository.dart';
 
 class DataPackPurchaseView extends StatefulWidget {
   final Services services;
@@ -49,12 +48,16 @@ class _DataPackPurchaseViewState extends State<DataPackPurchaseView> {
         child: MultiRepositoryProvider(
           providers: [
             RepositoryProvider<DataPackRepository>(create: (context) => DataPackRepository()),
+            RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()),
           ],
           child: MultiBlocProvider(
             providers: [
               BlocProvider<DataPackBloc>(
                 create: (context) => DataPackBloc(dataPackRepository: context.read<DataPackRepository>()),
               ),
+              BlocProvider<CustomerDetailBloc>(
+                  create: (context) =>
+                      CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>())..add(FetchCustomerDetailFromDBEvent()))
             ],
             child: DataPackViewPage(
               services: widget.services,
@@ -110,48 +113,72 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
   @override
   void initState() {
     super.initState();
-    getCustomerDetails();
-  }
-
-  getCustomerDetails() async {
-    CustomerDetails? customerDetails = await SharedPreferenceManager.getCustomerDetails();
-    setState(() {
-      this.customerDetails = customerDetails;
-      AppLog.i("MobileTopup view 1", jsonEncode(customerDetails));
-    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<DataPackBloc, GlobalApiResponseState>(
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<DataPackBloc, GlobalApiResponseState>(
+          listener: (context, state) {
+            switch (state.status) {
+              case GlobalApiStatus.loading:
+                LoadingDialog.show(context, key: const ObjectKey("requesting Data Pack.."));
+                break;
+
+              case GlobalApiStatus.completed:
+                LoadingDialog.hide(context);
+                if (state.data is DataPackPayResponse) {
+                  DataPackPayResponse responseData = state.data;
+                  String message = responseData.message ?? "";
+                  String transId = responseData.transactionIdentifier ?? "";
+
+                  Map<String, String> data = {
+                    "Transaction Id": transId,
+                    "Service": "${widget.services.service}",
+                    "Package": "${widget.dataPackPackage.name}",
+                    "Amount": "${context.localizations.currency} ${widget.dataPackPackage.amount}",
+                  };
+
+                  Navigator.push(context, MaterialPageRoute(builder: (context) {
+                    return TransactionSuccessView(
+                      data: data,
+                      transactionId: transId,
+                      message: message,
+                    );
+                  }));
+                }
+                break;
+
+              case GlobalApiStatus.error:
+                LoadingDialog.hide(context);
+                ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+                break;
+
+              default:
+                LoadingDialog.hide(context);
+                break;
+            }
+          },
+        ),
+        customerDetailBlocListener(),
+      ],
+      child: inputFormField(),
+    );
+  }
+
+  BlocListener customerDetailBlocListener() {
+    return BlocListener<CustomerDetailBloc, GlobalApiResponseState>(
       listener: (context, state) {
         switch (state.status) {
-          case GlobalApiStatus.loading:
-            LoadingDialog.show(context, key: const ObjectKey("requesting Data Pack.."));
-            break;
-
           case GlobalApiStatus.completed:
-            LoadingDialog.hide(context);
-            if (state.data is DataPackPayResponse) {
-              DataPackPayResponse responseData = state.data;
-              String message = responseData.message ?? "";
-              String transId = responseData.transactionIdentifier ?? "";
-
-              Map<String, String> data = {
-                "Transaction Id": transId,
-                "Service": "${widget.services.service}",
-                "Package": "${widget.dataPackPackage.name}",
-                "Amount": "${context.localizations.currency} ${widget.dataPackPackage.amount}",
-              };
-
-              Navigator.push(context, MaterialPageRoute(builder: (context) {
-                return TransactionSuccessView(
-                  data: data,
-                  transactionId: transId,
-                  message: message,
-                );
-              }));
+            /*
+            fetch customer details from db
+            */
+            if (state is FetchCustomerDetailFromDbSuccessState) {
+              customerDetails = state.data;
             }
+
             break;
 
           case GlobalApiStatus.error:
@@ -161,10 +188,8 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
 
           default:
             LoadingDialog.hide(context);
-            break;
         }
       },
-      child: inputFormField(),
     );
   }
 
@@ -279,7 +304,7 @@ class _DataPackViewPageState extends State<DataPackViewPage> {
     return GestureDetector(
       onTap: () {
         setState(() {
-          mobileNumberTextController.text = customerDetails?.mobileNumber ?? "123";
+          mobileNumberTextController.text = customerDetails?.mobileNumber ?? "";
         });
       },
       child: Container(

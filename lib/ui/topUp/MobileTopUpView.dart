@@ -24,11 +24,16 @@ import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dar
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_state.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionPojo.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionView.dart';
 import 'package:mbank_app_flutter/ui/topUp/bloc/TopUpState.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
+import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountState.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/CashbackPojo.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackBloc.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackEvent.dart';
@@ -69,13 +74,17 @@ class _MobileTopUpViewState extends State<MobileTopUpView> {
         body: SafeArea(
       child: MultiRepositoryProvider(
         providers: [
+          RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()),
           RepositoryProvider<MobileTopUpRepository>(create: (context) => MobileTopUpRepository()),
           RepositoryProvider<CashbackRepository>(create: (context) => CashbackRepository())
         ],
         child: MultiBlocProvider(
           providers: [
             BlocProvider<TopUpBloc>(create: (context) => TopUpBloc(mobileTopUpRepository: context.read<MobileTopUpRepository>())),
-            BlocProvider<CashbackBloc>(create: (context) => CashbackBloc(cashbackRepository: context.read<CashbackRepository>()))
+            BlocProvider<CashbackBloc>(create: (context) => CashbackBloc(cashbackRepository: context.read<CashbackRepository>())),
+            BlocProvider<CustomerDetailBloc>(
+                create: (context) =>
+                    CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>()) /*..add(FetchCustomerDetailFromDBEvent())*/)
           ],
           child: TopupPage(categoryDetails: categoryDetails),
         ),
@@ -134,19 +143,8 @@ class _TopupPageState extends State<TopupPage> {
     if (categoryDetails.services != null) {
       serviceDetailList = categoryDetails.services!;
     }
-    getCustomerDetails();
     AppLog.i("CategoryDetails", jsonEncode(categoryDetails));
-  }
-
-  getCustomerDetails() async {
-    final details = await SharedPreferenceManager.getCustomerDetails();
-    if (mounted) {
-      setState(() {
-        customerDetails = details;
-        AppLog.i("MobileTopUp View", "customer details from prefs: ${jsonEncode(customerDetails)}");
-
-      });
-    }
+    context.read<CustomerDetailBloc>().add(FetchCustomerDetailFromDBEvent());
   }
 
   @override
@@ -159,42 +157,48 @@ class _TopupPageState extends State<TopupPage> {
   @override
   Widget build(BuildContext context) {
     localization = AppLocalizations.of(context)!;
-    return BlocListener<TopUpBloc, GlobalApiResponseState>(
-      listener: (context, state) {
-        switch (state.status) {
-          case GlobalApiStatus.loading:
-            LoadingDialog.show(context, key: const ObjectKey("requesting top up.."));
-            break;
-          case GlobalApiStatus.completed:
-            LoadingDialog.hide(context);
-            /**
-             * Top up payment success
-             */
-            if (state is TopUpPaymentSuccessState) {
-              Navigator.push(context, MaterialPageRoute(builder: (context) {
-                TopUpResponse responseData = state.data;
-                String message = responseData.message ?? "";
-                String transId = responseData.transactionIdentifier ?? "";
-                Map<String, String> data = {localization.service: "${categoryDetails.name}", localization.transactionId: transId};
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<TopUpBloc, GlobalApiResponseState>(
+          listener: (context, state) {
+            switch (state.status) {
+              case GlobalApiStatus.loading:
+                LoadingDialog.show(context, key: const ObjectKey("requesting top up.."));
+                break;
+              case GlobalApiStatus.completed:
+                LoadingDialog.hide(context);
 
-                return TransactionSuccessView(
-                  data: data,
-                  transactionId: transId,
-                  message: message,
-                );
-              }));
+                /**
+                 * Top up payment success
+                 */
+                if (state is TopUpPaymentSuccessState) {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) {
+                    TopUpResponse responseData = state.data;
+                    String message = responseData.message ?? "";
+                    String transId = responseData.transactionIdentifier ?? "";
+                    Map<String, String> data = {localization.service: "${categoryDetails.name}", localization.transactionId: transId};
+
+                    return TransactionSuccessView(
+                      data: data,
+                      transactionId: transId,
+                      message: message,
+                    );
+                  }));
+                }
+                break;
+
+              case GlobalApiStatus.error:
+                LoadingDialog.hide(context);
+                ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+                break;
+
+              default:
+                LoadingDialog.hide(context);
             }
-            break;
-
-          case GlobalApiStatus.error:
-            LoadingDialog.hide(context);
-            ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
-            break;
-
-          default:
-            LoadingDialog.hide(context);
-        }
-      },
+          },
+        ),
+        customerDetailBlocListener(),
+      ],
       child: formView(),
     );
   }
@@ -222,6 +226,34 @@ class _TopupPageState extends State<TopupPage> {
           ),
         )
       ],
+    );
+  }
+
+  BlocListener customerDetailBlocListener() {
+    return BlocListener<CustomerDetailBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        switch (state.status) {
+          case GlobalApiStatus.completed:
+            /*
+                fetch customer details from db
+                */
+            if (state is FetchCustomerDetailFromDbSuccessState) {
+              customerDetails = state.data;
+              AppLog.i("MobileTopUpView", "customer details from db: ${jsonEncode(customerDetails)}");
+              AppLog.i("MobileTopUpView", "customer mobile number: ${customerDetails?.mobileNumber}");
+            }
+
+            break;
+
+          case GlobalApiStatus.error:
+            LoadingDialog.hide(context);
+            ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+            break;
+
+          default:
+            LoadingDialog.hide(context);
+        }
+      },
     );
   }
 
@@ -329,10 +361,12 @@ class _TopupPageState extends State<TopupPage> {
     return GestureDetector(
       onTap: () {
         setState(() {
-          mobileNumberTextController.text = customerDetails?.mobileNumber ?? "123";
-          mobileNumberTypes();
-          showServicesTypes = true;
-          showAmountView = true;
+          mobileNumberTextController.text = customerDetails?.mobileNumber ?? "";
+          if (mobileNumberTextController.text.isNotEmpty) {
+            mobileNumberTypes();
+            showServicesTypes = true;
+            showAmountView = true;
+          }
         });
       },
       child: Container(

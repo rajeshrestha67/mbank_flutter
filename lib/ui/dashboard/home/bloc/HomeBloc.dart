@@ -13,62 +13,21 @@ import '../../../../network/repository/HomeRepository.dart';
 import '../../../../support/exceptions/AppException.dart';
 import 'HomeEvent.dart';
 
-mixin CustomerDetailBloc on Bloc<HomeEvent, ApiResponseState> {}
 mixin CategoryBloc on Bloc<HomeEvent, ApiResponseState> {}
 mixin BankingServiceBloc on Bloc<HomeEvent, ApiResponseState> {}
 
 class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
-    with CustomerDetailBloc, CategoryBloc, BankingServiceBloc {
+    with  CategoryBloc, BankingServiceBloc {
   final HomeRepository homeRepository;
 
   HomeBloc({required this.homeRepository})
       : super(ApiResponseState.loading('')) {
-    on<FetchUserDetail>(fetchUserDetail);
-
     on<FetchBankingService>(fetchBankingService);
 
     on<FetchCategoryWiseService>(fetchCategory);
   }
 
-  fetchUserDetail(
-      FetchUserDetail event, Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading('Loading...'));
-    try {
-      Map<String, String> params = {
-        'additionalDetails': 'true',
-        'getBalanceOfPrimaryOnly': 'true'
-      };
 
-      ///Load from database
-      CustomerDetails? customerDetails =
-          await homeRepository.getCustomerDetailsFromDB();
-      if (customerDetails != null) {
-        AppLog.i("HomeBloc", "customer details from db: ${jsonEncode(customerDetails)}");
-        emitter(ApiResponseState.completed(customerDetails));
-      } else {
-        print("no user details at db");
-      }
-
-      /// Load from Api
-      print("Loading userdetails from network");
-
-      ApiResult<CustomerDetailResponse> apiResult =
-          await homeRepository.getCustomerDetail(params);
-
-      apiResult.when(
-          success: (CustomerDetailResponse customerDetailResponse) async {
-        /* if (customerDetailResponse.details != null) {
-              SharedPreferenceManager.setCustomerDetails(
-                  customerDetailResponse.details!);
-            }*/
-        emitter(ApiResponseState.completed(customerDetailResponse.details));
-      }, failure: (AppException ex) async {
-        emitter(ApiResponseState.error(ex));
-      });
-    } on AppException catch (e) {
-      emitter(ApiResponseState.error(e));
-    }
-  }
 
   fetchBankingService(
       FetchBankingService event, Emitter<ApiResponseState> emitter) async {

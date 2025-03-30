@@ -83,8 +83,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final mobileNumberController = TextEditingController(/*text: "9840173991"*/);
-  final passwordController = TextEditingController(/*text: "1991"*/);
+  final mobileNumberController = TextEditingController(text: "9840173991");
+  final passwordController = TextEditingController(text: "1991");
 
   FocusNode mobileNumberFocusNode = FocusNode();
   FocusNode passwordFocusNode = FocusNode();
@@ -178,7 +178,9 @@ class _LoginPageState extends State<LoginPage> {
              */
             if (state is LoginOAuthSuccessState) {
               LoadingDialog.hide(context);
-              Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const Dashboard()));
+              //Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const Dashboard()));
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => Dashboard()));
             }
             break;
 

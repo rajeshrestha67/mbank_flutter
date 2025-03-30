@@ -47,10 +47,10 @@ class AmountLimitView extends StatelessWidget {
               amountLimitRepository: context.read<AmountLimitRepository>(),
             ),
           ),
-          BlocProvider<CustomerDetailBloc>(
+         /* BlocProvider<CustomerDetailBloc>(
               create: (context) => HomeBloc(
                     homeRepository: context.read<HomeRepository>(),
-                  )),
+                  )),*/
           BlocProvider<AccountBloc>(
               create: (context) => AccountBloc(
                   accountRepository: context.read<AccountRepository>())),

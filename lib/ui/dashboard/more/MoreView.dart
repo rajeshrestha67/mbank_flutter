@@ -47,11 +47,11 @@ class More extends StatelessWidget {
           ],
           child: MultiBlocProvider(
             providers: [
-              BlocProvider<CustomerDetailBloc>(
+              /*BlocProvider<CustomerDetailBloc>(
                 create: (context) => HomeBloc(
                   homeRepository: context.read<HomeRepository>(),
                 )..add(FetchUserDetail()),
-              ),
+              ),*/
               BlocProvider<AccountBloc>(
                 create: (context) => AccountBloc(
                   accountRepository: context.read<AccountRepository>(),
@@ -494,7 +494,7 @@ class _MorePageState extends State<MorePage> {
   }
 
   Widget _buildCustomerInformation() {
-    return BlocBuilder<CustomerDetailBloc, ApiResponseState>(
+   /* return BlocBuilder<CustomerDetailBloc, ApiResponseState>(
       builder: (context, state) {
         if (state.status == Status.loading) {
           return const Center(child: CircularProgressIndicator());
@@ -507,7 +507,8 @@ class _MorePageState extends State<MorePage> {
           return Container();
         }
       },
-    );
+    );*/
+    return Container(child: Text("build customer Info"),);
   }
 
   Widget personalInformation(CustomerDetails userDetails) {

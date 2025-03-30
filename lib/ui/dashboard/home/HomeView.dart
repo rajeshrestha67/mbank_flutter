@@ -1,28 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
-import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/banner/footerBanner/FooterBannerView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceView.dart';
-import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/EventView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/IncomeAndExpenses.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserDetailView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/quickPayment/QuickPayment.dart';
 import 'package:mbank_app_flutter/ui/dashboard/widget/BankBannerViewRe.dart';
 
-import '../../../configs/Dimens.dart';
-import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../support/ConfigConstants/AppConstants.dart';
-import '../../categoryServices/serviceList/CategoryServiceListView.dart';
 import '../../customContainerDesign/abstract_background_painter.dart';
 import '../../customContainerDesign/bottom_circular_clipper.dart';
-import '../../topUp/MobileTopUpView.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({Key? key}) : super(key: key);
@@ -37,16 +31,11 @@ class _HomeViewState extends State<HomeView> {
     return Scaffold(
       body: MultiRepositoryProvider(
         providers: [
-          RepositoryProvider<HomeRepository>(
-            create: (context) => HomeRepository(),
-          ),
+          RepositoryProvider<HomeRepository>(create: (context) => HomeRepository()),
+          RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()),
         ],
         child: MultiBlocProvider(
           providers: [
-            BlocProvider<CustomerDetailBloc>(
-                create: (context) => HomeBloc(
-                      homeRepository: context.read<HomeRepository>(),
-                    )..add(FetchUserDetail())),
             BlocProvider<BankingServiceBloc>(
                 create: (context) => HomeBloc(
                       homeRepository: context.read<HomeRepository>(),
@@ -55,6 +44,10 @@ class _HomeViewState extends State<HomeView> {
                 create: (context) => HomeBloc(
                       homeRepository: context.read<HomeRepository>(),
                     )..add(FetchCategoryWiseService())),
+            BlocProvider<CustomerDetailBloc>(
+                create: (context) => CustomerDetailBloc(
+                      repository: context.read<CustomerDetailsRepository>(),
+                    )..add(FetchCustomerDetailEvent())),
           ],
           child: const HomePage(),
         ),
@@ -71,7 +64,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late CustomerDetails customerDetails;
   final PageController controller = PageController(
     initialPage: 0,
     keepPage: true,
@@ -121,48 +113,9 @@ class _HomePageState extends State<HomePage> {
             const QuickPayment(),
             const SizedBox(height: 12),
             FooterBannerView(type: BannerType.WithOutType),
-            const SizedBox(
-              height: 110,
-            )
+            const SizedBox(height: 110)
           ],
         ),
-      ),
-    );
-  }
-
-  Widget viewMoreIcon() {
-    final textColor = Theme.of(context).textTheme.bodySmall!.color;
-    return SizedBox(
-      height: 76,
-      width: 76,
-      child: Column(
-        children: [
-          Container(
-            height: 50,
-            width: 50,
-            decoration: BoxDecoration(
-              // color: Palette.iconBackground,
-              color: Theme.of(context).colorScheme.secondaryContainer,
-              shape: BoxShape.circle, // Circular shape
-            ),
-            child: Center(
-              child: Image.asset(
-                'assets/icons/ic_view_more.png',
-                height: 40,
-                width: 40,
-                color: Theme.of(context).iconTheme.color,
-              ),
-            ),
-          ),
-          const SizedBox(
-            height: 4,
-          ),
-          Text(
-            "View More",
-            // style: smallTextStyle(Palette.textColor),
-            style: smallTextStyle(textColor!),
-          )
-        ],
       ),
     );
   }
