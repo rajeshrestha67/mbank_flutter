@@ -62,14 +62,10 @@ class ScaffoldWrapper extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
-          if (FocusScope.of(context).hasPrimaryFocus) {
-            FocusScope.of(context).unfocus();
-          }
+          FocusManager.instance.primaryFocus?.unfocus();
         },
         onVerticalDragStart: (details) {
-          if (FocusScope.of(context).hasPrimaryFocus) {
-            FocusScope.of(context).unfocus();
-          }
+          FocusManager.instance.primaryFocus?.unfocus();
         },
         child: Scaffold(
           key: key,

@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/ui/services/Broker/Model/BrokerListResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListEvent.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericState.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/Repository/GenericSearchListRepository.dart';
@@ -17,9 +18,23 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
     on<GenericSelectCounterListFetchEvent>(fetchKhanepaniCounterList);
     on<NeaCounterListFetchEvent>(fetchNeaCounterList);
     on<GenericListSearchEvent>(searchList);
+    on<BrokerListFetchEvent>(fetchBrokerList);
     on<GenericSelectMonthListFetchEvent>(fetchMonthList);
   }
-
+  List<T> filterItems(List<T> items, String searchText) {
+    return items.where((item) {
+      if (item is KhanepaniGetCounterResponseDetails) {
+        return (item.name?.toLowerCase() ?? '').contains(searchText.toLowerCase());
+      } else if (item is SelectMonthModelPojo) {
+        return (item.name?.toLowerCase() ?? '').contains(searchText.toLowerCase());
+      } else if (item is NeaCountersDetails) {
+        return (item.office?.toLowerCase() ?? '').contains(searchText.toLowerCase());
+      }else if (item is BrokerListResponseDetails) {
+        return (item.name?.toLowerCase() ?? '').contains(searchText.toLowerCase());
+      }
+      return false;
+    }).toList();
+  }
   Future<void> searchList(GenericListSearchEvent event, Emitter<GenericApiResponse<List<T>>> emit) async {
     try {
       final filteredItems = filterItems(_allItems, event.searchText);
@@ -60,7 +75,7 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
     }
 
   }
-
+  //Khanepani month
   Future<void> fetchMonthList(GenericSearchListEvent  event, Emitter<GenericApiResponse<List<T>>> emit) async {
     if(event is GenericSelectMonthListFetchEvent){
       emit(GenericApiResponse<List<T>>.loading());
@@ -72,19 +87,18 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
         emit(GenericApiResponse<List<T>>.error(exception: e is AppException ? e : AppException("")));
       }
     }
-
   }
+  //Broker list
+  Future<void> fetchBrokerList(GenericSearchListEvent  event, Emitter<GenericApiResponse<List<T>>> emit) async {
+    if(event is BrokerListFetchEvent){
+      emit(GenericApiResponse<List<T>>.loading());
 
-  List<T> filterItems(List<T> items, String searchText) {
-    return items.where((item) {
-      if (item is KhanepaniGetCounterResponseDetails) {
-        return (item.name?.toLowerCase() ?? '').contains(searchText.toLowerCase());
-      } else if (item is SelectMonthModelPojo) {
-        return (item.name?.toLowerCase() ?? '').contains(searchText.toLowerCase());
-      } else if (item is NeaCountersDetails) {
-        return (item.office?.toLowerCase() ?? '').contains(searchText.toLowerCase());
+      try {
+        _allItems = await repository.fetchList(ApiConstants.getBrokerList);
+        emit(GenericListSuccessState<T>(data: _allItems));
+      } catch (e) {
+        emit(GenericApiResponse<List<T>>.error(exception: e is AppException ? e : AppException("")));
       }
-      return false;
-    }).toList();
+    }
   }
 }

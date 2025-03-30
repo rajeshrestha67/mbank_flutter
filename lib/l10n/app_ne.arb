@@ -294,9 +294,10 @@
   "nophonenumberavailable": "No phone number available",
   "countryExtensionCodePhoneNumber": "+977",
   "makeAdvancePayment":"Make Advance Payment",
-  "advanceAmountIsEmpty":"Advance amount is empty"
-
-
+  "advanceAmountIsEmpty":"Advance amount is empty",
+  "clientName": "Enter Client Name",
+  "clientId": "Enter Client id",
+  "selectBroker": "Select Broker"
 
 
 
