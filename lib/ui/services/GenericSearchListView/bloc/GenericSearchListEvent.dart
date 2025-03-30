@@ -2,6 +2,7 @@ abstract class GenericSearchListEvent {}
 
 class GenericSelectCounterListFetchEvent extends GenericSearchListEvent {}
 class NeaCounterListFetchEvent extends GenericSearchListEvent {}
+class BrokerListFetchEvent extends GenericSearchListEvent{}
 
 class GenericSelectMonthListFetchEvent extends GenericSearchListEvent {}
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dart';
 import 'package:mbank_app_flutter/ui/dataPack/DataPackPagkagesView.dart';
+import 'package:mbank_app_flutter/ui/services/Broker/BrokerView.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
 import 'package:mbank_app_flutter/ui/dataPack/DataPackPurchaseView.dart';
 import 'package:mbank_app_flutter/ui/revenuePayment/revenuePaymentView.dart';
@@ -114,7 +115,9 @@ class CategoryServiceView extends StatelessWidget {
         return defaultView();
       case CategoryServiceConstants.broker_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), new BrokerPaymentFragment()).commit();
-        return defaultView();
+        return BrokerView(
+          services: services,
+        );
       case CategoryServiceConstants.prabhu_capital_demat:
       case CategoryServiceConstants.sunrise_capital_demat:
       case CategoryServiceConstants.laxmi_capital_demat:

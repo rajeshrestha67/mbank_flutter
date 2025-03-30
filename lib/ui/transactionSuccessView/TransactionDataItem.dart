@@ -13,24 +13,35 @@ class TransactionDataItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(
-              fontFamily: Strings.fontFamily,
-              fontSize: regularTextSize,
-              fontWeight: FontWeight.w600),
-        ),
-        Text(
-          detail,
-          style: const TextStyle(
-              fontFamily: Strings.fontFamily,
-              fontSize: smallTextSize,
-              fontWeight: FontWeight.w600),
-        )
-      ],
+    return Padding(
+      padding: EdgeInsets.only(bottom: extraSmallMargin),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 2,
+            child: Text(
+              title,
+              style: const TextStyle(
+                  fontFamily: Strings.fontFamily,
+                  fontSize: smallTextSize,
+                  fontWeight: FontWeight.w500),
+            ),
+          ),
+          SizedBox(width: extraSmallMargin),
+          Expanded(
+            flex: 3,
+            child: Text(
+              detail,
+              textAlign: TextAlign.right,
+              style: const TextStyle(
+                  fontFamily: Strings.fontFamily,
+                  fontSize: smallTextSize,
+                  fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

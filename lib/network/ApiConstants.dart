@@ -62,6 +62,9 @@ class ApiConstants {
   static String getKhanepaniBill = "api/getkhanepanibill";
   static String getKhanepaniCounter = "get/khanepanicounters";
   static String khanepaniPayment = "api/khanepanipay";
+  static String brokerPayment = "api/broker/payment";
+  static String getBrokerList = "api/broker/list";
+  static String getBrokerCharge = "api/broker/charge";
 
   static String customerResetSend = "/customer/reset/send"; //request otp on forgot password
   static String customerResetVerify = "/customer/reset/verify"; //verify otp on forgot password

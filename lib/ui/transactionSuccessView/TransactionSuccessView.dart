@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/Utils.dart';
+import 'package:mbank_app_flutter/ui/custom/divider/DottedDivider.dart';
 import 'package:mbank_app_flutter/ui/fileViewer/FileViewer.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionDataItem.dart';
 
@@ -29,9 +30,9 @@ class TransactionSuccessView extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
     return PopScope(
       canPop: false,
-      child: SafeArea(
-        child: Scaffold(
-          body: Container(
+      child: Scaffold(
+        body: SafeArea(
+          child: Container(
             color: Palette.getBackgroundColorWithOpacity(),
             width: width,
             child: Column(
@@ -42,13 +43,13 @@ class TransactionSuccessView extends StatelessWidget {
                   style: TextStyle(
                       color: Palette.textColor,
                       fontFamily: Strings.fontFamily,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w600,
                       fontSize: largeTextSize),
                 ),
                 Image.asset(
                   "assets/images/img_tran_success.png",
-                  height: 150,
-                  width: 150,
+                  height: 130,
+                  width: 130,
                 ),
                 Expanded(
                   child: Padding(
@@ -65,16 +66,9 @@ class TransactionSuccessView extends StatelessWidget {
                               style: regularTextStyle(Palette.textColor, false),
                             ),
                             const SizedBox(height: margin),
-                            Container(
-                              height: 1,
-                              width: MediaQuery.of(context).size.width,
-                              color: Palette.liteGrey,
-                            ),
-
+                            DottedDivider(),
                             const SizedBox(height: margin),
-
                             //detail
-
                             Text(
                               Strings.transactionDetails,
                               style: mediumHeadingStyle(Palette.textColor),

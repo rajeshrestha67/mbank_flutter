@@ -14,6 +14,7 @@ class AppTextField extends StatefulWidget {
   final bool hasError;
   final String? errorText;
   final int maxLines;
+  final List<TextInputFormatter>? inputFormatters;
   final TextInputType keyboardType;
   final bool obscureText;
   final TextInputAction textInputAction;
@@ -43,6 +44,7 @@ class AppTextField extends StatefulWidget {
     this.obscureText = false,
     this.isEnabled = true,
     required this.maxLines,
+    this.inputFormatters,
   }) : super(key: key);
 
   @override
@@ -94,6 +96,7 @@ class AppTextFieldState extends State<AppTextField> {
           onTap: () {
             requestFocus();
           },
+          inputFormatters: widget.inputFormatters,
           // decoration: inputDecoration(widget.label, widget.hasError, widget.errorText),
           decoration: InputDecoration(
             filled: true,

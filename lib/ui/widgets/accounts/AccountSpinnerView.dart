@@ -143,40 +143,38 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
   }
 
   Widget balanceAndAccountTypeView() {
-    return Expanded(
-      child: Container(
-        child: Row(
-          children: [
-            Expanded(
-              child: Row(
-                children: [
-                  Text(
-                    _isObscure ? Strings.balanceInvisible : "${Strings.currency} ${selectedAccount.availableBalance!}",
-                    style: regularTextStyle(Palette.textColor, true),
-                  ),
-                  const SizedBox(width: 5),
-                  GestureDetector(
-                    onTap: toggleObscure,
-                    child: Icon(
-                      iconData,
-                      size: 20,
-                      color: Palette.textColor,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.only(left: 10.0, right: 10.0),
-                child: Text(
-                  AppLocalizations.of(context)!.primary,
+    return Container(
+      child: Row(
+        children: [
+          Expanded(
+            child: Row(
+              children: [
+                Text(
+                  _isObscure ? Strings.balanceInvisible : "${Strings.currency} ${selectedAccount.availableBalance!}",
                   style: regularTextStyle(Palette.textColor, true),
                 ),
+                const SizedBox(width: 5),
+                GestureDetector(
+                  onTap: toggleObscure,
+                  child: Icon(
+                    iconData,
+                    size: 20,
+                    color: Palette.textColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 10.0, right: 10.0),
+              child: Text(
+                AppLocalizations.of(context)!.primary,
+                style: regularTextStyle(Palette.textColor, true),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
