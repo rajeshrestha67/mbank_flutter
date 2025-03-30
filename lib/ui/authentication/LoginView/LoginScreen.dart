@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/l10n/localizatoinBloc/localization_bloc.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AuthRepository.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/Feedback/FeedbackView.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/LoginHelp/LoginHelp.dart';
@@ -24,8 +24,10 @@ import 'package:mbank_app_flutter/ui/LoginQuickServices/maps/map.dart';
 import 'package:mbank_app_flutter/ui/LoginQuickServices/productAndServices/ProductAndServicesView.dart';
 import 'package:mbank_app_flutter/ui/authentication/BiometricAuthenticator.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/ForgotPasswordView.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/bloc/authBloc/login_state.dart';
 import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/banner/BannerView.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/dashboard/Dashboard.dart';
 import 'package:uuid/uuid.dart';
 
@@ -142,7 +144,7 @@ class _LoginPageState extends State<LoginPage> {
     },
   ];
 
-  retriveLoginWithBiometrics() async {
+  retrieveLoginWithBiometrics() async {
     loginWithBiometric = await SharedPreferenceManager.getFingerPrintLoginEnableClicked();
     setState(() {
       loginWithBiometric;
@@ -153,7 +155,7 @@ class _LoginPageState extends State<LoginPage> {
     return FutureBuilder<String>(
       future: null,
       builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
-        retriveLoginWithBiometrics();
+        retrieveLoginWithBiometrics();
         return Center(
           child: loginWithBiometricsView(),
         );
@@ -163,6 +165,65 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    return BlocListener<LoginBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        switch (state.status) {
+          case GlobalApiStatus.loading:
+            LoadingDialog.show(context, key: const ObjectKey("requesting top up.."));
+            break;
+          case GlobalApiStatus.completed:
+            LoadingDialog.hide(context);
+            /**
+             * login oauth success success
+             */
+            if (state is LoginOAuthSuccessState) {
+              LoadingDialog.hide(context);
+              Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const Dashboard()));
+            }
+            break;
+
+          case GlobalApiStatus.error:
+            LoadingDialog.hide(context);
+            Exception exception = state.exception as Exception;
+            if (exception is UnauthorisedException) {
+              String msg = exception.message;
+              // String otp = "";
+              msg.replaceAll("unauthorized device. ", "");
+              DialogManager.showVerificationWarningDialog(
+                  title: "Verify your device",
+                  description: msg,
+                  onOkPressed: () async {
+                    final otp = await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => OtpVerificationView(onOtpVerified: (otp) {
+                          otp = otp;
+                          print(otp);
+                        }),
+                      ),
+                    );
+                    if (otp != null) {
+                      print("otp:-" + otp);
+                      print("device Id:" + deviceId);
+                      context.read<LoginBloc>().add(
+                            DoLogin(username: mobileNumberController.text, password: passwordController.text, otp: otp, deviceId: deviceId),
+                          );
+                    } // using for verification Otp
+                  });
+            } else {
+              ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+            }
+            break;
+
+          default:
+            LoadingDialog.hide(context);
+        }
+      },
+      child: loginView(),
+    );
+  }
+
+  Widget loginView() {
     width = MediaQuery.of(context).size.width;
     double height = MediaQuery.of(context).size.height;
     return Stack(
@@ -180,7 +241,7 @@ class _LoginPageState extends State<LoginPage> {
             child: Column(
               children: [
                 languageAndThemeControllerBtn(),
-                loginInputView(context),
+                inputFormView(context),
                 quickServices(),
                 BannerView(
                   type: BannerType.WithType,
@@ -232,244 +293,173 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  Widget loginInputView(BuildContext context) {
+  Widget inputFormView(BuildContext context) {
     width = MediaQuery.of(context).size.width;
-    return BlocListener<LoginBloc, ApiResponseState>(
-      listener: (context, state) {
-        switch (state.status) {
-          case Status.loading:
-            LoadingDialog.show(context, key: const ObjectKey("Logging in"));
-            break;
-          case Status.completed:
-            LoadingDialog.hide(context);
-            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const Dashboard()));
-            break;
+    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
 
-          case Status.error:
-            LoadingDialog.hide(context);
-            // Toastutils.showToast(state.message);
-            // ErrorHandler.handleError(state.exception);
-            Exception exception = state.exception;
-            if (exception is UnauthorisedException) {
-              String msg = exception.message;
-              // String otp = "";
-              msg.replaceAll("unauthorized device. ", "");
-              DialogManager.showVerificationWarningDialog(
-                  title: "Verify your device",
-                  description: msg,
-                  onOkPressed: () async {
-                    final otp = await Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => OtpVerificationView(onOtpVerified: (otp) {
-                          otp = otp;
-                          print(otp);
-                        }),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: padding, left: padding, right: padding),
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Column(
+          children: [
+            Container(
+              decoration: roundEdges(Palette.white),
+              child: Padding(
+                padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
+                child: Image(
+                  height: 100,
+                  width: width,
+                  image: AssetImage('${AssetsManager.getAssetFilePath()}img_bank_banner.png'),
+                ),
+              ),
+            ),
+            const SizedBox(height: margin),
+            Text(
+              AppLocalizations.of(context)!.enterYourCredentialsBelowToLogin,
+              style: regularTextStyle(Palette.white, false),
+            ),
+            Card(
+              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(cardRadius))),
+              child: Padding(
+                padding: const EdgeInsets.all(doublePadding),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        //login text field
+                        Text(
+                          AppLocalizations.of(context)!.login,
+                          style: loginTextStyle(textColor!),
+                        ),
+                        //register text field
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushNamed(context, RouteConstants.signUpView);
+                          },
+                          child: Text(
+                            AppLocalizations.of(context)!.register,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Form(
+                      key: formKey,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 0.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            CustomTextField(
+                              controller: mobileNumberController,
+                              labelText: Strings.mobileNumber,
+                              prefixIcon: Icons.person_2_outlined,
+                              focusNode: mobileNumberFocusNode,
+                            ),
+                            const SizedBox(height: 20),
+                            CustomTextField(
+                              controller: passwordController,
+                              labelText: Strings.password,
+                              prefixIcon: Icons.key,
+                              focusNode: passwordFocusNode,
+                            ),
+                          ],
+                        ),
                       ),
-                    );
-                    if (otp != null) {
-                      print("otp:-" + otp);
-                      print("device Id:" + deviceId);
-                      context.read<LoginBloc>().add(
-                            DoLogin(username: mobileNumberController.text, password: passwordController.text, otp: otp, deviceId: deviceId),
-                          );
-                    } // using for verification Otp
-                  });
-            } else {
-              ErrorHandler.handleError(state.exception);
-            }
-            break;
-          default:
-            LoadingDialog.hide(context);
-        }
-      },
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: padding, left: padding, right: padding),
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          child: Column(
-            children: [
-              loginForm(context),
-            ],
-          ),
+                    ),
+
+                    Text(
+                      AppLocalizations.of(context)!.signInConsent,
+                      style: const TextStyle(fontSize: smallTextSize, color: Palette.secondaryTextColor),
+                    ),
+
+                    const SizedBox(height: 20),
+                    loginButton(),
+                    biometricView(context),
+                    //loginWithBiometricsView(),
+                    const SizedBox(height: 20),
+
+                    Column(
+                      children: [
+                        //forgot password
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(context, MaterialPageRoute(builder: (context) => const ForgotPassword()));
+                              },
+                              child: Text(
+                                AppLocalizations.of(context)!.forgotPassword,
+                                style: const TextStyle(fontSize: smallTextSize, color: Palette.secondaryTextColor),
+                              ),
+                            ),
+                            //login help
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginHelp(isFaq: false)));
+                              },
+                              child: Text(
+                                AppLocalizations.of(context)!.loginHelp,
+                                style: const TextStyle(fontSize: smallTextSize, color: Palette.secondaryTextColor),
+                              ),
+                            ),
+
+                            // FAQs
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginHelp(isFaq: true)));
+                              },
+                              child: Text(
+                                AppLocalizations.of(context)!.faq,
+                                style: const TextStyle(
+                                  fontSize: smallTextSize,
+                                  color: Palette.secondaryTextColor,
+                                  fontFamily: Strings.fontFamily,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            )
+          ],
         ),
       ),
     );
   }
 
-  Widget loginForm(BuildContext context) {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
-
-    return Column(
-      children: [
-        Container(
-          decoration: roundEdges(Palette.white),
-          child: Padding(
-            padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
-            child: Image(
-              height: 100,
-              width: width,
-              image: AssetImage('${AssetsManager.getAssetFilePath()}img_bank_banner.png'),
-            ),
-          ),
-        ),
-        const SizedBox(height: margin),
-        Text(
-          AppLocalizations.of(context)!.enterYourCredentialsBelowToLogin,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Palette.white,
-            fontFamily: Strings.fontFamily,
-          ),
-        ),
-        Card(
-          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(cardRadius))),
-          child: Padding(
-            padding: const EdgeInsets.all(doublePadding),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    //login text field
-                    Text(
-                      AppLocalizations.of(context)!.login,
-                      style: loginTextStyle(textColor!),
-                    ),
-                    //register text field
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(context, RouteConstants.signUpView);
-                      },
-                      child: Text(
-                        AppLocalizations.of(context)!.register,
-                      ),
-                    ),
-                  ],
-                ),
-                Form(
-                  key: formKey,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 0.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomTextField(
-                          controller: mobileNumberController,
-                          labelText: Strings.mobileNumber,
-                          prefixIcon: Icons.person_2_outlined,
-                          focusNode: mobileNumberFocusNode,
-                        ),
-                        const SizedBox(height: 20),
-                        CustomTextField(
-                          controller: passwordController,
-                          labelText: Strings.password,
-                          prefixIcon: Icons.key,
-                          focusNode: passwordFocusNode,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-
-                Text(
-                  AppLocalizations.of(context)!.signInConsent,
-                  style: const TextStyle(fontSize: smallTextSize, color: Palette.secondaryTextColor),
-                ),
-
-                const SizedBox(height: 20),
-
-                //Login button
-                loginButton(),
-
-                biometricView(context),
-                //loginWithBiometricsView(),
-                const SizedBox(height: 20),
-
-                Column(
-                  children: [
-                    //forgot password
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => const ForgotPassword()));
-                          },
-                          child: Text(
-                            AppLocalizations.of(context)!.forgotPassword,
-                            style: const TextStyle(fontSize: smallTextSize, color: Palette.secondaryTextColor),
-                          ),
-                        ),
-                        //login help
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginHelp(isFaq: false)));
-                          },
-                          child: Text(
-                            AppLocalizations.of(context)!.loginHelp,
-                            style: const TextStyle(fontSize: smallTextSize, color: Palette.secondaryTextColor),
-                          ),
-                        ),
-
-                        // FAQs
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginHelp(isFaq: true)));
-                          },
-                          child: Text(
-                            AppLocalizations.of(context)!.faq,
-                            style: const TextStyle(
-                              fontSize: smallTextSize,
-                              color: Palette.secondaryTextColor,
-                              fontFamily: Strings.fontFamily,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                  ],
-                )
-              ],
-            ),
-          ),
-        )
-      ],
-    );
-  }
-
   Widget loginButton() {
-    return BlocBuilder<LoginBloc, ApiResponseState>(
-      builder: (context, state) {
-        return TextButton(
-          style: TextButton.styleFrom(
-              foregroundColor: Palette.white,
-              backgroundColor: Palette.primaryColor,
-              minimumSize: const Size.fromHeight(50),
-              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15)))),
-          onPressed: () async {
-            final uuid = Uuid();
-            String? storedUserNumber = await SharedPreferenceManager.getUserNumber();
-            String? storedDeviceId = await SharedPreferenceManager.getDeviceId();
-            String inputNumber = mobileNumberController.text.trim();
-            if (inputNumber != storedUserNumber) {
+    return Padding(
+      padding: const EdgeInsets.all(halfPadding),
+      child: AppButton(
+        text: context.localizations.login,
+        onPressed: () async {
+          final uuid = Uuid();
+          String? storedUserNumber = await SharedPreferenceManager.getUserNumber();
+          String? storedDeviceId = await SharedPreferenceManager.getDeviceId();
+          String inputNumber = mobileNumberController.text.trim();
+          if (inputNumber != storedUserNumber) {
+            deviceId = uuid.v4();
+          } else {
+            if (storedDeviceId == "") {
               deviceId = uuid.v4();
             } else {
-              if (storedDeviceId == "") {
-                deviceId = uuid.v4();
-              } else {
-                deviceId = storedDeviceId;
-              }
+              deviceId = storedDeviceId;
             }
-            print("device Id:" + deviceId);
-            context.read<LoginBloc>().add(DoLogin(username: inputNumber, password: passwordController.text, otp: "", deviceId: deviceId));
-          },
-          child: const Text(Strings.login),
-        );
-      },
+          }
+          print("device Id:" + deviceId);
+          context.read<LoginBloc>().add(DoLogin(username: inputNumber, password: passwordController.text, otp: "", deviceId: deviceId));
+        },
+      ),
     );
   }
 

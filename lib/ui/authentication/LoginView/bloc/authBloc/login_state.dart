@@ -1,36 +1,8 @@
-part of 'login_bloc.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 
-class LoginState extends Equatable {
-  LoginState();
-
-  @override
-  List<Object?> get props => [];
-}
-
-class LoginInitial extends LoginState {
-  @override
-  List<Object> get props => [];
-}
-
-class LoginLoadingState extends LoginState {
-  @override
-  List<Object?> get props => [];
-}
-
-class LoginSuccessState extends LoginState {
-  final OAuth oAuthResponse;
-
-  LoginSuccessState({required this.oAuthResponse});
-
-  @override
-  List<Object?> get props => [];
-}
-
-class LoginErrorState extends LoginState {
-  final String message;
-
-  LoginErrorState({required this.message});
-
-  @override
-  List<Object?> get props => [];
+class LoginOAuthSuccessState<T> extends GlobalApiResponseState<T> {
+  LoginOAuthSuccessState({
+    T? data,
+    String message = '',
+  }) : super(status: GlobalApiStatus.completed, message: message, data: data);
 }
