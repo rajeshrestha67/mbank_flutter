@@ -179,9 +179,7 @@ class _LoadFundBankListPageState extends State<LoadFundBankListPage> {
             Navigator.pop(context);
           },
         );
-
-        LoadFundBankListItem(bankDetails: bankList[index]);
-      },
+        },
     )
         : const NoDataFoundView();
   }

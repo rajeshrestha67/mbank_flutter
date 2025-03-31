@@ -32,6 +32,7 @@ import '../../../../network/apiResponse/RecentTransactionApiResponse.dart';
 
 class KhanePaniView extends StatefulWidget {
   final Services services;
+
   const KhanePaniView({Key? key, required this.services}) : super(key: key);
 
   @override
@@ -45,9 +46,7 @@ class _KhanePaniViewState extends State<KhanePaniView> {
       body: SafeArea(
         child: MultiRepositoryProvider(
             providers: [
-              RepositoryProvider<KhanepaniRepository>(
-                  create: (context) => KhanepaniRepository()
-              ),
+              RepositoryProvider<KhanepaniRepository>(create: (context) => KhanepaniRepository()),
             ],
             child: MultiBlocProvider(
               providers: [
@@ -57,15 +56,18 @@ class _KhanePaniViewState extends State<KhanePaniView> {
                   ),
                 )
               ],
-              child:KhanePaniViews(services: widget.services,),
-            )
-        ),
+              child: KhanePaniViews(
+                services: widget.services,
+              ),
+            )),
       ),
     );
   }
 }
+
 class KhanePaniViews extends StatefulWidget {
   final Services services;
+
   const KhanePaniViews({Key? key, required this.services}) : super(key: key);
 
   @override
@@ -100,10 +102,12 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
           LoadingDialog.hide(context);
           if (state is KhanepaniBillApiSuccessState<KhanepaniBillResponse>) {
             final response = state.data?.details;
-            if (response != null){
+            if (response != null) {
               Navigator.of(context).push(MaterialPageRoute(
-                  builder: (context) => KhanepaniPaymentView(billDetails: response,counter: selectedCounterDetails?.value ?? ""
-                    ,)));
+                  builder: (context) => KhanepaniPaymentView(
+                        billDetails: response,
+                        counter: selectedCounterDetails?.value ?? "",
+                      )));
             }
           }
         } else if (state.status == GlobalApiStatus.error) {
@@ -117,13 +121,12 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
     );
   }
 
-  Widget formView(){
+  Widget formView() {
     return Stack(
       children: [
         CurvedToolBar(titleName: services.service),
         Padding(
-          padding:
-          const EdgeInsets.only(top: curvedToolbarBottomMargin),
+          padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Padding(
             padding: const EdgeInsets.all(halfPadding),
             child: SingleChildScrollView(
@@ -136,13 +139,11 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
                       child: SingleChildScrollView(child: inputFormView()),
                     ),
                   ),
-                  SizedBox(height: halfMargin,),
+                  SizedBox(
+                    height: halfMargin,
+                  ),
                   RecentTransactionView(
-                    recentTransactionPojo: RecentTransactionPojo(
-                      serviceOf: "SERVICE",
-                      categoryId: services.id,
-                      associatedId: services.id
-                    ),
+                    recentTransactionPojo: RecentTransactionPojo(serviceOf: "SERVICE", categoryId: services.id, associatedId: services.id),
                     recentTransactionItem: recentItem,
                   )
                 ],
@@ -171,28 +172,28 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
       ),
     );
   }
+
   Widget proceedBtn() {
     return AppButton(
       text: localizations.proceed,
       onPressed: () async {
         if (validateData()) {
           context.read<KhanepaniBloc>().add(
-            KhanepaniViewEventRequest(
-                customerCode: customerIdController.text,
-                counter: selectedCounterDetails?.value ?? "",
-                monthId: selectedMonthDetails?.id ?? ""
-            ),
-          );
+                KhanepaniViewEventRequest(
+                    customerCode: customerIdController.text, counter: selectedCounterDetails?.value ?? "", monthId: selectedMonthDetails?.id ?? ""),
+              );
         }
       },
       // ),
     );
   }
+
   void recentItem(RecentTransactionDetails item) {
     setState(() {
       customerIdController.text = item.serviceTo.toString();
     });
   }
+
   bool validateData() {
     if (!formKey.currentState!.validate()) {
       return false;
@@ -207,6 +208,7 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
     }
     return true;
   }
+
   Widget selectCounterView() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,8 +221,9 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
                 builder: (context) {
                   return BlocProvider(
                     create: (context) => GenericSearchListBloc<KhanepaniGetCounterResponseDetails>(
-                      repository: GenericSearchListRepository(networkService: NetworkService(),
-                          fromJson: (json) => KhanepaniGetCounterResponseDetails.fromJson(json)
+                      repository: GenericSearchListRepository(
+                        networkService: NetworkService(),
+                        fromJson: (json) => KhanepaniGetCounterResponseDetails.fromJson(json),
                       ), // Provide your repository here
                     )..add(GenericSelectCounterListFetchEvent()), // Trigger the initial fetch event
                     child: GenericSearchListView<KhanepaniGetCounterResponseDetails>(
@@ -234,20 +237,21 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
               ),
             );
           },
-          child: AppSpinner(
-              title: selectedCounterDetails?.name ?? localizations.selectCounter),
+          child: AppSpinner(title: selectedCounterDetails?.name ?? localizations.selectCounter),
         ),
       ],
     );
   }
+
   void selectCounterDetailsResult(KhanepaniGetCounterResponseDetails counterDetails) {
     setState(() {
       this.selectedCounterDetails = counterDetails;
     });
   }
+
   Widget customerNumberField() {
     return AppTextField(
-      label:localizations.enterCustomerId,
+      label: localizations.enterCustomerId,
       keyboardType: TextInputType.text,
       controller: customerIdController,
       maxLines: 1,
@@ -265,6 +269,7 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
       // },
     );
   }
+
   Widget monthField() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -277,9 +282,8 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
                 builder: (context) {
                   return BlocProvider(
                     create: (context) => GenericSearchListBloc<SelectMonthModelPojo>(
-                      repository: GenericSearchListRepository(networkService: NetworkService(),
-                          fromJson: (json) => SelectMonthModelPojo.fromJson(json)
-                      ), // Provide your repository here
+                      repository: GenericSearchListRepository(
+                          networkService: NetworkService(), fromJson: (json) => SelectMonthModelPojo.fromJson(json)), // Provide your repository here
                     )..add(GenericSelectMonthListFetchEvent()), // Trigger the initial fetch event
                     child: GenericSearchListView<SelectMonthModelPojo>(
                       onItemSelected: (item) {
@@ -292,12 +296,12 @@ class _KhanePaniViewsState extends State<KhanePaniViews> {
               ),
             );
           },
-          child: AppSpinner(
-              title: selectedMonthDetails?.name ?? localizations.selectMonth),
+          child: AppSpinner(title: selectedMonthDetails?.name ?? localizations.selectMonth),
         ),
       ],
     );
   }
+
   void selectMonthsDetailsResult(SelectMonthModelPojo details) {
     setState(() {
       selectedMonthDetails = details;

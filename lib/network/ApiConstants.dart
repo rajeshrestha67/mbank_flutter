@@ -73,6 +73,9 @@ class ApiConstants {
   static String neaCounters = "get/neaofficecode";
   static String neaBill = "api/getneabill";
   static String neaPay = "api/neapay";
+
+  static String airlinesNationality = "/api/arsnationality";
+  static String airlinesLocation = "/api/arssectorcode";
 }
 
 class UatCreds {

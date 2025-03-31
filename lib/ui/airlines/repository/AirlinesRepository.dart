@@ -1,0 +1,30 @@
+import 'package:mbank_app_flutter/network/ApiConstants.dart';
+import 'package:mbank_app_flutter/network/base/ApiResult.dart';
+import 'package:mbank_app_flutter/network/base/NetworkService.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/AirlinesLocationsResponse.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/AirlinesNationalityResponse.dart';
+
+class AirlinesRepository {
+  NetworkService networkService = NetworkService();
+
+  AirlinesRepository();
+
+  Future<ApiResult<AirlinesNationalityResponse>> getAirlinesNationality() async {
+    try {
+      final response = await networkService.post(ApiConstants.airlinesNationality, null, null, null);
+      return ApiResult.success(data: AirlinesNationalityResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
+
+  Future<ApiResult<AirlinesLocationsResponse>> getAirlinesLocations() async {
+    try {
+      final response = await networkService.post(ApiConstants.airlinesLocation, null, null, null);
+      return ApiResult.success(data: AirlinesLocationsResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
+}

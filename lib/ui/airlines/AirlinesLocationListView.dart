@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/AirlinesLocationsResponse.dart';
+import 'package:mbank_app_flutter/ui/airlines/widget/LocationItemView.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
+import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
+
+import '../../configs/Strings.dart';
+
+class AirlinesLocationListView extends StatefulWidget {
+  final String type;
+  final List<AirlinesLocationDetails> airlinesLocationDetailsList;
+  final Function(AirlinesLocationDetails, String) locationDetailResult;
+
+  const AirlinesLocationListView({super.key, required this.type, required this.airlinesLocationDetailsList, required this.locationDetailResult});
+
+  @override
+  State<AirlinesLocationListView> createState() => _AirlinesLocationListViewState();
+}
+
+class _AirlinesLocationListViewState extends State<AirlinesLocationListView> {
+  final TextEditingController searchTextController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Stack(
+          children: [
+            CurvedToolBar(titleName: "Search Location"),
+            Padding(
+              padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
+              child: Padding(
+                padding: const EdgeInsets.all(halfPadding),
+                child: Card(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      searchWidget(),
+                      locationList(),
+                    ],
+                  ),
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget searchWidget() {
+    return SizedBox(
+      height: 40,
+      child: TextField(
+          controller: searchTextController,
+          onChanged: (value) {
+            //filterBankList(value);
+          },
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: Palette.editTextBgColor,
+            prefixIcon: const Icon(Icons.search),
+            hintText: context.localizations.search,
+            hintStyle: const TextStyle(
+              color: Palette.hintTextColor,
+              fontFamily: Strings.fontFamily,
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
+              borderRadius: BorderRadius.circular(textFieldRadius),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
+              borderRadius: BorderRadius.circular(30.0),
+            ),
+            contentPadding: const EdgeInsets.all(0.0),
+          )),
+    );
+  }
+
+  Widget locationList() {
+    return (widget.airlinesLocationDetailsList.isNotEmpty)
+        ? Expanded(
+            child: ListView.builder(
+              itemCount: widget.airlinesLocationDetailsList.length,
+              itemBuilder: (context, index) {
+                AirlinesLocationDetails locationDetails = widget.airlinesLocationDetailsList[index];
+                return InkWell(
+                  child: LocationItemView(locationDetails: locationDetails),
+                  onTap: () {
+                    widget.locationDetailResult(locationDetails, widget.type);
+                    Navigator.pop(context);
+                  },
+                );
+              },
+            ),
+          )
+        : const NoDataFoundView();
+  }
+}

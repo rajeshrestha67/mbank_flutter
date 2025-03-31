@@ -80,6 +80,14 @@ TextStyle mediumHeadingStyle(Color textColor) {
       fontSize: mediumHeadingSize);
 }
 
+TextStyle largeTextStyle(Color textColor, bool isBold) {
+  return TextStyle(
+      color: textColor,
+      fontFamily: Strings.fontFamily,
+      fontSize: largeTextSize,
+      fontWeight: (isBold) ? boldText : mediumFontWeight);
+}
+
 TextStyle largeHeadingStyle(Color textColor) {
   return TextStyle(
       color: textColor,

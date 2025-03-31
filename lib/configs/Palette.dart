@@ -20,7 +20,7 @@ class Palette {
   static const Color secondaryTextColor = Color(0xFF9d9d9d);
   static const Color hintTextColor = Color(0xFF9d9d9d);
 
-  static const Color iconColor = Color(0xFF555555);
+  static const Color iconColor = Color(0xFF888888);
 
   static const Color toastColor = Color(0xffdd7643);
 
@@ -40,6 +40,7 @@ class Palette {
   static const Color infoColor = Color(0xFF49BFE9);
   static const Color verifiedColor = Color(0xFF07b66c);
   static const Color green = Color(0xFF008000);
+  static const Color lt_green = Color(0xFF04ca64c);
   static const Color orange = Color(0xFFFFA500);
   static const Color disclaimerColor = Color(0xFF008000);
   static const Color ltGrey = Color(0xFFd3d3d3);
@@ -49,6 +50,10 @@ class Palette {
 
 
   static const Color iconBackground = Color(0xFFF9F7FD);
+
+  static Color getPrimaryColorWithOpacity() {
+    return Palette.primaryColor.withOpacity(0.2);
+  }
 
   static Color getBackgroundColorWithOpacity() {
     // return Palette.primaryColor.withOpacity(0.2);

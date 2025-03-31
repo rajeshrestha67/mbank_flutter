@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/ui/airlines/AirlinesView.dart';
 import 'package:mbank_app_flutter/ui/services/nea/ui/NeaView.dart';
 
 import '../../../configs/Dimens.dart';
@@ -12,7 +13,6 @@ import '../../categoryServices/serviceList/CategoryServiceListView.dart';
 import '../../topUp/MobileTopUpView.dart';
 import '../home/bloc/HomeBloc.dart';
 import '../home/widget/CategoryItemView.dart';
-
 
 class QuickPayment extends StatefulWidget {
   const QuickPayment({Key? key}) : super(key: key);
@@ -34,8 +34,7 @@ class _QuickPaymentState extends State<QuickPayment> {
       child: Column(
         children: [
           Padding(
-            padding:
-                const EdgeInsets.only(left: padding, right: padding, top: 24),
+            padding: const EdgeInsets.only(left: padding, right: padding, top: 24),
             child: Row(
               children: [
                 Text(
@@ -87,38 +86,36 @@ class _QuickPaymentState extends State<QuickPayment> {
                 case "mobile -top up":
                 case "topup":
                   Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    return MobileTopUpView(
-                      categoryDetails: categoryDetails/*,
+                    return MobileTopUpView(categoryDetails: categoryDetails /*,
                       customerDetails: customerDetails,*/
-                    );
+                        );
                   }));
                   break;
 
-                  case "electricity":
+                case "electricity":
                   Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    return NeaView(
-                      categoryDetails: categoryDetails/*,
+                    return NeaView(categoryDetails: categoryDetails /*,
                       customerDetails: customerDetails,*/
-                    );
+                        );
+                  }));
+                  break;
+
+                case "airlines":
+                  Navigator.push(context, MaterialPageRoute(builder: (context) {
+                    return AirlinesView(categoryDetails: categoryDetails);
                   }));
                   break;
 
                 default:
-                  if (categoryDetails.services != null &&
-                      categoryDetails.services!.length > 1) {
+                  if (categoryDetails.services != null && categoryDetails.services!.length > 1) {
                     List<Services> serviceList = categoryDetails.services!;
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (context) {
-                      return CategoryServiceListView(
-                          title: categoryDetails.name ?? '',
-                          serviceList: serviceList);
+                    Navigator.push(context, MaterialPageRoute(builder: (context) {
+                      return CategoryServiceListView(title: categoryDetails.name ?? '', serviceList: serviceList);
                     }));
                   } else {
-                    if (categoryDetails.services != null &&
-                        categoryDetails.services!.isNotEmpty) {
+                    if (categoryDetails.services != null && categoryDetails.services!.isNotEmpty) {
                       Services services = categoryDetails.services![0];
-                      Navigator.push(context,
-                          MaterialPageRoute(builder: (context) {
+                      Navigator.push(context, MaterialPageRoute(builder: (context) {
                         return CategoryServiceView(services: services);
                       }));
                     }
