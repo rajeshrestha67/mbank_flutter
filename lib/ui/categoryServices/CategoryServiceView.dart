@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dart';
 import 'package:mbank_app_flutter/ui/dataPack/DataPackPagkagesView.dart';
 import 'package:mbank_app_flutter/ui/services/Broker/BrokerView.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaView.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
 import 'package:mbank_app_flutter/ui/dataPack/DataPackPurchaseView.dart';
 import 'package:mbank_app_flutter/ui/revenuePayment/revenuePaymentView.dart';
@@ -191,7 +192,7 @@ class CategoryServiceView extends StatelessWidget {
         return defaultView();
       case CategoryServiceConstants.bus_sewa:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), BusViewFragment.newInstance(serviceDetail)).commit();
-        return defaultView();
+        return BusSewaView(services: services,);
 
       case CategoryServiceConstants.KUKL:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), KuklFragment.getInstance(serviceDetail)).commit();

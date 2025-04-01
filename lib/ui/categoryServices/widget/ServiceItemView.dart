@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
 import '../../../configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
@@ -25,6 +26,7 @@ class ServiceItemView extends StatelessWidget {
                 padding: const EdgeInsets.all(8.0),
                 child: CachedNetworkImage(
                   imageUrl: imageUrl,
+                  color: Palette.primaryColor,
                   height: 60,
                   width: 60,
                   placeholder: (context, url) => Image.asset('assets/icons/ic_image_placeholder.png'),
