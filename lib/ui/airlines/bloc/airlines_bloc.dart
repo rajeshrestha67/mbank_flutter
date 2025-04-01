@@ -38,7 +38,7 @@ class AirlinesBloc extends Bloc<AirlinesEvent, GlobalApiResponseState> {
 
   fetchAirlinesLocations(AirlinesEvent event, Emitter<GlobalApiResponseState> emitter) async {
     if (event is FetchAirlinesLocationEvent) {
-      emitter(const ApiLoadingState());
+      // emitter(const ApiLoadingState());
       try {
         ApiResult<AirlinesLocationsResponse> airlinesLocationsResponse = await repository.getAirlinesLocations();
         airlinesLocationsResponse.when(

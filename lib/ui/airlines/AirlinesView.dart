@@ -99,20 +99,15 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
             LoadingDialog.show(context, key: UniqueKey());
             break;
           case GlobalApiStatus.completed:
-            LoadingDialog.hide(context);
-            /**
-             * Airlines Nationality fetch
-             */
+             //Airlines Nationality fetch
             if (state is AirlinesNationalityApiSuccessState) {
+              LoadingDialog.hide(context);
               setState(() {
                 AirlinesNationalityResponse airlinesNationalityResponse = state.data;
                 nationalityList = airlinesNationalityResponse.detail ?? List.empty();
               });
             }
-
-            /**
-             * airlines locations
-             */
+             //airlines locations
             if (state is AirlinesLocationApiSuccessState) {
               AirlinesLocationsResponse airlinesLocationsResponse = state.data;
               airlinesLocationDetailsList = airlinesLocationsResponse.detail ?? List.empty();
