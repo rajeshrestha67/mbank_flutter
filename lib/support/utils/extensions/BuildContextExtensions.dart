@@ -49,3 +49,27 @@ extension PhoneCallExtension on BuildContext {
     }
   }
 }
+
+extension DatePickerExtension on BuildContext {
+  Future<DateTime?> selectDate({
+    DateTime? initialDate,
+    DateTime? firstDate,
+    DateTime? lastDate,
+  }) async {
+    // Set default values for the parameters
+    final DateTime now = DateTime.now();
+    final DateTime initial = initialDate ?? now;
+    final DateTime start = firstDate ?? DateTime(2000);
+    final DateTime end = lastDate ?? DateTime(2101);
+
+    // Show the date picker and return the selected date
+    final DateTime? picked = await showDatePicker(
+      context: this,
+      initialDate: initial,
+      firstDate: start,
+      lastDate: end,
+    );
+
+    return picked;
+  }
+}

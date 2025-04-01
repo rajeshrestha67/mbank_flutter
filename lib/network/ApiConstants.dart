@@ -76,6 +76,7 @@ class ApiConstants {
 
   static String airlinesNationality = "/api/arsnationality";
   static String airlinesLocation = "/api/arssectorcode";
+  static String airlinesFlightAvailability = "/api/arsflightavailability";
 }
 
 class UatCreds {

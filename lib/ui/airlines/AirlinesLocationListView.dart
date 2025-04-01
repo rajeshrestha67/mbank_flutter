@@ -22,6 +22,13 @@ class AirlinesLocationListView extends StatefulWidget {
 
 class _AirlinesLocationListViewState extends State<AirlinesLocationListView> {
   final TextEditingController searchTextController = TextEditingController();
+  List<AirlinesLocationDetails> filteredAirlinesLocationList = [];
+
+  @override
+  void initState() {
+    super.initState();
+    filteredAirlinesLocationList = widget.airlinesLocationDetailsList;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +42,15 @@ class _AirlinesLocationListViewState extends State<AirlinesLocationListView> {
               child: Padding(
                 padding: const EdgeInsets.all(halfPadding),
                 child: Card(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      searchWidget(),
-                      locationList(),
-                    ],
+                  child: Padding(
+                    padding: const EdgeInsets.all(halfPadding),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        searchWidget(),
+                        locationList(),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -57,7 +67,7 @@ class _AirlinesLocationListViewState extends State<AirlinesLocationListView> {
       child: TextField(
           controller: searchTextController,
           onChanged: (value) {
-            //filterBankList(value);
+            filterLocationList(value);
           },
           decoration: InputDecoration(
             filled: true,
@@ -82,12 +92,12 @@ class _AirlinesLocationListViewState extends State<AirlinesLocationListView> {
   }
 
   Widget locationList() {
-    return (widget.airlinesLocationDetailsList.isNotEmpty)
+    return (filteredAirlinesLocationList.isNotEmpty)
         ? Expanded(
             child: ListView.builder(
-              itemCount: widget.airlinesLocationDetailsList.length,
+              itemCount: filteredAirlinesLocationList.length,
               itemBuilder: (context, index) {
-                AirlinesLocationDetails locationDetails = widget.airlinesLocationDetailsList[index];
+                AirlinesLocationDetails locationDetails = filteredAirlinesLocationList[index];
                 return InkWell(
                   child: LocationItemView(locationDetails: locationDetails),
                   onTap: () {
@@ -99,5 +109,19 @@ class _AirlinesLocationListViewState extends State<AirlinesLocationListView> {
             ),
           )
         : const NoDataFoundView();
+  }
+
+  void filterLocationList(String query) {
+    setState(() {
+      if (query.isEmpty) {
+        filteredAirlinesLocationList = widget.airlinesLocationDetailsList;
+      } else {
+        filteredAirlinesLocationList = widget.airlinesLocationDetailsList
+            .where((location) =>
+                (location.sectorName ?? "").toLowerCase().contains(query.toLowerCase()) ||
+                (location.sectorName ?? "").toLowerCase().contains(query.toLowerCase()))
+            .toList();
+      }
+    });
   }
 }

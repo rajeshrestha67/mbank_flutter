@@ -13,3 +13,10 @@ class AirlinesLocationApiSuccessState<T> extends GlobalApiResponseState<T> {
     String message = '',
   }) : super(status: GlobalApiStatus.completed, message: message, data: data);
 }
+
+class FlightAvailabilityApiSuccessState<T> extends GlobalApiResponseState<T> {
+  FlightAvailabilityApiSuccessState({
+    T? data,
+    String message = '',
+  }) : super(status: GlobalApiStatus.completed, message: message, data: data);
+}
