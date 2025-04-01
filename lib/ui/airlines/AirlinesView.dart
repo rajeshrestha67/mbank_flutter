@@ -37,17 +37,23 @@ class _AirlinesViewState extends State<AirlinesView> {
     return Scaffold(
       body: SafeArea(
           child: MultiRepositoryProvider(
-              providers: [
-            RepositoryProvider<AirlinesRepository>(create: (context) => AirlinesRepository()),
-          ],
+              providers: [RepositoryProvider<AirlinesRepository>(create: (context) => AirlinesRepository())],
               child: MultiBlocProvider(providers: [
-                // BlocProvider<AirlinesBloc>(create: (context) => AirlinesBloc(repository: context.read<AirlinesRepository>())..add(FetchAirlinesNationalityEvent())),
-                BlocProvider<AirlinesBloc>(create: (context) {
-                  final airlinesBloc = AirlinesBloc(repository: context.read<AirlinesRepository>());
-                  airlinesBloc.add(FetchAirlinesNationalityEvent());
-                  airlinesBloc.add(FetchAirlinesLocationEvent());
-                  return airlinesBloc;
-                },lazy: false,)
+                /*BlocProvider<AirlinesBloc>(
+                  create: (context) => AirlinesBloc(
+                    repository: context.read<AirlinesRepository>(),
+                  )..add(FetchAirlinesNationalityEvent()),
+                ),*/
+                BlocProvider<AirlinesBloc>(
+                  create: (context) {
+                    final bloc = AirlinesBloc(
+                      repository: context.read<AirlinesRepository>(),
+                    );
+                    bloc.add(FetchAirlinesNationalityEvent());
+                    bloc.add(FetchAirlinesLocationEvent());
+                    return bloc;
+                  },
+                )
               ], child: const AirlinesPage()))),
     );
   }
