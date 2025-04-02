@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:animated_toggle/animated_toggle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,13 +5,14 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/DateTimeUtility.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
-import 'package:mbank_app_flutter/ui/airlines/AirlinesFlightListView.dart';
+import 'package:mbank_app_flutter/ui/airlines/AirlinesDepartureFlightListView.dart';
 import 'package:mbank_app_flutter/ui/airlines/AirlinesLocationListView.dart';
 import 'package:mbank_app_flutter/ui/airlines/bloc/airlines_bloc.dart';
 import 'package:mbank_app_flutter/ui/airlines/bloc/airlines_event.dart';
@@ -135,6 +134,7 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
              * flight availability response
              */
             if (state is FlightAvailabilityApiSuccessState) {
+              LoadingDialog.hide(context);
               AirlinesFlightAvailabilityResponse response = state.data;
               navigateToFlightListView(response.detail);
             }
@@ -162,12 +162,15 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
           child: Padding(
             padding: const EdgeInsets.all(halfPadding),
             child: Card(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  tripSelector(),
-                  inputForm(),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.all(halfPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    tripSelector(),
+                    inputForm(),
+                  ],
+                ),
               ),
             ),
           ),
@@ -341,13 +344,13 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
   Widget fromSelector() {
     return GestureDetector(
       onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return AirlinesLocationListView(
-            type: "from",
-            airlinesLocationDetailsList: airlinesLocationDetailsList,
-            locationDetailResult: locationDetailResult,
-          );
-        }));
+        navigateToPage(
+            context,
+            AirlinesLocationListView(
+              type: "from",
+              airlinesLocationDetailsList: airlinesLocationDetailsList,
+              locationDetailResult: locationDetailResult,
+            ));
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -371,13 +374,13 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
   Widget toSelector() {
     return GestureDetector(
       onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return AirlinesLocationListView(
-            type: "to",
-            airlinesLocationDetailsList: airlinesLocationDetailsList,
-            locationDetailResult: locationDetailResult,
-          );
-        }));
+        navigateToPage(
+            context,
+            AirlinesLocationListView(
+              type: "to",
+              airlinesLocationDetailsList: airlinesLocationDetailsList,
+              locationDetailResult: locationDetailResult,
+            ));
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -428,7 +431,7 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
 
   String getAdultPassengers() {
     if (adultPassengers > 0) {
-      return "$adultPassengers Adult Passengers, ";
+      return "$adultPassengers Adult, ";
     } else {
       return "";
     }
@@ -436,7 +439,7 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
 
   String getChildrenPassengers() {
     if (childPassengers > 0) {
-      return "$childPassengers Children Passengers";
+      return "$childPassengers Children";
     } else {
       return "";
     }
@@ -549,7 +552,6 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
       Toastutils.showToast("Please select passengers");
       return false;
     }
-
     return true;
   }
 
@@ -557,10 +559,12 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
 
   void navigateToFlightListView(Detail? detail) {
     if (detail != null) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => AirlinesFlightListView(availableFlights: detail)),
-      );
+      navigateToPage(
+          context,
+          AirlinesDepartureFlightListView(
+            availableFlights: detail,
+            isRoundTrip: isRoundTrip,
+          ));
     }
   }
 }

@@ -101,6 +101,7 @@ class _AirlinesLocationListViewState extends State<AirlinesLocationListView> {
                 return InkWell(
                   child: LocationItemView(locationDetails: locationDetails),
                   onTap: () {
+                    FocusManager.instance.primaryFocus?.unfocus(); // Close keyboard
                     widget.locationDetailResult(locationDetails, widget.type);
                     Navigator.pop(context);
                   },
