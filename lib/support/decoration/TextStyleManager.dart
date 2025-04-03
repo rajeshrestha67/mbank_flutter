@@ -47,6 +47,13 @@ TextStyle smallTextStyle(Color textColor) {
       fontSize: smallTextSize,
       fontWeight: regularText);
 }
+TextStyle extraSmallTextStyle(Color textColor) {
+  return TextStyle(
+      color: textColor,
+      fontFamily: Strings.fontFamily,
+      fontSize: extraSmallTextSize,
+      fontWeight: regularText);
+}
 
 TextStyle semiMediumTextStyle(Color textColor, bool isBold) {
   return TextStyle(
