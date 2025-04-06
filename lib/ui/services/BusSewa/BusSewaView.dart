@@ -1,14 +1,31 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/DateTimeUtility.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
-import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaSearchList/BusSewaSearchLocationView.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaTrip/BusSewaTripsView.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripDetails.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripResponse.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaLocationResponse.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaBloc.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaEvent.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaState.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/Repository/BusSewaRespository.dart';
 
 class BusSewaView extends StatefulWidget {
   final Services services;
@@ -19,30 +36,96 @@ class BusSewaView extends StatefulWidget {
 }
 
 class _BusSewaViewState extends State<BusSewaView> {
+  @override
+  Widget build(BuildContext context) {
+    return ScaffoldWrapper(
+        body: SafeArea(
+      child: MultiRepositoryProvider(
+        providers: [RepositoryProvider<BusSewaRepository>(create: (context) => BusSewaRepository())],
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider<BusSewaBloc>(
+              create: (context) {
+                final bloc = BusSewaBloc(
+                  busSewaRepository: context.read<BusSewaRepository>(),
+                );
+                bloc.add(BusSewaLocationRequest());
+                return bloc;
+              },
+            )
+          ],
+          child: BusSewaViews(services: widget.services),
+        ),
+      ),
+    ));
+  }
+}
+
+class BusSewaViews extends StatefulWidget {
+  final Services services;
+  const BusSewaViews({super.key, required this.services});
+
+  @override
+  State<BusSewaViews> createState() => _BusSewaViewsState();
+}
+
+class _BusSewaViewsState extends State<BusSewaViews> {
 
   TextEditingController amountController = TextEditingController();
   TextEditingController remarksController = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
 
-  bool amountError = false;
-  final amountKey = GlobalKey<FormFieldState>();
+  List<String> busLocationList = [];
+  String fromLocation = "Kathmandu";
+  String toLocation = "Pokhara";
 
-  bool remarksError = false;
-  final remarksKey = GlobalKey<FormFieldState>();
+  DateTime? selectDate;
 
-  String groupValue = 'Day';
+  String shiftDay = 'Day';
 
   @override
   Widget build(BuildContext context) {
-    return ScaffoldWrapper(
-      body:SafeArea(child: formView())
+    return BlocListener<BusSewaBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        switch (state.status) {
+          case GlobalApiStatus.loading:
+            LoadingDialog.show(context, key: UniqueKey());
+            break;
+          case GlobalApiStatus.completed:
+            if (state is BusSewaLocationApiSuccessState) {
+              LoadingDialog.hide(context);
+              BusSewaLocationResponse response = state.data;
+              busLocationList = response.details ?? [];
+            }
+            if (state is BusSewaTripsApiSuccessState){
+              LoadingDialog.hide(context);
+              BusSewaTripResponse response = state.data;
+              navigateToPage(context, BusSewaTripsView(
+                services: widget.services,
+                busSewaTripDetails: response.details ?? [],
+                date: DateTimeUtility().getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1),
+                location: "${fromLocation} to ${toLocation}",)
+              );
+            }
+            break;
+
+          case GlobalApiStatus.error:
+            LoadingDialog.hide(context);
+            ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+            break;
+
+          default:
+            LoadingDialog.hide(context);
+        }
+      },
+      child: formView(),
     );
   }
   Widget formView(){
     return Stack(
       children: [
-        CurvedToolBar(titleName: "Bus Sewa"),
+        CurvedToolBar(titleName: widget.services.service),
         Padding(
           padding:
           const EdgeInsets.only(top: curvedToolbarBottomMargin),
@@ -94,7 +177,7 @@ class _BusSewaViewState extends State<BusSewaView> {
         SearchDestinationView(),
         SizedBox(height: margin),
         SelectShiftView(),
-        SizedBox(height: margin),
+        proceedBtn()
       ],
     );
   }
@@ -142,36 +225,46 @@ class _BusSewaViewState extends State<BusSewaView> {
   Widget fromSelector() {
     return GestureDetector(
       onTap: () {
-        // Navigator.push(context, MaterialPageRoute(builder: (context) {
-        //   return AirlinesLocationListView(
-        //     type: "from",
-        //     airlinesLocationDetailsList: airlinesLocationDetailsList,
-        //     locationDetailResult: locationDetailResult,
-        //   );
-        // }));
+        Navigator.push(context, MaterialPageRoute(builder: (context) {
+          return  BusSewaSearchLocationView(
+            type: "From",
+            busSewaLocationDetailsList: busLocationList,
+            locationDetailResult: locationDetailResult,
+          );
+        }));
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text("From", style: smallTextStyle(Palette.textColor)),
           const SizedBox(height: halfPadding),
-          Text("Kathmandu", style: mediumTextStyle(Palette.green, true)),
-          Text("(KTM)", style: smallTextStyle(Palette.green))
+          (fromLocation == "") ?
+          Text("Kathmandu", style: mediumTextStyle(Palette.primaryColor, true)) : Text(fromLocation, style: mediumTextStyle(Palette
+              .primaryColor, true)),
         ],
       ),
     );
+  }
+  void locationDetailResult(String type, String location) {
+    setState(() {
+      if (type == "From") {
+        fromLocation = location;
+      } else {
+        toLocation = location;
+      }
+    });
   }
 
   Widget toSelector() {
     return GestureDetector(
       onTap: () {
-        // Navigator.push(context, MaterialPageRoute(builder: (context) {
-        //   return AirlinesLocationListView(
-        //     type: "to",
-        //     airlinesLocationDetailsList: airlinesLocationDetailsList,
-        //     locationDetailResult: locationDetailResult,
-        //   );
-        // }));
+        Navigator.push(context, MaterialPageRoute(builder: (context) {
+          return  BusSewaSearchLocationView(
+            type: "To",
+            busSewaLocationDetailsList: busLocationList,
+            locationDetailResult: locationDetailResult,
+          );
+        }));
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -181,14 +274,9 @@ class _BusSewaViewState extends State<BusSewaView> {
             style: smallTextStyle(Palette.textColor),
           ),
           const SizedBox(height: halfPadding),
-          Text(
-            "Pokhara",
-            style: mediumTextStyle(Palette.green, true),
-          ),
-          Text(
-            "(PKR)",
-            style: smallTextStyle(Palette.green),
-          )
+          (toLocation == "") ?
+          Text("Pokhara", style: mediumTextStyle(Palette.primaryColor, true)) : Text(toLocation, style: mediumTextStyle(Palette
+              .primaryColor, true)),
         ],
       ),
     );
@@ -202,50 +290,79 @@ class _BusSewaViewState extends State<BusSewaView> {
     );
   }
   Widget departureDateSelector() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text("Select Date", style: smallTextStyle(Palette.textColor)),
-        const SizedBox(height: halfMargin),
-        Row(
-          children: [
-            Image.asset(
-              "assets/icons/ic_calendar.png",
-              height: 15,
-              width: 15,
-              color: Palette.textColorBlack,
-            ),
-            const SizedBox(width: halfMargin),
-            Text("Select date", style: mediumTextStyle(Palette.textColor, true)),
-          ],
-        )
-      ],
+    return GestureDetector(
+      onTap: () async{
+        DateTime currentDate = DateTime.now();
+        DateTime? pickedDate = await context.selectDate(firstDate: currentDate);
+
+        setState(() {
+          selectDate = pickedDate;
+        });
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("Select Date", style: smallTextStyle(Palette.textColor)),
+          const SizedBox(height: halfMargin),
+          Row(
+            children: [
+              Image.asset(
+                "assets/icons/ic_calendar.png",
+                height: 15,
+                width: 15,
+                color: Palette.textColorBlack,
+              ),
+              const SizedBox(width: halfMargin),
+              (selectDate == null)
+                  ? Text("Select date", style: mediumTextStyle(Palette.textColor, true))
+                  : Text(DateTimeUtility().getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1),
+                  style: mediumTextStyle(Palette.textColor, true)),
+            ],
+          )
+        ],
+      ),
     );
   }
   Widget selectDaysView() {
     return Row(
       children: [
-        Container(
-          decoration: BoxDecoration(
-            color: Palette.primaryColor,  // Background color
-            borderRadius: BorderRadius.circular(10),  // Corner radius, adjust the value as needed
-          ),
-          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),  // Optional: Add some padding around the text
-          child: Text(
-            "Tomorrow",
-            style: semiMediumTextStyle(Palette.white, false),
+        GestureDetector(
+          onTap: (){
+            DateTime currentDate = DateTime.now().add(Duration(days: 1));
+            setState(() {
+              selectDate = currentDate;
+            });
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              color: Palette.primaryColor,  // Background color
+              borderRadius: BorderRadius.circular(10),  // Corner radius, adjust the value as needed
+            ),
+            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),  // Optional: Add some padding around the text
+            child: Text(
+              "Tomorrow",
+              style: regularTextStyle(Palette.white,false),
+            ),
           ),
         ),
         SizedBox(width: halfMargin,),
-        Container(
-          decoration: BoxDecoration(
-            color: Palette.primaryColor,  // Background color
-            borderRadius: BorderRadius.circular(10),  // Corner radius, adjust the value as needed
-          ),
-          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),  // Optional: Add some padding around the text
-          child: Text(
-            "Day after tomorrow",
-            style: semiMediumTextStyle(Palette.white, false),
+        GestureDetector(
+          onTap: (){
+            DateTime currentDate = DateTime.now().add(Duration(days: 2));
+            setState(() {
+              selectDate = currentDate;
+            });
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              color: Palette.primaryColor,  // Background color
+              borderRadius: BorderRadius.circular(10),  // Corner radius, adjust the value as needed
+            ),
+            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),  // Optional: Add some padding around the text
+            child: Text(
+              "Day after tomorrow",
+              style: regularTextStyle(Palette.white, false),
+            ),
           ),
         )
       ],
@@ -289,24 +406,48 @@ class _BusSewaViewState extends State<BusSewaView> {
     return GestureDetector(
       onTap: () {
         setState(() {
-          groupValue = value;
+          shiftDay = value;
         });
       },
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        // mainAxisSize: MainAxisSize.min,
         children: [
           Radio<String>(
             value: value,
-            groupValue: groupValue,
+            groupValue: shiftDay,
             onChanged: (String? newValue) {
               setState(() {
-                groupValue = newValue!;
+                shiftDay = newValue!;
               });
             },
           ),
-          Text(value, style: TextStyle(fontSize: 14)), // Clickable text
+          Text(value, style: regularTextStyle(Palette.black, false)),
         ],
       ),
     );
+  }
+  Widget proceedBtn() {
+    return Padding(
+      padding: const EdgeInsets.all(margin),
+      child: AppButton(
+          text: context.localizations.proceed,
+          onPressed: () {
+            if (validateInputFields()) {
+              context.read<BusSewaBloc>().add(BusSewaTripsRequest(
+                  fromSector: fromLocation,
+                  toSector: toLocation,
+                  departureDate: DateTimeUtility().getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1),
+                  shift: shiftDay)
+              );
+            }
+          }),
+    );
+  }
+  bool validateInputFields() {
+    if (selectDate == null) {
+      Toastutils.showToast("Please select trip date");
+      return false;
+    }
+    return true;
   }
 }
