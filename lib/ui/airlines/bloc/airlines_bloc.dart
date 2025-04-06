@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'package:bloc/bloc.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
@@ -9,8 +7,8 @@ import 'package:mbank_app_flutter/ui/airlines/bloc/airlines_state.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesFlightAvailabilityResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesLocationsResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesNationalityResponse.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/FlightReserveResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/repository/AirlinesRepository.dart';
-import 'package:meta/meta.dart';
 
 class AirlinesBloc extends Bloc<AirlinesEvent, GlobalApiResponseState> {
   final AirlinesRepository repository;
@@ -19,6 +17,7 @@ class AirlinesBloc extends Bloc<AirlinesEvent, GlobalApiResponseState> {
     on<FetchAirlinesNationalityEvent>(fetchAirlinesNationality);
     on<FetchAirlinesLocationEvent>(fetchAirlinesLocations);
     on<FetchFlightAvailabilityEvent>(fetchFlightAvailability);
+    on<FlightReserveEvent>(reserveFlight);
   }
 
   fetchAirlinesNationality(AirlinesEvent event, Emitter<GlobalApiResponseState> emitter) async {
@@ -66,6 +65,7 @@ class AirlinesBloc extends Bloc<AirlinesEvent, GlobalApiResponseState> {
         var params = {
           'serviceIdentifier': event.flightAvailabilityRequestPojo.serviceIdentifier,
           'flightDate': event.flightAvailabilityRequestPojo.flightDate,
+          'returnDate': event.flightAvailabilityRequestPojo.returnDate,
           'sectorFrom': event.flightAvailabilityRequestPojo.sectorFrom,
           'sectorTo': event.flightAvailabilityRequestPojo.sectorTo,
           'tripType': event.flightAvailabilityRequestPojo.tripType,
@@ -73,14 +73,38 @@ class AirlinesBloc extends Bloc<AirlinesEvent, GlobalApiResponseState> {
           'childNumber': event.flightAvailabilityRequestPojo.childNumber,
           'nationality': event.flightAvailabilityRequestPojo.nationality,
         };
-        if (event.flightAvailabilityRequestPojo.returnDate != null) {
-          params['returnDate'] = event.flightAvailabilityRequestPojo.returnDate ?? "";
-        }
 
         ApiResult<AirlinesFlightAvailabilityResponse> flightAvailabilityResponse = await repository.getFlightAvailability(params);
         flightAvailabilityResponse.when(
           success: (AirlinesFlightAvailabilityResponse response) async {
             emitter(FlightAvailabilityApiSuccessState(data: response));
+          },
+          failure: (AppException ex) async {
+            emitter(ApiErrorState(exception: ex));
+          },
+        );
+      } on AppException catch (ex) {
+        emitter(ApiErrorState(exception: ex));
+      }
+    }
+  }
+
+  reserveFlight(AirlinesEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    if (event is FlightReserveEvent) {
+      emitter(const ApiLoadingState());
+      try {
+        var params = {
+          'serviceIdentifier': event.flightReservePojo.serviceIdentifier,
+          'flightId': event.flightReservePojo.flightId,
+          'returnFlightId': event.flightReservePojo.returnFlightId,
+          'amount': event.flightReservePojo.amount,
+          'cashBack': event.flightReservePojo.cashBack,
+        };
+
+        ApiResult<FlightReserveResponse> flightReserveResponse = await repository.reserveFlight(params);
+        flightReserveResponse.when(
+          success: (FlightReserveResponse response) async {
+            emitter(FlightReserveApiSuccessState(data: response));
           },
           failure: (AppException ex) async {
             emitter(ApiErrorState(exception: ex));

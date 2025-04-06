@@ -338,7 +338,9 @@ class _LoadFundViewsState extends State<LoadFundViews> {
       onChanged: (value) {
         amountError = false;
         if (amountController.text.isNotEmpty) {
-          context.read<ServiceChargeBloc>().add(ServiceChargeEventRequest(amount: amountController.text.toString(), id: "26", serviceType: "SERVICE"));
+          context
+              .read<ServiceChargeBloc>()
+              .add(ServiceChargeEventRequest(amount: amountController.text.toString(), id: "26", serviceType: "SERVICE"));
         }
       },
     );
@@ -416,7 +418,9 @@ class _LoadFundViewsState extends State<LoadFundViews> {
                 setState(() {
                   amountTappedIndex = index;
                 });
-                context.read<ServiceChargeBloc>().add(ServiceChargeEventRequest(amount: amountList[index].toString(), id: "26", serviceType: "SERVICE"));
+                context
+                    .read<ServiceChargeBloc>()
+                    .add(ServiceChargeEventRequest(amount: amountList[index].toString(), id: "26", serviceType: "SERVICE"));
               },
             );
           }),

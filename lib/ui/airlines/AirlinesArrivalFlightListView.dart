@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/airlines/AirlinesTripDetailView.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesFlightAvailabilityResponse.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/pojo/FlightRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/airlines/widget/AvailableFlightItemView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 
@@ -12,9 +14,9 @@ import '../../configs/Dimens.dart';
 class AirlinesArrivalFlightListView extends StatefulWidget {
   //detail = airlinesFlightAvailabilityDetail
   final Detail availableFlights;
-  final Availability departureFlight;
+  final FlightRequestPojo flightRequestPojo;
 
-  const AirlinesArrivalFlightListView({super.key, required this.availableFlights, required this.departureFlight});
+  const AirlinesArrivalFlightListView({super.key, required this.availableFlights, required this.flightRequestPojo});
 
   @override
   State<AirlinesArrivalFlightListView> createState() => _AirlinesArrivalFlightListViewState();
@@ -62,7 +64,12 @@ class _AirlinesArrivalFlightListViewState extends State<AirlinesArrivalFlightLis
             child: AvailableFlightItemView(flightAvailability: flightList[index]),
             onTap: () {
               Availability arrivalFlight = flightList[index];
-              navigateToPage(context, AirlinesTripDetailView(departureFlight: widget.departureFlight, arrivalFlight: arrivalFlight));
+              widget.flightRequestPojo.arrivalFlight = arrivalFlight;
+              navigateToPage(
+                  context,
+                  AirlinesTripDetailView(
+                    flightRequestPojo: widget.flightRequestPojo,
+                  ));
             },
           );
         },

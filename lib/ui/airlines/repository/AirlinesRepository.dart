@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesFlightAvailabilityResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesLocationsResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesNationalityResponse.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/FlightReserveResponse.dart';
 
 class AirlinesRepository {
   NetworkService networkService = NetworkService();
@@ -31,8 +32,17 @@ class AirlinesRepository {
 
   Future<ApiResult<AirlinesFlightAvailabilityResponse>> getFlightAvailability(dynamic params) async {
     try {
-      final response = await networkService.post(ApiConstants.airlinesFlightAvailability, null, null,params);
+      final response = await networkService.post(ApiConstants.airlinesFlightAvailability, null, null, params);
       return ApiResult.success(data: AirlinesFlightAvailabilityResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
+
+  Future<ApiResult<FlightReserveResponse>> reserveFlight(dynamic params) async {
+    try {
+      final response = await networkService.post(ApiConstants.airlinesFlightReserve, null, null, params);
+      return ApiResult.success(data: FlightReserveResponse.fromJson(response));
     } on AppException catch (e) {
       return ApiResult.failure(error: e);
     }

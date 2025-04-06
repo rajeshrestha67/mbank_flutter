@@ -21,6 +21,7 @@ import 'package:mbank_app_flutter/ui/airlines/model/AirlinesFlightAvailabilityRe
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesLocationsResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesNationalityResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/pojo/FlightAvailabilityRequestPojo.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/pojo/FlightRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/airlines/repository/AirlinesRepository.dart';
 import 'package:mbank_app_flutter/ui/airlines/widget/PassengerSelectorView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
@@ -127,7 +128,6 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
             if (state is AirlinesLocationApiSuccessState) {
               AirlinesLocationsResponse airlinesLocationsResponse = state.data;
               airlinesLocationDetailsList = airlinesLocationsResponse.detail ?? List.empty();
-              setDefaultLocations();
             }
 
             /**
@@ -285,8 +285,7 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
               const SizedBox(width: halfMargin),
               (departureDate == null)
                   ? Text("Select date", style: mediumTextStyle(Palette.textColor, true))
-                  : Text(DateTimeUtility().getFormatedDate(departureDate!, DateTimeUtility.FORMAT_1),
-                      style: mediumTextStyle(Palette.textColor, true)),
+                  : Text(DateTimeUtility.getFormatedDate(departureDate!, DateTimeUtility.FORMAT_1), style: mediumTextStyle(Palette.textColor, true)),
             ],
           )
         ],
@@ -321,8 +320,7 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
                 const SizedBox(width: halfMargin),
                 (arrivalDate == null)
                     ? Text("Select date", style: mediumTextStyle(Palette.textColor, true))
-                    : Text(DateTimeUtility().getFormatedDate(arrivalDate!, DateTimeUtility.FORMAT_1),
-                        style: mediumTextStyle(Palette.textColor, true)),
+                    : Text(DateTimeUtility.getFormatedDate(arrivalDate!, DateTimeUtility.FORMAT_1), style: mediumTextStyle(Palette.textColor, true)),
               ],
             )
           ],
@@ -510,8 +508,8 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
             if (validateInputFields()) {
               FlightAvailabilityRequestPojo pojo = FlightAvailabilityRequestPojo(
                 airlinesService.uniqueIdentifier ?? "",
-                DateTimeUtility().getFormatedDate(departureDate!, DateTimeUtility.FORMAT_0),
-                (isRoundTrip) ? DateTimeUtility().getFormatedDate(arrivalDate!, DateTimeUtility.FORMAT_0) : null,
+                DateTimeUtility.getFormatedDate(departureDate!, DateTimeUtility.FORMAT_0),
+                (isRoundTrip) ? DateTimeUtility.getFormatedDate(arrivalDate!, DateTimeUtility.FORMAT_0) : "",
                 (fromLocation != null) ? fromLocation!.sectorCode ?? "" : "",
                 (toLocation != null) ? toLocation!.sectorCode ?? "" : "",
                 (isRoundTrip) ? "R" : "O",
@@ -559,11 +557,23 @@ class _AirlinesPageState extends State<AirlinesPage> with TickerProviderStateMix
 
   void navigateToFlightListView(Detail? detail) {
     if (detail != null) {
+      FlightRequestPojo flightRequestPojo = FlightRequestPojo(
+        services: airlinesService,
+        isRoundTrip: isRoundTrip,
+        departureDate: DateTimeUtility.getFormatedDate(departureDate!, DateTimeUtility.FORMAT_1),
+        adultCount: adultPassengers,
+        childCount: childPassengers,
+        nationalityDetails: selectedNationality,
+        nationalityList: nationalityList
+      );
+      if (arrivalDate != null) {
+        flightRequestPojo.arrivalDate = DateTimeUtility.getFormatedDate(arrivalDate!, DateTimeUtility.FORMAT_1);
+      }
       navigateToPage(
           context,
           AirlinesDepartureFlightListView(
             availableFlights: detail,
-            isRoundTrip: isRoundTrip,
+            flightRequestPojo: flightRequestPojo,
           ));
     }
   }

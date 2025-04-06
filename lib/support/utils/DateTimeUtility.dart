@@ -22,22 +22,20 @@ class DateTimeUtility {
     }
   }
 
-  String getFormatedDate(DateTime date, String format) {
+  static String getFormatedDate(DateTime date, String format) {
     return DateFormat(format).format(date);
   }
 
+  static String subtractTime(String t1, String t2) {
+    DateFormat format = DateFormat("HH:mm");
+    DateTime time1 = format.parse(t1);
+    DateTime time2 = format.parse(t2);
 
- static String subtractTime(String t1, String t2) {
-   DateFormat format = DateFormat("HH:mm");
-   DateTime time1 = format.parse(t1);
-   DateTime time2 = format.parse(t2);
+    Duration diff = time2.difference(time1);
 
-   Duration diff = time2.difference(time1);
-
-   if (diff.inHours == 0) {
-     return "${diff.inMinutes}min";
-   }
-   return "${diff.inHours}hr ${diff.inMinutes.remainder(60)}min";
- }
-
+    if (diff.inHours == 0) {
+      return "${diff.inMinutes}min";
+    }
+    return "${diff.inHours}hr ${diff.inMinutes.remainder(60)}min";
+  }
 }

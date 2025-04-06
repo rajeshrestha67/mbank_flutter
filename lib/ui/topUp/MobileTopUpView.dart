@@ -131,7 +131,6 @@ class _TopupPageState extends State<TopupPage> {
   final mobileNumberKey = GlobalKey<FormFieldState>();
   final amountKey = GlobalKey<FormFieldState>();
 
-  bool selectedAccountError = false;
 
   late AppLocalizations localization;
   CashbackApiResponse? cashbackApiResponse;
@@ -293,7 +292,6 @@ class _TopupPageState extends State<TopupPage> {
           onAccountSelected: (AccountDetail accountDetails) {
             //setState(() {
             selectedAccount = accountDetails;
-            selectedAccountError = false;
             //});
           },
         ),

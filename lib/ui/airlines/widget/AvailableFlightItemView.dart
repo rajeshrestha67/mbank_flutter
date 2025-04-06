@@ -77,11 +77,13 @@ class _AvailableFlightItemViewState extends State<AvailableFlightItemView> {
                   ],
                 ),
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text("${widget.flightAvailability.currency} ${widget.flightAvailability.totalFare}",
                         style: semiMediumTextStyle(Palette.textColor, true)),
                     const SizedBox(height: halfPadding),
                     Text(" ${isRefundable(widget.flightAvailability.refundable ?? "F")}", style: smallTextStyle(Palette.textColor)),
+                    cashbackView()
                   ],
                 ),
               ],
@@ -92,6 +94,25 @@ class _AvailableFlightItemViewState extends State<AvailableFlightItemView> {
         ),
       ),
     );
+  }
+  Widget cashbackView(){
+    return(widget.flightAvailability.cashBack != null)
+        ? Row(
+      children: [
+        Text("Cashback", style: smallTextStyle(Palette.textColor)),
+        Text("${widget.flightAvailability.currency} ${getCashback(widget.flightAvailability.cashBack)}",
+            style: smallTextStyle(Palette.textColor)),
+      ],
+    )
+        : const SizedBox.shrink();
+  }
+
+  String getCashback(String cashback) {
+    if (cashback.isNotEmpty && cashback != "null") {
+      return cashback;
+    } else {
+      return "0.0";
+    }
   }
 
   String isRefundable(String refundCode) {

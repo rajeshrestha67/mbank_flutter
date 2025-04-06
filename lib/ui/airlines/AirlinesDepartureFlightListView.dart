@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/airlines/AirlinesArrivalFlightListView.dart';
 import 'package:mbank_app_flutter/ui/airlines/AirlinesTripDetailView.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesFlightAvailabilityResponse.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/pojo/FlightRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/airlines/widget/AvailableFlightItemView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 
@@ -13,9 +15,10 @@ import '../../configs/Dimens.dart';
 class AirlinesDepartureFlightListView extends StatefulWidget {
   //detail = airlinesFlightAvailabilityDetail
   final Detail availableFlights;
-  final bool isRoundTrip;
 
-  const AirlinesDepartureFlightListView({super.key, required this.availableFlights, required this.isRoundTrip});
+  final FlightRequestPojo flightRequestPojo;
+
+  const AirlinesDepartureFlightListView({super.key, required this.availableFlights, required this.flightRequestPojo});
 
   @override
   State<AirlinesDepartureFlightListView> createState() => _AirlinesDepartureFlightListViewState();
@@ -63,10 +66,20 @@ class _AirlinesDepartureFlightListViewState extends State<AirlinesDepartureFligh
             child: AvailableFlightItemView(flightAvailability: flightList[index]),
             onTap: () {
               Availability departureFlight = flightList[index];
-              if (widget.isRoundTrip) {
-                navigateToPage(context, AirlinesArrivalFlightListView(availableFlights: widget.availableFlights, departureFlight: departureFlight));
+              widget.flightRequestPojo.departureFlight= departureFlight;
+              if (widget.flightRequestPojo.isRoundTrip) {
+                navigateToPage(
+                    context,
+                    AirlinesArrivalFlightListView(
+                      availableFlights: widget.availableFlights,
+                      flightRequestPojo: widget.flightRequestPojo,
+                    ));
               } else {
-                navigateToPage(context, AirlinesTripDetailView(departureFlight: departureFlight));
+                navigateToPage(
+                    context,
+                    AirlinesTripDetailView(
+                      flightRequestPojo: widget.flightRequestPojo,
+                    ));
               }
             },
           );

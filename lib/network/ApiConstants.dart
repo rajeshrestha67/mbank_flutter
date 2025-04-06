@@ -1,5 +1,22 @@
+class UatCreds {
+  // static String baseUrl = "http://172.16.55.3:9091/";
+  // static String baseUrl = "http://103.198.9.222:11111/";
+
+  // static String baseUrl = "http://172.16.55.186:8080/";
+  // static String clientId = "VBMRDWEVFV";
+  // static String clientSecret = "199204";
+
+
+  //chandragiri data
+  static String baseUrl = "http://172.16.56.67:8080/";
+  // static String baseUrl = "https://103.198.9.222:8080/";
+  static String clientId = "JGUPGKBN2M";
+  static String clientSecret = "205249";
+}
+
+
 class ApiConstants {
-  static const bool isProductionMode = true;
+  static const bool isProductionMode = false;
   static String grantType = "grant_type";
   static String bannerImage = "get/bannerimage";
   static String footerImage = "get/footerimages";
@@ -77,15 +94,9 @@ class ApiConstants {
   static String airlinesNationality = "/api/arsnationality";
   static String airlinesLocation = "/api/arssectorcode";
   static String airlinesFlightAvailability = "/api/arsflightavailability";
+  static String airlinesFlightReserve = "/api/arsflightreservation";
+
   static String airlinesImageEndpoint = "mbank/airlinesPdfUrl/";
 
 }
 
-class UatCreds {
-  // static String baseUrl = "http://172.16.55.3:9091/";
-  // static String baseUrl = "http://103.198.9.222:11111/";
-
-  static String baseUrl = "http://172.16.55.186:8080/";
-  static String clientId = "VBMRDWEVFV";
-  static String clientSecret = "199204";
-}
