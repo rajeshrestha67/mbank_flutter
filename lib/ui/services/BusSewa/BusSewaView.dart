@@ -104,7 +104,7 @@ class _BusSewaViewsState extends State<BusSewaViews> {
               navigateToPage(context, BusSewaTripsView(
                 services: widget.services,
                 busSewaTripDetails: response.details ?? [],
-                date: DateTimeUtility().getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1),
+                date: DateTimeUtility.getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1),
                 location: "${fromLocation} to ${toLocation}",)
               );
             }
@@ -315,7 +315,7 @@ class _BusSewaViewsState extends State<BusSewaViews> {
               const SizedBox(width: halfMargin),
               (selectDate == null)
                   ? Text("Select date", style: mediumTextStyle(Palette.textColor, true))
-                  : Text(DateTimeUtility().getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1),
+                  : Text(DateTimeUtility.getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1),
                   style: mediumTextStyle(Palette.textColor, true)),
             ],
           )
@@ -436,7 +436,7 @@ class _BusSewaViewsState extends State<BusSewaViews> {
               context.read<BusSewaBloc>().add(BusSewaTripsRequest(
                   fromSector: fromLocation,
                   toSector: toLocation,
-                  departureDate: DateTimeUtility().getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1),
+                  departureDate: DateTimeUtility.getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1),
                   shift: shiftDay)
               );
             }

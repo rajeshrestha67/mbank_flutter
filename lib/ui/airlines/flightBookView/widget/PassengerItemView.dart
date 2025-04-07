@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/pojo/PassengerDetailPojo.dart';
 import 'package:mbank_app_flutter/ui/custom/divider/DottedDivider.dart';
 
 class PassengerItemView extends StatefulWidget {
-  const PassengerItemView({super.key});
+  final PassengerDetailPojo passengerDetailPojo;
+  const PassengerItemView({super.key, required this.passengerDetailPojo});
 
   @override
   State<PassengerItemView> createState() => _PassengerItemViewState();
@@ -20,14 +22,14 @@ class _PassengerItemViewState extends State<PassengerItemView> {
       children: [
         const SizedBox(height: padding),
         Text(
-          "Rajesh Shrestha  (Adult)",
+          "${widget.passengerDetailPojo.fullName} (${widget.passengerDetailPojo.passengerType})",
           style: regularTextStyle(Palette.textColorBlack, true),
         ),
         Text(
-          "Nepalese",
+          "${widget.passengerDetailPojo.nationality?.nationalityName}",
           style: smallTextStyle(Palette.textColor),
         ),Text(
-          "Lorem ipsum , lore ipsum",
+          "${widget.passengerDetailPojo.remarks}",
           style: smallTextStyle(Palette.textColor),
         ),
         const SizedBox(height: padding),

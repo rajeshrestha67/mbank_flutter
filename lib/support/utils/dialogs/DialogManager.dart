@@ -3,7 +3,9 @@ import 'package:get/get.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginDialog.dart';
+import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginScreen.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../RouteContants.dart';
@@ -11,7 +13,6 @@ import '../../RouteContants.dart';
 class DialogManager {
   //only used to show warning dialog when new login
   static void showVerificationWarningDialog({
-
     String title = "Info",
     String description = "Information",
     required VoidCallback onOkPressed,
@@ -60,11 +61,12 @@ class DialogManager {
   }
 
   void accessTokenExpiredDialog() {
-    //showAccessTokenExpiredDialog(callback: () {
-    Get.dialog(const Dialog(
-      child: LoginDialog(),
-    ));
-    // });
+    showAccessTokenExpiredDialog(callback: () {
+      /* Get.dialog(const Dialog(
+        child: LoginDialog(),
+      ));*/
+      Get.offAll(() => const LoginScreen());
+    });
   }
 
   void showAccessTokenExpiredDialog({
@@ -84,31 +86,17 @@ class DialogManager {
               width: 50,
               color: Palette.errorColor,
             ),
-            const SizedBox(
-              height: margin,
-            ),
-            Text(
-              title ?? '',
-              style: Get.textTheme.headlineSmall,
-            ),
-            const SizedBox(
-              height: margin,
-            ),
-            Text(
-              description ?? '',
-              style: Get.textTheme.bodyMedium,
-            ),
+            const SizedBox(height: margin),
+            Text(title ?? '', style: Get.textTheme.headlineSmall),
+            const SizedBox(height: margin),
+            Text(description ?? "", style: Get.textTheme.bodyMedium),
             TextButton(
               onPressed: () {
-                // callback;
-                Get.back();
+                callback();
+                Get.back(); //close the dialog
               },
-              child: const Text(Strings.login),
+              child: Text(Strings.ok),
             ),
-            TextButton(
-              onPressed: () {},
-              child: const Text(Strings.cancel),
-            )
           ],
         ),
       ),
@@ -131,20 +119,10 @@ class DialogManager {
               width: 150,
               //color: Palette.errorColor,
             ),
-            const SizedBox(
-              height: margin,
-            ),
-            Text(
-              title ?? '',
-              style: Get.textTheme.headlineSmall,
-            ),
-            const SizedBox(
-              height: margin,
-            ),
-            Text(
-              description ?? '',
-              style: Get.textTheme.bodyMedium,
-            ),
+            const SizedBox(height: margin),
+            Text(title ?? '', style: Get.textTheme.headlineSmall),
+            const SizedBox(height: margin),
+            Text(description ?? '', style: Get.textTheme.bodyMedium),
             TextButton(
               onPressed: () {
                 /* if(Get.isDialogOpen) {
@@ -286,10 +264,7 @@ class DialogManager {
                   },
                   child: const Text(
                     "Cancel",
-                    style: TextStyle(
-                        color: Palette.red,
-                        fontSize: smallTextSize,
-                        fontFamily: Strings.fontFamily),
+                    style: TextStyle(color: Palette.red, fontSize: smallTextSize, fontFamily: Strings.fontFamily),
                   ),
                 ),
                 TextButton(
@@ -347,7 +322,6 @@ class DialogManager {
       ),
     ));
   }
-
 
   static void closeDialog() {
     if (Get.isDialogOpen != null) {

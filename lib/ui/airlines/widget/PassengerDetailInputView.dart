@@ -61,6 +61,8 @@ class _PassengerDetailInputViewState extends State<PassengerDetailInputView> {
           ),
           const SizedBox(height: padding),
           contactNameField(),
+          const SizedBox(height: padding),
+          remarksField()
         ],
       ),
     );
@@ -117,6 +119,25 @@ class _PassengerDetailInputViewState extends State<PassengerDetailInputView> {
       validator: (value) {
         if (value == null || value.isEmpty) {
           return "Name is Required";
+        }
+        return null;
+      },
+    );
+  }
+
+  Widget remarksField() {
+    return AppTextField(
+      label: "Remarks",
+      controller: widget.passengerDetailPojo.remarksController,
+      keyboardType: TextInputType.text,
+      formFieldKey: widget.passengerDetailPojo.remarksKey,
+      maxLines: 1,
+      onChanged: (value) {
+        widget.passengerDetailPojo.remarks = value;
+      },
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return "Remarks is required";
         }
         return null;
       },

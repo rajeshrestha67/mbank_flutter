@@ -12,6 +12,7 @@ import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/airlines/flightBookView/FlightBookView.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/pojo/ContactPersonPojo.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/pojo/FlightRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/pojo/PassengerDetailPojo.dart';
 import 'package:mbank_app_flutter/ui/airlines/widget/PassengerDetailInputView.dart';
@@ -245,13 +246,19 @@ class _AirlinesPassengerDetailPageState extends State<AirlinesPassengerDetailPag
           text: context.localizations.proceed,
           onPressed: () {
             if (validateData()) {
-              for (final passenger in passengersList) {
-                AppLog.i("tag", "FullName: ${passenger.fullName}");
-                AppLog.i("tag", "title: ${passenger.title}");
-                AppLog.i("tag", "natioinality: ${passenger.nationality?.nationalityName}");
-              }
+              ContactPersonPojo contactPersonPojo = ContactPersonPojo(
+                  name: contactNameController.text.toString(),
+                  mobileNumber: contactNumberController.text.toString(),
+                  email: emailAddressController.text.toString());
 
-              navigateToPage(context, FlightBookView());
+              widget.flightRequestPojo.contactPersonPojo = contactPersonPojo;
+              widget.flightRequestPojo.passengersList = passengersList;
+
+              navigateToPage(
+                  context,
+                  FlightBookView(
+                    flightRequestPojo: widget.flightRequestPojo,
+                  ));
             }
           }),
     );
@@ -259,7 +266,7 @@ class _AirlinesPassengerDetailPageState extends State<AirlinesPassengerDetailPag
 
   bool validateData() {
     for (final passenger in passengersList) {
-      if (!(passenger.fullNameKey.currentState?.validate() ?? false)) {
+      if (!(passenger.fullNameKey.currentState?.validate() ?? false) && !(passenger.remarksKey.currentState?.validate() ?? false)) {
         return false;
       }
     }

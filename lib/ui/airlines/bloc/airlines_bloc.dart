@@ -4,10 +4,12 @@ import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/airlines/bloc/airlines_event.dart';
 import 'package:mbank_app_flutter/ui/airlines/bloc/airlines_state.dart';
+import 'package:mbank_app_flutter/ui/airlines/flightBookView/model/FlightBookResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesFlightAvailabilityResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesLocationsResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesNationalityResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/FlightReserveResponse.dart';
+import 'package:mbank_app_flutter/ui/airlines/model/pojo/FlightRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/airlines/repository/AirlinesRepository.dart';
 
 class AirlinesBloc extends Bloc<AirlinesEvent, GlobalApiResponseState> {
@@ -18,6 +20,7 @@ class AirlinesBloc extends Bloc<AirlinesEvent, GlobalApiResponseState> {
     on<FetchAirlinesLocationEvent>(fetchAirlinesLocations);
     on<FetchFlightAvailabilityEvent>(fetchFlightAvailability);
     on<FlightReserveEvent>(reserveFlight);
+    on<FlightBookEvent>(bookFlight);
   }
 
   fetchAirlinesNationality(AirlinesEvent event, Emitter<GlobalApiResponseState> emitter) async {
@@ -114,5 +117,65 @@ class AirlinesBloc extends Bloc<AirlinesEvent, GlobalApiResponseState> {
         emitter(ApiErrorState(exception: ex));
       }
     }
+  }
+
+  bookFlight(AirlinesEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    if (event is FlightBookEvent) {
+      emitter(const ApiLoadingState());
+      try {
+        FlightRequestPojo flightRequestPojo = event.flightRequestPojo;
+        var params = {
+          'serviceIdentifier': flightRequestPojo.services.uniqueIdentifier,
+          "airlineId": flightRequestPojo.flightReserveResponse?.detail?.flightId ?? "",
+          "flightId": flightRequestPojo.departureFlight?.flightId ?? "",
+          "returnFlightId": flightRequestPojo.arrivalFlight?.flightId ?? "",
+          "amount": flightRequestPojo.getTotalAmount(),
+          "channel": "MOBILE",
+          "reservationStatus": "OK",
+          "feeTax": getTotalFreeTax(flightRequestPojo),
+          "totalPassenger": flightRequestPojo.passengersList?.length ?? 0,
+          "agencyCommission": flightRequestPojo.getTotalAgencyCommission(),
+          "contactName": flightRequestPojo.contactPersonPojo?.name ?? "",
+          "contactEmail": flightRequestPojo.contactPersonPojo?.email ?? "",
+          "contactNumber": flightRequestPojo.contactPersonPojo?.mobileNumber ?? "",
+          "issueTicketRequest": flightRequestPojo.passengersList?.map((passenger) {
+                return {
+                  "firstName": passenger.getFirstName(passenger.fullName),
+                  "lastName": passenger.getLastName(passenger.fullName),
+                  "nationality": passenger.nationality?.nationalityCode ?? "",
+                  "paxRemarks": passenger.remarks ?? "",
+                  "paxType": passenger.passengerType ?? "",
+                  "title": passenger.title ?? "",
+                  "gender": passenger.getGender(passenger.title),
+                };
+              }).toList() ??
+              [],
+          "mobilePin": event.mPin,
+          "accountNumber": event.accountNumber,
+        };
+
+        ApiResult<FlightBookResponse> flightBookResponse = await repository.bookFlight(params);
+        flightBookResponse.when(
+          success: (FlightBookResponse response) async {
+            emitter(FlightBookApiSuccessState(data: response));
+          },
+          failure: (AppException ex) async {
+            emitter(ApiErrorState(exception: ex));
+          },
+        );
+      } on AppException catch (ex) {
+        emitter(ApiErrorState(exception: ex));
+      }
+    }
+  }
+
+  double getTotalFreeTax(FlightRequestPojo pojo) {
+    double departureTotalTax = (pojo.departureFlight != null ? (getDouble(pojo.departureFlight?.tax) * pojo.passengersList?.length ?? 1) : 0.0);
+    double arrivalTotalTax = (pojo.arrivalFlight != null ? (getDouble(pojo.arrivalFlight?.tax) * pojo.passengersList?.length ?? 1) : 0.0);
+    return departureTotalTax + arrivalTotalTax;
+  }
+
+  getDouble(String? data) {
+    return double.parse((data ?? "0.0"));
   }
 }

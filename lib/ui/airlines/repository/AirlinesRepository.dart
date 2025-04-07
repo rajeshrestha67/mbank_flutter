@@ -2,6 +2,7 @@ import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/ui/airlines/flightBookView/model/FlightBookResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesFlightAvailabilityResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesLocationsResponse.dart';
 import 'package:mbank_app_flutter/ui/airlines/model/AirlinesNationalityResponse.dart';
@@ -47,4 +48,14 @@ class AirlinesRepository {
       return ApiResult.failure(error: e);
     }
   }
+
+  Future<ApiResult<FlightBookResponse>> bookFlight(dynamic params) async {
+    try {
+      final response = await networkService.post(ApiConstants.bookFlight, null, null, params);
+      return ApiResult.success(data: FlightBookResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
+
 }

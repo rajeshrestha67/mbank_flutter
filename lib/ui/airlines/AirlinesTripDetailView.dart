@@ -88,6 +88,7 @@ class _AirlinesTripDetailPageState extends State<AirlinesTripDetailPage> {
            */
             if (state is FlightReserveApiSuccessState) {
               LoadingDialog.hide(context);
+              widget.flightRequestPojo.flightReserveResponse = state.data;
               navigateToPage(
                   context,
                   AirlinesPassengerDetailView(
@@ -147,14 +148,8 @@ class _AirlinesTripDetailPageState extends State<AirlinesTripDetailPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          "Total Amount",
-                          style: mediumTextStyle(Palette.textColor, false),
-                        ),
-                        Text(
-                          "${context.localizations.currency} ${getTotalAmount()}",
-                          style: mediumTextStyle(Palette.textColor, true),
-                        ),
+                        Text("Total Amount", style: mediumTextStyle(Palette.textColor, false)),
+                        Text("${context.localizations.currency} ${getTotalAmount()}", style: mediumTextStyle(Palette.textColor, true)),
                       ],
                     ),
                     proceedBtn(),
@@ -296,14 +291,29 @@ class _AirlinesTripDetailPageState extends State<AirlinesTripDetailPage> {
   }
 
   String getTotalAmount() {
+    double totalFare = 0;
     if (widget.flightRequestPojo.arrivalFlight != null) {
       double arrivalFare = widget.flightRequestPojo.arrivalFlight?.totalFare ?? 0.0;
       double departureFare = widget.flightRequestPojo.departureFlight?.totalFare ?? 0.0;
-      var fare = departureFare + arrivalFare;
-      return fare.toString();
+      totalFare = departureFare + arrivalFare;
     } else {
-      return (widget.flightRequestPojo.departureFlight?.totalFare ?? 0.0).toString();
+      totalFare = widget.flightRequestPojo.departureFlight?.totalFare ?? 0.0;
     }
+    widget.flightRequestPojo.totalAmount = totalFare;
+    return totalFare.toString();
+  }
+
+  String getTotalCashback() {
+    double totalCashback = 0;
+    if (widget.flightRequestPojo.arrivalFlight != null) {
+      double arrivalCashback = widget.flightRequestPojo.arrivalFlight?.cashBack ?? 0.0;
+      double departureCashback = widget.flightRequestPojo.departureFlight?.cashBack ?? 0.0;
+      totalCashback = arrivalCashback + departureCashback;
+    } else {
+      totalCashback = widget.flightRequestPojo.departureFlight?.cashBack ?? 0.0;
+    }
+    widget.flightRequestPojo.cashback = totalCashback;
+    return totalCashback.toString();
   }
 
   Widget cashbackView(Availability flight) {

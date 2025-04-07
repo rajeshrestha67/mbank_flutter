@@ -27,3 +27,10 @@ class FlightReserveApiSuccessState<T> extends GlobalApiResponseState<T> {
     String message = '',
   }) : super(status: GlobalApiStatus.completed, message: message, data: data);
 }
+
+class FlightBookApiSuccessState<T> extends GlobalApiResponseState<T> {
+  FlightBookApiSuccessState({
+    T? data,
+    String message = '',
+  }) : super(status: GlobalApiStatus.completed, message: message, data: data);
+}
