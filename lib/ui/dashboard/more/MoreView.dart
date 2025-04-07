@@ -17,7 +17,6 @@ import '../../../network/apiResponse/BeneficiaryResponseDetails.dart';
 import '../../../network/apiResponse/LimitResponseDetail.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import '../../../network/base/ApiResponseState.dart';
 import '../../../network/repository/AmountLimitRepository.dart';
 import '../../../network/repository/HomeRepository.dart';
 import '../../../support/RouteContants.dart';

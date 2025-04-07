@@ -11,7 +11,6 @@ import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/BankL
 import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/InterBankTransferResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/IpsChargeResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';

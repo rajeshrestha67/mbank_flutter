@@ -10,8 +10,6 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
 import '../../network/ErrorHandler.dart';
 import '../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import '../../network/base/ApiResponseState.dart';
-import '../../support/utils/ToastUtils.dart';
 import '../../support/utils/dialogs/LoadingDialog.dart';
 import '../widgets/accounts/bloc/AccountBloc.dart';
 import '../widgets/accounts/bloc/AccountEvent.dart';

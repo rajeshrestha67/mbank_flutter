@@ -13,7 +13,6 @@ import '../../../../configs/Dimens.dart';
 import '../../../../configs/Palette.dart';
 import '../../../../network/ErrorHandler.dart';
 import '../../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import '../../../../network/base/ApiResponseState.dart';
 import '../bloc/HomeBloc.dart';
 import 'UserAccountItem.dart';
 

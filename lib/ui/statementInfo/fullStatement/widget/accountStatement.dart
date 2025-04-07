@@ -13,7 +13,6 @@ import 'package:mbank_app_flutter/ui/statementInfo/fullStatement/FullStatementIt
 import 'package:mbank_app_flutter/ui/statementInfo/fullStatement/bloc/fullStatement_state.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
 import '../../../../configs/Dimens.dart';
-import '../../../../network/base/ApiResponseState.dart';
 import '../../../../network/repository/FullStatementRepository.dart';
 import '../bloc/fullStatement_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
