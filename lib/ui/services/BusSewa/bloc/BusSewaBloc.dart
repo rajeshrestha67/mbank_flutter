@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/services/Broker/bloc/BrokerEvent.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripResponse.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaLocationResponse.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaSeatBooking/BusSewaSeatBookingResponse.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaEvent.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaState.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/Repository/BusSewaRespository.dart';
@@ -20,6 +21,7 @@ class BusSewaBloc extends Bloc<BusSewaEvent,
     on<BusSewaLocationRequest>(busSewaLocation);
     on<BusSewaLocationListSearch>(filterLocation);
     on<BusSewaTripsRequest>(busSewaTrips);
+    on<BusSewaSeatBookingRequest>(busSewaSeatBooking);
   }
   filterLocation(BusSewaLocationListSearch event, Emitter<GlobalApiResponseState> emitter) async {
     print("SearchBloc ${event.searchText}");
@@ -69,6 +71,32 @@ class BusSewaBloc extends Bloc<BusSewaEvent,
         ApiResult<BusSewaTripResponse> apiResult = await busSewaRepository.getBusSewaTrips(params, null);
         apiResult.when(success: (BusSewaTripResponse response) async {
           emitter(BusSewaTripsApiSuccessState<BusSewaTripResponse>(
+            data: response, message: '',));
+        },
+          failure: (AppException ex) async {
+            emitter(ApiErrorState(exception: ex));
+          },
+        );
+      } on AppException catch (e) {
+        emitter(ApiErrorState(exception: e));
+      }
+    }
+  }
+  busSewaSeatBooking(BusSewaEvent event,
+      Emitter<GlobalApiResponseState> emitter,) async {
+    if (event is BusSewaSeatBookingRequest) {
+      var params = {
+        'amount': event.amount
+      };
+      var body = {
+        'busId': event.busId,
+        'seats': event.seats,
+      };
+      emitter(const ApiLoadingState());
+      try {
+        ApiResult<BusSewaSeatBookingResponse> apiResult = await busSewaRepository.getBusSewaSeatBooking(params, body);
+        apiResult.when(success: (BusSewaSeatBookingResponse response) async {
+          emitter(BusSewaSeatBookingApiSuccessState<BusSewaSeatBookingResponse>(
             data: response, message: '',));
         },
           failure: (AppException ex) async {
