@@ -22,6 +22,7 @@ import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaTrip/BusSewaTripsVi
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripDetails.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripResponse.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaLocationResponse.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaBloc.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaEvent.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaState.dart';
@@ -101,11 +102,16 @@ class _BusSewaViewsState extends State<BusSewaViews> {
             if (state is BusSewaTripsApiSuccessState){
               LoadingDialog.hide(context);
               BusSewaTripResponse response = state.data;
-              navigateToPage(context, BusSewaTripsView(
+              final busSewaRepo = BusSewaRequestPojo(
                 services: widget.services,
+                fromLocation: fromLocation,
+                  toLocation: toLocation,
+                date: DateTimeUtility.getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1)
+              );
+              navigateToPage(context, BusSewaTripsView(
                 busSewaTripDetails: response.details ?? [],
-                date: DateTimeUtility.getFormatedDate(selectDate!, DateTimeUtility.FORMAT_1),
-                location: "${fromLocation} to ${toLocation}",)
+                busSeweRequestPojo: busSewaRepo,
+              )
               );
             }
             break;

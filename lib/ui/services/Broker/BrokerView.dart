@@ -10,7 +10,6 @@ import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/Acc
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
-import 'package:mbank_app_flutter/support/decoration/ButtonStyle.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
@@ -21,8 +20,6 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
-import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionPojo.dart';
-import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionView.dart';
 import 'package:mbank_app_flutter/ui/services/Broker/Model/BrokerListResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Broker/bloc/BrokerBloc.dart';
 import 'package:mbank_app_flutter/ui/services/Broker/bloc/BrokerEvent.dart';

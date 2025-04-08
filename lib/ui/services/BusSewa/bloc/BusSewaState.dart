@@ -19,3 +19,9 @@ class BusSewaSeatBookingApiSuccessState<T> extends GlobalApiResponseState<T> {
     String message = '',
   }) : super(status: GlobalApiStatus.completed, message: message, data: data);
 }
+class BusSewapaymentApiSuccessState<T> extends GlobalApiResponseState<T> {
+  const BusSewapaymentApiSuccessState({
+    T? data,
+    String message = '',
+  }) : super(status: GlobalApiStatus.completed, message: message, data: data);
+}

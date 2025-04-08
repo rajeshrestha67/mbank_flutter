@@ -1,20 +1,19 @@
-import 'dart:ffi';
 
 import 'package:cached_network_image/cached_network_image.dart' show CachedNetworkImage;
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/custom/divider/DottedDivider.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripDetails.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaRequestPojo.dart';
 
 class BusSewaTripsViewItemView extends StatelessWidget {
   final BusSewaTripDetails details;
-  final Services services;
-  const BusSewaTripsViewItemView({super.key, required this.details, required this.services});
+  final BusSewaRequestPojo? busSeweRequestPojo;
+  const BusSewaTripsViewItemView({super.key, required this.details, this.busSeweRequestPojo});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +49,7 @@ class BusSewaTripsViewItemView extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.all(extraSmallPadding),
             child: CachedNetworkImage(
-              imageUrl: "${AppConstants.baseUrl}${AppConstants.serviceImage}${services.icon}" ?? "",
+              imageUrl: "${AppConstants.baseUrl}${AppConstants.serviceImage}${busSeweRequestPojo?.services.icon}" ?? "",
               height: 24,
               width: 24,
               color: Palette.primaryColor,

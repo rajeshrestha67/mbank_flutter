@@ -22,6 +22,7 @@ class BusSewaBloc extends Bloc<BusSewaEvent,
     on<BusSewaLocationListSearch>(filterLocation);
     on<BusSewaTripsRequest>(busSewaTrips);
     on<BusSewaSeatBookingRequest>(busSewaSeatBooking);
+    on<BusSewaPaymentRequest>(busSewaPayment);
   }
   filterLocation(BusSewaLocationListSearch event, Emitter<GlobalApiResponseState> emitter) async {
     print("SearchBloc ${event.searchText}");
@@ -97,6 +98,44 @@ class BusSewaBloc extends Bloc<BusSewaEvent,
         ApiResult<BusSewaSeatBookingResponse> apiResult = await busSewaRepository.getBusSewaSeatBooking(params, body);
         apiResult.when(success: (BusSewaSeatBookingResponse response) async {
           emitter(BusSewaSeatBookingApiSuccessState<BusSewaSeatBookingResponse>(
+            data: response, message: '',));
+        },
+          failure: (AppException ex) async {
+            emitter(ApiErrorState(exception: ex));
+          },
+        );
+      } on AppException catch (e) {
+        emitter(ApiErrorState(exception: e));
+      }
+    }
+  }
+  busSewaPayment(BusSewaEvent event,
+      Emitter<GlobalApiResponseState> emitter,) async {
+    if (event is BusSewaPaymentRequest) {
+      var params = {
+        'mPin': event.mPin
+      };
+      var body = {
+        'seats': event.busSewaRequestPojo.selectedSeatsList,
+        'busId': event.busSewaRequestPojo.busSewaTripDetails?.id.toString() ?? "",
+        'amount': event.busSewaRequestPojo.amount,
+        'accountNo': event.accountNumber,
+        'from': event.busSewaRequestPojo.fromLocation,
+        'to': event.busSewaRequestPojo.toLocation,
+        'ticketId': event.busSewaRequestPojo.ticketId,
+        'tripHashCode': event.busSewaRequestPojo.busSewaTripDetails?.tripHashcode ?? "",
+        'bookingHashValue': event.busSewaRequestPojo.bookingHashValue,
+        'boardingPoint': event.busSewaRequestPojo.boardingPoint,
+        'contactName': event.busSewaRequestPojo.contactName,
+        'contactNumber': event.busSewaRequestPojo.contactNumber,
+        'contactEmail': event.busSewaRequestPojo.contactEmail,
+        'remarks': event.busSewaRequestPojo.remarks,
+      };
+      emitter(const ApiLoadingState());
+      try {
+        ApiResult<DefaultResponse> apiResult = await busSewaRepository.payBusSewa(params, body);
+        apiResult.when(success: (DefaultResponse response) async {
+          emitter(BusSewaSeatBookingApiSuccessState<DefaultResponse>(
             data: response, message: '',));
         },
           failure: (AppException ex) async {

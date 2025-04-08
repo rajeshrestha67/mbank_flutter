@@ -17,7 +17,7 @@ class UatCreds {
 
 
 class ApiConstants {
-  static const bool isProductionMode = false;
+  static const bool isProductionMode = true;
   static String grantType = "grant_type";
   static String bannerImage = "get/bannerimage";
   static String footerImage = "get/footerimages";
@@ -86,6 +86,7 @@ class ApiConstants {
   static String getBusSewaRoutes = "api/busSewa/getRoutes";
   static String getBusSewaTrips = "api/busSewa/getTrips";
   static String getBusSewaSeatBooking = "api/busSewa/booking";
+  static String payBusSewa = "api/busSewa/payment";
 
   static String customerResetSend = "/customer/reset/send"; //request otp on forgot password
   static String customerResetVerify = "/customer/reset/verify"; //verify otp on forgot password

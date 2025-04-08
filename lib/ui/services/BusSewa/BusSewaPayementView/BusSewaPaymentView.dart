@@ -3,16 +3,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
-import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
+import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmView.dart';
+import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
-import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripDetails.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
+import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
+import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaPayementView/BusSewaShowBoardingPointView.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaSeatBooking/BusSewaSeatBookingDetails.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaBloc.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/Repository/BusSewaRespository.dart';
@@ -20,11 +27,8 @@ import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
 class BusSewaPaymentView extends StatefulWidget {
   final BusSewaSeatBookingDetails bookingSeatDetails;
-  final Services services;
-  final BusSewaTripDetails selectedBusDetails;
-  final List<String> selectedSeatsList;
-  const BusSewaPaymentView({super.key, required this.bookingSeatDetails, required this.services, required this
-      .selectedBusDetails, required this.selectedSeatsList});
+  final BusSewaRequestPojo? busSewaRequestpjo;
+  const BusSewaPaymentView({super.key, required this.bookingSeatDetails, this.busSewaRequestpjo});
 
   @override
   State<BusSewaPaymentView> createState() => _BusSewaPaymentViewState();
@@ -45,8 +49,7 @@ class _BusSewaPaymentViewState extends State<BusSewaPaymentView> {
                   ),
                 )
               ],
-              child: BusSewaPaymentViews(bookingSeatDetails: widget.bookingSeatDetails, services: widget.services, selectedBusDetails:
-              widget.selectedBusDetails, selectedSeatsList: widget.selectedSeatsList,),
+              child: BusSewaPaymentViews(bookingSeatDetails: widget.bookingSeatDetails, busSewaRequestpjo: widget.busSewaRequestpjo,),
             ),
           ),
         ));
@@ -54,20 +57,39 @@ class _BusSewaPaymentViewState extends State<BusSewaPaymentView> {
 }
 class BusSewaPaymentViews extends StatefulWidget {
   final BusSewaSeatBookingDetails bookingSeatDetails;
-  final Services services;
-  final BusSewaTripDetails selectedBusDetails;
-  final List<String> selectedSeatsList;
-  const BusSewaPaymentViews({super.key, required this.bookingSeatDetails, required this.services, required this
-      .selectedBusDetails, required this.selectedSeatsList});
+  final BusSewaRequestPojo? busSewaRequestpjo;
+  const BusSewaPaymentViews({super.key, required this.bookingSeatDetails, this.busSewaRequestpjo});
 
   @override
   State<BusSewaPaymentViews> createState() => _BusSewaPaymentViewsState();
 }
 
 class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
+  TextEditingController fullNameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController mobileNumberController = TextEditingController();
+  TextEditingController remarksController = TextEditingController();
+
+  bool fullNameError = false;
+  final fullNameKey = GlobalKey<FormFieldState>();
+
+  bool emailError = false;
+  final emailKey = GlobalKey<FormFieldState>();
+
+  bool mobileNumberError = false;
+  final mobileNumberKey = GlobalKey<FormFieldState>();
+
+  bool remarksError = false;
+  final remarksKey = GlobalKey<FormFieldState>();
+
+  final formKey = GlobalKey<FormState>();
+
   late AppLocalizations localizations;
+
   late AccountDetail selectedAccount;
   bool selectedAccountError = false;
+
+  String? selectedBoardingPoint;
 
   @override
   Widget build(BuildContext context) {
@@ -98,23 +120,27 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
   Widget formView() {
     return Stack(
       children: [
-        CurvedToolBar(titleName: widget.bookingSeatDetails.ticketSrlNo),
+        CurvedToolBar(titleName: "BusSewa Payment"),
         Padding(
           padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Card(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
             child: Padding(
               padding: const EdgeInsets.all(extraSmallPadding),
-              child: Column(
-                children: [
-                  const SizedBox(height: halfMargin),
-                  AccountSpinnerView(onAccountSelected: (AccountDetail accountDetails) {
-                    selectedAccount = accountDetails;
-                    selectedAccountError = false;
-                  }),
-                  const SizedBox(height: halfMargin),
-                  InfoView()
-                ],
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    const SizedBox(height: halfMargin),
+                    AccountSpinnerView(onAccountSelected: (AccountDetail accountDetails) {
+                      selectedAccount = accountDetails;
+                      selectedAccountError = false;
+                    }),
+                    const SizedBox(height: halfMargin),
+                    InfoView(),
+                    const SizedBox(height: halfMargin),
+                    ContactPersonDetail()
+                  ],
+                ),
               ),
             ),
           ),
@@ -134,7 +160,7 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(widget.selectedBusDetails.operator ?? "",
+              Text(widget.busSewaRequestpjo?.busSewaTripDetails?.operator ?? "",
                 maxLines: 2,
                 style: regularTextStyle(Palette.black,false),
               ),
@@ -148,7 +174,7 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
                     ),
                     padding: EdgeInsets.all(extraSmallPadding), // Optional padding
                     child: Text(
-                      widget.selectedBusDetails.busType ?? "",
+                      widget.busSewaRequestpjo?.busSewaTripDetails?.busType ?? "",
                       style: extraSmallTextStyle(Palette.black),
                     ),
                   ),
@@ -166,8 +192,9 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
                     children: [
                       Text("Seat(s) Occupied",
                         style: regularTextStyle(Palette.black,false),
+                        textAlign: TextAlign.center,
                       ),
-                      Text(widget.selectedSeatsList.length.toString(),
+                      Text(widget.busSewaRequestpjo?.selectedSeatsList?.length.toString() ?? "0",
                         style: smallTextStyle(Palette.black),
                       ),
                     ],
@@ -176,8 +203,38 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
                     children: [
                       Text("Seat(s) Number",
                         style: regularTextStyle(Palette.black,false),
+                        textAlign: TextAlign.center,
                       ),
-                      Text(widget.selectedSeatsList.join(","),
+                      Text(widget.busSewaRequestpjo?.selectedSeatsList?.join(",") ?? "",
+                        style: smallTextStyle(Palette.black,),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+              SizedBox(height: halfMargin,),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Column(
+                    children: [
+                      Text("Route",
+                        style: regularTextStyle(Palette.black,false),
+                        textAlign: TextAlign.center,
+                      ),
+                      Text("${widget.busSewaRequestpjo?.fromLocation} to ${widget.busSewaRequestpjo?.toLocation}",
+                        style: smallTextStyle(Palette.black,),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      Text("Date",
+                        style: regularTextStyle(Palette.black,false),
+                        textAlign: TextAlign.center,
+                      ),
+                      Text("${widget.busSewaRequestpjo?.date}",
                         style: smallTextStyle(Palette.black,),
                       ),
                     ],
@@ -189,6 +246,204 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
         ),
       ),
     );
+  }
+  Widget ContactPersonDetail() {
+    return Container(
+      width: double.infinity,
+      child: Card(
+        color: Palette.white,
+        child: Padding(
+          padding: EdgeInsets.all(halfPadding),
+          child: Form(
+            key: formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("Contact Person Details",
+                  style: semiMediumTextStyle(Palette.black,false),
+                ),
+                SizedBox(height: halfMargin,),
+                Text("Ticket will be sent to below input details",
+                  style: regularTextStyle(Palette.black,false),
+                ),
+                SizedBox(height: halfMargin,),
+                GestureDetector(
+                  onTap: showBoardingSelectorView,
+                  child:
+                  AppSpinner(title: (selectedBoardingPoint?.isNotEmpty ?? false)
+                      ? selectedBoardingPoint ?? ""
+                      : context.localizations.selectBoardingPoint,),
+                ),
+                SizedBox(height: halfMargin,),
+                fullNameField(),
+                SizedBox(height: halfMargin,),
+                emailField(),
+                SizedBox(height: halfMargin,),
+                mobileNumberField(),
+                SizedBox(height: halfMargin,),
+                remarksField(),
+                SizedBox(height: halfMargin,),
+                proceedBtn()
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void showBoardingSelectorView() {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(5)),
+      ),
+      builder: (context) {
+        return BusSewaShowBoardingView(
+          onSelectBoardingPoint: (selectedPointName) {
+            setState(() {
+              selectedBoardingPoint = selectedPointName;
+            });
+          }, bookingSeatDetails: widget.bookingSeatDetails,
+        );
+      },
+    );
+  }
+  Widget fullNameField() {
+    return AppTextField(
+      label:context.localizations.fullName,
+      keyboardType: TextInputType.text,
+      controller: fullNameController,
+      maxLines: 1,
+      hasError: fullNameError,
+      formFieldKey: fullNameKey,
+      onChanged: (value) {},
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return context.localizations.fullName;
+        }
+        return null;
+      },
+    );
+  }
+  Widget emailField() {
+    return AppTextField(
+      label:context.localizations.email,
+      keyboardType: TextInputType.text,
+      controller: emailController,
+      maxLines: 1,
+      hasError: emailError,
+      formFieldKey: emailKey,
+      onChanged: (value) {},
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return context.localizations.email;
+        }
+        return null;
+      },
+    );
+  }
+  Widget mobileNumberField() {
+    return AppTextField(
+      label:context.localizations.mobileNumber,
+      keyboardType: TextInputType.number,
+      controller: mobileNumberController,
+      maxLines: 1,
+      hasError: mobileNumberError,
+      formFieldKey: mobileNumberKey,
+      onChanged: (value) {},
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return context.localizations.mobileNumberIsRequired;
+        }
+        return null;
+      },
+    );
+  }
+  Widget remarksField() {
+    return AppTextField(
+      label:context.localizations.remarks,
+      keyboardType: TextInputType.text,
+      controller: remarksController,
+      maxLines: 2,
+      hasError: remarksError,
+      formFieldKey: remarksKey,
+      onChanged: (value) {},
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return context.localizations.remarks;
+        }
+        return null;
+      },
+    );
+  }
+  bool validateData() {
+    if (selectedBoardingPoint == null || selectedBoardingPoint!.isEmpty) {
+      Toastutils.showToast(localizations.selectBoardingPoint);
+      return false;
+    }
+    if (!formKey.currentState!.validate()) {
+      return false;
+    }
+    return true;
+  }
+  Widget proceedBtn() {
+    return AppButton(
+      text:  context.localizations.proceed,
+      onPressed: ()  {
+        if (validateData()) {
+          widget.busSewaRequestpjo?.ticketId = widget.bookingSeatDetails.ticketSrlNo ?? "";
+          widget.busSewaRequestpjo?.bookingHashValue = widget.bookingSeatDetails.bookingHashValue ?? "";
+          widget.busSewaRequestpjo?.boardingPoint = selectedBoardingPoint ?? "";
+          widget.busSewaRequestpjo?.contactName = fullNameController.text;
+          widget.busSewaRequestpjo?.contactEmail = emailController.text;
+          widget.busSewaRequestpjo?.contactNumber = mobileNumberController.text;
+          widget.busSewaRequestpjo?.remarks = remarksController.text;
+          showConfirmView();
+        }
+      },
+    );
+  }
+  void showConfirmView() {
+    Map<String, String> data = {
+      "Service Name": widget.busSewaRequestpjo?.services.service ?? "",
+      "Account Number": selectedAccount.mainCode ?? "",
+      "Full Name": fullNameController.text,
+      "Contact": mobileNumberController.text ?? "",
+      "Email": emailController.text ?? "",
+      "Bus": widget.busSewaRequestpjo?.busSewaTripDetails?.operator ?? "",
+      "Route": "${widget.busSewaRequestpjo?.fromLocation} - ${widget.busSewaRequestpjo?.toLocation}",
+      'Boarding Point':  widget.busSewaRequestpjo?.boardingPoint ?? "",
+      "Selected Seats":  widget.busSewaRequestpjo?.selectedSeatsList?.join(",") ?? "",
+      "Ticket Id": widget.busSewaRequestpjo?.ticketId ?? "",
+      "Total Amount": "${context.localizations.currency} ${widget.busSewaRequestpjo?.amount}",
+      "Remarks": remarksController.text.toString()
+    };
+    final String message = context.localizations.doYouWantToContinue;
+    navigateToPage(
+        context,
+        ConfirmView(
+          key: const ObjectKey("Confirm data"),
+          title: "Confirmation",
+          message: message,
+          data: data,
+          confirmed: proceedToAuthorization,
+        ));
+  }
+  void proceedToAuthorization(bool confirmed) {
+    if (confirmed) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) =>
+                PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
+      );
+    }
+  }
+  void mPinAuthenticated(String mPin) {
+    if (mPin.isNotEmpty) {
+
+    }
   }
 }
 

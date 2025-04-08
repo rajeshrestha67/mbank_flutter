@@ -48,4 +48,16 @@ class BusSewaRepository {
       return ApiResult.failure(error: e);
     }
   }
+  Future<ApiResult<DefaultResponse>> payBusSewa(
+      ParamsArgs,
+      dynamic bodyParams) async {
+    try {
+      final response =
+      await networkService.post(
+          ApiConstants.payBusSewa, ParamsArgs, null,bodyParams);
+      return ApiResult.success(data: DefaultResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
 }

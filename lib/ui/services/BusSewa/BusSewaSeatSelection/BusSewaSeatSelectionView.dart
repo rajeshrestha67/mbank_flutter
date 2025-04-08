@@ -21,6 +21,7 @@ import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaPayementView/BusSewaPaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaSeatSelection/BusSewaSeatSelectionItemView.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripDetails.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaSeatBooking/BusSewaSeatBookingResponse.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaBloc.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaEvent.dart';
@@ -28,10 +29,8 @@ import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaState.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/Repository/BusSewaRespository.dart';
 
 class BusSewaSeatSelectionView extends StatefulWidget {
-  final Services services;
-  final BusSewaTripDetails selectedBusDetails;
-
-  const BusSewaSeatSelectionView({super.key, required this.services, required this.selectedBusDetails});
+  final BusSewaRequestPojo? busSewaRequestpjo;
+  const BusSewaSeatSelectionView({super.key, this.busSewaRequestpjo});
 
   @override
   State<BusSewaSeatSelectionView> createState() => _BusSewaSeatSelectionViewState();
@@ -52,10 +51,7 @@ class _BusSewaSeatSelectionViewState extends State<BusSewaSeatSelectionView> {
               ),
             )
           ],
-          child: BusSewaSeatSelectionViews(
-            services: widget.services,
-            selectedBusDetails: widget.selectedBusDetails,
-          ),
+          child: BusSewaSeatSelectionViews(busSewaRequestpjo: widget.busSewaRequestpjo,),
         ),
       ),
     ));
@@ -63,9 +59,8 @@ class _BusSewaSeatSelectionViewState extends State<BusSewaSeatSelectionView> {
 }
 
 class BusSewaSeatSelectionViews extends StatefulWidget {
-  final Services services;
-  final BusSewaTripDetails selectedBusDetails;
-  const BusSewaSeatSelectionViews({super.key, required this.services, required this.selectedBusDetails});
+  final BusSewaRequestPojo? busSewaRequestpjo;
+  const BusSewaSeatSelectionViews({super.key, this.busSewaRequestpjo});
 
   @override
   State<BusSewaSeatSelectionViews> createState() => _BusSewaSeatSelectionViewsState();
@@ -90,10 +85,11 @@ class _BusSewaSeatSelectionViewsState extends State<BusSewaSeatSelectionViews> {
             if (state is BusSewaSeatBookingApiSuccessState<BusSewaSeatBookingResponse>) {
               final responseData = state.data?.details;
               if (responseData != null) {
+                widget.busSewaRequestpjo?.selectedSeatsList = selectedSeatsList;
+                widget.busSewaRequestpjo?.amount = totalTicketPrice.toString();
                 navigateToPage(context, BusSewaPaymentView(
                   bookingSeatDetails: responseData,
-                  services: widget.services,
-                  selectedBusDetails: widget.selectedBusDetails, selectedSeatsList: selectedSeatsList,
+                    busSewaRequestpjo: widget.busSewaRequestpjo,
                 ));
               }
             }
@@ -140,7 +136,7 @@ class _BusSewaSeatSelectionViewsState extends State<BusSewaSeatSelectionViews> {
   }
   Widget BusInfoView() {
     int availableSeat = 0;
-    for (var seat in widget.selectedBusDetails.seatLayout ?? []) {
+    for (var seat in widget.busSewaRequestpjo?.busSewaTripDetails?.seatLayout ?? []) {
       if (seat.displayName != "na" && seat.bookingStatus == "No") {
         availableSeat += 1;
       }
@@ -161,7 +157,7 @@ class _BusSewaSeatSelectionViewsState extends State<BusSewaSeatSelectionViews> {
               child: Padding(
                 padding: EdgeInsets.all(extraSmallPadding),
                 child: CachedNetworkImage(
-                  imageUrl: "${AppConstants.baseUrl}${AppConstants.serviceImage}${widget.services.icon}" ?? "",
+                  imageUrl: "${AppConstants.baseUrl}${AppConstants.serviceImage}${widget.busSewaRequestpjo?.services.icon}",
                   height: 24,
                   width: 24,
                   color: Palette.primaryColor,
@@ -175,8 +171,7 @@ class _BusSewaSeatSelectionViewsState extends State<BusSewaSeatSelectionViews> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    widget.selectedBusDetails.operator ?? "",
+                  Text(widget.busSewaRequestpjo?.busSewaTripDetails?.operator ?? "",
                     maxLines: 2,
                     style: regularTextStyle(Palette.black,false),
                   ),
@@ -186,8 +181,7 @@ class _BusSewaSeatSelectionViewsState extends State<BusSewaSeatSelectionViews> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     padding: EdgeInsets.all(extraSmallPadding), // Optional padding
-                    child: Text(
-                      widget.selectedBusDetails.busType ?? "",
+                    child: Text(widget.busSewaRequestpjo?.busSewaTripDetails?.busType ?? "",
                       style: extraSmallTextStyle(Palette.black),
                     ),
                   )
@@ -258,8 +252,8 @@ class _BusSewaSeatSelectionViewsState extends State<BusSewaSeatSelectionViews> {
     );
   }
   Widget SeatSelectionView() {
-    final seatLayout = widget.selectedBusDetails.seatLayout ?? [];
-    final int noOfColumn = widget.selectedBusDetails.noOfColumn ?? 0;
+    final seatLayout = widget.busSewaRequestpjo?.busSewaTripDetails?.seatLayout ?? [];
+    final int noOfColumn =  widget.busSewaRequestpjo?.busSewaTripDetails?.noOfColumn ?? 0;
 
     return Card(
       color: Palette.white,
@@ -304,7 +298,7 @@ class _BusSewaSeatSelectionViewsState extends State<BusSewaSeatSelectionViews> {
     );
   }
   Widget TotalPayInfoView() {
-    totalTicketPrice = selectedSeatsList.length * (widget.selectedBusDetails.ticketPrice ?? 0);
+    totalTicketPrice = selectedSeatsList.length * (widget.busSewaRequestpjo?.busSewaTripDetails?.ticketPrice ?? 0);
     return Card(
       color: Palette.white,
       child: Padding(
@@ -345,9 +339,9 @@ class _BusSewaSeatSelectionViewsState extends State<BusSewaSeatSelectionViews> {
         onPressed: () {
           if (selectedSeatsList.length > 0){
             context.read<BusSewaBloc>().add(BusSewaSeatBookingRequest(
-                amount: widget.selectedBusDetails.ticketPrice.toString(),
+                amount: widget.busSewaRequestpjo?.busSewaTripDetails?.ticketPrice.toString() ?? "0",
                 seats: selectedSeatsList,
-                busId: widget.selectedBusDetails.id.toString()
+                busId: widget.busSewaRequestpjo?.busSewaTripDetails?.id.toString() ?? "0"
             ));
           }else{
             Toastutils.showToast("Please select seats");

@@ -10,21 +10,21 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaSeatSelection/BusSewaSeatSelectionView.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaTrip/BusSewaTripsViewItemView.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripDetails.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
 
 class BusSewaTripsView extends StatefulWidget {
-  final Services services;
-  final String date;
-  final String location;
+  final BusSewaRequestPojo busSeweRequestPojo;
   final List<BusSewaTripDetails> busSewaTripDetails;
-  const BusSewaTripsView({super.key, required this.services, required this.date,required this.location,required this
-      .busSewaTripDetails});
+  const BusSewaTripsView({super.key,required this
+      .busSewaTripDetails, required this.busSeweRequestPojo});
 
   @override
   State<BusSewaTripsView> createState() => _BusSewaTripsViewState();
 }
 
 class _BusSewaTripsViewState extends State<BusSewaTripsView> {
+
   @override
 
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class _BusSewaTripsViewState extends State<BusSewaTripsView> {
         body: SafeArea(
       child: Stack(
         children: [
-          CurvedToolBar(titleName: "${widget.location}"),
+          CurvedToolBar(titleName: "${widget.busSeweRequestPojo.fromLocation} to ${widget.busSeweRequestPojo.toLocation}"),
           Padding(
             padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
             child: Card(
@@ -42,7 +42,7 @@ class _BusSewaTripsViewState extends State<BusSewaTripsView> {
                 child: Column(
                   children: [
                     SizedBox(height: halfMargin),
-                    Text(widget.date,style: regularTextStyle(Palette.black, true)),
+                    Text(widget.busSeweRequestPojo.date ?? "",style: regularTextStyle(Palette.black, true)),
                     SizedBox(height: halfMargin),
                     Expanded(child: busInfoListView())
                   ], 
@@ -60,14 +60,13 @@ class _BusSewaTripsViewState extends State<BusSewaTripsView> {
           itemCount: widget.busSewaTripDetails.length,
           itemBuilder: (context, index) {
             return InkWell(
-              child: BusSewaTripsViewItemView(details: widget.busSewaTripDetails[index], services: widget.services,),
+              child: BusSewaTripsViewItemView(details: widget.busSewaTripDetails[index], busSeweRequestPojo: widget.busSeweRequestPojo,),
               onTap: () {
+                BusSewaTripDetails tripDetails = widget.busSewaTripDetails[index];
+                widget.busSeweRequestPojo.busSewaTripDetails = tripDetails;
                   navigateToPage(
                       context,
-                      BusSewaSeatSelectionView(
-                        services: widget.services,
-                        selectedBusDetails: widget.busSewaTripDetails[index]
-                      ));
+                      BusSewaSeatSelectionView(busSewaRequestpjo: widget.busSeweRequestPojo,));
                 },
             );
           },

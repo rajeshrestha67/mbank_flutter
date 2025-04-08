@@ -298,5 +298,7 @@
   "clientName": "Enter Client Name",
   "clientId": "Enter Client id",
   "selectBroker": "Select Broker",
-  "bookNow": "Book Now"
+  "bookNow": "Book Now",
+  "selectBoardingPoint": "Select Boarding Point",
+  "fullName": "Full Name"
 }

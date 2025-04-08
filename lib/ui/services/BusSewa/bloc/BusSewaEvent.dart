@@ -1,3 +1,5 @@
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaRequestPojo.dart';
+
 abstract class BusSewaEvent {
   const BusSewaEvent();
 }
@@ -21,4 +23,11 @@ class BusSewaSeatBookingRequest extends BusSewaEvent {
   final List<String> seats;
   final String busId;
   BusSewaSeatBookingRequest({required this.amount,required this.seats, required this.busId, });
+}
+
+class BusSewaPaymentRequest extends BusSewaEvent {
+  BusSewaRequestPojo busSewaRequestPojo;
+  String mPin;
+  String accountNumber;
+  BusSewaPaymentRequest({required this.busSewaRequestPojo,required this.mPin, required this.accountNumber, });
 }
