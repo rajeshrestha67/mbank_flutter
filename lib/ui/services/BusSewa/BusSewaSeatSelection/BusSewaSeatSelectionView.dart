@@ -93,7 +93,7 @@ class _BusSewaSeatSelectionViewsState extends State<BusSewaSeatSelectionViews> {
                 navigateToPage(context, BusSewaPaymentView(
                   bookingSeatDetails: responseData,
                   services: widget.services,
-                  selectedBusDetails: widget.selectedBusDetails
+                  selectedBusDetails: widget.selectedBusDetails, selectedSeatsList: selectedSeatsList,
                 ));
               }
             }

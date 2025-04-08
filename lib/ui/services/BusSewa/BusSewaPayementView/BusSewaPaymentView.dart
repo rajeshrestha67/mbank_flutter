@@ -22,7 +22,9 @@ class BusSewaPaymentView extends StatefulWidget {
   final BusSewaSeatBookingDetails bookingSeatDetails;
   final Services services;
   final BusSewaTripDetails selectedBusDetails;
-  const BusSewaPaymentView({super.key, required this.bookingSeatDetails, required this.services, required this.selectedBusDetails});
+  final List<String> selectedSeatsList;
+  const BusSewaPaymentView({super.key, required this.bookingSeatDetails, required this.services, required this
+      .selectedBusDetails, required this.selectedSeatsList});
 
   @override
   State<BusSewaPaymentView> createState() => _BusSewaPaymentViewState();
@@ -44,7 +46,7 @@ class _BusSewaPaymentViewState extends State<BusSewaPaymentView> {
                 )
               ],
               child: BusSewaPaymentViews(bookingSeatDetails: widget.bookingSeatDetails, services: widget.services, selectedBusDetails:
-              widget.selectedBusDetails,),
+              widget.selectedBusDetails, selectedSeatsList: widget.selectedSeatsList,),
             ),
           ),
         ));
@@ -54,7 +56,9 @@ class BusSewaPaymentViews extends StatefulWidget {
   final BusSewaSeatBookingDetails bookingSeatDetails;
   final Services services;
   final BusSewaTripDetails selectedBusDetails;
-  const BusSewaPaymentViews({super.key, required this.bookingSeatDetails, required this.services, required this.selectedBusDetails});
+  final List<String> selectedSeatsList;
+  const BusSewaPaymentViews({super.key, required this.bookingSeatDetails, required this.services, required this
+      .selectedBusDetails, required this.selectedSeatsList});
 
   @override
   State<BusSewaPaymentViews> createState() => _BusSewaPaymentViewsState();
@@ -153,7 +157,33 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
                     style: regularTextStyle(Palette.red,false),
                   ),
                 ],
-              )
+              ),
+              SizedBox(height: halfMargin,),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    children: [
+                      Text("Seat(s) Occupied",
+                        style: regularTextStyle(Palette.black,false),
+                      ),
+                      Text(widget.selectedSeatsList.length.toString(),
+                        style: smallTextStyle(Palette.black),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      Text("Seat(s) Number",
+                        style: regularTextStyle(Palette.black,false),
+                      ),
+                      Text(widget.selectedSeatsList.join(","),
+                        style: smallTextStyle(Palette.black,),
+                      ),
+                    ],
+                  )
+                ],
+              ),
             ],
           ),
         ),
