@@ -297,9 +297,6 @@
   "advanceAmountIsEmpty":"Advance amount is empty",
   "clientName": "Enter Client Name",
   "clientId": "Enter Client id",
-  "selectBroker": "Select Broker"
-
-
-
-
+  "selectBroker": "Select Broker",
+  "bookNow": "Book Now"
 }

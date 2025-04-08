@@ -1,7 +1,11 @@
+import 'dart:ffi';
+
 class BusSewaTripSeatLayout {
   BusSewaTripSeatLayout({
       this.displayName, 
-      this.bookingStatus,});
+      this.bookingStatus,
+    this.isBusSeatSelected
+  });
 
   BusSewaTripSeatLayout.fromJson(dynamic json) {
     displayName = json['displayName'];
@@ -9,6 +13,7 @@ class BusSewaTripSeatLayout {
   }
   String? displayName;
   String? bookingStatus;
+  bool? isBusSeatSelected = false;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

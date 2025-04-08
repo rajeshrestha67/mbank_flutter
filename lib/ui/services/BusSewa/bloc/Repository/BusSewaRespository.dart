@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripResponse.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaLocationResponse.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaSeatBooking/BusSewaSeatBookingResponse.dart';
 
 class BusSewaRepository {
   final NetworkService networkService = NetworkService();
@@ -31,6 +32,18 @@ class BusSewaRepository {
       await networkService.get(
           ApiConstants.getBusSewaTrips, ParamsArgs, null);
       return ApiResult.success(data: BusSewaTripResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
+  Future<ApiResult<BusSewaSeatBookingResponse>> getBusSewaSeatBooking(
+      ParamsArgs,
+      dynamic bodyParams) async {
+    try {
+      final response =
+      await networkService.post(
+          ApiConstants.getBusSewaSeatBooking, ParamsArgs, null,bodyParams);
+      return ApiResult.success(data: BusSewaSeatBookingResponse.fromJson(response));
     } on AppException catch (e) {
       return ApiResult.failure(error: e);
     }
