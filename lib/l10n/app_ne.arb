@@ -300,5 +300,6 @@
   "selectBroker": "Select Broker",
   "bookNow": "Book Now",
   "selectBoardingPoint": "Select Boarding Point",
-  "fullName": "Full Name"
+  "fullName": "Full Name",
+  "validEmail": "Enter valid email address"
 }

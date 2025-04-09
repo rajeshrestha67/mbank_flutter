@@ -118,7 +118,7 @@ class BusSewaBloc extends Bloc<BusSewaEvent,
       var body = {
         'seats': event.busSewaRequestPojo.selectedSeatsList,
         'busId': event.busSewaRequestPojo.busSewaTripDetails?.id.toString() ?? "",
-        'amount': event.busSewaRequestPojo.amount,
+        'amount': event.busSewaRequestPojo.busSewaTripDetails?.ticketPrice ?? "0",
         'accountNo': event.accountNumber,
         'from': event.busSewaRequestPojo.fromLocation,
         'to': event.busSewaRequestPojo.toLocation,
@@ -135,7 +135,7 @@ class BusSewaBloc extends Bloc<BusSewaEvent,
       try {
         ApiResult<DefaultResponse> apiResult = await busSewaRepository.payBusSewa(params, body);
         apiResult.when(success: (DefaultResponse response) async {
-          emitter(BusSewaSeatBookingApiSuccessState<DefaultResponse>(
+          emitter(BusSewapaymentApiSuccessState<DefaultResponse>(
             data: response, message: '',));
         },
           failure: (AppException ex) async {

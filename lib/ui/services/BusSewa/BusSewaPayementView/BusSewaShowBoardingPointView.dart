@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/support/decoration/ButtonStyle.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaSeatBooking/BusSewaSeatBookingDetails.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
 
@@ -36,7 +38,10 @@ class _BusSewaShowBoardingViewState extends State<BusSewaShowBoardingView> {
               ),
             ),
             const SizedBox(height: padding),
-            Expanded(child: boardingPointListView())
+            Expanded(child: boardingPointListView()),
+            const SizedBox(height: padding),
+            cancelActionView(),
+            const SizedBox(height: padding),
           ],
         ),
       ),
@@ -75,6 +80,14 @@ class _BusSewaShowBoardingViewState extends State<BusSewaShowBoardingView> {
       },
     )
         : const NoDataFoundView();
+  }
+  Widget cancelActionView() {
+    return AppButton(
+        text: localizations.cancel,
+        buttonStyle: ButtonStyleEnum.stroke,
+        onPressed: () {
+          Navigator.pop(context);
+        });
   }
 
   Widget closeBtn() {

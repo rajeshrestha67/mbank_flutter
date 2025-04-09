@@ -9,7 +9,10 @@ extension extString on String {
     return emailRegExp.hasMatch(this);*/
     return this.length == 5;
   }
-
+  bool get isEmailValid {
+    final regex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+    return regex.hasMatch(this);
+  }
   bool get isValidName {
     final nameRegExp = new RegExp(r"^\s*([A-Za-z]{1,}([\.,] |[-']| ))+[A-Za-z]+\.?\s*$");
     return nameRegExp.hasMatch(this);

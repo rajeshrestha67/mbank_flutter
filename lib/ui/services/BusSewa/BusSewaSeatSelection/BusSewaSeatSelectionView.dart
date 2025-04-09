@@ -86,7 +86,6 @@ class _BusSewaSeatSelectionViewsState extends State<BusSewaSeatSelectionViews> {
               final responseData = state.data?.details;
               if (responseData != null) {
                 widget.busSewaRequestpjo?.selectedSeatsList = selectedSeatsList;
-                widget.busSewaRequestpjo?.amount = totalTicketPrice.toString();
                 navigateToPage(context, BusSewaPaymentView(
                   bookingSeatDetails: responseData,
                     busSewaRequestpjo: widget.busSewaRequestpjo,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/categoryServices/widget/ServiceItemView.dart';
@@ -50,8 +51,9 @@ class _CategoryServiceListViewState extends State<CategoryServiceListView> {
                     const SizedBox(height: halfMargin),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.all(12),
+                        padding: const EdgeInsets.all(extraSmallPadding),
                         child: Card(
+                          color: Palette.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
                           child: loadServiceList(context),
                         ),

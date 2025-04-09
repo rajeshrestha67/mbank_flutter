@@ -1,8 +1,13 @@
+// import 'dart:nativewrappers/_internal/vm/lib/async_patch.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
+import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
@@ -11,6 +16,7 @@ import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/Extensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
@@ -22,7 +28,10 @@ import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaPayementView/BusSew
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaSeatBooking/BusSewaSeatBookingDetails.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaBloc.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaEvent.dart';
+import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/BusSewaState.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/bloc/Repository/BusSewaRespository.dart';
+import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
 class BusSewaPaymentView extends StatefulWidget {
@@ -91,7 +100,39 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
 
   String? selectedBoardingPoint;
 
+  late int remainingSeconds;
+  Timer? timer;
+
   @override
+  void initState() {
+    super.initState();
+    remainingSeconds = int.tryParse(widget.bookingSeatDetails.timeout ?? "0") ?? 0;
+    startTimer();
+  }
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
+  void startTimer() {
+    timer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
+      if (remainingSeconds <= 0) {
+        t.cancel();
+        setState(() {
+          remainingSeconds = 0;
+        });
+        Navigator.pop(context);
+      } else {
+        setState(() {
+          remainingSeconds--;
+        });
+      }
+    });
+  }
+  String formatTime(int seconds) {
+    final minutes = seconds ~/ 60;
+    final secs = seconds % 60;
+    return '${minutes.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
+  }
   Widget build(BuildContext context) {
     localizations = AppLocalizations.of(context)!;
     return BlocListener<BusSewaBloc, GlobalApiResponseState>(
@@ -102,7 +143,12 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
             break;
           case GlobalApiStatus.completed:
             LoadingDialog.hide(context);
-
+            if (state is BusSewapaymentApiSuccessState<DefaultResponse>) {
+              final response = state.data;
+              if (response != null){
+                successfullView(response);
+              }
+            }
             break;
           case GlobalApiStatus.error:
             LoadingDialog.hide(context);
@@ -178,8 +224,8 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
                       style: extraSmallTextStyle(Palette.black),
                     ),
                   ),
-                  Text("Timer",
-                    maxLines: 2,
+                  Text(formatTime(remainingSeconds),
+                    maxLines: 1,
                     style: regularTextStyle(Palette.red,false),
                   ),
                 ],
@@ -339,6 +385,9 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
         if (value == null || value.isEmpty) {
           return context.localizations.email;
         }
+        if (!value.isEmailValid) {
+          return context.localizations.validEmail;
+        }
         return null;
       },
     );
@@ -358,6 +407,10 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
         }
         return null;
       },
+      inputFormatters: [
+        LengthLimitingTextInputFormatter(10), // Limit input to 10 digits
+        FilteringTextInputFormatter.digitsOnly, // Allow only digits
+      ],
     );
   }
   Widget remarksField() {
@@ -416,7 +469,7 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
       'Boarding Point':  widget.busSewaRequestpjo?.boardingPoint ?? "",
       "Selected Seats":  widget.busSewaRequestpjo?.selectedSeatsList?.join(",") ?? "",
       "Ticket Id": widget.busSewaRequestpjo?.ticketId ?? "",
-      "Total Amount": "${context.localizations.currency} ${widget.busSewaRequestpjo?.amount}",
+      "Total Amount": "${context.localizations.currency} ${widget.busSewaRequestpjo?.totalTicketPrice()}",
       "Remarks": remarksController.text.toString()
     };
     final String message = context.localizations.doYouWantToContinue;
@@ -442,8 +495,34 @@ class _BusSewaPaymentViewsState extends State<BusSewaPaymentViews> {
   }
   void mPinAuthenticated(String mPin) {
     if (mPin.isNotEmpty) {
-
+      if (widget.busSewaRequestpjo != null) {
+        context.read<BusSewaBloc>().add(BusSewaPaymentRequest(
+          busSewaRequestPojo: widget.busSewaRequestpjo!,
+          mPin: mPin,
+          accountNumber: selectedAccount.accountNumber ?? "",
+        ));
+      }
     }
+  }
+  void successfullView(DefaultResponse responseData){
+    String message = responseData.message ?? "";
+    String transId = responseData.details_TransactionIdentifier ?? "";
+    Map<String, String> data = {
+      'Transaction Id': transId,
+      "Service Name": widget.busSewaRequestpjo?.services.service ?? "",
+      "Account Number": selectedAccount.mainCode ?? "",
+      "Full Name": fullNameController.text,
+      "Contact": mobileNumberController.text ?? "",
+      "Bus": widget.busSewaRequestpjo?.busSewaTripDetails?.operator ?? "",
+      "Route": "${widget.busSewaRequestpjo?.fromLocation} - ${widget.busSewaRequestpjo?.toLocation}",
+      "Total Amount": "${context.localizations.currency} ${widget.busSewaRequestpjo?.totalTicketPrice()}",
+      "Remarks": remarksController.text.toString()
+    };
+    navigateToPage(context, TransactionSuccessView(
+      data: data,
+      transactionId: transId,
+      message: message,
+    ));
   }
 }
 

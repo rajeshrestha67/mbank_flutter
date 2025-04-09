@@ -50,17 +50,17 @@ class _CurvedToolBarState extends State<CurvedToolBar> {
                     child: Icon(
                       Icons.arrow_back_ios_new,
                       color: Palette.white,
-                      size: 16,
+                      size: 20,
                     ),
                   ),
                 ),
                 const SizedBox(
-                  width: 20,
+                  width: 12,
                 ),
                 Expanded(
                   child: Text(
                     (widget.titleName != null) ? widget.titleName! : "",
-                    style: mediumTextStyle(Palette.white, true),
+                    style: mediumTextStyle(Palette.white, false),
                   ),
                 ),
               ],
