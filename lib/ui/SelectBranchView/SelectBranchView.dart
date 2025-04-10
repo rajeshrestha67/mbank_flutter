@@ -9,8 +9,8 @@ import 'package:mbank_app_flutter/network/apiResponse/CoopBranchResponseDetails.
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/CoopBranchRepository.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coopBranch/bloc/coopBranchBloc.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/DefaultToolBar.dart';
-import '../LoginQuickServices/coopBranch/bloc/coopBranchBloc.dart';
 
 class SelectBranchView extends StatefulWidget {
   final Function(CoopBranchResponseDetails) bankBranchDetails;

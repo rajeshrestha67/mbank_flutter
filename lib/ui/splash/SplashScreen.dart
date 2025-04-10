@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
+import 'package:mbank_app_flutter/ui/Login/authentication/LoginView/LoginScreen.dart';
 import 'package:mbank_app_flutter/ui/choosePreferences/choosePreferences.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../configs/Strings.dart';
-import '../authentication/LoginView/LoginScreen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);

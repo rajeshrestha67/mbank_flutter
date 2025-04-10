@@ -17,7 +17,7 @@ import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
-import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
+import 'package:mbank_app_flutter/ui/Login/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/bankList/BankListView.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/interBankTransfer/bloc/BankBloc.dart';
 import 'package:mbank_app_flutter/ui/bankTransfer/interBankTransfer/bloc/BankEvent.dart';

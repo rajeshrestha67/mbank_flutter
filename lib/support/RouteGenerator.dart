@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:mbank_app_flutter/ui/LoginQuickServices/coop/ContactCoopScreen.dart';
-import 'package:mbank_app_flutter/ui/authentication/otpVerificationView/OtpVerificationView.dart';
+import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/ContactCoopScreen.dart';
+import 'package:mbank_app_flutter/ui/Login/authentication/LoginView/LoginScreen.dart';
+import 'package:mbank_app_flutter/ui/Login/authentication/signUpView/SignUpView.dart';
 import 'package:mbank_app_flutter/ui/onBoarding/OnBoardingView.dart';
 import 'package:mbank_app_flutter/ui/splash/SplashScreen.dart';
-
-import '../ui/authentication/LoginView/LoginScreen.dart';
-import '../ui/authentication/signUpView/SignUpView.dart';
 import '../ui/dashboard/Dashboard.dart';
 import 'RouteContants.dart';
 

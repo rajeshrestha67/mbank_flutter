@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
-import 'package:mbank_app_flutter/ui/authentication/LoginView/ForgotPassword/ForgotPasswordNewPin.dart';
-import 'package:mbank_app_flutter/ui/change_mPin/change_mPin.dart';
-import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
+import 'package:mbank_app_flutter/ui/Login/authentication/LoginView/ForgotPassword/ForgotPasswordNewPin.dart';
 
 const String tag = "TestUI";
 

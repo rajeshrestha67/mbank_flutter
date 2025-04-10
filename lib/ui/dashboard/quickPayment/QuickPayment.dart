@@ -4,13 +4,13 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/airlines/AirlinesView.dart';
 import 'package:mbank_app_flutter/ui/services/nea/ui/NeaView.dart';
+import 'package:mbank_app_flutter/ui/services/topUp/MobileTopUpView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../network/apiResponse/CategoryResponse.dart';
 import '../../../network/base/ApiResponseState.dart';
 import '../../categoryServices/CategoryServiceView.dart';
 import '../../categoryServices/serviceList/CategoryServiceListView.dart';
-import '../../topUp/MobileTopUpView.dart';
 import '../home/bloc/HomeBloc.dart';
 import '../home/widget/CategoryItemView.dart';
 

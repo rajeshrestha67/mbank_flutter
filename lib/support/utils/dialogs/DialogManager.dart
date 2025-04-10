@@ -4,8 +4,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
-import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginDialog.dart';
-import 'package:mbank_app_flutter/ui/authentication/LoginView/LoginScreen.dart';
+import 'package:mbank_app_flutter/ui/Login/authentication/LoginView/LoginScreen.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../RouteContants.dart';
