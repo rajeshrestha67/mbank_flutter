@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import 'package:mbank_app_flutter/ui/categoryServices/CategoryServiceView.dart';
-import 'package:mbank_app_flutter/ui/categoryServices/serviceList/CategoryServiceListView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/CategoryItemView.dart';
-import 'package:mbank_app_flutter/ui/topUp/MobileTopUpView.dart';
+import 'package:mbank_app_flutter/ui/services/categoryServices/CategoryServiceView.dart';
+import 'package:mbank_app_flutter/ui/services/categoryServices/serviceList/CategoryServiceListView.dart';
+import 'package:mbank_app_flutter/ui/services/topUp/MobileTopUpView.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 
 class CategoryLoader {

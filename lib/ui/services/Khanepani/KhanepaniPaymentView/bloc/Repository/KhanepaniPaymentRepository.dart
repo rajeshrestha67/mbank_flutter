@@ -3,7 +3,6 @@ import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultRes
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/LoadFundView/LoadFundBankListView/Model/LoadFundBankListResponse.dart';
 
 class KhanepaniPaymentRepository {
   final NetworkService networkService = NetworkService();

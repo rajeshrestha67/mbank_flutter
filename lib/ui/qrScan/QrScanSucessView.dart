@@ -4,9 +4,9 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import '../../configs/Strings.dart';
 import '../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../support/utils/extensions/AppLog.dart';
+import '../BankingServices/bankTransfer/fundTransfer/FundTransferView.dart';
 import '../custom/appToolbar/DefaultToolBar.dart';
 import '../custom/customButton/CustomButton.dart';
-import '../topUp/MobileTopUpView.dart';
 import '../widgets/accounts/AccountSpinnerView.dart';
 
 class QRScanSuccessView extends StatefulWidget {

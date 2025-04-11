@@ -5,12 +5,12 @@ import 'package:local_auth/local_auth.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/biometricSetup/BiometricSetupPromptDialog.dart';
 import 'package:mbank_app_flutter/ui/dashboard/bank/BankView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/MoreView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import '../biometricSetup/BiometricSetupPromptDialog.dart';
 import '../qrScan/QrScannerView.dart';
 import 'bank/model/BankingDetails.dart';
 import 'home/HomeView.dart';

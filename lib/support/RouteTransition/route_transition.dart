@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import '../../ui/modeSetting/mode_setting.dart';
-import '../../ui/profileDetails/ProfileDetailsView.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/ProfileDetailsView.dart';
 
 Route profileDetailViewRoute() {
   return PageRouteBuilder(

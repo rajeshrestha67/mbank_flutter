@@ -17,7 +17,7 @@ import 'package:mbank_app_flutter/ui/Login/authentication/LoginView/ForgotPasswo
 import 'package:mbank_app_flutter/ui/Login/authentication/LoginView/ForgotPassword/model/ForgotPasswordPojo.dart';
 import 'package:mbank_app_flutter/ui/Login/authentication/LoginView/ForgotPassword/repository/ForgotPasswordRepository.dart';
 import 'package:mbank_app_flutter/ui/Login/authentication/otpVerificationView/OtpVerificationView.dart';
-import 'package:mbank_app_flutter/ui/SelectBranchView/SelectBranchView.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/SelectBranchView/SelectBranchView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';

@@ -1,16 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbank_app_flutter/ui/LoadFund/ChooseNLoadOptionView/ChooseNLoadOptionView.dart';
-import 'package:mbank_app_flutter/ui/LoadWallet/LoadWalletServiceView/LoadWalletView.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/LoadFund/ChooseNLoadOptionView/ChooseNLoadOptionView.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/LoadWalletView.dart';
+import 'package:mbank_app_flutter/ui/widgets/immediateService/ImmediateServiceScreen.dart';
 
 import '../../../../configs/Dimens.dart';
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
 import '../../../../network/base/ApiResponseState.dart';
 import '../../../../support/constants/BankingServiceConstants.dart';
-import '../../../bankTransfer/BankTransferView.dart';
-import '../../../bankTransfer/fundTransfer/FundTransferView.dart';
-import '../../../immediateService/ImmediateServiceScreen.dart';
+import '../../../BankingServices/bankTransfer/BankTransferView.dart';
+import '../../../BankingServices/bankTransfer/fundTransfer/FundTransferView.dart';
 import '../bloc/HomeBloc.dart';
 import 'BankingServiceItemView.dart';
 

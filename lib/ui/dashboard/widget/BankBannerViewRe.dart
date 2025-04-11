@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
-import 'package:mbank_app_flutter/ui/profileDetails/ProfileDetailsView.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/ProfileDetailsView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';

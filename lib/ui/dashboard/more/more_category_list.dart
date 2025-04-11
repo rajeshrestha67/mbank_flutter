@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/favorites/FavoritesView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Strings.dart';
-import '../../favorites/FavoritesView.dart';
 import '../bank/model/BankingDetails.dart';
 import '../widget/BankBannerView.dart';
 
