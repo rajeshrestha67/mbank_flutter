@@ -15,13 +15,17 @@ import '../bloc/HomeBloc.dart';
 import 'BankingServiceItemView.dart';
 
 class BankingServiceView extends StatefulWidget {
-  const BankingServiceView({super.key});
+  final Function(List<BankingServiceDetails> activeServices) onServiceLoaded;
+  const BankingServiceView({super.key, required this.onServiceLoaded});
 
   @override
   State<BankingServiceView> createState() => _BankingServiceViewState();
 }
 
 class _BankingServiceViewState extends State<BankingServiceView> {
+
+  bool _dataSent = false;
+
   @override
   Widget build(BuildContext context) {
     return _buildBankingServiceBlocBuilder();
@@ -32,6 +36,12 @@ class _BankingServiceViewState extends State<BankingServiceView> {
     return BlocBuilder<BankingServiceBloc, ApiResponseState>(
       builder: (context, state) {
         if (state.status == Status.completed) {
+          if (!_dataSent && state.data is List<BankingServiceDetails>) {
+            _dataSent = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              widget.onServiceLoaded?.call(state.data);
+            });// “Wait until this frame finishes building, then safely run the callback. so using binding”
+          }
           return loadBankingService(state.data, context);
         } else {
           return const SizedBox.shrink();

@@ -104,5 +104,9 @@ class ApiConstants {
 
   static String airlinesImageEndpoint = "mbank/airlinesPdfUrl/";
 
+  //Remittance
+  static String getRemittanceServiceProvider = "api/remittanceServiceProviders";
+  static String getRemittanceReceiveDetails = "api/remit-receive/pay-txn-check";
+  static String getImeRemittanceReceiveDetails = "api/imeremittance/search-pay-transaction";
 }
 

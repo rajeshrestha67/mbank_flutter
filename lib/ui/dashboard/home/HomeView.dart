@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/ui/banner/footerBanner/FooterBannerView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
@@ -9,6 +10,7 @@ import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/cust
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/BankingServiceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/EventView.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/widget/HomeRemittanceView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/IncomeAndExpenses.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/widget/UserDetailView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/quickPayment/QuickPayment.dart';
@@ -68,6 +70,8 @@ class _HomePageState extends State<HomePage> {
     initialPage: 0,
     keepPage: true,
   );
+  List<BankingServiceDetails> bankingService = [];
+  bool isRemittanceEnable = false;
 
   @override
   void dispose() {
@@ -99,17 +103,35 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 ),
-                const Positioned(
+                Positioned(
                   top: 190,
                   left: 0,
                   right: 0,
-                  child: BankingServiceView(),
+                  child: BankingServiceView(onServiceLoaded: (List<BankingServiceDetails> data) {
+                    setState(() {
+                      for (var da in data){
+                        if (da.uniqueIdentifier == "remittance" && da.type == "dashboard"){
+                          if (da.status == "Active"){
+                            isRemittanceEnable = true;
+                          }else{
+                            isRemittanceEnable = false;
+                          }
+                        }
+                      }
+                      bankingService = data;
+                    });
+                  },),
                 ),
               ],
             ),
             const EventView(),
             const SizedBox(height: 12),
+            isRemittanceEnable
+                ? const HomeRemittanceView()
+                : const SizedBox.shrink(),
+            const SizedBox(height: 12),
             const IncomeAndExpensesView(),
+            const SizedBox(height: 12),
             const QuickPayment(),
             const SizedBox(height: 12),
             FooterBannerView(type: BannerType.WithOutType),
