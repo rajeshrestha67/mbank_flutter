@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
-import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
+import 'package:mbank_app_flutter/ui/services/Remittance/Model/RemittanceReceiveRemit/RemittanceReceiveRemitGeneric/RemittanceReceiveRemitInfo.dart';
 import 'package:mbank_app_flutter/ui/services/Remittance/Model/RemittanceServiceProvider/RemittanceServices.dart';
+import 'package:mbank_app_flutter/ui/services/Remittance/RemittanceGenericDetailsView/RemittanceGenericDetailsView.dart';
 import 'package:mbank_app_flutter/ui/services/Remittance/bloc/RemittanceBloc.dart';
 import 'package:mbank_app_flutter/ui/services/Remittance/bloc/RemittanceEvent.dart';
 import 'package:mbank_app_flutter/ui/services/Remittance/bloc/RemittanceState.dart';
@@ -77,10 +79,15 @@ class _RemittanceReceiveRemitViewsState extends State<RemittanceReceiveRemitView
           LoadingDialog.show(context, key: UniqueKey());
         } else if (state.status == GlobalApiStatus.completed) {
           LoadingDialog.hide(context);
-          if (state is RemittanceReceiveRemitApiSuccessState<DefaultResponse>) {
+          if (state is RemittanceReceiveRemitApiSuccessState<RemittanceReceiveRemitInfo>) {
             final response = state.data;
             if (response != null) {
-
+              navigateToPage(
+                  context,
+                  RemittanceGenericDetailsView(
+                    remittanceInfo: response.details,
+                    remitServices: widget.remitServices,
+                  ));
             }
           }
         } else if (state.status == GlobalApiStatus.error) {

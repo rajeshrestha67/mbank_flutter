@@ -301,5 +301,6 @@
   "bookNow": "Book Now",
   "selectBoardingPoint": "Select Boarding Point",
   "fullName": "Full Name",
-  "validEmail": "Enter valid email address"
+  "validEmail": "Enter valid email address",
+  "selectDistrict": "Select District"
 }

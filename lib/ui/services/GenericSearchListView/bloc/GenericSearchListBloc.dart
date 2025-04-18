@@ -7,6 +7,7 @@ import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/Generic
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/Repository/GenericSearchListRepository.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
+import 'package:mbank_app_flutter/ui/services/ReuseModels/GetDistrictModel/DistrictDetails.dart';
 import 'package:mbank_app_flutter/ui/services/nea/model/NeaCountersResponse.dart';
 // Updated import
 
@@ -20,6 +21,7 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
     on<GenericListSearchEvent>(searchList);
     on<BrokerListFetchEvent>(fetchBrokerList);
     on<GenericSelectMonthListFetchEvent>(fetchMonthList);
+    on<DistrictListFetchEvent>(fetchDistrictList);
   }
   List<T> filterItems(List<T> items, String searchText) {
     return items.where((item) {
@@ -30,6 +32,8 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
       } else if (item is NeaCountersDetails) {
         return (item.office?.toLowerCase() ?? '').contains(searchText.toLowerCase());
       }else if (item is BrokerListResponseDetails) {
+        return (item.name?.toLowerCase() ?? '').contains(searchText.toLowerCase());
+      }else if (item is DistrictDetails){
         return (item.name?.toLowerCase() ?? '').contains(searchText.toLowerCase());
       }
       return false;
@@ -95,6 +99,19 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
 
       try {
         _allItems = await repository.fetchList(ApiConstants.getBrokerList);
+        emit(GenericListSuccessState<T>(data: _allItems));
+      } catch (e) {
+        emit(GenericApiResponse<List<T>>.error(exception: e is AppException ? e : AppException("")));
+      }
+    }
+  }
+  // District List
+  Future<void> fetchDistrictList(GenericSearchListEvent  event, Emitter<GenericApiResponse<List<T>>> emit) async {
+    if(event is DistrictListFetchEvent){
+      emit(GenericApiResponse<List<T>>.loading());
+
+      try {
+        _allItems = await repository.fetchList(ApiConstants.getDistrict);
         emit(GenericListSuccessState<T>(data: _allItems));
       } catch (e) {
         emit(GenericApiResponse<List<T>>.error(exception: e is AppException ? e : AppException("")));

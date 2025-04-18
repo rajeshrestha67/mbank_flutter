@@ -6,11 +6,6 @@ abstract class BusSewaEvent {
 
 class BusSewaLocationRequest extends BusSewaEvent {}
 
-class BusSewaLocationListSearch extends BusSewaEvent {
-  final String searchText;
-  BusSewaLocationListSearch({required this.searchText});
-}
-
 class BusSewaTripsRequest extends BusSewaEvent {
   final String fromSector;
   final String toSector;

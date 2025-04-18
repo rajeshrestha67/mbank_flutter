@@ -3,7 +3,6 @@ import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultRes
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/ui/services/Broker/bloc/BrokerEvent.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaList/BusSewaTripResponse.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaLocationResponse.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/Model/BusSewaSeatBooking/BusSewaSeatBookingResponse.dart';
@@ -19,23 +18,9 @@ class BusSewaBloc extends Bloc<BusSewaEvent,
   BusSewaBloc({required this.busSewaRepository})
       : super(const InitialState()) {
     on<BusSewaLocationRequest>(busSewaLocation);
-    on<BusSewaLocationListSearch>(filterLocation);
     on<BusSewaTripsRequest>(busSewaTrips);
     on<BusSewaSeatBookingRequest>(busSewaSeatBooking);
     on<BusSewaPaymentRequest>(busSewaPayment);
-  }
-  filterLocation(BusSewaLocationListSearch event, Emitter<GlobalApiResponseState> emitter) async {
-    print("SearchBloc ${event.searchText}");
-
-    final filteredSearch = _allFilteredSearch
-        .where((searchText) => searchText.details
-        ?.any((detail) => detail.toLowerCase().contains(event.searchText.toLowerCase())) ?? false)
-        .toList();
-
-    emitter(BusSewaLocationApiSuccessState(
-      data: filteredSearch,
-      message: '',
-    ));
   }
 
   busSewaLocation(BusSewaEvent event,

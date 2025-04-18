@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/support/utils/extensions/Extensions.dart';
 import 'package:mbank_app_flutter/ui/services/Broker/Model/BrokerListResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
+import 'package:mbank_app_flutter/ui/services/ReuseModels/GetDistrictModel/DistrictDetails.dart';
 import 'package:mbank_app_flutter/ui/services/nea/model/NeaCountersResponse.dart';
 
 class GenericSearchListItem<T> extends StatelessWidget {
@@ -26,7 +27,11 @@ class GenericSearchListItem<T> extends StatelessWidget {
     } else if (item is BrokerListResponseDetails) {
       final details = item as BrokerListResponseDetails;
       return displayView(details.name ?? '');
-    } else {
+    } else if (item is DistrictDetails){
+      final details = item as DistrictDetails;
+      return displayView(details.name ?? '');
+    }
+    else {
       return const SizedBox.shrink(); // Handle unknown types
     }
   }

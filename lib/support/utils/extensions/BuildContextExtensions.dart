@@ -59,7 +59,7 @@ extension DatePickerExtension on BuildContext {
     // Set default values for the parameters
     final DateTime now = DateTime.now();
     final DateTime initial = initialDate ?? now;
-    final DateTime start = firstDate ?? DateTime(2000);
+    final DateTime start = firstDate ?? DateTime(1950);
     final DateTime end = lastDate ?? DateTime(2101);
 
     // Show the date picker and return the selected date

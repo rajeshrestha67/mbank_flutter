@@ -72,6 +72,7 @@ class _HomePageState extends State<HomePage> {
   );
   List<BankingServiceDetails> bankingService = [];
   bool isRemittanceEnable = false;
+  bool isRemittanceNew = false;
 
   @override
   void dispose() {
@@ -113,8 +114,7 @@ class _HomePageState extends State<HomePage> {
                         if (da.uniqueIdentifier == "remittance" && da.type == "dashboard"){
                           if (da.status == "Active"){
                             isRemittanceEnable = true;
-                          }else{
-                            isRemittanceEnable = false;
+                            isRemittanceNew = da.isNewService ?? false;
                           }
                         }
                       }
@@ -127,7 +127,7 @@ class _HomePageState extends State<HomePage> {
             const EventView(),
             const SizedBox(height: 12),
             isRemittanceEnable
-                ? const HomeRemittanceView()
+                ? HomeRemittanceView(isRemittanceNew: isRemittanceNew,)
                 : const SizedBox.shrink(),
             const SizedBox(height: 12),
             const IncomeAndExpensesView(),

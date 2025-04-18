@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/ui/services/Remittance/RemittanceServiceProviderView/RemittanceDetailsReceiveView.dart';
 import 'package:mbank_app_flutter/ui/services/airlines/AirlinesView.dart';
 import 'package:mbank_app_flutter/ui/services/categoryServices/CategoryServiceView.dart';
 import 'package:mbank_app_flutter/ui/services/categoryServices/serviceList/CategoryServiceListView.dart';
@@ -85,25 +87,21 @@ class _QuickPaymentState extends State<QuickPayment> {
                 case "mobile top-up":
                 case "mobile -top up":
                 case "topup":
-                  Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    return MobileTopUpView(categoryDetails: categoryDetails /*,
+                navigateToPage(context, MobileTopUpView(categoryDetails: categoryDetails /*,
                       customerDetails: customerDetails,*/
-                        );
-                  }));
+                ));
                   break;
 
                 case "electricity":
-                  Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    return NeaView(categoryDetails: categoryDetails /*,
-                      customerDetails: customerDetails,*/
-                        );
-                  }));
+                  navigateToPage(context, NeaView(categoryDetails: categoryDetails /*,
+                      customerDetails: customerDetails,*/));
                   break;
 
                 case "airlines":
-                  Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    return AirlinesView(categoryDetails: categoryDetails);
-                  }));
+                  navigateToPage(context, AirlinesView(categoryDetails: categoryDetails));
+                  break;
+                case "remittance":
+                  navigateToPage(context, RemittanceServiceProviderView());
                   break;
 
                 default:

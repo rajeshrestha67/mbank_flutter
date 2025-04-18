@@ -88,6 +88,8 @@ class ApiConstants {
   static String getBusSewaSeatBooking = "api/busSewa/booking";
   static String payBusSewa = "api/busSewa/payment";
 
+  static String getDistrict = "api/districtName";
+
   static String customerResetSend = "/customer/reset/send"; //request otp on forgot password
   static String customerResetVerify = "/customer/reset/verify"; //verify otp on forgot password
   static String customerResetSetPin = "/customer/reset/setPin"; //set new mPin
@@ -104,9 +106,13 @@ class ApiConstants {
 
   static String airlinesImageEndpoint = "mbank/airlinesPdfUrl/";
 
-  //Remittance
+  //GenericRemittance
   static String getRemittanceServiceProvider = "api/remittanceServiceProviders";
   static String getRemittanceReceiveDetails = "api/remit-receive/pay-txn-check";
+  static String getGenericRemittanceIdDescription = "api/remit-receive/get-id-description";
+  static String getGenericRemittanceOccupation = "api/remit-receive/get-occupation-list";
+  static String payGenericRemittanceConfirm = "api/remit-receive/pay-confirm-transaction";
+  //Ime Remittance
   static String getImeRemittanceReceiveDetails = "api/imeremittance/search-pay-transaction";
 }
 

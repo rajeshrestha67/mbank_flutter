@@ -42,6 +42,7 @@ class _AirlinesLocationListViewState extends State<AirlinesLocationListView> {
               child: Padding(
                 padding: const EdgeInsets.all(halfPadding),
                 child: Card(
+                  color: Palette.white,
                   child: Padding(
                     padding: const EdgeInsets.all(halfPadding),
                     child: Column(

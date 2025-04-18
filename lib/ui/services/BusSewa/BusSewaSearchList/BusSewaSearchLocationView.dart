@@ -41,6 +41,7 @@ class _BusSewaSearchLocationViewState extends State<BusSewaSearchLocationView> {
               child: Padding(
                 padding: const EdgeInsets.all(halfPadding),
                 child: Card(
+                  color: Palette.white,
                   child: Padding(
                     padding: const EdgeInsets.all(halfPadding),
                     child: Column(

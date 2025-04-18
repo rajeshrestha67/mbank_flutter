@@ -7,7 +7,8 @@ import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/services/Remittance/RemittanceServiceProviderView/RemittanceDetailsReceiveView.dart';
 
 class HomeRemittanceView extends StatefulWidget {
-  const HomeRemittanceView({super.key});
+  final bool isRemittanceNew;
+  const HomeRemittanceView({super.key, required this.isRemittanceNew});
 
   @override
   State<HomeRemittanceView> createState() => _HomeRemittanceViewState();
@@ -82,6 +83,7 @@ class _HomeRemittanceViewState extends State<HomeRemittanceView> {
                       )
                   ),
                 ),
+                widget.isRemittanceNew ?
                 Positioned(
                   top: 4,
                   right: 4,
@@ -99,7 +101,7 @@ class _HomeRemittanceViewState extends State<HomeRemittanceView> {
                       textAlign: TextAlign.center,
                     ),
                   ),
-                )
+                ) : SizedBox.shrink()
               ],
             ),
           )
