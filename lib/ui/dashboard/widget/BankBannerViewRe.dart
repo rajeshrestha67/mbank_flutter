@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/ProfileDetailsView.dart';
+import 'package:mbank_app_flutter/ui/dashboard/Notification/NotificationView/NotificationView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
@@ -53,11 +55,16 @@ Widget bannerParentView(BuildContext context) {
       ),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 12),
-        child: Image.asset(
-          '${AssetsManager.getIconDir()}ic_bell_notification.png',
-          height: 24,
-          width: 24,
-          color: Palette.white,
+        child: GestureDetector(
+          onTap: (){
+            navigateToPage(context, NotificationView());
+          },
+          child: Image.asset(
+            '${AssetsManager.getIconDir()}ic_bell_notification.png',
+            height: 24,
+            width: 24,
+            color: Palette.white,
+          ),
         ),
       ),
     ],

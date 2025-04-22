@@ -8,6 +8,7 @@ class DateTimeUtility {
   static String FORMAT_4 = "MMMM dd, yyyy";
   static String FORMAT_5 = "yyyy-MM-dd HH:mm:ss";
   static String FORMAT_6 = "h:mm a, EEE, MMM d";
+  static String FORMAT_7 = "h:mm a, EEE, MMM d, yy";
 
   static String convertDateFormat(String dateStr, String inputFormat, String outputFormat) {
     try {

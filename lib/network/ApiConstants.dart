@@ -106,6 +106,11 @@ class ApiConstants {
 
   static String airlinesImageEndpoint = "mbank/airlinesPdfUrl/";
 
+  //Notification
+  static String getNotificationsDetails = "getCoopdetail";
+  static String getIsNotificationSeen = "api/notifications/seen";
+  static String getNotificationInbox = "api/notifications";
+
   //GenericRemittance
   static String getRemittanceServiceProvider = "api/remittanceServiceProviders";
   static String getRemittanceReceiveDetails = "api/remit-receive/pay-txn-check";
