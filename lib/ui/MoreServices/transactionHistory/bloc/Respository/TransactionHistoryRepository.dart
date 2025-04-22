@@ -1,10 +1,10 @@
 
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponse.dart';
 
-import '../../support/exceptions/AppException.dart';
-import '../ApiConstants.dart';
-import '../base/ApiResult.dart';
-import '../base/NetworkService.dart';
+import '../../../../../support/exceptions/AppException.dart';
+import '../../../../../network/ApiConstants.dart';
+import '../../../../../network/base/ApiResult.dart';
+import '../../../../../network/base/NetworkService.dart';
 
 class TransactionHistoryRepository {
 
@@ -20,6 +20,4 @@ class TransactionHistoryRepository {
       return ApiResult.failure(error: e);
     }
   }
-
-
 }

@@ -2,12 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponseTransactionList.dart';
-import 'package:mbank_app_flutter/network/repository/TransactionHistoryRepository.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/bloc/Respository/TransactionHistoryRepository.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/bloc/transactionHistoryBloc.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/bloc/transactionHistoryState.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:mbank_app_flutter/ui/widgets/CustomFormField.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/buildRowDetail.dart';
@@ -20,25 +26,29 @@ class TransactionHistoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiRepositoryProvider(
-      providers: [
-        RepositoryProvider<TransactionHistoryRepository>(
-          create: (context) => TransactionHistoryRepository(),
-        ),
-      ],
-      child: MultiBlocProvider(
-        providers: [
-          BlocProvider<TransactionHistoryBloc>(
-            create: (context) => TransactionHistoryBloc(
-              transactionHistoryRepository:
-                  context.read<TransactionHistoryRepository>(),
+    return ScaffoldWrapper(
+      body: SafeArea(
+          child: MultiRepositoryProvider(
+            providers: [
+              RepositoryProvider<TransactionHistoryRepository>(
+                create: (context) => TransactionHistoryRepository(),
+              ),
+            ],
+            child: MultiBlocProvider(
+              providers: [
+                BlocProvider<TransactionHistoryBloc>(
+                  create: (context) => TransactionHistoryBloc(
+                    transactionHistoryRepository:
+                    context.read<TransactionHistoryRepository>(),
+                  ),
+                ),
+              ],
+              child: TransactionHistoryViewPage(
+                key: GlobalKey(),
+              ),
             ),
           ),
-        ],
-        child: TransactionHistoryViewPage(
-          key: GlobalKey(),
-        ),
-      ),
+      )
     );
   }
 }
@@ -90,26 +100,64 @@ class _TransactionHistoryViewPageState
   }
 
   @override
+
   Widget build(BuildContext context) {
     localization = AppLocalizations.of(context)!;
-    return GestureDetector(
-      onTap: () {
-        FocusManager.instance.primaryFocus?.unfocus();
-      },
-      child: SafeArea(
-        child: Scaffold(
-          body: Column(
-            children: [
-              AppToolbarView(titleName: localization.transactionHistory),
-              inputForm(),
-              Expanded(child: _buildTransactionHistory()),
-            ],
-          ),
-        ),
-      ),
+    return Stack(
+      children: [
+        CurvedToolBar(titleName: localization.transactionHistory),
+        Padding(
+            padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
+            child: Padding(
+              padding: const EdgeInsets.all(halfPadding),
+              child: Card(
+                color: Palette.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
+                child: Padding(
+                  padding: const EdgeInsets.all(extraSmallPadding),
+                  child: Column(children: [
+                    inputForm(),
+                    Expanded(child: _buildTransactionHistory()),
+                  ]),
+                ),
+              ),
+            ))
+      ],
     );
   }
-
+  Widget _buildTransactionHistory() {
+    localization = AppLocalizations.of(context)!;
+    return BlocListener<TransactionHistoryBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        switch (state.status) {
+          case GlobalApiStatus.loading:
+            LoadingDialog.show(context, key: ObjectKey(localization.loadingTransactionHistory));
+            break;
+          case GlobalApiStatus.completed:
+            LoadingDialog.hide(context);
+            if (state is TransactionHistroySuccessState<TransactionHistoryResponse>) {
+              final transactionHistoryResponse = state.data;
+              final list = transactionHistoryResponse?.details?.transactionList ?? [];
+              setState(() {
+                transactionHistory.addAll(list);
+                _transactionHistoryHasMore = (transactionHistoryResponse?.details?.lastPage ?? 0) > pageNumber;
+                _isLoading = false;
+              });
+            }
+            break;
+          case GlobalApiStatus.error:
+            LoadingDialog.hide(context);
+            if (state.exception != null) {
+              ErrorHandler.handleError(state.exception!); // Handle error properly
+            }
+            break;
+          default:
+            LoadingDialog.hide(context);
+        }
+      },
+      child: showTransactionHistory(),
+    );
+  }
   Future<void> _selectFromDate() async {
     DateTime? picked = await showDatePicker(
       context: context,
@@ -154,20 +202,10 @@ class _TransactionHistoryViewPageState
   Widget inputForm() {
     localization = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.all(halfPadding),
+      padding: const EdgeInsets.all(extraSmallPadding),
       child: Container(
         width: MediaQuery.of(context).size.width,
-        padding: const EdgeInsets.all(padding),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.background,
-          boxShadow: [
-            BoxShadow(
-              spreadRadius: 0,
-              blurRadius: 4,
-              color: Theme.of(context).shadowColor,
-            ),
-          ],
-        ),
+        padding: const EdgeInsets.all(smallPadding),
         child: Column(
           children: [
             Row(
@@ -228,28 +266,6 @@ class _TransactionHistoryViewPageState
         to_date: toDateController.text,
         mPin: mPin,
       ),
-    );
-  }
-
-  Widget _buildTransactionHistory() {
-    localization = AppLocalizations.of(context)!;
-    return BlocListener<TransactionHistoryBloc, ApiResponseState>(
-      listener: (context, state) {
-        if (state.status == Status.loading) {
-          LoadingDialog.show(context, key: ObjectKey(localization.loadingTransactionHistory));
-        } else if (state.status == Status.completed) {
-          final transactionHistoryResponse = state.data as TransactionHistoryResponse;
-
-
-          setState(() {
-            transactionHistory.addAll(transactionHistoryResponse.details!.transactionList!);
-            _transactionHistoryHasMore = transactionHistoryResponse.details!.lastPage! > pageNumber;
-            _isLoading = false;
-          });
-          LoadingDialog.hide(context);
-        }
-      },
-      child: showTransactionHistory(),
     );
   }
 
