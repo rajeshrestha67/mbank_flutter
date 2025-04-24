@@ -110,10 +110,13 @@ class _DashboardState extends State<Dashboard> {
   List<Widget> buildScreens() {
     return [
       const HomeView(),
-      const BankView(),
-      // const ScanAndPayView(),
-      const RecentView(),
-      const More()
+      // const BankView(),
+      // // const ScanAndPayView(),
+      // const RecentView(),
+      // const More()
+      selectedIndex == 1 ? const BankView() : const SizedBox(),
+      selectedIndex == 2 ? const RecentView() : const SizedBox(),
+      selectedIndex == 3 ? const More() : const SizedBox(),
     ];
   }
 
@@ -127,10 +130,14 @@ class _DashboardState extends State<Dashboard> {
       body: SafeArea(
         child: Scaffold(
           extendBody: true,
-          body: IndexedStack(
+          body:IndexedStack(
             index: selectedIndex,
             children: buildScreens(),
           ),
+          // IndexedStack(
+          //   index: selectedIndex,
+          //   children: buildScreens(),
+          // ),
           floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
           floatingActionButton: FloatingActionButton(
             backgroundColor: Palette.primaryColor,

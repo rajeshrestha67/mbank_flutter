@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponseTransactionList.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
 
 class RecentItemView extends StatelessWidget {
-  const RecentItemView({super.key});
+  final TransactionHistoryResponseTransactionList transactionDetails;
+  const RecentItemView({super.key, required this.transactionDetails});
 
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: Palette.white,
       elevation: 2,
-      child: Container(
-        height: 75,
-        margin: const EdgeInsets.only(
-            left: 10.0, right: 10.0, top: 5, bottom: 5),
-        decoration: getCircularEdgeWhiteBg(context),
+      child: Padding(
+        padding: EdgeInsets.all(extraSmallPadding),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,13 +51,13 @@ class RecentItemView extends StatelessWidget {
                     borderRadius:
                     const BorderRadius.all(
                         Radius.circular(8)),
-                    color: transaction
+                    color: transactionDetails.status?.toUpperCase() == "complete".toUpperCase()
                         ? Palette.success
                         : Palette.failed,
                   ),
                   child: Center(
                     child: Icon(
-                      transaction
+                      transactionDetails.status?.toUpperCase() == "complete".toUpperCase()
                           ? Icons.check
                           : Icons.close,
                       color: Palette.white,
@@ -71,74 +73,61 @@ class RecentItemView extends StatelessWidget {
             Expanded(
               flex: 1,
               child: Column(
-                crossAxisAlignment:
-                CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    AppLocalizations.of(context)!
-                        .smartCell,
-                    style: TextStyle(
-                      color: Theme.of(context)
-                          .textTheme
-                          .bodySmall!
-                          .color,
-                      fontSize: 14,
-                      fontWeight: FontWeight.normal,
-                      fontFamily: Strings.fontFamily,
-                    ),
+                  Text(transactionDetails.service ?? "",
+                    style: regularTextStyle(Palette.textColor, true),
                   ),
                   const SizedBox(
                     height: 5,
                   ),
-                  Text(
-                    AppLocalizations.of(context)!
-                        .customerNumberTest,
-                    style: TextStyle(
-                        color: Theme.of(context)
-                            .textTheme
-                            .bodySmall!
-                            .color,
-                        fontSize: 12,
-                        fontFamily: Strings.fontFamily,
-                        fontWeight: FontWeight.normal),
+                  Text(transactionDetails.serviceTo ?? "",
+                    maxLines: 3,
+                    style: smallTextStyle(Palette.textColor),
                   ),
                   const SizedBox(
                     height: 5,
                   ),
-                  Text(
-                    AppLocalizations.of(context)!
-                        .dateTest,
-                    style: TextStyle(
-                        color: Theme.of(context)
-                            .textTheme
-                            .bodySmall!
-                            .color,
-                        fontSize: 12,
-                        fontFamily: Strings.fontFamily,
-                        fontWeight: FontWeight.normal),
+                  Text(transactionDetails.date ?? "",
+                    style: smallTextStyle(Palette.textColor),
                   ),
-                  const Expanded(
-                    child: SizedBox(
-                      height: 5,
-                    ),
+                  SizedBox(
+                    height: 5,
                   ),
                 ],
               ),
             ),
             Flexible(
-              child: Padding(
-                padding:
-                const EdgeInsets.only(right: 8.0),
-                child: Text(
-                  '20.0 Cancelled with Refund',
-                  textAlign: TextAlign.right,
-                  style: TextStyle(
-                      color: transaction
-                          ? Palette.success
-                          : Palette.failed,
-                      fontSize: 12,
-                      fontFamily: Strings.fontFamily,
-                      fontWeight: FontWeight.normal),
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding:
+                  const EdgeInsets.only(right: 8.0),
+                  child: Column(
+                    children: [
+                      Text("${context.localizations.npr} ${transactionDetails.amount.toString()}",
+                        textAlign: TextAlign.right,
+                        style: TextStyle(
+                            color: transactionDetails.status?.toUpperCase() == "complete".toUpperCase()
+                                ? Palette.success
+                                : Palette.failed,
+                            fontSize: 14,
+                            fontFamily: Strings.fontFamily,
+                            fontWeight: FontWeight.normal),
+                      ),
+                      SizedBox(height: halfPadding,),
+                      Text(transactionDetails.status ?? "",
+                        textAlign: TextAlign.right,
+                        style: TextStyle(
+                            color: transactionDetails.status?.toUpperCase() == "complete".toUpperCase()
+                                ? Palette.success
+                                : Palette.failed,
+                            fontSize: 12,
+                            fontFamily: Strings.fontFamily,
+                            fontWeight: FontWeight.normal),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/chequeRequest/ChequeRequestView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/bank/model/BankingDetails.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loanInfo/LoanInfoView.dart';
@@ -48,51 +49,55 @@ class _BankViewState extends State<BankView> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Theme.of(context).colorScheme.surface,
-      child: Column(
-        children: [
-          Expanded(
-            flex: 4,
-            child: Stack(
-              children: [
-                SizedBox(
-                  height: 300,
-                  child: ClipPath(
-                    clipper: BottomCircularClipper(),
-                    child: CustomPaint(
-                      painter: AbstractBackgroundPainter(),
-                      child: const Column(
-                        children: [
-                          BankBannerView(),
-                        ],
+    return ScaffoldWrapper(
+      body: SafeArea(
+      child: Container(
+        color: Theme.of(context).colorScheme.surface,
+        child: Column(
+          children: [
+            Expanded(
+              flex: 4,
+              child: Stack(
+                children: [
+                  SizedBox(
+                    height: 300,
+                    child: ClipPath(
+                      clipper: BottomCircularClipper(),
+                      child: CustomPaint(
+                        painter: AbstractBackgroundPainter(),
+                        child: const Column(
+                          children: [
+                            BankBannerView(),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(
-                    left: padding,
-                    top: 100,
-                    right: padding,
-                    bottom: 65,
-                  ),
-                  child: Container(
+                  Padding(
                     padding: const EdgeInsets.only(
                       left: padding,
-                      top: padding,
+                      top: 80,
                       right: padding,
-                      bottom: 65,
+                      bottom: 20,
                     ),
-                    height: double.infinity,
-                    decoration: getCircularEdgeWhiteBg(context),
-                    child: bankingDetailGridView(context),
+                    child: Container(
+                      padding: const EdgeInsets.only(
+                        left: padding,
+                        top: padding,
+                        right: padding,
+                        bottom: padding,
+                      ),
+                      height: double.infinity,
+                      decoration: getCircularEdgeWhiteBg(context),
+                      child: bankingDetailGridView(context),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
+      ),
       ),
     );
   }
