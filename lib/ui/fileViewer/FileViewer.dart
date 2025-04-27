@@ -6,18 +6,22 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FetchPdfResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/ui/fileViewer/FilePdfView.dart';
 import 'package:mbank_app_flutter/ui/fileViewer/fileViewerBloc/FileViewerBloc.dart';
 import 'package:mbank_app_flutter/ui/fileViewer/fileViewerBloc/FileViewerEvent.dart';
 import 'package:mbank_app_flutter/ui/fileViewer/repository/FileViewerRepository.dart';
 
 class FileViewer extends StatefulWidget {
   final String transactionId;
+  final String? fileName;
 
   const FileViewer({
     Key? key,
     required this.transactionId,
+    this.fileName,
   }) : super(key: key);
 
   @override
@@ -34,9 +38,9 @@ class _FileViewerState extends State<FileViewer> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-        child: Scaffold(
-      body: MultiRepositoryProvider(
+    return Scaffold(
+        body: SafeArea(
+      child: MultiRepositoryProvider(
           providers: [
             RepositoryProvider<FileViewerRepository>(
               create: (context) => FileViewerRepository(),
@@ -63,13 +67,15 @@ class _FileViewerState extends State<FileViewer> {
         } else if (state.status == Status.completed) {
           LoadingDialog.hide(context);
           FetchPdfResponse pdfResponse = state.data;
-          setState(() {
             if (pdfResponse.detail != null &&
                 pdfResponse.detail!.url != null &&
                 pdfResponse.detail!.url!.isNotEmpty) {
-              pdfUrl = pdfResponse.detail!.url!;
+              Navigator.of(context).pushReplacement(
+                MaterialPageRoute(
+                  builder: (context) => FilePdfView(url: pdfResponse.detail!.url!, fileName: widget.fileName ?? "",),
+                ),
+              );
             }
-          });
         } else if (state.status == Status.error) {
           LoadingDialog.hide(context);
           Toastutils.showToast(state.exception.message);
@@ -78,56 +84,7 @@ class _FileViewerState extends State<FileViewer> {
           LoadingDialog.hide(context);
         }
       },
-      child: Padding(
-        padding: const EdgeInsets.all(margin),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            GestureDetector(
-              onTap: () {
-                Navigator.of(context).pop();
-              },
-              child: const Image(
-                width: 30,
-                height: 30,
-                image: AssetImage("assets/icons/ic_close.png"),
-              ),
-            ),
-            Expanded(
-              child: Center(
-                  child: pdfUrl != null
-                      ? showPdf(pdfUrl!)
-                      : const Center(/*child: CircularProgressIndicator()*/)),
-            ),
-            Align(
-              alignment: Alignment.bottomRight,
-              child: Image(
-                image: const AssetImage("assets/icons/ic_share.png"),
-                width: 30,
-                height: 30,
-                color: Palette.primaryColor,
-              ),
-            ),
-          ],
-        ),
-      ),
+      child: const SizedBox.shrink(),
     );
-  }
-
-  Future<PDFDocument> loadPdf(String url) async {
-    url = AppConstants.baseUrl + url;
-    return await PDFDocument.fromURL(url);
-  }
-
-  Widget showPdf(String url) {
-    return FutureBuilder<PDFDocument>(
-        future: loadPdf(url),
-        builder: (BuildContext context, AsyncSnapshot<PDFDocument> snapshot) {
-          if (snapshot.hasData) {
-            return PDFViewer(document: snapshot.data!);
-          } else {
-            return const Center(child: Text('No PDF found'));
-          }
-        });
   }
 }

@@ -1,9 +1,12 @@
+import 'package:easy_pdf_viewer/easy_pdf_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponseTransactionList.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/support/utils/DateTimeUtility.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
@@ -13,7 +16,10 @@ import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/Sca
 import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/bloc/Respository/TransactionHistoryRepository.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/bloc/transactionHistoryBloc.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/bloc/transactionHistoryState.dart';
+import 'package:mbank_app_flutter/ui/dashboard/recent/RecentDetailView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentItemView.dart';
+import 'package:mbank_app_flutter/ui/fileViewer/FilePdfView.dart';
+import 'package:mbank_app_flutter/ui/fileViewer/FileViewer.dart';
 import '../../../configs/Dimens.dart';
 import '../../customContainerDesign/abstract_background_painter.dart';
 import '../../customContainerDesign/bottom_circular_clipper.dart';
@@ -73,7 +79,6 @@ class _RecentViewsState extends State<RecentViews> {
   bool _transactionHistoryHasMore = true;
 
   @override
-
   void initState() {
     super.initState();
     _isLoading = true;
@@ -83,9 +88,9 @@ class _RecentViewsState extends State<RecentViews> {
   }
 
   void _onScroll() {
-
     if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent &&
-        _transactionHistoryHasMore && !_isLoading) {
+        _transactionHistoryHasMore &&
+        !_isLoading) {
       setState(() {
         _isLoading = true;
         pageNumber++;
@@ -140,6 +145,7 @@ class _RecentViewsState extends State<RecentViews> {
       ),
     );
   }
+
   Widget buildRecentHistory() {
     localization = AppLocalizations.of(context)!;
     return BlocListener<TransactionHistoryBloc, GlobalApiResponseState>(
@@ -173,28 +179,63 @@ class _RecentViewsState extends State<RecentViews> {
       child: listView(),
     );
   }
+
   void _fetchTransactionHistory() async {
     String? mPin = await SharedPreferenceManager.getMpin();
     DateTime thirtyDaysAgo = DateTime.now().subtract(Duration(days: 30));
     context.read<TransactionHistoryBloc>().add(
-      FetchTransactionHistoryDetailEvent(
-        page_no: pageNumber,
-        from_date: DateTimeUtility.getFormatedDate(thirtyDaysAgo, DateTimeUtility.FORMAT_1),
-        to_date:  DateTimeUtility.getFormatedDate(DateTime.now(), DateTimeUtility.FORMAT_1),
-        mPin: mPin,
-      ),
-    );
+          FetchTransactionHistoryDetailEvent(
+            page_no: pageNumber,
+            from_date: DateTimeUtility.getFormatedDate(thirtyDaysAgo, DateTimeUtility.FORMAT_1),
+            to_date: DateTimeUtility.getFormatedDate(DateTime.now(), DateTimeUtility.FORMAT_1),
+            mPin: mPin,
+          ),
+        );
   }
+
   Widget listView() {
     return Padding(
-      padding: const EdgeInsets.only(
-          left: 10.0, right: 10.0, top: 20, bottom: 20),
+      padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 20, bottom: 20),
       child: ListView.builder(
           controller: _scrollController,
           itemCount: transactionHistory.length,
           itemBuilder: (BuildContext context, int index) {
-            return RecentItemView(transactionDetails: transactionHistory[index],);
+            return GestureDetector(
+                onTap: () {
+                  showRecentTransactionDetailView(transactionHistory[index]);
+                },
+                child: RecentItemView(
+                  transactionDetails: transactionHistory[index],
+                ));
           }),
+    );
+  }
+
+  void showRecentTransactionDetailView(TransactionHistoryResponseTransactionList transactionDetails) {
+    showModalBottomSheet(
+      context: context,
+      builder: (context) {
+        return RecentDetailView(
+          transactionDetails: transactionDetails,
+          onSelectBoardingPDF: (transactionDetail) {
+            if (transactionDetail.airlinesPdfUrl != null) {
+              navigateToPage(
+                  context,
+                  FilePdfView(
+                    url: transactionDetail.airlinesPdfUrl ?? "",
+                    fileName: transactionDetail.service ?? "",
+                  ));
+            } else {
+              navigateToPage(
+                  context,
+                  FileViewer(
+                    transactionId: transactionDetail.transactionIdentifier ?? "",
+                    fileName: transactionDetail.service,
+                  ));
+            }
+          },
+        );
+      },
     );
   }
 }

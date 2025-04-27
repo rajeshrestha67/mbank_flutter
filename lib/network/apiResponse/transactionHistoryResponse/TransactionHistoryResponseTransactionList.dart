@@ -44,7 +44,7 @@ class TransactionHistoryResponseTransactionList {
   String? transactionIdentifier;
   String? date;
   String? status;
-  dynamic airlinesPdfUrl;
+  String? airlinesPdfUrl;
   dynamic sessionId;
   int? id;
   String? createdDate;
