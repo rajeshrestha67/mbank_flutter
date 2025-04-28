@@ -1,6 +1,7 @@
 import 'package:easy_pdf_viewer/easy_pdf_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FetchPdfResponse.dart';
@@ -75,6 +76,8 @@ class _FileViewerState extends State<FileViewer> {
                   builder: (context) => FilePdfView(url: pdfResponse.detail!.url!, fileName: widget.fileName ?? "",),
                 ),
               );
+            }else{
+              Navigator.pop(context);
             }
         } else if (state.status == Status.error) {
           LoadingDialog.hide(context);
