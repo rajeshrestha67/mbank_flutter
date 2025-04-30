@@ -119,5 +119,8 @@ class ApiConstants {
   static String payGenericRemittanceConfirm = "api/remit-receive/pay-confirm-transaction";
   //Ime Remittance
   static String getImeRemittanceReceiveDetails = "api/imeremittance/search-pay-transaction";
+
+  //CableCar
+  static String getCableCarDetails = "api/getCableCarDetails";
 }
 
