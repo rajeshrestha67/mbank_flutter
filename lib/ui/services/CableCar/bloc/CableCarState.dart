@@ -6,3 +6,9 @@ class CableCarDetailsApiSuccessState<T> extends GlobalApiResponseState<T> {
     String message = '',
   }) : super(status: GlobalApiStatus.completed, message: message, data: data);
 }
+class CableCarPaymentApiSuccessState<T> extends GlobalApiResponseState<T> {
+  const CableCarPaymentApiSuccessState({
+    T? data,
+    String message = '',
+  }) : super(status: GlobalApiStatus.completed, message: message, data: data);
+}

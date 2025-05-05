@@ -19,7 +19,7 @@ class AppButton extends StatelessWidget {
       required this.onPressed,
       this.color,
       this.minWidth,
-      this.height = 50.0,
+      this.height = 40.0,
       this.textStyle,
       this.padding,
       this.buttonStyle})

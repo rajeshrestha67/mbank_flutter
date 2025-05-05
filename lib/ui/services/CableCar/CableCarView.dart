@@ -5,17 +5,22 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
+import 'package:mbank_app_flutter/support/decoration/ButtonStyle.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
-import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
+import 'package:mbank_app_flutter/ui/services/CableCar/CableCarPaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/CableCarTravellersView.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/Model/CableCarDetails/CableCarDetails.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/Model/CableCarDetails/CableCarResponse.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/Model/CableCarDetails/CableCarResponseData.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/Model/CableCarDetails/CableCarResponseDataValues.dart';
+import 'package:mbank_app_flutter/ui/services/CableCar/Model/CableCarRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/bloc/CableCarBloc.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/bloc/CableCarEvent.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/bloc/CableCarState.dart';
@@ -84,13 +89,13 @@ class _CableCarViewsState extends State<CableCarViews> {
               LoadingDialog.hide(context);
               setState(() {
                 if(state.data != null){
+                  numberOfTraveller = "";
                   cableCarDetails = state.data?.details;
                   if (state.data?.details != null) {
                     final filteredTravellers = state.data?.details?.responseData?.where((item) {
                       final key = (item.key ?? "").replaceAll(" ", "");
                       return key == type.replaceAll(" ", "");
                     }).toList();
-                    print("filteredTravellers =- ${filteredTravellers?.length}");
                     cableCarResponseData = filteredTravellers ?? [];
                   }
                 }
@@ -183,7 +188,9 @@ class _CableCarViewsState extends State<CableCarViews> {
           onTap: showBoardingSelectorView,
           child:
           AppSpinner(title: (numberOfTraveller?.isEmpty ?? true) ? "No. of travellers" : numberOfTraveller ?? ""),
-        )
+        ),
+        SizedBox(height: smallPadding,),
+        proceedAction(),
       ]),
     );
   }
@@ -195,12 +202,39 @@ class _CableCarViewsState extends State<CableCarViews> {
         return CableCarTravellersView(
           cableTravellersList: (cableCarResponseData)
               .expand<CableCarResponseDataValues>((e) => e.values ?? [])
-              .toList(),
+              .toList(), didTapOnApply: (didTap) {
+            setState(() {
+              if (didTap == true) {
+                int totalPassengers = cableCarResponseData
+                    .expand<CableCarResponseDataValues>((e) => e.values ?? [])
+                    .where((e) => (e.count ?? 0) > 0)
+                    .fold(0, (sum, e) => sum + (e.count ?? 0));
+                if (totalPassengers > 0) {
+                  numberOfTraveller = "${totalPassengers.toString()} Travellers";
+                } else {
+                  numberOfTraveller = "";
+                }
+              }
+            });
+          },
         );
       },
     );
   }
   void getTravellersDetails() {
     context.read<CableCarBloc>().add(FetechCableCarDetailEvent(serviceIdentifier: widget.services.uniqueIdentifier ?? ""));
+  }
+
+  Widget proceedAction() {
+    return AppButton(
+      text: context.localizations.proceed,
+      buttonStyle: ButtonStyleEnum.filled,
+      onPressed: () {
+        navigateToPage(context, CableCarPaymentView(services: widget.services, cableTravellersList: (cableCarResponseData)
+            .expand<CableCarResponseDataValues>((e) => e.values ?? [])
+            .where((e) => (e.count ?? 0) > 0)
+            .toList(), isOneWay: type, searchId: cableCarDetails?.searchId ?? "",));
+      },
+    );
   }
 }

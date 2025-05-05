@@ -48,7 +48,10 @@ class _CableCarTravellerItemViewState extends State<CableCarTravellerItemView> {
           Container(
             // width: 120,
             height: 50,
-            color: Colors.grey[100],
+            decoration: BoxDecoration(
+              color: Colors.grey[100],
+              borderRadius: BorderRadius.circular(5),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -60,9 +63,12 @@ class _CableCarTravellerItemViewState extends State<CableCarTravellerItemView> {
                     }
                   },
                   child: Container(
-                    color: Palette.grey,
                     height: 40,
                     width: 40,
+                    decoration: BoxDecoration(
+                      color: Palette.grey,
+                      borderRadius: BorderRadius.circular(5),
+                    ),
                     padding: EdgeInsets.all(8),
                     child: Center(child: Text("-",style: regularTextStyle(Palette.white, false)),),
                   ),
@@ -83,9 +89,12 @@ class _CableCarTravellerItemViewState extends State<CableCarTravellerItemView> {
                     widget.onCountChanged((widget.traveller.count ?? 0) + 1);
                   },
                   child: Container(
-                    color: Palette.primaryColor,
                     height: 40,
                     width: 40,
+                    decoration: BoxDecoration(
+                      color: Palette.primaryColor,
+                      borderRadius: BorderRadius.circular(5),
+                    ),
                     padding: EdgeInsets.all(8),
                     child: Center(child: Text("+",style: regularTextStyle(Palette.white, false)),),
                   ),

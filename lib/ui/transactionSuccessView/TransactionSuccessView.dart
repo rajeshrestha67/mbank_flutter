@@ -13,12 +13,13 @@ class TransactionSuccessView extends StatelessWidget {
   final Map<String, String> data;
   final String message;
   final String transactionId;
+  final bool? isPdfTicket;
 
   const TransactionSuccessView(
       {Key? key,
       required this.data,
       required this.transactionId,
-      required this.message})
+      required this.message, this.isPdfTicket})
       : super(key: key);
 
   Future<bool> disableBackButtonClick() async {
@@ -128,7 +129,37 @@ class TransactionSuccessView extends StatelessWidget {
             Strings.downloadPdf,
             style:
                 TextStyle(fontWeight: FontWeight.w500, fontSize: smallTextSize),
-          )
+          ),
+          SizedBox(width: halfPadding,),
+          (isPdfTicket == true) ?
+          Container(
+            width: 140,
+            decoration: BoxDecoration(
+              // color: Palette.black,
+              border: Border.all(
+                color: Palette.black,
+                width: 1
+              ),
+              borderRadius: BorderRadius.circular(5),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(extraSmallPadding),
+              child: Row(
+                children: [
+                  Image.asset(
+                    "assets/icons/ic_pdf.png",
+                    height: 30,
+                    width: 30,
+                  ),
+                  const Text(
+                    Strings.downloadPdfTicket,
+                    style:
+                    TextStyle(fontWeight: FontWeight.w500, fontSize: smallTextSize),
+                  )
+                ],
+              ),
+            ),
+          ) : SizedBox.shrink()
         ],
       ),
     );

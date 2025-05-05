@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
@@ -11,7 +13,8 @@ import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart
 
 class CableCarTravellersView extends StatefulWidget {
   final List<CableCarResponseDataValues> cableTravellersList;
-  const CableCarTravellersView({super.key, required this.cableTravellersList});
+  final Function(bool) didTapOnApply;
+  const CableCarTravellersView({super.key, required this.cableTravellersList, required this.didTapOnApply});
 
   @override
   State<CableCarTravellersView> createState() => _CableCarTravellersViewState();
@@ -76,28 +79,35 @@ class _CableCarTravellersViewState extends State<CableCarTravellersView> {
     });
   }
   Widget resetApplyActionView() {
-    return AppButton(
-                text: "Apply",
-                buttonStyle: ButtonStyleEnum.filled,
-                onPressed: () {
-                  Navigator.pop(context);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Container(
+          width: 80,
+          child: AppButton(
+              text: "Reset",
+              buttonStyle: ButtonStyleEnum.stroke,
+              onPressed: () {
+                setState(() {
+                  for (var da in cableTravellersList){
+                    da.count = 0;
+                  }
                 });
-    // return Row(
-    //   children: [
-    //     AppButton(
-    //         text: "Resset",
-    //         buttonStyle: ButtonStyleEnum.filled,
-    //         onPressed: () {
-    //           Navigator.pop(context);
-    //         }),
-    //     AppButton(
-    //         text: "Apply",
-    //         buttonStyle: ButtonStyleEnum.filled,
-    //         onPressed: () {
-    //           Navigator.pop(context);
-    //         })
-    //   ],
-    // );
+              }),
+        ),
+        SizedBox(width: padding,),
+        Container(
+          width: 100,
+          child: AppButton(
+              text: "Apply",
+              buttonStyle: ButtonStyleEnum.filled,
+              onPressed: () {
+                widget.didTapOnApply(true);
+                Navigator.pop(context);
+              }),
+        )
+      ],
+    );
   }
   Widget closeBtn() {
     return Align(

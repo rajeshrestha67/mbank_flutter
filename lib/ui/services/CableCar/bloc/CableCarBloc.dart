@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
@@ -15,6 +18,7 @@ class CableCarBloc extends Bloc<CableCarEvent,
   CableCarBloc({required this.cableCarRepository})
       : super(const InitialState()) {
     on<FetechCableCarDetailEvent>(CableCarDetails);
+    on<RequestCableCarPayment>(CableCarPayment);
   }
 
   CableCarDetails(CableCarEvent event,
@@ -28,6 +32,33 @@ class CableCarBloc extends Bloc<CableCarEvent,
         ApiResult<CableCarResponse> apiResult = await cableCarRepository.getCableCarDetails(param, null);
         apiResult.when(success: (CableCarResponse response) async {
           emitter(CableCarDetailsApiSuccessState<CableCarResponse>(
+            data: response, message: '',));
+        },
+          failure: (AppException ex) async {
+            emitter(ApiErrorState(exception: ex));
+          },
+        );
+      } on AppException catch (e) {
+        emitter(ApiErrorState(exception: e));
+      }
+    }
+  }
+  CableCarPayment(CableCarEvent event,
+      Emitter<GlobalApiResponseState> emitter,) async {
+    if (event is RequestCableCarPayment) {
+      var param = {
+        "account_number": event.accountNumber,
+        "service_identifier": event.serviceIdentifier,
+        "mPin": event.mPin
+      };
+      var header = {
+        'Content-Type': 'application/json'
+      };
+      emitter(const ApiLoadingState());
+      try {
+        ApiResult<DefaultResponse> apiResult = await cableCarRepository.payCableCar(param, header,event.cableCarRequestPojo);
+        apiResult.when(success: (DefaultResponse response) async {
+          emitter(CableCarPaymentApiSuccessState<DefaultResponse>(
             data: response, message: '',));
         },
           failure: (AppException ex) async {

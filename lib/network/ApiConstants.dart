@@ -122,5 +122,6 @@ class ApiConstants {
 
   //CableCar
   static String getCableCarDetails = "api/getCableCarDetails";
+  static String payCableCar = "api/cablecarpay";
 }
 
