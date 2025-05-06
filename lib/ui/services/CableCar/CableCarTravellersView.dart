@@ -34,26 +34,29 @@ class _CableCarTravellersViewState extends State<CableCarTravellersView> {
   @override
   Widget build(BuildContext context) {
     localizations = AppLocalizations.of(context)!;
-    return Container(
-      color: Palette.white,
-      width: double.infinity,
-      child: Padding(
-        padding: const EdgeInsets.all(padding),
-        child: Column(
-          children: [
-            closeBtn(),
-            Align(
-              alignment: Alignment.topLeft,
-              child: Text("No. of Travellers",
-                style: mediumTextStyle(Palette.textColor, false),
+    return ClipRRect(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      child: Container(
+        color: Palette.white,
+        width: double.infinity,
+        child: Padding(
+          padding: const EdgeInsets.all(padding),
+          child: Column(
+            children: [
+              closeBtn(),
+              Align(
+                alignment: Alignment.topLeft,
+                child: Text("No. of Travellers",
+                  style: mediumTextStyle(Palette.textColor, false),
+                ),
               ),
-            ),
-            const SizedBox(height: padding),
-            Expanded(child: travellersListView()),
-            const SizedBox(height: padding),
-            resetApplyActionView(),
-            const SizedBox(height: padding),
-          ],
+              const SizedBox(height: padding),
+              Expanded(child: travellersListView()),
+              const SizedBox(height: padding),
+              resetApplyActionView(),
+              const SizedBox(height: padding),
+            ],
+          ),
         ),
       ),
     );

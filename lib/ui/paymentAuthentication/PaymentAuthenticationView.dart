@@ -70,6 +70,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
             Padding(
               padding: const EdgeInsets.only(top: curvedToolbarBottomMargin, left: padding, right: padding),
               child: Card(
+                color: Palette.white,
                 child: Padding(
                   padding: const EdgeInsets.all(padding),
                   child: (biometricEnabledForPayment && showBiometricVerification) ? biometricAuthenticateView() : mPinView(),

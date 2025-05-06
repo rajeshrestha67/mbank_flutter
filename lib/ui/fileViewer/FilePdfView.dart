@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/utils/Utils.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -31,7 +32,9 @@ class _FilePdfViewState extends State<FilePdfView> {
             children: [
               GestureDetector(
                 onTap: () {
-                  Navigator.of(context).pop();
+                  Navigator.of(context).popUntil((route) => route.isFirst);
+                  // Utils().goToDashboard(context);
+                  // Navigator.of(context).pop();
                 },
                 child: const Image(
                   width: 30,

@@ -171,7 +171,7 @@ class _CableCarPaymentViewsState extends State<CableCarPaymentViews> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: margin),
+          const SizedBox(height: halfPadding),
           AccountSpinnerView(onAccountSelected: (AccountDetail accountDetails) {
             selectedAccount = accountDetails;
             selectedAccountError = false;
@@ -373,7 +373,9 @@ class _CableCarPaymentViewsState extends State<CableCarPaymentViews> {
       data: data,
       transactionId: transId,
       message: message,
-      isPdfTicket: false,
+      isPdfTicket: widget.services.ticketStatus,
+      uniqueIdentifier: widget.services.uniqueIdentifier,
+      fileName: widget.services.service,
     ));
   }
 }

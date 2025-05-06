@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/Model/CableCarDetails/CableCarResponseDataValues.dart';
 
 class CableCarTravellerItemView extends StatefulWidget {
@@ -17,8 +18,7 @@ class _CableCarTravellerItemViewState extends State<CableCarTravellerItemView> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(smallPadding),
-      margin: const EdgeInsets.all(extraSmallPadding),
+      padding: const EdgeInsets.all(halfPadding),
       // decoration: BoxDecoration(
       //     color: Colors.grey[100],
       //     borderRadius: BorderRadius.circular(8),
@@ -37,8 +37,7 @@ class _CableCarTravellerItemViewState extends State<CableCarTravellerItemView> {
                 Text(widget.traveller.passengerType ?? "",
                   style: regularTextStyle(Palette.black, false),
                 ),
-                Text(
-                  widget.traveller.price.toString() ?? "",
+                Text("${context.localizations.npr} ${widget.traveller.price.toString()}",
                   style: regularTextStyle(Palette.black, false),
                 ),
               ],

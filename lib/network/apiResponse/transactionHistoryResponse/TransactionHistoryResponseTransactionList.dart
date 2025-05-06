@@ -16,7 +16,10 @@ class TransactionHistoryResponseTransactionList {
       this.totalAmount, 
       this.requestDetail, 
       this.responseDetail, 
-      this.iconUrl,});
+      this.iconUrl,
+    this.uniqueIdentifier,
+    this.ticketStatus
+  });
 
   TransactionHistoryResponseTransactionList.fromJson(dynamic json) {
     amount = json['amount'];
@@ -36,12 +39,16 @@ class TransactionHistoryResponseTransactionList {
     requestDetail = json['requestDetail'];
     responseDetail = json['responseDetail'];
     iconUrl = json['iconUrl'];
+    uniqueIdentifier = json['uniqueIdentifier'];
+    ticketStatus = json['ticketStatus'];
   }
   double? amount;
   String? service;
   String? serviceTo;
   String? accountNumber;
   String? transactionIdentifier;
+  String? uniqueIdentifier;
+  bool? ticketStatus;
   String? date;
   String? status;
   String? airlinesPdfUrl;
@@ -74,6 +81,8 @@ class TransactionHistoryResponseTransactionList {
     map['requestDetail'] = requestDetail;
     map['responseDetail'] = responseDetail;
     map['iconUrl'] = iconUrl;
+    map['uniqueIdentifier'] = uniqueIdentifier;
+    map['ticketStatus'] = ticketStatus;
     return map;
   }
 

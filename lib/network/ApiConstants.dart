@@ -60,6 +60,7 @@ class ApiConstants {
   static String loadApp = "get/loanapp";
   static String productApp = "get/productapp";
   static String getPdf = "api/gettransactionreceiptpdf";
+  static String getPdfTicket = "api/pdf/generateTicketPDF";
   static String cashback = "api/cashback/get";
   static String loadWallet = "api/wallet/list";
   static String transactionHistory = "api/transactionhistory";

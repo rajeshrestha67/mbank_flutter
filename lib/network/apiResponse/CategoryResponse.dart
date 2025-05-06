@@ -139,7 +139,9 @@ class Services {
       bool? webView, 
       bool? isNew, 
       num? appOrder, 
-      bool? isSmsMode,}){
+      bool? isSmsMode,
+    bool? ticketStatus,
+  }){
     _id = id;
     _url = url;
     _uniqueIdentifier = uniqueIdentifier;
@@ -164,6 +166,7 @@ class Services {
     _isNew = isNew;
     _appOrder = appOrder;
     _isSmsMode = isSmsMode;
+    _ticketStatus = ticketStatus;
 }
 
   Services.fromJson(dynamic json) {
@@ -191,6 +194,7 @@ class Services {
     _isNew = json['isNew'];
     _appOrder = json['appOrder'];
     _isSmsMode = json['isSmsMode'];
+    _ticketStatus = json['ticketStatus'];
   }
   num? _id;
   String? _url;
@@ -216,6 +220,7 @@ class Services {
   bool? _isNew;
   num? _appOrder;
   bool? _isSmsMode;
+  bool? _ticketStatus;
 
   num? get id => _id;
   String? get url => _url;
@@ -241,6 +246,7 @@ class Services {
   bool? get isNew => _isNew;
   num? get appOrder => _appOrder;
   bool? get isSmsMode => _isSmsMode;
+  bool? get ticketStatus => _ticketStatus;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -268,6 +274,7 @@ class Services {
     map['isNew'] = _isNew;
     map['appOrder'] = _appOrder;
     map['isSmsMode'] = _isSmsMode;
+    map['ticketStatus'] = _ticketStatus;
     return map;
   }
 

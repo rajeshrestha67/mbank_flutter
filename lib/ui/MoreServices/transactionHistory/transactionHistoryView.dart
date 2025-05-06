@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponseTransactionList.dart';
@@ -416,6 +417,50 @@ class _TransactionHistoryViewPageState
               ),
             ],
           ),
+          SizedBox(height: halfPadding,),
+          (transactionList.ticketStatus == true) ?
+          GestureDetector(
+            onTap: (){
+              navigateToPage(
+                  context,
+                  FileViewer(transactionId: transactionList.transactionIdentifier ?? "",
+                    uniqueIdentifier: transactionList.uniqueIdentifier,
+                    isticketStatusEnabled: transactionList.ticketStatus,
+                    fileName: transactionList.service,
+                  ));
+            },
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: Container(
+                width: 140,
+                decoration: BoxDecoration(
+                  // color: Palette.black,
+                  border: Border.all(
+                      color: Palette.black,
+                      width: 1
+                  ),
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(extraSmallPadding),
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        "assets/icons/ic_pdf.png",
+                        height: 30,
+                        width: 30,
+                      ),
+                      const Text(
+                        Strings.downloadPdfTicket,
+                        style:
+                        TextStyle(fontWeight: FontWeight.w500, fontSize: smallTextSize),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ) : SizedBox.shrink(),
         ],
       ),
     );

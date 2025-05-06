@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/Utils.dart';
@@ -13,13 +14,17 @@ class TransactionSuccessView extends StatelessWidget {
   final Map<String, String> data;
   final String message;
   final String transactionId;
+  final String? uniqueIdentifier;
   final bool? isPdfTicket;
+  final String? fileName;
 
   const TransactionSuccessView(
       {Key? key,
       required this.data,
       required this.transactionId,
-      required this.message, this.isPdfTicket})
+      required this.message,
+      this.uniqueIdentifier,
+      this.isPdfTicket, this.fileName})
       : super(key: key);
 
   Future<bool> disableBackButtonClick() async {
@@ -111,28 +116,38 @@ class TransactionSuccessView extends StatelessWidget {
   }
 
   downloadPdfView(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return FileViewer(transactionId: transactionId);
-        }));
-      },
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Image.asset(
-            "assets/icons/ic_pdf.png",
-            height: 30,
-            width: 30,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        GestureDetector(
+          onTap: (){
+            Navigator.push(context, MaterialPageRoute(builder: (context) {
+              return FileViewer(transactionId: transactionId,fileName: fileName,);
+            }));
+          },
+          child: Row(
+            children: [
+              Image.asset(
+                "assets/icons/ic_pdf.png",
+                height: 30,
+                width: 30,
+              ),
+              const Text(
+                Strings.downloadPdf,
+                style:
+                    TextStyle(fontWeight: FontWeight.w500, fontSize: smallTextSize),
+              ),
+            ],
           ),
-          const Text(
-            Strings.downloadPdf,
-            style:
-                TextStyle(fontWeight: FontWeight.w500, fontSize: smallTextSize),
-          ),
-          SizedBox(width: halfPadding,),
-          (isPdfTicket == true) ?
-          Container(
+        ),
+        SizedBox(width: halfPadding,),
+        (isPdfTicket == true) ?
+        GestureDetector(
+          onTap: (){
+            navigateToPage(context, FileViewer(transactionId: transactionId,uniqueIdentifier: uniqueIdentifier,
+              isticketStatusEnabled: isPdfTicket,fileName: fileName,));
+          },
+          child: Container(
             width: 140,
             decoration: BoxDecoration(
               // color: Palette.black,
@@ -159,9 +174,9 @@ class TransactionSuccessView extends StatelessWidget {
                 ],
               ),
             ),
-          ) : SizedBox.shrink()
-        ],
-      ),
+          ),
+        ) : SizedBox.shrink()
+      ],
     );
   }
 }

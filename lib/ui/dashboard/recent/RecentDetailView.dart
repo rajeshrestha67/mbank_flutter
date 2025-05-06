@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponseTransactionList.dart';
 import 'package:mbank_app_flutter/support/decoration/ButtonStyle.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
@@ -9,7 +10,7 @@ import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 
 class RecentDetailView extends StatefulWidget {
   final TransactionHistoryResponseTransactionList transactionDetails;
-  final Function(TransactionHistoryResponseTransactionList) onSelectBoardingPDF;
+  final Function(TransactionHistoryResponseTransactionList,{bool? isTicketStatus}) onSelectBoardingPDF;
   const RecentDetailView({super.key, required this.transactionDetails, required this.onSelectBoardingPDF});
 
   @override
@@ -115,7 +116,7 @@ class _RecentDetailViewState extends State<RecentDetailView> {
                 GestureDetector(
                   onTap: (){
                     Navigator.pop(context);
-                    widget.onSelectBoardingPDF(widget.transactionDetails);
+                    widget.onSelectBoardingPDF(widget.transactionDetails, isTicketStatus: false);
                   },
                   child: Image.asset(
                     "assets/icons/ic_pdf.png",
@@ -125,6 +126,45 @@ class _RecentDetailViewState extends State<RecentDetailView> {
                 ),
               ],
             ),
+            SizedBox(height: padding,),
+            (widget.transactionDetails.ticketStatus == true) ?
+            GestureDetector(
+              onTap: (){
+                Navigator.pop(context);
+                widget.onSelectBoardingPDF(widget.transactionDetails, isTicketStatus: widget.transactionDetails.ticketStatus);
+              },
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Container(
+                  width: 140,
+                  decoration: BoxDecoration(
+                    // color: Palette.black,
+                    border: Border.all(
+                        color: Palette.black,
+                        width: 1
+                    ),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.all(extraSmallPadding),
+                    child: Row(
+                      children: [
+                        Image.asset(
+                          "assets/icons/ic_pdf.png",
+                          height: 30,
+                          width: 30,
+                        ),
+                        const Text(
+                          Strings.downloadPdfTicket,
+                          style:
+                          TextStyle(fontWeight: FontWeight.w500, fontSize: smallTextSize),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ) : SizedBox.shrink(),
             SizedBox(height: padding,),
             cancelActionView()
           ],
