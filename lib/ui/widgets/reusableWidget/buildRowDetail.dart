@@ -9,11 +9,9 @@ class BuildRowDetail extends StatelessWidget {
   final String value1;
   final String? label2;
   final String? value2;
-  final String? iconUrl;
 
   const BuildRowDetail(
       {super.key,
-      this.iconUrl,
       required this.label1,
       required this.value1,
       this.label2, this.value2});
@@ -22,27 +20,24 @@ class BuildRowDetail extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: extraSmallPadding),
-      child: Row(
+      child: Column(
         children: [
-          iconUrl != null
-              ? ImageManager().loadNetworkImage(iconUrl!, 30.0, 30.0)
-              : const SizedBox.shrink(),
-          const SizedBox(
-            width: 10.0,
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(label1, style: regularTextStyle(Theme.of(context).textTheme.bodyMedium!.color!, true),),
-              Text(value1),
+              SizedBox(width: halfPadding),
+              label2 != null? Text(label2!,textAlign: TextAlign.right ,style: regularTextStyle(Theme.of(context).textTheme.bodyMedium!
+                  .color!, true),):
+    const SizedBox.shrink(),
             ],
           ),
-          const Spacer(),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              label2 != null? Text(label2!, style: regularTextStyle(Theme.of(context).textTheme.bodyMedium!.color!, true),): const SizedBox.shrink(),
-              value2 != null? Text(value2!): const SizedBox.shrink(),
+              Expanded(child: Text(value1)),
+              SizedBox(width: halfPadding),
+              value2 != null? Expanded(child: Text(value2 ?? "",textAlign: TextAlign.right,)): const SizedBox.shrink(),
             ],
           ),
         ],

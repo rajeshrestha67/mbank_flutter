@@ -4,6 +4,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/services/categoryServices/widget/ServiceItemView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/searchView/SearchView.dart';
@@ -12,8 +13,9 @@ import '../CategoryServiceView.dart';
 class CategoryServiceListView extends StatefulWidget {
   final List<Services> serviceList;
   final String title;
+  final String serviceCatUid;
 
-  const CategoryServiceListView({Key? key, required this.title, required this.serviceList}) : super(key: key);
+  const CategoryServiceListView({Key? key, required this.title, required this.serviceList, required this.serviceCatUid}) : super(key: key);
 
   @override
   State<CategoryServiceListView> createState() => _CategoryServiceListViewState();
@@ -35,7 +37,7 @@ class _CategoryServiceListViewState extends State<CategoryServiceListView> {
   @override
   Widget build(BuildContext context) {
     localizations = context.localizations;
-    return Scaffold(
+    return ScaffoldWrapper(
       body: SafeArea(
         child: Stack(
           children: [
@@ -102,7 +104,7 @@ class _CategoryServiceListViewState extends State<CategoryServiceListView> {
           return GestureDetector(
             child: ServiceItemView(service: service),
             onTap: () {
-              navigateToPage(context,CategoryServiceView(services: service));
+              navigateToPage(context,CategoryServiceView(services: service, serviceCatUid: widget.serviceCatUid,));
             },
           );
         }));

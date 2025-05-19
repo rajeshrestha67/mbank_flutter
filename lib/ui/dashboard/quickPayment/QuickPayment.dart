@@ -108,13 +108,14 @@ class _QuickPaymentState extends State<QuickPayment> {
                   if (categoryDetails.services != null && categoryDetails.services!.length > 1) {
                     List<Services> serviceList = categoryDetails.services!;
                     Navigator.push(context, MaterialPageRoute(builder: (context) {
-                      return CategoryServiceListView(title: categoryDetails.name ?? '', serviceList: serviceList);
+                      return CategoryServiceListView(title: categoryDetails.name ?? '', serviceList: serviceList,
+                        serviceCatUid: categoryDetails.uniqueIdentifier ?? "",);
                     }));
                   } else {
                     if (categoryDetails.services != null && categoryDetails.services!.isNotEmpty) {
                       Services services = categoryDetails.services![0];
                       Navigator.push(context, MaterialPageRoute(builder: (context) {
-                        return CategoryServiceView(services: services);
+                        return CategoryServiceView(services: services, serviceCatUid: categoryDetails.uniqueIdentifier ?? "",);
                       }));
                     }
                   }

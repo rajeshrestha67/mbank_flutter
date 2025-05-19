@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dart';
 import 'package:mbank_app_flutter/ui/services/Broker/BrokerView.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaView.dart';
+import 'package:mbank_app_flutter/ui/services/CableCar/CableCarView.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
 import 'package:mbank_app_flutter/ui/services/internetPayment/InternetPaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/revenuePayment/revenuePaymentView.dart';
@@ -12,8 +14,8 @@ import 'package:mbank_app_flutter/ui/services/dataPack/DataPackPagkagesView.dart
 
 class CategoryServiceView extends StatelessWidget {
   final Services services;
-
-  const CategoryServiceView({Key? key, required this.services}) : super(key: key);
+  final String serviceCatUid;
+  const CategoryServiceView({Key? key, required this.services, required this.serviceCatUid}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +23,16 @@ class CategoryServiceView extends StatelessWidget {
   }
 
   Widget _getServiceWidget(Services services) {
-    CategoryServiceConstants serviceConstants =
-    CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
+    CategoryServiceConstants? serviceConstants;
+      if (serviceCatUid == "cable_car"){
+        return CableCarView(services: services);
+      }else{
+        try {
+        serviceConstants = CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
+        } catch (e) {
+          serviceConstants = null;
+        }
+      }
 
     switch (serviceConstants) {
       case CategoryServiceConstants.arrownet_topup:
@@ -219,6 +229,7 @@ class CategoryServiceView extends StatelessWidget {
         return defaultView();
     }
   }
+
   Widget defaultView(){
     return Scaffold(
       body: SafeArea(

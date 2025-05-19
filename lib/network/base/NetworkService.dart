@@ -64,7 +64,7 @@ class NetworkService {
     String endpointUrl,
     Map<String, dynamic>? params,
     Map<String, dynamic>? headers,
-    Map<String, dynamic>? bodyParams,
+      dynamic bodyParams,
   ) async {
     if (headers != null) {
       dioNetworkService.options.headers = headers;

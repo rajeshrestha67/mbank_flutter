@@ -60,6 +60,7 @@ class ApiConstants {
   static String loadApp = "get/loanapp";
   static String productApp = "get/productapp";
   static String getPdf = "api/gettransactionreceiptpdf";
+  static String getPdfTicket = "api/pdf/generateTicketPDF";
   static String cashback = "api/cashback/get";
   static String loadWallet = "api/wallet/list";
   static String transactionHistory = "api/transactionhistory";
@@ -119,5 +120,9 @@ class ApiConstants {
   static String payGenericRemittanceConfirm = "api/remit-receive/pay-confirm-transaction";
   //Ime Remittance
   static String getImeRemittanceReceiveDetails = "api/imeremittance/search-pay-transaction";
+
+  //CableCar
+  static String getCableCarDetails = "api/getCableCarDetails";
+  static String payCableCar = "api/cablecarpay";
 }
 

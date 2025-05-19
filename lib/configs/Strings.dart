@@ -151,6 +151,7 @@ class Strings {
 
   static const String paymentSuccessful = "Payment Successful";
   static const String downloadPdf = "Download Pdf";
+  static const String downloadPdfTicket = "Download Ticket";
   static const String transactionDetails = "Transaction details";
 
   static const String amountCannotBeEmpty = "Amount Can't be empty";

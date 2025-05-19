@@ -3,11 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/transactionHistoryResponse/TransactionHistoryResponseTransactionList.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
+import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/bloc/Respository/TransactionHistoryRepository.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/bloc/transactionHistoryBloc.dart';
@@ -15,6 +19,8 @@ import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/bloc/transa
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
+import 'package:mbank_app_flutter/ui/fileViewer/FilePdfView.dart';
+import 'package:mbank_app_flutter/ui/fileViewer/FileViewer.dart';
 import 'package:mbank_app_flutter/ui/widgets/CustomFormField.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/buildRowDetail.dart';
 import '../../../../network/base/ApiResponseState.dart';
@@ -318,12 +324,24 @@ class _TransactionHistoryViewPageState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                BuildRowDetail(
-                  iconUrl: transactionList.iconUrl,
-                  label1: localization.transactionIdentifier,
-                  value1: transactionList.transactionIdentifier!,
+                Row(
+                  children: [
+                    transactionList.iconUrl != null
+                        ? ImageManager().loadNetworkImage(transactionList.iconUrl, 30.0, 30.0)
+                        : const SizedBox.shrink(),
+                    const SizedBox(
+                      width: 10.0,
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(transactionList.service ?? "", style: regularTextStyle(Theme.of(context).textTheme.bodyMedium!.color!,
+                            true),),
+                        Text(transactionList.date ?? ""),
+                      ],
+                    ),
+                  ],
                 ),
-
                 AnimatedSize(
                   duration: const Duration(milliseconds: 200),
                   curve: Curves.easeInOut,
@@ -350,17 +368,99 @@ class _TransactionHistoryViewPageState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           BuildRowDetail(
-            label1: localization.service,
-            value1: transactionList.service!,
-            label2: "${localization.service} to",
-            value2: transactionList.serviceTo.toString(),
+            label1: localization.transactionIdentifier,
+            value1: transactionList.transactionIdentifier ?? "",
+            label2: localization.amount,
+            value2: "${localization.npr} ${transactionList.amount.toString()}",
           ),
           BuildRowDetail(
-            label1: localization.status,
-            value1: transactionList.status!,
-            label2: localization.amount,
-            value2: transactionList.amount.toString(),
+            label1: localization.service,
+            value1: transactionList.service ?? "",
+            label2: "${localization.service} to",
+            value2: transactionList.serviceTo ?? "",
           ),
+          SizedBox(height: smallPadding,),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Status",style: smallTextStyle(Palette.textColor)),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(child: Text(transactionList.status ?? "",style: regularTextStyle(Palette.textColor,true))),
+              SizedBox(width: smallPadding,),
+              GestureDetector(
+                onTap: (){
+                  if (transactionList.airlinesPdfUrl != null) {
+                    navigateToPage(
+                        context,
+                        FilePdfView(
+                          url: transactionList.airlinesPdfUrl ?? "",
+                          fileName: transactionList.service ?? "",
+                        ));
+                  } else {
+                    navigateToPage(
+                        context,
+                        FileViewer(
+                          transactionId: transactionList.transactionIdentifier ?? "",
+                          fileName: transactionList.service,
+                        ));
+                  }
+                },
+                child: Image.asset(
+                  "assets/icons/ic_pdf.png",
+                  height: 30,
+                  width: 30,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: halfPadding,),
+          (transactionList.ticketStatus == true) ?
+          GestureDetector(
+            onTap: (){
+              navigateToPage(
+                  context,
+                  FileViewer(transactionId: transactionList.transactionIdentifier ?? "",
+                    uniqueIdentifier: transactionList.uniqueIdentifier,
+                    isticketStatusEnabled: transactionList.ticketStatus,
+                    fileName: transactionList.service,
+                  ));
+            },
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: Container(
+                width: 140,
+                decoration: BoxDecoration(
+                  // color: Palette.black,
+                  border: Border.all(
+                      color: Palette.black,
+                      width: 1
+                  ),
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(extraSmallPadding),
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        "assets/icons/ic_pdf.png",
+                        height: 30,
+                        width: 30,
+                      ),
+                      const Text(
+                        Strings.downloadPdfTicket,
+                        style:
+                        TextStyle(fontWeight: FontWeight.w500, fontSize: smallTextSize),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ) : SizedBox.shrink(),
         ],
       ),
     );

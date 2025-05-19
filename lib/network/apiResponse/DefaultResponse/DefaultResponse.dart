@@ -10,7 +10,8 @@ class DefaultResponse {
     this.detail_CustomerName,
     this.detail_ValidationIdentifier,
     this.details_TransactionIdentifier,
-    this.detail_TransactionIdentifier
+    this.detail_TransactionIdentifier,
+    this.detail_Url
   });
 
   DefaultResponse.fromJson(dynamic json) {
@@ -18,12 +19,11 @@ class DefaultResponse {
     code = json['code'];
     message = json['message'];
 
-    // Ensure `details` is assigned correctly
     if (json['details'] is Map) {
-      details = json['details']; // Store as a map
+      details = json['details'];
       details_TransactionIdentifier = json['details']?['transactionIdentifier'];
     } else if (json['details'] is num) {
-      doubleDetails = (json['details'] as num).toDouble(); // Store as a double
+      doubleDetails = (json['details'] as num).toDouble();
     }
 
     detail = json['detail'];
@@ -31,6 +31,7 @@ class DefaultResponse {
     detail_TransactionIdentifier = json['detail']?['transactionIdentifier'];
     transactionIdentifier = json['transactionIdentifier'];
     detail_ValidationIdentifier = json['detail']?['validationIdentifier'];
+    detail_Url = json['detail']?['URL'];
   }
 
   String? status;
@@ -41,6 +42,7 @@ class DefaultResponse {
   String? details_TransactionIdentifier;
   String? detail_TransactionIdentifier;
   String? detail_ValidationIdentifier;
+  String? detail_Url;
   double? doubleDetails;
   dynamic details;
   dynamic detail;
@@ -71,6 +73,7 @@ class DefaultResponse {
       'customerName': detail_CustomerName,
       'transactionIdentifier': detail_TransactionIdentifier,
       'validationIdentifier': detail_ValidationIdentifier,
+      'URL': detail_Url,
     };
     return map;
   }

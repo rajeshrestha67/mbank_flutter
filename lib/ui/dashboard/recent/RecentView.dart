@@ -217,7 +217,7 @@ class _RecentViewsState extends State<RecentViews> {
       builder: (context) {
         return RecentDetailView(
           transactionDetails: transactionDetails,
-          onSelectBoardingPDF: (transactionDetail) {
+          onSelectBoardingPDF: (transactionDetail, {bool? isTicketStatus}) {
             if (transactionDetail.airlinesPdfUrl != null) {
               navigateToPage(
                   context,
@@ -225,7 +225,16 @@ class _RecentViewsState extends State<RecentViews> {
                     url: transactionDetail.airlinesPdfUrl ?? "",
                     fileName: transactionDetail.service ?? "",
                   ));
-            } else {
+            }else if (isTicketStatus == true){
+              navigateToPage(
+                  context,
+                  FileViewer(transactionId: transactionDetail.transactionIdentifier ?? "",
+                uniqueIdentifier: transactionDetail.uniqueIdentifier,
+                isticketStatusEnabled: transactionDetail.ticketStatus,
+                    fileName: transactionDetail.service,
+                  ));
+            }
+            else {
               navigateToPage(
                   context,
                   FileViewer(
