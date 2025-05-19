@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:local_auth/local_auth.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/biometricSetup/BiometricSetupPromptDialog.dart';
 
 import '../../configs/Palette.dart';
 import '../../configs/Strings.dart';
-import '../biometricSetup/BiometricSetupPromptDialog.dart';
 import '../custom/appToolbar/CurvedToolbar.dart';
 
 class PaymentOptionView extends StatefulWidget {
@@ -13,8 +13,7 @@ class PaymentOptionView extends StatefulWidget {
   State<PaymentOptionView> createState() => _PaymentOptionViewState();
 }
 
-class _PaymentOptionViewState extends State<PaymentOptionView>
-    with WidgetsBindingObserver {
+class _PaymentOptionViewState extends State<PaymentOptionView> with WidgetsBindingObserver {
   final LocalAuthentication _localAuth = LocalAuthentication();
   String saveMpin = '';
 
@@ -56,9 +55,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
               Container(
                 width: double.infinity,
                 margin: const EdgeInsets.only(left: 10.0, right: 10.0),
-                decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.all(Radius.circular(8))),
+                decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(8))),
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Column(
@@ -76,9 +73,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                               child: Container(
                                 width: 100,
                                 height: 100,
-                                decoration: BoxDecoration(
-                                    color: Palette.primaryColor,
-                                    shape: BoxShape.circle),
+                                decoration: BoxDecoration(color: Palette.primaryColor, shape: BoxShape.circle),
                                 child: Center(
                                     child: Image.asset(
                                   'assets/icons/ic_fingerprint.png',
@@ -92,17 +87,13 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                               height: 10,
                             ),
                             const Padding(
-                              padding: EdgeInsets.only(
-                                  left: 12.0, right: 12.0, top: 10, bottom: 10),
+                              padding: EdgeInsets.only(left: 12.0, right: 12.0, top: 10, bottom: 10),
                               child: Center(
                                 child: Text(
                                   Strings.fingerprintOnTapDescription,
                                   textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      color: Palette.textColor,
-                                      fontSize: 12,
-                                      fontFamily: Strings.fontFamily,
-                                      fontWeight: FontWeight.bold),
+                                  style:
+                                      TextStyle(color: Palette.textColor, fontSize: 12, fontFamily: Strings.fontFamily, fontWeight: FontWeight.bold),
                                 ),
                               ),
                             ),
@@ -123,11 +114,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
                             },
                             child: const Text(
                               Strings.back,
-                              style: TextStyle(
-                                  color: Palette.textColor,
-                                  fontSize: 12,
-                                  fontFamily: Strings.fontFamily,
-                                  fontWeight: FontWeight.normal),
+                              style: TextStyle(color: Palette.textColor, fontSize: 12, fontFamily: Strings.fontFamily, fontWeight: FontWeight.normal),
                             )),
                       ),
                       const SizedBox(
@@ -164,11 +151,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
           Center(
             child: Text(
               Strings.useMpin,
-              style: TextStyle(
-                  color: Palette.primaryColor,
-                  fontSize: 14,
-                  fontFamily: Strings.fontFamily,
-                  fontWeight: FontWeight.bold),
+              style: TextStyle(color: Palette.primaryColor, fontSize: 14, fontFamily: Strings.fontFamily, fontWeight: FontWeight.bold),
             ),
           )
         ],
@@ -180,8 +163,7 @@ class _PaymentOptionViewState extends State<PaymentOptionView>
     bool authenticated = false;
     try {
       authenticated = await _localAuth.authenticate(
-        localizedReason:
-            'Authenticate to proceed', // Reason for fingerprint authentication
+        localizedReason: 'Authenticate to proceed', // Reason for fingerprint authentication
         // Show authentication dialog until success or user cancels
       );
     } catch (e) {

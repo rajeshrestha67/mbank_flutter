@@ -19,7 +19,7 @@ void main() {
     assetDir: 'chandragiri',
     primaryColor: const Color(0xFF07b66c),
     secondaryColor: const Color(0xFF07b66c),
-    accentColor: const Color(0xFF07b66c),
+    accentColor: const Color(0xffdd7643),
     copyrightName:  copyRight,
     appName: appName,
   );

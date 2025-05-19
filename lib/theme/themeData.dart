@@ -4,10 +4,8 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
   colorScheme: ColorScheme.light(
-    background: const Color(0xffEFF2F5),
     primary: Palette.primaryColor,
     secondary: Palette.liteGrey,
-    onBackground: Palette.white,
     onPrimaryContainer: Colors.white,
     surface: Colors.grey.shade200,
     onSecondaryContainer: Palette.iconBackground,
@@ -31,12 +29,10 @@ ThemeData lightTheme = ThemeData(
 ThemeData darkTheme = ThemeData(
   brightness: Brightness.dark,
   colorScheme: const ColorScheme.dark(
-    background: Color(0xff1f1f1f),
-    primary: Color(0xff2D3247),
-    secondary: Color(0xff382039),
-    onBackground: Color(0xff261C2C),
+    primary: Color(0xFF1e1f22),
+    secondary: Color(0xFF1e1f22),
     onPrimaryContainer: Color(0xff454545),
-    surface: Colors.black45,
+    surface: Color(0xFF1e1f22),
     onSecondaryContainer: Colors.black54,
   ),
   iconTheme: const IconThemeData(

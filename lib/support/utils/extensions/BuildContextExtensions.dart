@@ -19,6 +19,19 @@ extension BuildContextExtensions on BuildContext{
 
   ScaffoldMessengerState get scaffoldMessenger => ScaffoldMessenger.of(this);
 }
+
+
+extension ThemeColorExtensions on BuildContext {
+  Color get primaryColor => Theme.of(this).colorScheme.primary;
+  Color get onPrimaryColor => Theme.of(this).colorScheme.onPrimary;
+  Color get backgroundColor => Theme.of(this).colorScheme.background;
+  Color get surfaceColor => Theme.of(this).colorScheme.surface;
+  Color get onSurfaceColor => Theme.of(this).colorScheme.onSurface;
+  Color get secondaryColor => Theme.of(this).colorScheme.secondary;
+  Color get errorColor => Theme.of(this).colorScheme.error;
+  Color get onErrorColor => Theme.of(this).colorScheme.onError;
+}
+
 extension PhoneCallExtension on BuildContext {
   Future<void> makePhoneCall(String phoneNumber) async {
     if (phoneNumber.isEmpty) {

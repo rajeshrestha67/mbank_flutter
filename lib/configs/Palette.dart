@@ -4,7 +4,7 @@ class Palette {
   // static const Color primaryColor = Color(0xFF00863E);
   static Color primaryColor = Color(0xFF07b66c);
   static Color secondaryColor = Color(0xFF07b66c);
-  static Color accentColor = Color(0xFFe44c14);
+  static Color accentColor = Color(0xffdd7643);
   // static const Color backgroundColor = Color(0xFFefefed);
   static const Color backgroundColor = Color(0xFFffffff);
 
@@ -41,7 +41,7 @@ class Palette {
   static const Color infoColor = Color(0xFF49BFE9);
   static const Color verifiedColor = Color(0xFF07b66c);
   static const Color green = Color(0xFF008000);
-  static const Color lt_green = Color(0xFF04ca64c);
+  static const Color lt_green = Color(0xFF04ca4c);
   static const Color orange = Color(0xFFFFA500);
   static const Color disclaimerColor = Color(0xFF008000);
   static const Color ltGrey = Color(0xFFd3d3d3);
