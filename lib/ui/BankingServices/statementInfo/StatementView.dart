@@ -93,7 +93,7 @@ class _StatementInfoViewPageState extends State<StatementInfoViewPage> {
             onTap: item['destination'],
             child: Container(
               decoration: const BoxDecoration(
-                  color: Palette.liteGrey,
+                  color: Palette.ltGrey,
                   borderRadius: BorderRadius.all(Radius.circular(halfMargin))),
               margin: const EdgeInsets.all(halfMargin),
               child: Padding(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 
 import '../../configs/Dimens.dart';
 import '../../configs/Palette.dart';
@@ -26,7 +27,7 @@ BoxDecoration border(Color color) {
 
 BoxDecoration strokeBorder(Color color, double radius) {
   return BoxDecoration(
-      borderRadius:  BorderRadius.all(
+      borderRadius: BorderRadius.all(
         Radius.circular(radius),
       ),
       border: Border.all(color: color, width: borderWidth));
@@ -168,13 +169,20 @@ BoxDecoration shadowEffect() {
 }
 
 BoxDecoration linearGradient(BuildContext context) {
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+  var lightGradient = [
+    context.primaryColor,
+    Colors.white,
+  ];
+
+  var darkGradient = [
+     context.primaryColor,
+    context.primaryContainerColor,
+  ];
+
   return BoxDecoration(
     gradient: LinearGradient(
-      // colors: [Palette.primaryColor, Palette.secondaryColor],
-      colors: [
-        Theme.of(context).colorScheme.primary,
-        Theme.of(context).colorScheme.secondary
-      ],
+      colors: isDarkMode ? darkGradient : lightGradient,
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
     ),

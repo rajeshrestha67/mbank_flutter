@@ -50,7 +50,8 @@ class CategoryLoader {
                         MaterialPageRoute(builder: (context) {
                           return CategoryServiceListView(
                               title: categoryDetails.name ?? '',
-                              serviceList: serviceList);
+                              serviceList: serviceList,
+                            serviceCatUid: categoryDetails.uniqueIdentifier ?? "",);
                         }));
                   } else {
                     if (categoryDetails.services != null &&
@@ -58,7 +59,7 @@ class CategoryLoader {
                       Services services = categoryDetails.services![0];
                       Navigator.push(context, MaterialPageRoute(
                         builder: (context) {
-                          return CategoryServiceView(services: services);
+                          return CategoryServiceView(services: services,serviceCatUid: categoryDetails.uniqueIdentifier ?? "",);
                         },
                       ));
                     }

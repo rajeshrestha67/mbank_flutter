@@ -72,7 +72,7 @@ class BankTransferSuccessView extends StatelessWidget {
                             Container(
                               height: 1,
                               width: MediaQuery.of(context).size.width,
-                              color: Palette.liteGrey,
+                              color: Palette.ltGrey,
                             ),
 
                             const SizedBox(height: margin),

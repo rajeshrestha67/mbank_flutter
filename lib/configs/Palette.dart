@@ -3,15 +3,23 @@ import 'package:flutter/material.dart';
 class Palette {
   // static const Color primaryColor = Color(0xFF00863E);
   static Color primaryColor = Color(0xFF07b66c);
+  static Color primaryColorDim = Color(0xFF07b689);
   static Color secondaryColor = Color(0xFF07b66c);
   static Color accentColor = Color(0xffdd7643);
+
   // static const Color backgroundColor = Color(0xFFefefed);
   static const Color backgroundColor = Color(0xFFffffff);
+  static const Color ltGrey = Color(0xFFd3d3d3);
+  static const Color liteGrey = Color(0xFFf3f3f3);
+
+  static const Color primaryColorDark = Color(0xFF1e1f22);
+  static const Color primaryColorDarkDim = Color(0xff454545);
 
   static const Color white = Color(0xFFFFFFFF);
+  static const Color offWhite = Color(0xFFFAF9F6);
+
   static const Color black = Color(0xFF000000);
   static const Color grey = Color(0xFFaeaeae);
-  static const Color liteGrey = Color(0xFFf3f3f3);
   static const Color boxShadowColor = Color(0xFFaeaeae);
 
   static const Color textColor = Color(0xFF555555);
@@ -22,6 +30,7 @@ class Palette {
 
   // static const Color iconColor = Color(0xFF888888);
   static const Color iconColor = Color(0xFF484848);
+  static const Color iconColorDark = Color(0xFFFAF9F6); //for dark theme
 
   static const Color toastColor = Color(0xffdd7643);
 
@@ -44,11 +53,9 @@ class Palette {
   static const Color lt_green = Color(0xFF04ca4c);
   static const Color orange = Color(0xFFFFA500);
   static const Color disclaimerColor = Color(0xFF008000);
-  static const Color ltGrey = Color(0xFFd3d3d3);
 
   static const Color borderColor = Color(0xFF8A8A8A);
   static const Color dividerColor = Color(0x1F000000);
-
 
   static const Color iconBackground = Color(0xFFF9F7FD);
 

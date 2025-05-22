@@ -1,4 +1,7 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -22,14 +25,42 @@ extension BuildContextExtensions on BuildContext{
 
 
 extension ThemeColorExtensions on BuildContext {
-  Color get primaryColor => Theme.of(this).colorScheme.primary;
-  Color get onPrimaryColor => Theme.of(this).colorScheme.onPrimary;
-  Color get backgroundColor => Theme.of(this).colorScheme.background;
-  Color get surfaceColor => Theme.of(this).colorScheme.surface;
-  Color get onSurfaceColor => Theme.of(this).colorScheme.onSurface;
-  Color get secondaryColor => Theme.of(this).colorScheme.secondary;
-  Color get errorColor => Theme.of(this).colorScheme.error;
-  Color get onErrorColor => Theme.of(this).colorScheme.onError;
+
+  /*
+  Color scheme
+   */
+  ColorScheme get colorScheme => Theme.of(this).colorScheme;
+
+  Color get primaryColor => colorScheme.primary;
+  Color get primaryContainerColor => colorScheme.onPrimaryContainer;
+  Color get onPrimaryColor => colorScheme.onPrimary;
+  Color get backgroundColor => colorScheme.background;
+  Color get surfaceColor => colorScheme.surface;
+  Color get onSurfaceColor => colorScheme.onSurface;
+  Color get secondaryColor => colorScheme.secondary;
+  Color get errorColor => colorScheme.error;
+  Color get onErrorColor => colorScheme.onError;
+  Color get shadowColor => colorScheme.shadow;
+
+  /*
+  text Theme
+   */
+  TextTheme get textTheme => Theme.of(this).textTheme;
+
+  Color? get smallTextColor => textTheme.bodySmall?.color  ?? Palette.textColor;
+  Color get regularTextColor => textTheme.bodyMedium?.color ?? Palette.textColor;
+  Color? get largeTextColor => textTheme.bodyLarge?.color  ?? Palette.textColor;
+
+
+  /*
+  icon theme
+   */
+  IconThemeData get iconTheme => Theme.of(this).iconTheme;
+
+  Color get iconColor => iconTheme.color ?? Palette.iconColor;
+
+
+
 }
 
 extension PhoneCallExtension on BuildContext {
