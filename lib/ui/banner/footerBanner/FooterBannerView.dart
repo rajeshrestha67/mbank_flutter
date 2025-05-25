@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FooterBannerResponse.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../network/base/ApiResponseState.dart';
@@ -67,9 +68,8 @@ class _FooterBannerViewState extends State<FooterBannerView> {
   }
 
   Widget loadFooterBanner(List<FooterBannerDetail> bannerDetailList) {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Container(
-      color: Theme.of(context).colorScheme.onBackground,
+      color: context.onPrimaryColor,
       child: Padding(
         padding: const EdgeInsets.all(padding),
         child: Column(
@@ -77,7 +77,7 @@ class _FooterBannerViewState extends State<FooterBannerView> {
           children: [
             Text(
               "mBank Special Promo",
-              style: mediumHeadingStyle(textColor!),
+              style: mediumHeadingStyle(context.regularTextColor),
             ),
             const SizedBox(height: 8,),
             SizedBox(

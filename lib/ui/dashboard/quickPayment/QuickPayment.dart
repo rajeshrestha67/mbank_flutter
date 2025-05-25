@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/services/Remittance/RemittanceServiceProviderView/RemittanceDetailsReceiveView.dart';
 import 'package:mbank_app_flutter/ui/services/airlines/AirlinesView.dart';
 import 'package:mbank_app_flutter/ui/services/categoryServices/CategoryServiceView.dart';
@@ -30,9 +31,8 @@ class _QuickPaymentState extends State<QuickPayment> {
   }
 
   Widget quickPaymentView(BuildContext context) {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Container(
-      color: Theme.of(context).colorScheme.onBackground,
+      color: context.onPrimaryColor,
       child: Column(
         children: [
           Padding(
@@ -40,14 +40,14 @@ class _QuickPaymentState extends State<QuickPayment> {
             child: Row(
               children: [
                 Text(
-                  AppLocalizations.of(context)!.quickPayments,
+                  context.localizations.quickPayments,
                   // style: mediumHeadingStyle(Palette.textColor),
-                  style: mediumHeadingStyle(textColor!),
+                  style: mediumHeadingStyle(context.regularTextColor),
                 ),
                 const Spacer(),
                 GestureDetector(
                   onTap: () {},
-                  child: Text(AppLocalizations.of(context)!.viewAll),
+                  child: Text(context.localizations.viewAll),
                 ),
               ],
             ),

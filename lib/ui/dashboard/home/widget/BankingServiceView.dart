@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadFund/ChooseNLoadOptionView/ChooseNLoadOptionView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/LoadWalletView.dart';
 import 'package:mbank_app_flutter/ui/widgets/immediateService/ImmediateServiceScreen.dart';
@@ -60,14 +61,14 @@ class _BankingServiceViewState extends State<BankingServiceView> {
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 12.0),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onBackground,
+              color: context.onPrimaryColor,
               borderRadius: const BorderRadius.all(Radius.circular(15)),
               boxShadow: [
                 BoxShadow(
-                  blurRadius: 8,
-                  color: Theme.of(context).shadowColor,
-                  blurStyle: BlurStyle.inner,
+                  color: context.shadowColor,
                   spreadRadius: 0,
+                  blurRadius: 8,
+                  //blurStyle: BlurStyle.inner,
                 ),
               ],
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/transactionAnalytics/TransactionAnalyticsView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/transactionAnalytics/bloc/TransactionAnalyticsBloc.dart';
 import '../../../../configs/Dimens.dart';
@@ -51,7 +52,6 @@ class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
   }
 
   Widget _buildIncomeAndExpenses() {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return GestureDetector(
       onTap: () {
         Navigator.push(context, customPageRouteBuilder(const TransactionAnalyticsView()));
@@ -60,7 +60,7 @@ class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
         // height: MediaQuery.of(context).size.height * .18,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.onBackground,
+          color: context.onPrimaryColor,
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: padding, vertical: halfPadding),
@@ -69,11 +69,11 @@ class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
             children: [
               Text(
                 "Income And Expenses",
-                style: mediumHeadingStyle(textColor!),
+                style: mediumHeadingStyle(context.regularTextColor),
               ),
               Text(
                 "The data provided represent the current month",
-                style: regularTextStyle(textColor, false),
+                style: regularTextStyle(context.regularTextColor, false),
               ),
               const SizedBox(height: 20),
               BlocBuilder<TransactionAnalyticsBloc, ApiResponseState>(
@@ -136,10 +136,10 @@ class TransactionAnalyticsContainer extends StatelessWidget {
       height: 70,
       width: MediaQuery.of(context).size.width * .44,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.secondary,
+        color: context.onPrimaryColor,
         boxShadow: [
           BoxShadow(
-            color: Theme.of(context).shadowColor,
+            color: context.shadowColor,
             spreadRadius: 0,
             blurRadius: 10,
           ),

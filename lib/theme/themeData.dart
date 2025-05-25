@@ -5,9 +5,8 @@ ThemeData lightTheme = ThemeData(
     brightness: Brightness.light,
     colorScheme: ColorScheme.light(
       primary: Palette.primaryColor,
-      onPrimaryContainer: Colors.white,
-      // eg: background for parent container
-      surface: Palette.offWhite,
+      onPrimaryContainer: Palette.white, // eg: background for parent container
+      surface: Palette.offWhite, //eg : for card or child container
       secondary: Palette.ltGrey,
 
       onSecondaryContainer: Palette.iconBackground,

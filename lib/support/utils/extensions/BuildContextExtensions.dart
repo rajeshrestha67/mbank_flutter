@@ -40,7 +40,8 @@ extension ThemeColorExtensions on BuildContext {
   Color get secondaryColor => colorScheme.secondary;
   Color get errorColor => colorScheme.error;
   Color get onErrorColor => colorScheme.onError;
-  Color get shadowColor => colorScheme.shadow;
+
+  Color get shadowColor => Theme.of(this).shadowColor;
 
   /*
   text Theme

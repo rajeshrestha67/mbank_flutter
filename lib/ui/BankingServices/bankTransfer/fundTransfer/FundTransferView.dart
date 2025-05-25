@@ -43,6 +43,7 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
+import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/response/QPayMerchantDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/bankTransferSuccessView/BankTransferSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
@@ -52,7 +53,10 @@ import 'bloc/FundTransferEvent.dart';
 const String tag = "FundTransferView";
 
 class FundTransferView extends StatefulWidget {
-  const FundTransferView({Key? key}) : super(key: key);
+  final QPayMerchantDetails? qPayMerchantDetails;
+
+  const FundTransferView({Key? key, this.qPayMerchantDetails})
+      : super(key: key);
 
   @override
   State<FundTransferView> createState() => _FundTransferViewState();
@@ -67,16 +71,24 @@ class _FundTransferViewState extends State<FundTransferView> {
             providers: [
               RepositoryProvider(create: (context) => FundTransferRepository()),
               RepositoryProvider(create: (context) => AmountLimitRepository()),
-              RepositoryProvider<CoopBranchRepository>(create: (context) => CoopBranchRepository()),
+              RepositoryProvider<CoopBranchRepository>(
+                  create: (context) => CoopBranchRepository()),
             ],
-            child: MultiBlocProvider(providers: [
-              BlocProvider<FundTransferBloc>(create: (context) => FundTransferBloc(fundTransferRepository: context.read<FundTransferRepository>())),
-              BlocProvider<CoopBranchBloc>(
-                create: (context) => CoopBranchBloc(
-                  coopBranchRepository: context.read<CoopBranchRepository>(),
-                ) /*..add(CoopBranchDetailFetchEvent())*/,
-              ),
-            ], child: const FundTransferPage())),
+            child: MultiBlocProvider(
+                providers: [
+                  BlocProvider<FundTransferBloc>(
+                      create: (context) => FundTransferBloc(
+                          fundTransferRepository:
+                              context.read<FundTransferRepository>())),
+                  BlocProvider<CoopBranchBloc>(
+                    create: (context) => CoopBranchBloc(
+                      coopBranchRepository:
+                          context.read<CoopBranchRepository>(),
+                    ) /*..add(CoopBranchDetailFetchEvent())*/,
+                  ),
+                ],
+                child: FundTransferPage(
+                    qPayMerchantDetails: widget.qPayMerchantDetails))),
       ),
     );
   }
@@ -88,7 +100,10 @@ class _FundTransferViewState extends State<FundTransferView> {
 }
 
 class FundTransferPage extends StatefulWidget {
-  const FundTransferPage({Key? key}) : super(key: key);
+  final QPayMerchantDetails? qPayMerchantDetails;
+
+  const FundTransferPage({Key? key, this.qPayMerchantDetails})
+      : super(key: key);
 
   @override
   State<FundTransferPage> createState() => _FundTransferPageState();
@@ -111,7 +126,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
   final remarksKey = GlobalKey<FormFieldState>();
 
   // Text Controller
-  TextEditingController destinationAccountNumberController = TextEditingController();
+  TextEditingController destinationAccountNumberController =
+      TextEditingController();
   TextEditingController accountHoldersNameController = TextEditingController();
   TextEditingController amountController = TextEditingController();
   TextEditingController remarksController = TextEditingController();
@@ -139,6 +155,18 @@ class _FundTransferPageState extends State<FundTransferPage> {
   void initState() {
     super.initState();
     context.read<CoopBranchBloc>().add(CoopBranchDetailFetchEvent());
+
+    if (widget.qPayMerchantDetails != null) {
+      if (widget.qPayMerchantDetails!.accountDetails?.accountName != null) {
+        accountHoldersNameController.text =
+            widget.qPayMerchantDetails!.accountDetails?.accountName ?? "";
+      }
+
+      if (widget.qPayMerchantDetails!.accountDetails?.accountNumber != null) {
+        destinationAccountNumberController.text =
+            widget.qPayMerchantDetails!.accountDetails?.accountNumber ?? "";
+      }
+    }
   }
 
   @override
@@ -160,7 +188,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
 
                   //Account Validation Success
                   if (state is AccountValidationSuccessState) {
-                    FundTransferValidationResponse validationResponse = state.data;
+                    FundTransferValidationResponse validationResponse =
+                        state.data;
                     showConfirmView(validationResponse);
                   }
 
@@ -182,7 +211,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
                   }
                 } else if (state.status case GlobalApiStatus.error) {
                   LoadingDialog.hide(context);
-                  ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+                  ErrorHandler.handleError(
+                      state.exception ?? AppException("Something went wrong"));
                 } else {
                   LoadingDialog.hide(context);
                 }
@@ -199,10 +229,12 @@ class _FundTransferPageState extends State<FundTransferPage> {
                   if (state is CoopBranchFetchSuccessState) {
                     CoopBranchResponse coopBranchResponse = state.data;
                     coopBranchList = coopBranchResponse.details ?? [];
+                    setBranch(coopBranchList);
                   }
                 } else {
                   LoadingDialog.hide(context);
-                  ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+                  ErrorHandler.handleError(
+                      state.exception ?? AppException("Something went wrong"));
                 }
               },
             ),
@@ -235,7 +267,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
               key: formKey,
               child: Column(
                 children: [
-                  AccountSpinnerView(onAccountSelected: (AccountDetail accountDetails) {
+                  AccountSpinnerView(
+                      onAccountSelected: (AccountDetail accountDetails) {
                     selectedAccount = accountDetails;
                     selectedAccountError = false;
                   }),
@@ -280,7 +313,9 @@ class _FundTransferPageState extends State<FundTransferPage> {
               selectedBranch?.id.toString() ?? "",
             );
 
-            context.read<FundTransferBloc>().add(FundTransferValidation(accountValidationPojo: pojo));
+            context
+                .read<FundTransferBloc>()
+                .add(FundTransferValidation(accountValidationPojo: pojo));
           }
         });
   }
@@ -395,12 +430,15 @@ class _FundTransferPageState extends State<FundTransferPage> {
   }
 
   void onBeneficiarySelected(BeneficiaryDetails beneficiary) {
-    AppLog.i("fund transfer", "selected beneficiary: ${jsonEncode(beneficiary)}");
-    AppLog.i("fund transfer", "coop branch list size: ${coopBranchList.length}");
+    AppLog.i(
+        "fund transfer", "selected beneficiary: ${jsonEncode(beneficiary)}");
+    AppLog.i(
+        "fund transfer", "coop branch list size: ${coopBranchList.length}");
     setState(() {
       selectedBeneficiary = beneficiary;
       showBranchSelectorView = true;
-      destinationAccountNumberController.text = selectedBeneficiary?.accountNumber ?? "";
+      destinationAccountNumberController.text =
+          selectedBeneficiary?.accountNumber ?? "";
       accountHoldersNameController.text = selectedBeneficiary?.name ?? "";
       for (var branch in coopBranchList) {
         if (beneficiary.branchCode == branch.branchCode) {
@@ -449,7 +487,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
             showLimitDialog(context, state.data);
           }
         } else if (state.status == Status.error) {
-          DialogManager.showErrorDialog(title: "Error", description: "InValid data");
+          DialogManager.showErrorDialog(
+              title: "Error", description: "InValid data");
           LoadingDialog.hide(context);
           Toastutils.showToast(state.exception.message);
           ErrorHandler.handleError(state.exception);
@@ -458,7 +497,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
       child: GestureDetector(
         onTap: () {
           context.read<AmountLimitBloc>().add(
-                AmountLimitRequest(ProfileTypes.CustomerProfile, selectedAccount.accountNumber!),
+                AmountLimitRequest(ProfileTypes.CustomerProfile,
+                    selectedAccount.accountNumber!),
               );
         },
         child: const Icon(
@@ -483,7 +523,8 @@ class _FundTransferPageState extends State<FundTransferPage> {
     Map<String, String> data = {
       "From Account": selectedAccount.accountNumber ?? "",
       "Service Type": "Same Bank",
-      "Receiver's Account Number": destinationAccountNumberController.text.toString(),
+      "Receiver's Account Number":
+          destinationAccountNumberController.text.toString(),
       "Receiver's Name": accountHoldersNameController.text.toString(),
       "Branch": selectedBranch?.name ?? "",
       "Amount": "${localizations.currency} ${amountController.text.toString()}",
@@ -504,15 +545,20 @@ class _FundTransferPageState extends State<FundTransferPage> {
 
   void checkOtpValidation(bool confirmed) {
     if (confirmed) {
-      var otpRequestPojo = OtpRequestPojo("Fund_Transfer", "0", amountController.text.toString(), false);
-      context.read<FundTransferBloc>().add(FundTransferOtpRequestEvent(otpRequestPojo));
+      var otpRequestPojo = OtpRequestPojo(
+          "Fund_Transfer", "0", amountController.text.toString(), false);
+      context
+          .read<FundTransferBloc>()
+          .add(FundTransferOtpRequestEvent(otpRequestPojo));
     }
   }
 
   void navigateToAuthenticationView(bool confirmed) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
+      MaterialPageRoute(
+          builder: (context) =>
+              PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
     );
   }
 
@@ -554,8 +600,10 @@ class _FundTransferPageState extends State<FundTransferPage> {
         localizations.transactionId: transId,
         localizations.transactionTime: formattedDate,
         localizations.service: localizations.fundTransfer,
-        localizations.transactionAmount: "${localizations.currency} ${amountController.text.toString()}",
-        localizations.receiversAccountNumber: destinationAccountNumberController.text.toString(),
+        localizations.transactionAmount:
+            "${localizations.currency} ${amountController.text.toString()}",
+        localizations.receiversAccountNumber:
+            destinationAccountNumberController.text.toString(),
         localizations.initiator: selectedAccount.accountNumber ?? "",
         localizations.remarks: remarksController.text.toString()
       };
@@ -566,5 +614,22 @@ class _FundTransferPageState extends State<FundTransferPage> {
         message: message,
       );
     }));
+  }
+
+  void setBranch(List<CoopBranchResponseDetails> coopBranchList) {
+    if (widget.qPayMerchantDetails != null &&
+        widget.qPayMerchantDetails?.accountDetails?.branchCode != null) {
+      var branchCode =
+          widget.qPayMerchantDetails?.accountDetails?.branchCode ?? "";
+      for (var branch in coopBranchList) {
+        if (branchCode == branch.branchCode) {
+          setState(() {
+            selectedBranch = branch;
+            showBranchSelectorView= true;
+          });
+          break;
+        }
+      }
+    }
   }
 }

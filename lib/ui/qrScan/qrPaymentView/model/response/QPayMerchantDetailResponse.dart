@@ -3,7 +3,7 @@ class QPayMerchantDetailResponse {
     this.status,
     this.code,
     this.message,
-    this.details,
+    this.qPayMerchantDetails,
     this.detail,
     this.packages,
   });
@@ -12,7 +12,7 @@ class QPayMerchantDetailResponse {
     status = json['status'];
     code = json['code'];
     message = json['message'];
-    details = json['details'] != null ? Details.fromJson(json['details']) : null;
+    qPayMerchantDetails = json['details'] != null ? QPayMerchantDetails.fromJson(json['details']) : null;
     detail = json['detail'];
     packages = json['packages'];
   }
@@ -20,7 +20,7 @@ class QPayMerchantDetailResponse {
   String? status;
   String? code;
   dynamic message;
-  Details? details;
+  QPayMerchantDetails? qPayMerchantDetails;
   dynamic detail;
   dynamic packages;
 
@@ -29,8 +29,8 @@ class QPayMerchantDetailResponse {
     map['status'] = status;
     map['code'] = code;
     map['message'] = message;
-    if (details != null) {
-      map['details'] = details?.toJson();
+    if (qPayMerchantDetails != null) {
+      map['details'] = qPayMerchantDetails?.toJson();
     }
     map['detail'] = detail;
     map['packages'] = packages;
@@ -38,7 +38,7 @@ class QPayMerchantDetailResponse {
   }
 }
 
-class Details {
+class QPayMerchantDetails {
   //bank transfer attributes
   bool? bankTransfer;
   bool? internalFundTransfer;
@@ -70,7 +70,7 @@ class Details {
   // dynamic serviceInfoId;
   // dynamic destinationCustomerId;
 
-  Details({
+  QPayMerchantDetails({
     this.bankTransfer = false,
     this.internalFundTransfer = false,
     this.accountDetails,
@@ -97,7 +97,7 @@ class Details {
     this.destinationCustomerId,*/
   });
 
-  Details.fromJson(dynamic json) {
+  QPayMerchantDetails.fromJson(dynamic json) {
     bankTransfer = json['bankTransfer'] ?? false;
     internalFundTransfer = json['internalFundTransfer'] ?? false;
     accountDetails = json['accountDetails'] != null ? AccountDetails.fromJson(json['accountDetails']) : null;

@@ -13,11 +13,14 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/BankTransferView.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/fundTransfer/FundTransferView.dart';
 import 'package:mbank_app_flutter/ui/qrScan/pojo/QrPayload.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/QrPaymentView.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentBloc.dart';
@@ -25,6 +28,7 @@ import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentEvent.da
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentState.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/repository/QrPaymentRepository.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/response/QPayMerchantDetailResponse.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -78,6 +82,15 @@ class _QrScannerState extends State<QrScanner> {
 
   late AppLocalizations localizations;
 
+  bool isScanning = false;
+  bool hasPermission = false;
+
+  @override
+  void initState() {
+    super.initState();
+    checkCameraPermission();
+  }
+
   @override
   void dispose() {
     controller?.dispose();
@@ -89,6 +102,20 @@ class _QrScannerState extends State<QrScanner> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('No Camera Permission')),
       );
+    }
+  }
+
+  Future<void> checkCameraPermission() async {
+    final status = await Permission.camera.status;
+    if (status.isGranted) {
+      setState(() => hasPermission = true);
+    } else {
+      final result = await Permission.camera.request();
+      if (result.isGranted) {
+        setState(() => hasPermission = true);
+      } else {
+        Toastutils.showToast("Camera permission denied");
+      }
     }
   }
 
@@ -114,92 +141,111 @@ class _QrScannerState extends State<QrScanner> {
       },
       child: Scaffold(
         body: SafeArea(
-          child: Stack(
+          child: hasPermission
+              ? mainView()
+              : const Center(child: Text("No camera access!")),
+        ),
+      ),
+    );
+  }
+
+  Widget mainView() {
+    return Stack(
+      children: [
+        qrScannerView(),
+        Align(
+          alignment: Alignment.topCenter,
+          child: Column(
             children: [
-              QRView(
-                key: qrKey,
-                onQRViewCreated: onQRViewCreated,
-                overlay: QrScannerOverlayShape(
-                  borderColor: Colors.white,
-                  cutOutSize: MediaQuery.of(context).size.width * 0.7,
-                  borderRadius: 1,
-                  borderWidth: 3,
-                  borderLength: 30,
+              backButton(),
+              const SizedBox(height: 40),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Image.asset(
+                  'assets/images/img_coop_logo.png',
+                  height: 80,
+                  width: 80,
                 ),
               ),
-              Align(
-                alignment: Alignment.topCenter,
-                child: Column(
-                  children: [
-                    backButton(),
-                    const SizedBox(height: 40),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Image.asset(
-                        'assets/images/img_coop_logo.png',
-                        height: 80,
-                        width: 80,
-                      ),
-                    ),
-                    const SizedBox(height: margin),
-                    Text(
-                      localizations.pleaseAlignQr_withinTheFrame,
-                      style: regularTextStyle(Palette.white, false),
-                    ),
-                  ],
-                ),
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      loadQrFromGallery(),
-                      const SizedBox(height: margin),
-                      const Text(
-                        Strings.ourPartners,
-                        style: TextStyle(color: Palette.white, fontSize: 16, fontFamily: Strings.fontFamily, fontWeight: FontWeight.normal),
-                      ),
-                      const SizedBox(height: 20),
-                      Image.asset(
-                        'assets/images/img_coop_logo.png',
-                        height: 60,
-                        width: 60,
-                      ),
-                      const SizedBox(height: 10),
-                      Container(
-                        width: 180,
-                        height: 40,
-                        margin: const EdgeInsets.all(20),
-                        decoration: const BoxDecoration(color: Palette.white, borderRadius: BorderRadius.all(Radius.circular(4))),
-                        child: Center(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset(
-                                'assets/icons/ic_scan_and_pay.png',
-                                height: 20,
-                                width: 20,
-                                color: Palette.primaryColor,
-                              ),
-                              const SizedBox(width: halfPadding),
-                              Text(
-                                localizations.showMyQr,
-                                style:
-                                    TextStyle(color: Palette.primaryColor, fontFamily: Strings.fontFamily, fontWeight: FontWeight.bold, fontSize: 14),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                    ],
-                  ),
-                ),
+              const SizedBox(height: margin),
+              Text(
+                localizations.pleaseAlignQr_withinTheFrame,
+                style: regularTextStyle(Palette.white, false),
               ),
             ],
           ),
         ),
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                loadQrFromGallery(),
+                const SizedBox(height: margin),
+                const Text(
+                  Strings.ourPartners,
+                  style: TextStyle(
+                      color: Palette.white,
+                      fontSize: 16,
+                      fontFamily: Strings.fontFamily,
+                      fontWeight: FontWeight.normal),
+                ),
+                const SizedBox(height: 20),
+                Image.asset(
+                  'assets/images/img_coop_logo.png',
+                  height: 60,
+                  width: 60,
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  width: 180,
+                  height: 40,
+                  margin: const EdgeInsets.all(20),
+                  decoration: const BoxDecoration(
+                      color: Palette.white,
+                      borderRadius: BorderRadius.all(Radius.circular(4))),
+                  child: Center(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                          'assets/icons/ic_scan_and_pay.png',
+                          height: 20,
+                          width: 20,
+                          color: Palette.primaryColor,
+                        ),
+                        const SizedBox(width: halfPadding),
+                        Text(
+                          localizations.showMyQr,
+                          style: TextStyle(
+                              color: Palette.primaryColor,
+                              fontFamily: Strings.fontFamily,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget qrScannerView() {
+    return QRView(
+      key: qrKey,
+      onQRViewCreated: onQRViewCreated,
+      overlay: QrScannerOverlayShape(
+        borderColor: Colors.white,
+        cutOutSize: MediaQuery.of(context).size.width * 0.7,
+        borderRadius: 1,
+        borderWidth: 3,
+        borderLength: 30,
       ),
     );
   }
@@ -226,20 +272,25 @@ class _QrScannerState extends State<QrScanner> {
   @override
   void reassemble() {
     super.reassemble();
-    if (Platform.isAndroid) {
+    if (Platform.isAndroid && controller != null) {
       controller!.pauseCamera();
+      controller!.resumeCamera();
     }
-    controller!.resumeCamera();
   }
 
   void onQRViewCreated(QRViewController controller) {
     this.controller = controller;
     controller.scannedDataStream.listen((scanData) {
+      if (isScanning) return;
+      isScanning = true;
+
       setState(() {
         qrCodeResult = scanData.code;
       });
+
       controller.pauseCamera();
       AppLog.i(TAG, "Qr Data: $qrCodeResult");
+
       if (qrCodeResult != null) {
         String? decryptedData = decrypt(qrCodeResult!, AppConstants.clientId);
         AppLog.i(TAG, "decrypted data: $decryptedData");
@@ -247,11 +298,20 @@ class _QrScannerState extends State<QrScanner> {
           Toastutils.showToast("service: " + "ETeller");
           Map<String, dynamic> jsonMap = jsonDecode(decryptedData);
           QrPayload qrPayload = QrPayload.fromJson(jsonMap);
-          Navigator.of(context).push(MaterialPageRoute(builder: (context) => QrPaymentView(qrPayload: qrPayload)));
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (_) => QrPaymentView(qrPayload: qrPayload)),
+          ).then((_) {
+            isScanning = false;
+            controller.resumeCamera();
+          });
         } else {
           if (qrCodeResult != null) {
             if (context.mounted) {
-              context.read<QrPaymentBloc>().add(QrPaymentDetailsFetchEvent(qrCodeResult!));
+              context
+                  .read<QrPaymentBloc>()
+                  .add(QrPaymentDetailsFetchEvent(qrCodeResult!));
             }
           }
         }
@@ -301,7 +361,9 @@ class _QrScannerState extends State<QrScanner> {
       secretKey = (secretKey + secretKey).substring(0, 16);
       final keyBytes = utf8.encode(secretKey);
       final iv = encrypt.IV(Uint8List.fromList(keyBytes));
-      final encrypter = encrypt.Encrypter(encrypt.AES(encrypt.Key(Uint8List.fromList(keyBytes)), mode: encrypt.AESMode.cbc));
+      final encrypter = encrypt.Encrypter(encrypt.AES(
+          encrypt.Key(Uint8List.fromList(keyBytes)),
+          mode: encrypt.AESMode.cbc));
 
       final decrypted = encrypter.decrypt64(rawText, iv: iv);
       return decrypted;
@@ -313,13 +375,19 @@ class _QrScannerState extends State<QrScanner> {
 
   void handleResponse(QPayMerchantDetailResponse response) {
     Toastutils.showToast("got response");
-    if (response.details != null) {
-      Details merchantDetails = response.details!;
-      if (merchantDetails.bankTransfer != null && merchantDetails.bankTransfer!) {
+    if (response.qPayMerchantDetails != null) {
+      QPayMerchantDetails merchantDetails = response.qPayMerchantDetails!;
+      if (merchantDetails.bankTransfer != null &&
+          merchantDetails.bankTransfer!) {
         Toastutils.showToast("service: " + "bank transfer");
-      } else if (merchantDetails.internalFundTransfer != null && merchantDetails.internalFundTransfer!) {
+        navigateToPage(context, BankTransferView());
+      } else if (merchantDetails.internalFundTransfer != null &&
+          merchantDetails.internalFundTransfer!) {
         Toastutils.showToast("service: " + "internal bank transfer");
-      } else if (merchantDetails.loadWallet != null && merchantDetails.loadWallet!) {
+
+        navigateToPage(context, FundTransferView(qPayMerchantDetails: merchantDetails));
+      } else if (merchantDetails.loadWallet != null &&
+          merchantDetails.loadWallet!) {
         Toastutils.showToast("service: " + "Load wallet");
       } else {
         Toastutils.showToast("service: " + "Fone Pay");

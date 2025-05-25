@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 
 import '../../../../network/apiResponse/CategoryResponse.dart';
 import '../../../../support/ConfigConstants/AppConstants.dart';
@@ -23,7 +24,7 @@ class CategoryItemView extends StatelessWidget {
           height: 50,
           width: 50,
           decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.secondaryContainer,
+            color: context.surfaceColor,
             shape: BoxShape.circle, // Circular shape
           ),
           child: Center(
