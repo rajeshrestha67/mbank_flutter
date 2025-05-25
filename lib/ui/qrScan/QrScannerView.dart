@@ -21,6 +21,7 @@ import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/BankTransferView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/fundTransfer/FundTransferView.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/InterBankTransfer.dart';
 import 'package:mbank_app_flutter/ui/qrScan/pojo/QrPayload.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/QrPaymentView.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentBloc.dart';
@@ -141,9 +142,7 @@ class _QrScannerState extends State<QrScanner> {
       },
       child: Scaffold(
         body: SafeArea(
-          child: hasPermission
-              ? mainView()
-              : const Center(child: Text("No camera access!")),
+          child: hasPermission ? mainView() : const Center(child: Text("No camera access!")),
         ),
       ),
     );
@@ -184,11 +183,7 @@ class _QrScannerState extends State<QrScanner> {
                 const SizedBox(height: margin),
                 const Text(
                   Strings.ourPartners,
-                  style: TextStyle(
-                      color: Palette.white,
-                      fontSize: 16,
-                      fontFamily: Strings.fontFamily,
-                      fontWeight: FontWeight.normal),
+                  style: TextStyle(color: Palette.white, fontSize: 16, fontFamily: Strings.fontFamily, fontWeight: FontWeight.normal),
                 ),
                 const SizedBox(height: 20),
                 Image.asset(
@@ -201,9 +196,7 @@ class _QrScannerState extends State<QrScanner> {
                   width: 180,
                   height: 40,
                   margin: const EdgeInsets.all(20),
-                  decoration: const BoxDecoration(
-                      color: Palette.white,
-                      borderRadius: BorderRadius.all(Radius.circular(4))),
+                  decoration: const BoxDecoration(color: Palette.white, borderRadius: BorderRadius.all(Radius.circular(4))),
                   child: Center(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -217,11 +210,7 @@ class _QrScannerState extends State<QrScanner> {
                         const SizedBox(width: halfPadding),
                         Text(
                           localizations.showMyQr,
-                          style: TextStyle(
-                              color: Palette.primaryColor,
-                              fontFamily: Strings.fontFamily,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14),
+                          style: TextStyle(color: Palette.primaryColor, fontFamily: Strings.fontFamily, fontWeight: FontWeight.bold, fontSize: 14),
                         ),
                       ],
                     ),
@@ -300,8 +289,7 @@ class _QrScannerState extends State<QrScanner> {
           QrPayload qrPayload = QrPayload.fromJson(jsonMap);
           Navigator.push(
             context,
-            MaterialPageRoute(
-                builder: (_) => QrPaymentView(qrPayload: qrPayload)),
+            MaterialPageRoute(builder: (_) => QrPaymentView(qrPayload: qrPayload)),
           ).then((_) {
             isScanning = false;
             controller.resumeCamera();
@@ -309,9 +297,7 @@ class _QrScannerState extends State<QrScanner> {
         } else {
           if (qrCodeResult != null) {
             if (context.mounted) {
-              context
-                  .read<QrPaymentBloc>()
-                  .add(QrPaymentDetailsFetchEvent(qrCodeResult!));
+              context.read<QrPaymentBloc>().add(QrPaymentDetailsFetchEvent(qrCodeResult!));
             }
           }
         }
@@ -361,9 +347,7 @@ class _QrScannerState extends State<QrScanner> {
       secretKey = (secretKey + secretKey).substring(0, 16);
       final keyBytes = utf8.encode(secretKey);
       final iv = encrypt.IV(Uint8List.fromList(keyBytes));
-      final encrypter = encrypt.Encrypter(encrypt.AES(
-          encrypt.Key(Uint8List.fromList(keyBytes)),
-          mode: encrypt.AESMode.cbc));
+      final encrypter = encrypt.Encrypter(encrypt.AES(encrypt.Key(Uint8List.fromList(keyBytes)), mode: encrypt.AESMode.cbc));
 
       final decrypted = encrypter.decrypt64(rawText, iv: iv);
       return decrypted;
@@ -376,18 +360,12 @@ class _QrScannerState extends State<QrScanner> {
   void handleResponse(QPayMerchantDetailResponse response) {
     Toastutils.showToast("got response");
     if (response.qPayMerchantDetails != null) {
-      QPayMerchantDetails merchantDetails = response.qPayMerchantDetails!;
-      if (merchantDetails.bankTransfer != null &&
-          merchantDetails.bankTransfer!) {
-        Toastutils.showToast("service: " + "bank transfer");
-        navigateToPage(context, BankTransferView());
-      } else if (merchantDetails.internalFundTransfer != null &&
-          merchantDetails.internalFundTransfer!) {
-        Toastutils.showToast("service: " + "internal bank transfer");
-
-        navigateToPage(context, FundTransferView(qPayMerchantDetails: merchantDetails));
-      } else if (merchantDetails.loadWallet != null &&
-          merchantDetails.loadWallet!) {
+      QPayMerchantDetails qPayMerchantDetails = response.qPayMerchantDetails!;
+      if (qPayMerchantDetails.bankTransfer != null && qPayMerchantDetails.bankTransfer!) {
+        navigateToPage(context, InterBankTransfer(qPayMerchantDetails:qPayMerchantDetails ));
+      } else if (qPayMerchantDetails.internalFundTransfer != null && qPayMerchantDetails.internalFundTransfer!) {
+        navigateToPage(context, FundTransferView(qPayMerchantDetails: qPayMerchantDetails));
+      } else if (qPayMerchantDetails.loadWallet != null && qPayMerchantDetails.loadWallet!) {
         Toastutils.showToast("service: " + "Load wallet");
       } else {
         Toastutils.showToast("service: " + "Fone Pay");

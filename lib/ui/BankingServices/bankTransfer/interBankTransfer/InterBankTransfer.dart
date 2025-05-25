@@ -12,6 +12,7 @@ import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/Inter
 import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/IpsChargeResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
+import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
@@ -19,6 +20,9 @@ import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/bankList/BankListView.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/bankList/bloc/BankListBloc.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/bankList/bloc/BankListEvent.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/bankList/repository/BankListRepository.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/bloc/BankBloc.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/bloc/BankEvent.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/bloc/BankTransferState.dart';
@@ -36,7 +40,11 @@ import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dar
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_state.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
+import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/response/QPayMerchantDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/bankTransferSuccessView/BankTransferSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/AmountChip.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
@@ -44,7 +52,9 @@ import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 const String tag = "InterBankTransfer";
 
 class InterBankTransfer extends StatefulWidget {
-  const InterBankTransfer({Key? key}) : super(key: key);
+  final QPayMerchantDetails? qPayMerchantDetails;
+
+  const InterBankTransfer({Key? key, this.qPayMerchantDetails}) : super(key: key);
 
   @override
   State<InterBankTransfer> createState() => _InterBankTransferState();
@@ -58,14 +68,16 @@ class _InterBankTransferState extends State<InterBankTransfer> {
         child: MultiRepositoryProvider(
             providers: [
               RepositoryProvider<BankRepository>(create: (context) => BankRepository()),
+              RepositoryProvider<BankListRepository>(create: (context) => BankListRepository()),
+              RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()),
             ],
             child: MultiBlocProvider(
               providers: [
-                BlocProvider<BankBloc>(
-                  create: (context) => BankBloc(repository: context.read<BankRepository>()),
-                )
+                BlocProvider<BankBloc>(create: (context) => BankBloc(repository: context.read<BankRepository>())),
+                BlocProvider<BankListBloc>(create: (context) => BankListBloc(bankListRepository: context.read<BankListRepository>())),
+                BlocProvider<CustomerDetailBloc>(create: (context) => CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>())),
               ],
-              child: const BankTransferView(),
+              child: BankTransferView(qPayMerchantDetails: widget.qPayMerchantDetails),
             )),
       ),
     );
@@ -73,13 +85,17 @@ class _InterBankTransferState extends State<InterBankTransfer> {
 }
 
 class BankTransferView extends StatefulWidget {
-  const BankTransferView({super.key});
+  final QPayMerchantDetails? qPayMerchantDetails;
+
+  const BankTransferView({super.key, this.qPayMerchantDetails});
 
   @override
   State<BankTransferView> createState() => _BankTransferViewState();
 }
 
 class _BankTransferViewState extends State<BankTransferView> {
+  final String TAG = "BankTransferView";
+
   late AccountDetail selectedAccount;
   bool destinationAccountNumberError = false;
   bool accountHoldersNameError = false;
@@ -109,54 +125,72 @@ class _BankTransferViewState extends State<BankTransferView> {
   @override
   void initState() {
     super.initState();
-    getCustomerDetails();
+    context.read<BankListBloc>().add(BankListFetch(isCoop: false));
+
+    if (widget.qPayMerchantDetails != null) {
+      if (widget.qPayMerchantDetails != null) {
+        if (widget.qPayMerchantDetails!.accountDetails?.accountName != null) {
+          accountHoldersNameController.text = widget.qPayMerchantDetails!.accountDetails?.accountName ?? "";
+        }
+
+        if (widget.qPayMerchantDetails!.accountDetails?.accountNumber != null) {
+          destinationAccountNumberController.text = widget.qPayMerchantDetails!.accountDetails?.accountNumber ?? "";
+        }
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     localizations = AppLocalizations.of(context)!;
-    return BlocListener<BankBloc, GlobalApiResponseState>(
-      listener: (context, state) {
-        if (state.status case GlobalApiStatus.loading) {
-          LoadingDialog.show(context, key: UniqueKey());
-        } else if (state.status case GlobalApiStatus.completed) {
-          LoadingDialog.hide(context);
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<BankBloc, GlobalApiResponseState>(
+          listener: (context, state) {
+            if (state.status case GlobalApiStatus.loading) {
+              LoadingDialog.show(context, key: UniqueKey());
+            } else if (state.status case GlobalApiStatus.completed) {
+              LoadingDialog.hide(context);
 
-          /**
-           * validation and charge success state
-           */
-          if (state is ValidationAndFetchChargeSuccessState) {
-            ChargeAndValidationPojo pojo = state.data;
-            ipsChargeResponse = pojo.ipsChargeResponse;
-            showConfirmView(pojo);
-          }
+              /**
+               * validation and charge success state
+               */
+              if (state is ValidationAndFetchChargeSuccessState) {
+                ChargeAndValidationPojo pojo = state.data;
+                ipsChargeResponse = pojo.ipsChargeResponse;
+                showConfirmView(pojo);
+              }
 
-          /**
-           * otp check success state
-           */
-          else if (state is CheckOtpSuccessState) {
-            OtpRequestResponse otpCheckResponse = state.data;
-            if (otpCheckResponse.detail?.otpRequired == true) {
-              navigateToVerificationView();
+              /**
+               * otp check success state
+               */
+              else if (state is CheckOtpSuccessState) {
+                OtpRequestResponse otpCheckResponse = state.data;
+                if (otpCheckResponse.detail?.otpRequired == true) {
+                  navigateToVerificationView();
+                } else {
+                  navigateToAuthenticationView();
+                }
+              }
+
+              /**
+               * Bank transfer payment success
+               */
+              if (state is BankTransferPaymentSuccessState) {
+                InterBankTransferResponse responseData = state.data;
+                if (responseData.detail != null && responseData.detail?.status != null) {
+                  navigateToSuccessView(responseData);
+                } else {}
+              }
             } else {
-              navigateToAuthenticationView();
+              LoadingDialog.hide(context);
+              ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
             }
-          }
-
-          /**
-           * Bank transfer payment success
-           */
-          if (state is BankTransferPaymentSuccessState) {
-            InterBankTransferResponse responseData = state.data;
-            if (responseData.detail != null && responseData.detail?.status != null) {
-              navigateToSuccessView(responseData);
-            } else {}
-          }
-        } else {
-          LoadingDialog.hide(context);
-          ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
-        }
-      },
+          },
+        ),
+        customerDetailBlocListener(),
+        bankListBloc(),
+      ],
       child: Stack(
         children: [
           CurvedToolBar(titleName: localizations.bankTransfer),
@@ -175,6 +209,59 @@ class _BankTransferViewState extends State<BankTransferView> {
           )
         ],
       ),
+    );
+  }
+
+  BlocListener customerDetailBlocListener() {
+    return BlocListener<CustomerDetailBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        switch (state.status) {
+          case GlobalApiStatus.completed:
+            /**
+              fetch customer details from db
+           */
+            if (state is FetchCustomerDetailFromDbSuccessState) {
+              customerDetails = state.data;
+              AppLog.i(TAG, "customer details from db: ${jsonEncode(customerDetails)}");
+            }
+
+            break;
+
+          case GlobalApiStatus.error:
+            LoadingDialog.hide(context);
+            ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+            break;
+
+          default:
+            LoadingDialog.hide(context);
+        }
+      },
+    );
+  }
+
+  BlocListener bankListBloc() {
+    return BlocListener<BankListBloc, ApiResponseState>(
+      listener: (context, state) {
+        if (state.status == Status.loading) {
+          const Center(child: CircularProgressIndicator());
+        } else if (state.status == Status.completed) {
+          List<BankDetails> bankList = state.data ?? [];
+          if (widget.qPayMerchantDetails != null) {
+            var bankName = widget.qPayMerchantDetails?.accountDetails?.bankName ?? "";
+
+            for (var bank in bankList) {
+              if (bank.bankId == widget.qPayMerchantDetails?.accountDetails?.bankCode) {
+                setState(() {
+                  selectedBankDetails = bank;
+                });
+                break;
+              }
+            }
+          }
+        } else if (state.status == Status.error) {
+          ErrorHandler.handleError(state.exception);
+        }
+      },
     );
   }
 
@@ -377,22 +464,14 @@ class _BankTransferViewState extends State<BankTransferView> {
     );
   }
 
-  getCustomerDetails() async {
+  /*getCustomerDetails() async {
     CustomerDetails? customerDetails = await SharedPreferenceManager.getCustomerDetails();
     this.customerDetails = customerDetails;
     AppLog.i("InterBankTransfer", "customer details: ${jsonEncode(customerDetails)}");
-  }
+  }*/
 
   void showConfirmView(ChargeAndValidationPojo pojo) {
-    Map<String, String> data = {
-      "From Account": selectedAccount.accountNumber ?? "",
-      "Bank": selectedBankDetails?.bankName ?? "",
-      "Receiver's Account Number": destinationAccountNumberController.text.toString(),
-      "Receiver's Name": accountHoldersNameController.text.toString(),
-      "Amount": "${localizations.currency} ${amountController.text.toString()}",
-      "Charge": "${localizations.currency} ${pojo.ipsChargeResponse.details.toString()}",
-      "Remarks": remarksController.text.toString()
-    };
+    Map<String, String> data = {"From Account": selectedAccount.accountNumber ?? "", "Bank": selectedBankDetails?.bankName ?? "", "Receiver's Account Number": destinationAccountNumberController.text.toString(), "Receiver's Name": accountHoldersNameController.text.toString(), "Amount": "${localizations.currency} ${amountController.text.toString()}", "Charge": "${localizations.currency} ${pojo.ipsChargeResponse.details.toString()}", "Remarks": remarksController.text.toString()};
 
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return ConfirmView(
@@ -409,8 +488,9 @@ class _BankTransferViewState extends State<BankTransferView> {
     /**
      * check otp requirement and proceed to payment
      */
-    AppLog.i("InterBankTransfer", "Otp Required: ${customerDetails!.bankTransferOtp}");
-    if (customerDetails!.bankTransferOtp != null && customerDetails!.bankTransferOtp!) {
+    AppLog.i("InterBankTransfer", "Otp Required: ${customerDetails?.bankTransferOtp}");
+
+    if (customerDetails != null && customerDetails!.bankTransferOtp != null) {
       var otpRequestPojo = OtpRequestPojo("CONNECT_IPS", "0", amountController.text.toString(), false);
       if (confirmed) {
         context.read<BankBloc>().add(CheckOtpRequiredEvent(otpRequestPojo: otpRequestPojo));
@@ -487,17 +567,7 @@ class _BankTransferViewState extends State<BankTransferView> {
       /**
        * transaction data
        */
-      Map<String, String> transactionData = {
-        localizations.transactionId: transId,
-        localizations.transactionTime: formattedDate,
-        localizations.service: localizations.bankTransfer,
-        localizations.transactionAmount: "${localizations.currency} ${amountController.text.toString()}",
-        localizations.charge: (ipsChargeResponse?.details ?? "").toString(),
-        localizations.bankName: selectedBankDetails?.bankName ?? "",
-        localizations.receiversAccountNumber: destinationAccountNumberController.text.toString(),
-        localizations.initiator: selectedAccount.accountNumber ?? "",
-        localizations.remarks: remarksController.text.toString()
-      };
+      Map<String, String> transactionData = {localizations.transactionId: transId, localizations.transactionTime: formattedDate, localizations.service: localizations.bankTransfer, localizations.transactionAmount: "${localizations.currency} ${amountController.text.toString()}", localizations.charge: (ipsChargeResponse?.details ?? "").toString(), localizations.bankName: selectedBankDetails?.bankName ?? "", localizations.receiversAccountNumber: destinationAccountNumberController.text.toString(), localizations.initiator: selectedAccount.accountNumber ?? "", localizations.remarks: remarksController.text.toString()};
 
       return BankTransferSuccessView(
         transactionData: transactionData,
