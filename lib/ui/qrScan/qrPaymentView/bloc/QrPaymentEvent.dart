@@ -1,4 +1,6 @@
 import 'package:equatable/equatable.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/model/OtpRequestPojo.dart';
+import 'package:mbank_app_flutter/ui/qrScan/pojo/OtpRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/qrScan/pojo/QrPayload.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/QrEtellerPaymentPojo.dart';
 
@@ -23,4 +25,13 @@ class QrPaymentDetailsFetchEvent extends QrPaymentEvent {
 
   @override
   List<Object?> get props => [qrPayload];
+}
+
+class CheckOtpRequiredEvent extends QrPaymentEvent {
+  final OtpRequestPojo otpRequestPojo;
+
+  const CheckOtpRequiredEvent({required this.otpRequestPojo});
+
+  @override
+  List<Object?> get props => [otpRequestPojo];
 }

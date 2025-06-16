@@ -6,7 +6,6 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FetchPdfResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';

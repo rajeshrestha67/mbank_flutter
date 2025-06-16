@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
+import 'package:mbank_app_flutter/ui/banner/BannerView.dart';
 import 'package:mbank_app_flutter/ui/banner/footerBanner/FooterBannerView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
@@ -38,14 +39,11 @@ class _HomeViewState extends State<HomeView> {
         ],
         child: MultiBlocProvider(
           providers: [
-            BlocProvider<BankingServiceBloc>(
+            BlocProvider<HomeBloc>(
                 create: (context) => HomeBloc(
                       homeRepository: context.read<HomeRepository>(),
-                    )..add(FetchBankingService())),
-            BlocProvider<CategoryBloc>(
-                create: (context) => HomeBloc(
-                      homeRepository: context.read<HomeRepository>(),
-                    )..add(FetchCategoryWiseService())),
+                    )),
+
             BlocProvider<CustomerDetailBloc>(
                 create: (context) => CustomerDetailBloc(
                       repository: context.read<CustomerDetailsRepository>(),
@@ -108,32 +106,40 @@ class _HomePageState extends State<HomePage> {
                   top: 190,
                   left: 0,
                   right: 0,
-                  child: BankingServiceView(onServiceLoaded: (List<BankingServiceDetails> data) {
-                    setState(() {
-                      for (var da in data){
-                        if (da.uniqueIdentifier == "remittance" && da.type == "dashboard"){
-                          if (da.status == "Active"){
-                            isRemittanceEnable = true;
-                            isRemittanceNew = da.isNewService ?? false;
+                  child: BankingServiceView(
+                    onServiceLoaded: (List<BankingServiceDetails> bankingServiceList) {
+                      setState(() {
+                        for (var bankingService in bankingServiceList) {
+                          if (bankingService.uniqueIdentifier == "remittance" && bankingService.type == "dashboard") {
+                            if (bankingService.status == "Active") {
+                              isRemittanceEnable = true;
+                              isRemittanceNew = bankingService.isNewService ?? false;
+                            }
                           }
                         }
-                      }
-                      bankingService = data;
-                    });
-                  },),
+                        bankingService = bankingServiceList;
+                      });
+                    },
+                  ),
                 ),
               ],
             ),
             const EventView(),
             const SizedBox(height: 12),
             isRemittanceEnable
-                ? HomeRemittanceView(isRemittanceNew: isRemittanceNew,)
+                ? HomeRemittanceView(
+                    isRemittanceNew: isRemittanceNew,
+                  )
                 : const SizedBox.shrink(),
             const SizedBox(height: 12),
             const IncomeAndExpensesView(),
             const SizedBox(height: 12),
             const QuickPayment(),
             const SizedBox(height: 12),
+            /*BannerView(
+              type: BannerType.WithType,
+              bannerService: BannerService.HomeScreenImage,
+            ),*/
             FooterBannerView(type: BannerType.WithOutType),
             const SizedBox(height: 110)
           ],

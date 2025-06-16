@@ -13,13 +13,11 @@ import 'package:mbank_app_flutter/network/apiResponse/RecentTransactionApiRespon
 import 'package:mbank_app_flutter/network/apiResponse/TopUpResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/MobileTopUpRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
@@ -39,7 +37,6 @@ import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionView.dar
 import 'package:mbank_app_flutter/ui/services/topUp/bloc/TopUpState.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
-import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountState.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/CashbackPojo.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackBloc.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackEvent.dart';
@@ -73,19 +70,9 @@ class _MobileTopUpViewState extends State<MobileTopUpView> {
     return Scaffold(
         body: SafeArea(
       child: MultiRepositoryProvider(
-        providers: [
-          RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()),
-          RepositoryProvider<MobileTopUpRepository>(create: (context) => MobileTopUpRepository()),
-          RepositoryProvider<CashbackRepository>(create: (context) => CashbackRepository())
-        ],
+        providers: [RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()), RepositoryProvider<MobileTopUpRepository>(create: (context) => MobileTopUpRepository()), RepositoryProvider<CashbackRepository>(create: (context) => CashbackRepository())],
         child: MultiBlocProvider(
-          providers: [
-            BlocProvider<TopUpBloc>(create: (context) => TopUpBloc(mobileTopUpRepository: context.read<MobileTopUpRepository>())),
-            BlocProvider<CashbackBloc>(create: (context) => CashbackBloc(cashbackRepository: context.read<CashbackRepository>())),
-            BlocProvider<CustomerDetailBloc>(
-                create: (context) =>
-                    CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>()) /*..add(FetchCustomerDetailFromDBEvent())*/)
-          ],
+          providers: [BlocProvider<TopUpBloc>(create: (context) => TopUpBloc(mobileTopUpRepository: context.read<MobileTopUpRepository>())), BlocProvider<CashbackBloc>(create: (context) => CashbackBloc(cashbackRepository: context.read<CashbackRepository>())), BlocProvider<CustomerDetailBloc>(create: (context) => CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>()) /*..add(FetchCustomerDetailFromDBEvent())*/)],
           child: TopupPage(categoryDetails: categoryDetails),
         ),
       ),
@@ -130,7 +117,6 @@ class _TopupPageState extends State<TopupPage> {
   final formKey = GlobalKey<FormState>();
   final mobileNumberKey = GlobalKey<FormFieldState>();
   final amountKey = GlobalKey<FormFieldState>();
-
 
   late AppLocalizations localization;
   CashbackApiResponse? cashbackApiResponse;
@@ -518,9 +504,9 @@ class _TopupPageState extends State<TopupPage> {
   }
 
   Widget cashbackView() {
-    return BlocListener<CashbackBloc, ApiResponseState>(
+    return BlocListener<CashbackBloc, GlobalApiResponseState>(
       listener: (context, state) {
-        if (state.status == Status.completed) {
+        if (state.status == GlobalApiStatus.completed) {
           setState(() {
             cashbackApiResponse = state.data;
           });
@@ -669,8 +655,7 @@ class _TopupPageState extends State<TopupPage> {
     DialogManager.showTransactionSuccessDialog1(
         description: "${response.message}",
         callback: () {
-          Navigator.pushAndRemoveUntil(
-              context, MaterialPageRoute(builder: (BuildContext context) => const Dashboard()), (Route<dynamic> route) => false);
+          Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (BuildContext context) => const Dashboard()), (Route<dynamic> route) => false);
         });
   }
 

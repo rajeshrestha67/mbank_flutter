@@ -1,14 +1,18 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadFund/ChooseNLoadOptionView/ChooseNLoadOptionView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/LoadWalletView.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeState.dart';
 import 'package:mbank_app_flutter/ui/widgets/immediateService/ImmediateServiceScreen.dart';
 
 import '../../../../configs/Dimens.dart';
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
-import '../../../../network/base/ApiResponseState.dart';
 import '../../../../support/constants/BankingServiceConstants.dart';
 import '../../../BankingServices/bankTransfer/BankTransferView.dart';
 import '../../../BankingServices/bankTransfer/fundTransfer/FundTransferView.dart';
@@ -17,6 +21,7 @@ import 'BankingServiceItemView.dart';
 
 class BankingServiceView extends StatefulWidget {
   final Function(List<BankingServiceDetails> activeServices) onServiceLoaded;
+
   const BankingServiceView({super.key, required this.onServiceLoaded});
 
   @override
@@ -24,35 +29,40 @@ class BankingServiceView extends StatefulWidget {
 }
 
 class _BankingServiceViewState extends State<BankingServiceView> {
-
   bool _dataSent = false;
+  List<BankingServiceDetails> bankingServiceList = [];
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<HomeBloc>().add(FetchBankingService());
+  }
 
   @override
   Widget build(BuildContext context) {
-    return _buildBankingServiceBlocBuilder();
-  }
-
-
-  Widget _buildBankingServiceBlocBuilder() {
-    return BlocBuilder<BankingServiceBloc, ApiResponseState>(
-      builder: (context, state) {
-        if (state.status == Status.completed) {
-          if (!_dataSent && state.data is List<BankingServiceDetails>) {
-            _dataSent = true;
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              widget.onServiceLoaded?.call(state.data);
-            });// “Wait until this frame finishes building, then safely run the callback. so using binding”
+    return BlocListener<HomeBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        if (state.status == GlobalApiStatus.completed) {
+          if (state is BankingServiceSuccessState) {
+            if (!_dataSent && state.data is List<BankingServiceDetails>) {
+              _dataSent = true;
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                widget.onServiceLoaded.call(state.data);
+              });
+            }
+            setState(() {
+              if (state.data != null) {
+                bankingServiceList = state.data;
+              }
+            });
           }
-          return loadBankingService(state.data, context);
-        } else {
-          return const SizedBox.shrink();
         }
       },
+      child: loadBankingService(),
     );
   }
 
-  Widget loadBankingService(List<BankingServiceDetails> data, BuildContext context) {
-    List<BankingServiceDetails> activeService = data;
+  Widget loadBankingService() {
     return Padding(
       padding: const EdgeInsets.only(left: halfPadding, right: halfPadding),
       child: Column(
@@ -78,15 +88,13 @@ class _BankingServiceViewState extends State<BankingServiceView> {
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 // itemCount: activeService.length,
-                itemCount: 3,
-                itemBuilder: (BuildContext context, int index) =>
-                    GestureDetector(
-                      child: BankingServiceItemView(
-                          bankingServiceDetail: activeService[index]),
-                      onTap: () {
-                        handleBankServiceNavigation(activeService[index]);
-                      },
-                    ),
+                itemCount: bankingServiceList.length,
+                itemBuilder: (BuildContext context, int index) => GestureDetector(
+                  child: BankingServiceItemView(bankingServiceDetail: bankingServiceList[index]),
+                  onTap: () {
+                    handleBankServiceNavigation(bankingServiceList[index]);
+                  },
+                ),
               ),
             ),
           ),
@@ -96,8 +104,7 @@ class _BankingServiceViewState extends State<BankingServiceView> {
   }
 
   void handleBankServiceNavigation(BankingServiceDetails bankingService) {
-    BankingServiceConstants bankingServiceConstants =
-    BankingServiceConstants.values.byName(bankingService.uniqueIdentifier!);
+    BankingServiceConstants bankingServiceConstants = BankingServiceConstants.values.byName(bankingService.uniqueIdentifier!);
 
     debugPrint(" constants name:: ${bankingServiceConstants.name}");
     debugPrint("service constants: $bankingServiceConstants");
@@ -105,29 +112,29 @@ class _BankingServiceViewState extends State<BankingServiceView> {
 
     switch (bankingServiceConstants) {
       case BankingServiceConstants.cardless_transfer:
-      //startActivity(new Intent(getContext(), OTPRequestActivity.class));
+        //startActivity(new Intent(getContext(), OTPRequestActivity.class));
         view = const ImmediateServiceScreen();
         break;
 
       case BankingServiceConstants.bank_transfer:
-      //startActivity(new Intent(getContext(), SendMoneyActivity.class));
+        //startActivity(new Intent(getContext(), SendMoneyActivity.class));
         view = const BankTransferView();
         break;
       case BankingServiceConstants.load_fund:
-      //startActivity(new Intent(getContext(), LoadFundActivity.class));
+        //startActivity(new Intent(getContext(), LoadFundActivity.class));
         view = const ChooseNLoadOptionView();
         break;
       case BankingServiceConstants.load_wallet:
-      //startActivity(new Intent(getContext(), LoadWalletActivity.class));
+        //startActivity(new Intent(getContext(), LoadWalletActivity.class));
         view = const LoadwalletView();
         break;
 
       case BankingServiceConstants.credit_card:
-      // startActivity(new Intent(getContext(), CreditCardActivity.class));
+        // startActivity(new Intent(getContext(), CreditCardActivity.class));
         view = const ImmediateServiceScreen();
         break;
       case BankingServiceConstants.qr_payment:
-      /* Log.d("PERMISSION_MANAGER", String.valueOf(ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA)));
+        /* Log.d("PERMISSION_MANAGER", String.valueOf(ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA)));
         checkPermission();
         if (permissionGranted) {
           Intent intent = new Intent(getContext(), QRSupportingActivity.class);
@@ -138,7 +145,7 @@ class _BankingServiceViewState extends State<BankingServiceView> {
         view = const ImmediateServiceScreen();
         break;
       case BankingServiceConstants.remittance:
-      /*Intent intent = new Intent(getContext(), RemittanceActivity.class);
+        /*Intent intent = new Intent(getContext(), RemittanceActivity.class);
         startActivity(intent);*/
         view = const ImmediateServiceScreen();
         break;
@@ -147,29 +154,29 @@ class _BankingServiceViewState extends State<BankingServiceView> {
         break;
 
       case BankingServiceConstants.change_mpin:
-      // startActivity(new Intent(getContext(), ChangePinnActivity.cla
-      // ss));
+        // startActivity(new Intent(getContext(), ChangePinnActivity.cla
+        // ss));
         view = const ImmediateServiceScreen();
         break;
 
       case BankingServiceConstants.downloaded_pdf:
-      // startActivity(new Intent(getContext(), DownloadActivity.class));
+        // startActivity(new Intent(getContext(), DownloadActivity.class));
         view = const ImmediateServiceScreen();
         break;
 
       case BankingServiceConstants.suggestion_box:
-      // startActivity(new Intent(getContext(), SuggestionboxActivity.class).putExtra("name", "Suggestion Box"));
+        // startActivity(new Intent(getContext(), SuggestionboxActivity.class).putExtra("name", "Suggestion Box"));
         view = const ImmediateServiceScreen();
         break;
 
       case BankingServiceConstants.coop_transfer:
-      /* startActivity(new Intent(getActivity(), ConnectIPSActivity.class)
+        /* startActivity(new Intent(getActivity(), ConnectIPSActivity.class)
             .putExtra("isCoop", "true")
             .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));*/
         view = const ImmediateServiceScreen();
         break;
       default:
-      /*ComingSoonDialogue comingSoonDialogue = new ComingSoonDialogue();
+        /*ComingSoonDialogue comingSoonDialogue = new ComingSoonDialogue();
         comingSoonDialogue.show(getChildFragmentManager(), "");*/
         view = const ImmediateServiceScreen();
         break;
@@ -178,6 +185,4 @@ class _BankingServiceViewState extends State<BankingServiceView> {
       return view;
     }));
   }
-
-
 }

@@ -12,12 +12,12 @@ import 'package:mbank_app_flutter/network/apiResponse/CoopContactResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/ProfileImageResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/CoopRepository.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/network/repository/ProfileRepository.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
-import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/bloc/CoopContactBloc.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/bloc/CoopContactEvent.dart';
@@ -55,11 +55,7 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView> {
             ],
             child: MultiBlocProvider(
               providers: [
-                /*BlocProvider<CustomerDetailBloc>(
-                    create: (context) => HomeBloc(
-                          homeRepository: context.read<HomeRepository>(),
-                        )..add(FetchUserDetail())),*/
-                BlocProvider<CoopContactDetailBloc>(
+                BlocProvider<CoopContactBloc>(
                     create: (context) => CoopContactBloc(
                           coopRepository: context.read<CoopRepository>(),
                         )..add(CoopContactDetailEvent())),
@@ -213,23 +209,21 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
   }
 
   Widget profileDetailsView() {
-    return BlocListener<ProfileBloc, ApiResponseState>(
+    return BlocListener<ProfileBloc, GlobalApiResponseState>(
       listener: (context, state) {
         switch (state.status) {
-          case Status.loading:
+          case GlobalApiStatus.loading:
             LoadingDialog.show(context, key: const ObjectKey("requesting topup.."));
             break;
-          case Status.completed:
+          case GlobalApiStatus.completed:
             LoadingDialog.hide(context);
             profileImageResponse = state.data;
             print("Success");
-
             break;
 
-          case Status.error:
+          case GlobalApiStatus.error:
             LoadingDialog.hide(context);
-            Toastutils.showToast(state.exception.message);
-            ErrorHandler.handleError(state.exception);
+            ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
             break;
 
           default:
@@ -432,14 +426,14 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
                 children: [
                   generalInfo(),
                   accountList(),
-                  BlocBuilder<CoopContactDetailBloc, ApiResponseState>(
+                  BlocBuilder<CoopContactBloc, GlobalApiResponseState>(
                     builder: (context, state) {
-                      if (state.status == Status.loading) {
+                      if (state.status == GlobalApiStatus.loading) {
                         return const CircularProgressIndicator();
-                      } else if (state.status == Status.completed) {
+                      } else if (state.status == GlobalApiStatus.completed) {
                         return contactUsView(state.data);
-                      } else if (state.status == Status.error) {
-                        ErrorHandler.handleError(state.exception);
+                      } else if (state.status == GlobalApiStatus.error) {
+                        ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
                         return Container();
                       } else {
                         return Container();
@@ -558,9 +552,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
                 visible: isPersonalDetail,
                 child: Container(
                   width: double.infinity,
-                  decoration: BoxDecoration(
-                      color: Palette.grey.withOpacity(0.2),
-                      borderRadius: const BorderRadius.only(bottomRight: Radius.circular(12), bottomLeft: Radius.circular(12))),
+                  decoration: BoxDecoration(color: Palette.grey.withOpacity(0.2), borderRadius: const BorderRadius.only(bottomRight: Radius.circular(12), bottomLeft: Radius.circular(12))),
                   child: Padding(
                     padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
                     child: Column(
@@ -738,9 +730,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
                   ),
                 ),
                 Container(
-                  decoration: BoxDecoration(
-                      color: Palette.grey.withOpacity(0.2),
-                      borderRadius: const BorderRadius.only(bottomRight: Radius.circular(12), bottomLeft: Radius.circular(12))),
+                  decoration: BoxDecoration(color: Palette.grey.withOpacity(0.2), borderRadius: const BorderRadius.only(bottomRight: Radius.circular(12), bottomLeft: Radius.circular(12))),
                   child: Padding(
                     padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 8.0, bottom: 20),
                     child: Row(
@@ -1063,10 +1053,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
                                   Container(
                                       height: 20,
                                       width: 20,
-                                      decoration: BoxDecoration(
-                                          color: Palette.white,
-                                          borderRadius: const BorderRadius.all(Radius.circular(6)),
-                                          border: Border.all(color: Palette.primaryColor, width: 1)),
+                                      decoration: BoxDecoration(color: Palette.white, borderRadius: const BorderRadius.all(Radius.circular(6)), border: Border.all(color: Palette.primaryColor, width: 1)),
                                       child: Icon(
                                         Icons.call,
                                         color: Palette.primaryColor,
@@ -1092,10 +1079,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
                                       child: Container(
                                           height: 20,
                                           width: 20,
-                                          decoration: BoxDecoration(
-                                              color: Palette.white,
-                                              borderRadius: const BorderRadius.all(Radius.circular(6)),
-                                              border: Border.all(color: Palette.primaryColor, width: 1)),
+                                          decoration: BoxDecoration(color: Palette.white, borderRadius: const BorderRadius.all(Radius.circular(6)), border: Border.all(color: Palette.primaryColor, width: 1)),
                                           child: Icon(
                                             Icons.location_on,
                                             color: Palette.primaryColor,
@@ -1128,10 +1112,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
                                       child: Container(
                                           height: 20,
                                           width: 20,
-                                          decoration: BoxDecoration(
-                                              color: Palette.white,
-                                              borderRadius: const BorderRadius.all(Radius.circular(6)),
-                                              border: Border.all(color: Palette.primaryColor, width: 1)),
+                                          decoration: BoxDecoration(color: Palette.white, borderRadius: const BorderRadius.all(Radius.circular(6)), border: Border.all(color: Palette.primaryColor, width: 1)),
                                           child: Icon(
                                             Icons.email_outlined,
                                             color: Palette.primaryColor,
@@ -1160,10 +1141,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
                                         child: Container(
                                             height: 20,
                                             width: 20,
-                                            decoration: BoxDecoration(
-                                                color: Palette.white,
-                                                borderRadius: const BorderRadius.all(Radius.circular(6)),
-                                                border: Border.all(color: Palette.primaryColor, width: 1)),
+                                            decoration: BoxDecoration(color: Palette.white, borderRadius: const BorderRadius.all(Radius.circular(6)), border: Border.all(color: Palette.primaryColor, width: 1)),
                                             child: Center(
                                               child: Image.asset(
                                                 'assets/icons/ic_globe.png',

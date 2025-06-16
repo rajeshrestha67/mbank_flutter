@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/productResponse/LoanAppResponse/LoanAppResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/ProductAndServiceRepository.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/productAndServices/bloc/productAndServiceBloc.dart';
 
@@ -59,13 +59,13 @@ class _LoanViewPageState extends State<LoanViewPage> {
   Widget build(BuildContext context) {
     return   Padding(
       padding: const EdgeInsets.all(padding),
-      child: BlocBuilder<ProductAndServicesBloc, ApiResponseState>(
+      child: BlocBuilder<ProductAndServicesBloc, GlobalApiResponseState>(
         builder: (context, state) {
-          if (state.status == Status.loading) {
+          if (state.status == GlobalApiStatus.loading) {
             return const Center(child: CircularProgressIndicator());
-          } else if (state.status == Status.completed) {
+          } else if (state.status == GlobalApiStatus.completed) {
             return loanDetails(state.data);
-          } else if (state.status == Status.error) {
+          } else if (state.status == GlobalApiStatus.error) {
             return Text(
                 "Oops! Something Went Wrong ${state.message}");
           }

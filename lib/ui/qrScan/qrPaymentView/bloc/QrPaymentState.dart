@@ -15,3 +15,10 @@ class QPayDetailFetchApiSuccessState<T> extends GlobalApiResponseState<T> {
   }) : super(status: GlobalApiStatus.completed, message: message, data: data);
 }
 
+class QPayCheckOtpSuccessState<T> extends GlobalApiResponseState<T> {
+  QPayCheckOtpSuccessState({
+    T? data,
+    String message = '',
+  }) : super(status: GlobalApiStatus.completed, message: message, data: data);
+}
+

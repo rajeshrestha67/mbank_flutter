@@ -6,9 +6,7 @@ import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LimitResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LimitResponseDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
-import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetailResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AmountLimitRepository.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
@@ -19,6 +17,7 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountBloc.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/bloc/AccountEvent.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/repository/AccountRepository.dart';
+
 import 'bloc/AmountLimitBloc.dart';
 import 'bloc/AmountLimitEvent.dart';
 
@@ -100,10 +99,10 @@ class _AmountLimitViewPageState extends State<AmountLimitViewPage> {
   }
 
   // Listener for Account state changes (API response for amount limit)
-  void _onAccountStateChange(BuildContext context, ApiResponseState state) {
-    if (state.status == Status.loading) {
+  void _onAccountStateChange(BuildContext context, GlobalApiResponseState state) {
+    if (state.status == GlobalApiStatus.loading) {
       AppLog.d("AccountState", "Loading account data...");
-    } else if (state.status == Status.completed) {
+    } else if (state.status == GlobalApiStatus.completed) {
       if (state.data is LimitResponse) {
         final fetchLimitAmount = state.data as LimitResponse;
         AppLog.d("dispatch inside account state change", "Dispatched");
@@ -114,7 +113,7 @@ class _AmountLimitViewPageState extends State<AmountLimitViewPage> {
         // Once both customer and limit data are fetched, update _isDataLoaded flag
         _checkDataLoaded();
       }
-    } else if (state.status == Status.error) {
+    } else if (state.status == GlobalApiStatus.error) {
       Toastutils.showToast("Error fetching account data: ${state.message}");
     }
   }
@@ -163,7 +162,7 @@ class _AmountLimitViewPageState extends State<AmountLimitViewPage> {
             AppToolbarView(titleName: 'Amount Limit'),
             MultiBlocListener(
               listeners: [
-                BlocListener<AmountLimitBloc, ApiResponseState>(
+                BlocListener<AmountLimitBloc, GlobalApiResponseState>(
                   listener: _onAccountStateChange,
                 ),
                 BlocListener<AccountBloc, GlobalApiResponseState>(

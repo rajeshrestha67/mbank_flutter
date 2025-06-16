@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/TransactionAnalyticsResponseDetails.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/TransactionAnalyticsRepository.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/transactionAnalytics/bloc/TransactionAnalyticsBloc.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/transactionAnalytics/widget/CustomContainer.dart';
@@ -59,13 +59,13 @@ class _TransactionAnalyticsViewPageState
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(halfPadding),
-                child: BlocBuilder<TransactionAnalyticsBloc, ApiResponseState>(
+                child: BlocBuilder<TransactionAnalyticsBloc, GlobalApiResponseState>(
                   builder: (context, state) {
-                    if (state.status == Status.loading) {
+                    if (state.status == GlobalApiStatus.loading) {
                       return const Center(child: CircularProgressIndicator());
-                    } else if (state.status == Status.completed) {
+                    } else if (state.status == GlobalApiStatus.completed) {
                       return transactionAnalyticsDetails(state.data);
-                    } else if (state.status == Status.error) {
+                    } else if (state.status == GlobalApiStatus.error) {
                       return const NoDataFoundView();
                     }
                     return Container(); // Fallback if no condition matches

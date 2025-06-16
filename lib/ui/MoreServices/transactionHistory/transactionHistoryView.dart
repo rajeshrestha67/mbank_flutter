@@ -23,7 +23,6 @@ import 'package:mbank_app_flutter/ui/fileViewer/FilePdfView.dart';
 import 'package:mbank_app_flutter/ui/fileViewer/FileViewer.dart';
 import 'package:mbank_app_flutter/ui/widgets/CustomFormField.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/buildRowDetail.dart';
-import '../../../../network/base/ApiResponseState.dart';
 import '../../../../support/utils/SharedPreferenceManager.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 

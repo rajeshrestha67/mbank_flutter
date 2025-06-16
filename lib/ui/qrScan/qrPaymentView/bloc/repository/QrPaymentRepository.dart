@@ -1,4 +1,5 @@
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
+import 'package:mbank_app_flutter/network/apiResponse/OtpRequestResponse/OtpRequestResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
@@ -10,31 +11,30 @@ class QrPaymentRepository {
 
   QrPaymentRepository();
 
-  Future<ApiResult<QrEtellerPaymentResponse>> qrETellerPayment(
-      dynamic params,dynamic bodyParams) async {
+  Future<ApiResult<QrEtellerPaymentResponse>> qrETellerPayment(dynamic params, dynamic bodyParams) async {
     try {
-      final response =
-          await networkService.post(ApiConstants.qrPay, params, null, bodyParams);
-      return ApiResult.success(
-          data: QrEtellerPaymentResponse.fromJson(response));
+      final response = await networkService.post(ApiConstants.qrPay, params, null, bodyParams);
+      return ApiResult.success(data: QrEtellerPaymentResponse.fromJson(response));
     } on AppException catch (exception) {
       return ApiResult.failure(error: exception);
     }
   }
 
-  Future<ApiResult<QPayMerchantDetailResponse>> getQPayMerchantDetails(
-      dynamic params,dynamic bodyParams) async {
+  Future<ApiResult<OtpRequestResponse>> isOtpRequired(dynamic queryParams) async {
     try {
-      final response =
-          await networkService.post(ApiConstants.qPayPaymentMerchantDetails, params, null, bodyParams);
-      return ApiResult.success(
-          data: QPayMerchantDetailResponse.fromJson(response));
+      final response = await networkService.get(ApiConstants.otpRequest, queryParams, null);
+      return ApiResult.success(data: OtpRequestResponse.fromJson(response));
     } on AppException catch (exception) {
       return ApiResult.failure(error: exception);
     }
   }
 
-
-
-
+  Future<ApiResult<QPayMerchantDetailResponse>> getQPayMerchantDetails(dynamic params, dynamic bodyParams) async {
+    try {
+      final response = await networkService.post(ApiConstants.qPayPaymentMerchantDetails, params, null, bodyParams);
+      return ApiResult.success(data: QPayMerchantDetailResponse.fromJson(response));
+    } on AppException catch (exception) {
+      return ApiResult.failure(error: exception);
+    }
+  }
 }

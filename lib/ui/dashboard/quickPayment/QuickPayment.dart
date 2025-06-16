@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeState.dart';
 import 'package:mbank_app_flutter/ui/services/Remittance/RemittanceServiceProviderView/RemittanceDetailsReceiveView.dart';
 import 'package:mbank_app_flutter/ui/services/airlines/AirlinesView.dart';
 import 'package:mbank_app_flutter/ui/services/categoryServices/CategoryServiceView.dart';
@@ -13,7 +15,6 @@ import 'package:mbank_app_flutter/ui/services/topUp/MobileTopUpView.dart';
 
 import '../../../configs/Dimens.dart';
 import '../../../network/apiResponse/CategoryResponse.dart';
-import '../../../network/base/ApiResponseState.dart';
 import '../home/bloc/HomeBloc.dart';
 import '../home/widget/CategoryItemView.dart';
 
@@ -25,6 +26,13 @@ class QuickPayment extends StatefulWidget {
 }
 
 class _QuickPaymentState extends State<QuickPayment> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    context.read<HomeBloc>().add(FetchCategoryWiseService());
+  }
+
   @override
   Widget build(BuildContext context) {
     return quickPaymentView(context);
@@ -52,10 +60,14 @@ class _QuickPaymentState extends State<QuickPayment> {
               ],
             ),
           ),
-          BlocBuilder<CategoryBloc, ApiResponseState>(
+          BlocBuilder<HomeBloc, GlobalApiResponseState>(
             builder: (context, state) {
-              if (state.status == Status.completed) {
-                return loadCategories(state.data);
+              if (state.status == GlobalApiStatus.completed) {
+                if (state is CategorySuccessState) {
+                  return loadCategories(state.data);
+                } else {
+                  return const SizedBox.shrink();
+                }
               } else {
                 return Container();
               }
@@ -87,14 +99,19 @@ class _QuickPaymentState extends State<QuickPayment> {
                 case "mobile top-up":
                 case "mobile -top up":
                 case "topup":
-                navigateToPage(context, MobileTopUpView(categoryDetails: categoryDetails /*,
+                  navigateToPage(
+                      context,
+                      MobileTopUpView(categoryDetails: categoryDetails /*,
                       customerDetails: customerDetails,*/
-                ));
+                          ));
                   break;
 
                 case "electricity":
-                  navigateToPage(context, NeaView(categoryDetails: categoryDetails /*,
-                      customerDetails: customerDetails,*/));
+                  navigateToPage(
+                      context,
+                      NeaView(categoryDetails: categoryDetails /*,
+                      customerDetails: customerDetails,*/
+                          ));
                   break;
 
                 case "airlines":
@@ -108,14 +125,20 @@ class _QuickPaymentState extends State<QuickPayment> {
                   if (categoryDetails.services != null && categoryDetails.services!.length > 1) {
                     List<Services> serviceList = categoryDetails.services!;
                     Navigator.push(context, MaterialPageRoute(builder: (context) {
-                      return CategoryServiceListView(title: categoryDetails.name ?? '', serviceList: serviceList,
-                        serviceCatUid: categoryDetails.uniqueIdentifier ?? "",);
+                      return CategoryServiceListView(
+                        title: categoryDetails.name ?? '',
+                        serviceList: serviceList,
+                        serviceCatUid: categoryDetails.uniqueIdentifier ?? "",
+                      );
                     }));
                   } else {
                     if (categoryDetails.services != null && categoryDetails.services!.isNotEmpty) {
                       Services services = categoryDetails.services![0];
                       Navigator.push(context, MaterialPageRoute(builder: (context) {
-                        return CategoryServiceView(services: services, serviceCatUid: categoryDetails.uniqueIdentifier ?? "",);
+                        return CategoryServiceView(
+                          services: services,
+                          serviceCatUid: categoryDetails.uniqueIdentifier ?? "",
+                        );
                       }));
                     }
                   }

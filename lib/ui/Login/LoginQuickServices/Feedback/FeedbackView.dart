@@ -5,7 +5,8 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
@@ -27,26 +28,22 @@ class LoginFeedBackView extends StatefulWidget {
 class _LoginFeedBackViewState extends State<LoginFeedBackView> {
   @override
   Widget build(BuildContext context) {
-   return MultiRepositoryProvider(
-     providers: [
-       RepositoryProvider<FeedBackRepository>(
-           create: (context) => FeedBackRepository()
-       ),
-     ],
-       child: MultiBlocProvider(
-         providers: [
-           BlocProvider<FeedBackBloc>(
-             create: (context) => FeedBackBloc(
-               feedBackRepository: context.read<FeedBackRepository>(),
-             ),
-           ),
-         ],
-         child: const FeedBackView(),
-       )
-   );
+    return MultiRepositoryProvider(
+        providers: [
+          RepositoryProvider<FeedBackRepository>(create: (context) => FeedBackRepository()),
+        ],
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider<FeedBackBloc>(
+              create: (context) => FeedBackBloc(
+                feedBackRepository: context.read<FeedBackRepository>(),
+              ),
+            ),
+          ],
+          child: const FeedBackView(),
+        ));
   }
 }
-
 
 class FeedBackView extends StatefulWidget {
   const FeedBackView({super.key});
@@ -56,7 +53,6 @@ class FeedBackView extends StatefulWidget {
 }
 
 class _FeedBackViewState extends State<FeedBackView> {
-
   final emailController = TextEditingController();
   final descriptionController = TextEditingController();
   final nameController = TextEditingController();
@@ -73,6 +69,7 @@ class _FeedBackViewState extends State<FeedBackView> {
     super.initState();
     _checkAccessOAuth();
   }
+
   void _checkAccessOAuth() async {
     OAuth? oAuth = await SharedPreferenceManager.getOAuth();
     setState(() {
@@ -80,43 +77,43 @@ class _FeedBackViewState extends State<FeedBackView> {
     });
   }
 
-  Widget build(BuildContext context){
-    return BlocListener<FeedBackBloc, ApiResponseState>(
-        listener: (context, state){
-          switch (state.status) {
-            case Status.loading:
-              LoadingDialog.show(context,
-                  key: const ObjectKey("requesting .."));
-              break;
-            case Status.completed:
-              LoadingDialog.hide(context);
-              DefaultResponse response = state.data;
-              Toastutils.showToast(response.message ?? "");
-              // Navigator.pop(context);
+  Widget build(BuildContext context) {
+    return BlocListener<FeedBackBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        switch (state.status) {
+          case GlobalApiStatus.loading:
+            LoadingDialog.show(context, key: const ObjectKey("requesting .."));
             break;
-            case Status.error:
+          case GlobalApiStatus.completed:
             LoadingDialog.hide(context);
-            ErrorHandler.handleError(state.exception);
+            DefaultResponse response = state.data;
+            Toastutils.showToast(response.message ?? "");
+            // Navigator.pop(context);
             break;
-            default:
-              LoadingDialog.hide(context);
-          }
-        },
-        child: inputBuild(context),
+          case GlobalApiStatus.error:
+            LoadingDialog.hide(context);
+            ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+            break;
+          default:
+            LoadingDialog.hide(context);
+        }
+      },
+      child: inputBuild(context),
     );
   }
+
   Widget inputBuild(BuildContext context) {
     return Scaffold(
-      backgroundColor:Colors.green.shade100,
+      backgroundColor: Colors.green.shade100,
       appBar: AppToolbarView(titleName: 'FeedBack Box'),
       body: SafeArea(
         child: SingleChildScrollView(
           child: GestureDetector(
-            onTap: (){
+            onTap: () {
               FocusScope.of(context).unfocus();
             },
             child: Container(
-              child:feedBackForm(),
+              child: feedBackForm(),
             ),
           ),
         ),
@@ -128,18 +125,8 @@ class _FeedBackViewState extends State<FeedBackView> {
     return Padding(
       padding: const EdgeInsets.all(padding),
       child: Container(
-        decoration: BoxDecoration(
-        color: Palette.white,
-          borderRadius: BorderRadius.circular(20.0),
-          boxShadow: const [
-            BoxShadow(
-              spreadRadius: 3,
-              blurRadius: 3,
-              color: Colors.black12
-            )
-          ]
-        ),
-        child:  Padding(
+        decoration: BoxDecoration(color: Palette.white, borderRadius: BorderRadius.circular(20.0), boxShadow: const [BoxShadow(spreadRadius: 3, blurRadius: 3, color: Colors.black12)]),
+        child: Padding(
           padding: const EdgeInsets.all(padding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,7 +135,9 @@ class _FeedBackViewState extends State<FeedBackView> {
                 "Drop Your FeedBack",
                 style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w500),
               ),
-              const SizedBox(height: 8,),
+              const SizedBox(
+                height: 8,
+              ),
               Visibility(
                 visible: isPhoneNumberFieldHidden,
                 child: Column(
@@ -185,12 +174,16 @@ class _FeedBackViewState extends State<FeedBackView> {
                         });
                       },
                     ),
-                    const SizedBox(height: 8,),
+                    const SizedBox(
+                      height: 8,
+                    ),
                   ],
                 ),
               ),
               const Text("Email *"),
-              const SizedBox(height: 8,),
+              const SizedBox(
+                height: 8,
+              ),
               AppTextField(
                 label: '',
                 keyboardType: TextInputType.text,
@@ -205,22 +198,27 @@ class _FeedBackViewState extends State<FeedBackView> {
                   });
                 },
               ),
-              const SizedBox(height:8),
+              const SizedBox(height: 8),
               const Text("Description *"),
-              const SizedBox(height: 8,),
+              const SizedBox(
+                height: 8,
+              ),
               AppTextField(
                 label: '',
                 keyboardType: TextInputType.text,
                 controller: descriptionController,
-                maxLines: 10, errorText: '',
+                maxLines: 10,
+                errorText: '',
                 onChanged: (value) {
-                emailValue = value;
-                setState(() {
-                  emailError = false;
-                });
-              },
+                  emailValue = value;
+                  setState(() {
+                    emailError = false;
+                  });
+                },
               ),
-              const SizedBox(height: 8,),
+              const SizedBox(
+                height: 8,
+              ),
               proceedButton(),
             ],
           ),
@@ -228,52 +226,47 @@ class _FeedBackViewState extends State<FeedBackView> {
       ),
     );
   }
+
   Widget proceedButton() {
-    return BlocBuilder<FeedBackBloc, ApiResponseState>(
+    return BlocBuilder<FeedBackBloc, GlobalApiResponseState>(
       builder: (context, state) {
         return GestureDetector(
           onTap: () async {
-            if (isPhoneNumberFieldHidden == true){
-              if (validateContactUsTextFields()){
-                context.read<FeedBackBloc>().add(FeedBackRequestContactUs(
-                    name: nameController.text.toString(),
-                    phoneNumber: phoneNumberController.text.toString(),
-                    email: emailController.text.toString(),
-                    message: descriptionController.text.toString()
-                ));
+            if (isPhoneNumberFieldHidden == true) {
+              if (validateContactUsTextFields()) {
+                context.read<FeedBackBloc>().add(FeedBackRequestContactUs(name: nameController.text.toString(), phoneNumber: phoneNumberController.text.toString(), email: emailController.text.toString(), message: descriptionController.text.toString()));
               }
-            }else{
+            } else {
               if (validateSuggestionTextFields() == true) {
-                context.read<FeedBackBloc>().add(FeedBackRequest(
-                    message: descriptionController.text.toString(),
-                    email: emailController.text.toString()
-                ));
+                context.read<FeedBackBloc>().add(FeedBackRequest(message: descriptionController.text.toString(), email: emailController.text.toString()));
               }
             }
           },
           child: const CustomButton(
-               titleName: 'Proceed',
+            titleName: 'Proceed',
           ),
         );
       },
     );
   }
+
   bool validateContactUsTextFields() {
     String name = nameController.text.toString();
     String number = phoneNumberController.text.toString();
     String email = emailController.text.toString();
     String descr = descriptionController.text.toString();
-    if (name.isNotEmpty && number.isNotEmpty && email.isNotEmpty && descr.isNotEmpty){
+    if (name.isNotEmpty && number.isNotEmpty && email.isNotEmpty && descr.isNotEmpty) {
       return true;
     } else {
       DialogManager.showErrorDialog(description: "Fields are empty.");
       return false;
     }
   }
+
   bool validateSuggestionTextFields() {
     String email = emailController.text.toString();
     String descr = descriptionController.text.toString();
-    if (email.isNotEmpty && descr.isNotEmpty){
+    if (email.isNotEmpty && descr.isNotEmpty) {
       return true;
     } else {
       DialogManager.showErrorDialog(description: "Fields are empty.");

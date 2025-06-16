@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/GovernementRevenueResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/GovernmentRevenueRepository.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/services/revenuePayment/bloc/revenuePayment_bloc.dart';
@@ -11,12 +11,10 @@ class RevenuePaymentDetailsView extends StatefulWidget {
   final String voucherCode;
   final double amount;
 
-  const RevenuePaymentDetailsView(
-      {super.key, required this.voucherCode, required this.amount});
+  const RevenuePaymentDetailsView({super.key, required this.voucherCode, required this.amount});
 
   @override
-  State<RevenuePaymentDetailsView> createState() =>
-      _RevenuePaymentDetailsViewState();
+  State<RevenuePaymentDetailsView> createState() => _RevenuePaymentDetailsViewState();
 }
 
 class _RevenuePaymentDetailsViewState extends State<RevenuePaymentDetailsView> {
@@ -32,8 +30,7 @@ class _RevenuePaymentDetailsViewState extends State<RevenuePaymentDetailsView> {
         providers: [
           BlocProvider<RevenuePaymentBloc>(
             create: (context) => RevenuePaymentBloc(
-              governmentRevenueRepository:
-                  context.read<GovernmentRevenueRepository>(),
+              governmentRevenueRepository: context.read<GovernmentRevenueRepository>(),
             )..add(
                 FetchRevenuePaymentDetails(
                   voucherCode: widget.voucherCode,
@@ -55,16 +52,13 @@ class RevenuePaymentDetailsViewPage extends StatefulWidget {
   final String voucherCode;
   final double amount;
 
-  const RevenuePaymentDetailsViewPage(
-      {super.key, required this.voucherCode, required this.amount});
+  const RevenuePaymentDetailsViewPage({super.key, required this.voucherCode, required this.amount});
 
   @override
-  State<RevenuePaymentDetailsViewPage> createState() =>
-      _RevenuePaymentDetailsViewPageState();
+  State<RevenuePaymentDetailsViewPage> createState() => _RevenuePaymentDetailsViewPageState();
 }
 
-class _RevenuePaymentDetailsViewPageState
-    extends State<RevenuePaymentDetailsViewPage> {
+class _RevenuePaymentDetailsViewPageState extends State<RevenuePaymentDetailsViewPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -76,9 +70,9 @@ class _RevenuePaymentDetailsViewPageState
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(padding),
-                child: BlocBuilder<RevenuePaymentBloc, ApiResponseState>(
+                child: BlocBuilder<RevenuePaymentBloc, GlobalApiResponseState>(
                   builder: (context, state) {
-                    if (state.status == Status.loading) {
+                    if (state.status == GlobalApiStatus.loading) {
                       return const Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -86,9 +80,9 @@ class _RevenuePaymentDetailsViewPageState
                           CircularProgressIndicator(),
                         ],
                       );
-                    } else if (state.status == Status.completed) {
+                    } else if (state.status == GlobalApiStatus.completed) {
                       return revenuePayment(state.data);
-                    } else if (state.status == Status.error) {
+                    } else if (state.status == GlobalApiStatus.error) {
                       return Text("Oops! Something Went Wrong \n Please try again ${state.message}");
                     }
                     return Container(); // Fallback if no condition matches
@@ -102,7 +96,7 @@ class _RevenuePaymentDetailsViewPageState
     );
   }
 
-  Widget revenuePayment(GovernmentRevenueResponse governmentRevenueResponse){
+  Widget revenuePayment(GovernmentRevenueResponse governmentRevenueResponse) {
     return Container(
       child: Column(
         children: [

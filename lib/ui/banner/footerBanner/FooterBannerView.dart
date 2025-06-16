@@ -1,13 +1,12 @@
-// import 'package:carousel_slider/carousel_slider.dart';
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FooterBannerResponse.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 
 import '../../../configs/Dimens.dart';
-import '../../../network/base/ApiResponseState.dart';
 import '../../../network/repository/BankBannerRepository.dart';
 import '../bloc/BannerBloc.dart';
 import '../bloc/BannerEvent.dart';
@@ -38,17 +37,14 @@ class _FooterBannerViewState extends State<FooterBannerView> {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider<BankBannerRepository>(
-            create: (context) => BankBannerRepository()),
+        RepositoryProvider<BankBannerRepository>(create: (context) => BankBannerRepository()),
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider<FooterBannerBloc>(
+          BlocProvider<BannerBloc>(
             create: (context) => BannerBloc(
               bankBannerRepository: context.read<BankBannerRepository>(),
-            )..add(FooterBannerFetchEvent(
-                bannerPojo: BannerPojo(
-                    bannerService: widget.bannerService, type: widget.type))),
+            )..add(FooterBannerFetchEvent(bannerPojo: BannerPojo(bannerService: widget.bannerService, type: widget.type))),
           ),
         ],
         child: banner(context),
@@ -57,9 +53,8 @@ class _FooterBannerViewState extends State<FooterBannerView> {
   }
 
   Widget banner(BuildContext context) {
-    return BlocBuilder<FooterBannerBloc, ApiResponseState>(
-        builder: (context, state) {
-      if (state.status == Status.completed) {
+    return BlocBuilder<BannerBloc, GlobalApiResponseState>(builder: (context, state) {
+      if (state.status == GlobalApiStatus.completed) {
         return loadFooterBanner(state.data);
       } else {
         return Container();
@@ -79,7 +74,9 @@ class _FooterBannerViewState extends State<FooterBannerView> {
               "mBank Special Promo",
               style: mediumHeadingStyle(context.regularTextColor),
             ),
-            const SizedBox(height: 8,),
+            const SizedBox(
+              height: 8,
+            ),
             SizedBox(
               height: 130,
               width: MediaQuery.of(context).size.width,
@@ -89,16 +86,13 @@ class _FooterBannerViewState extends State<FooterBannerView> {
                     options: CarouselOptions(
                       autoPlay: true,
                       autoPlayInterval: const Duration(seconds: 3),
-                      autoPlayAnimationDuration:
-                          const Duration(milliseconds: 1500),
+                      autoPlayAnimationDuration: const Duration(milliseconds: 1500),
                       enlargeCenterPage: true,
                       viewportFraction: 1,
                       aspectRatio: 1.0,
                     ),
-                   // carouselController: CarouselController(),
-                    items: bannerDetailList
-                        .map((item) => FooterBannerItemView(detail: item))
-                        .toList()),
+                    // carouselController: CarouselController(),
+                    items: bannerDetailList.map((item) => FooterBannerItemView(detail: item)).toList()),
               ),
             ),
           ],

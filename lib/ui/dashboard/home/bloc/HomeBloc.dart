@@ -1,8 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeState.dart';
 
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
 import '../../../../network/apiResponse/CategoryResponse.dart';
@@ -13,53 +14,40 @@ import '../../../../network/repository/HomeRepository.dart';
 import '../../../../support/exceptions/AppException.dart';
 import 'HomeEvent.dart';
 
-mixin CategoryBloc on Bloc<HomeEvent, ApiResponseState> {}
-mixin BankingServiceBloc on Bloc<HomeEvent, ApiResponseState> {}
-
-class HomeBloc extends Bloc<HomeEvent, ApiResponseState>
-    with  CategoryBloc, BankingServiceBloc {
+class HomeBloc extends Bloc<HomeEvent, GlobalApiResponseState> {
   final HomeRepository homeRepository;
 
-  HomeBloc({required this.homeRepository})
-      : super(ApiResponseState.loading('')) {
+  HomeBloc({required this.homeRepository}) : super(const InitialState()) {
     on<FetchBankingService>(fetchBankingService);
 
     on<FetchCategoryWiseService>(fetchCategory);
   }
 
-
-
-  fetchBankingService(
-      FetchBankingService event, Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading(''));
+  fetchBankingService(FetchBankingService event, Emitter<GlobalApiResponseState> emitter) async {
+    emitter(const ApiLoadingState());
     try {
-      ApiResult<BankingServiceResponse> apiResult =
-          await homeRepository.getBankingService();
-      apiResult.when(
-          success: (BankingServiceResponse bankingServiceResponse) async {
-
-        emitter(ApiResponseState.completed(bankingServiceResponse.details));
+      ApiResult<BankingServiceResponse> apiResult = await homeRepository.getBankingService();
+      apiResult.when(success: (BankingServiceResponse bankingServiceResponse) async {
+        emitter(BankingServiceSuccessState(data: bankingServiceResponse.details));
       }, failure: (AppException ex) async {
-        emitter(ApiResponseState.error(ex));
+        emitter(ApiErrorState(exception: ex));
       });
-    } on AppException catch (e) {
-      emitter(ApiResponseState.error(e));
+    } on AppException catch (ex) {
+      emitter(ApiErrorState(exception: ex));
     }
   }
 
-  fetchCategory(
-      FetchCategoryWiseService event, Emitter<ApiResponseState> emitter) async {
-    emitter(ApiResponseState.loading(''));
+  fetchCategory(FetchCategoryWiseService event, Emitter<GlobalApiResponseState> emitter) async {
+    emitter(const ApiLoadingState());
     try {
-      ApiResult<CategoryResponse> apiResult =
-          await homeRepository.getCategoryWiseService();
+      ApiResult<CategoryResponse> apiResult = await homeRepository.getCategoryWiseService();
       apiResult.when(success: (CategoryResponse categoryResponse) async {
-        emitter(ApiResponseState.completed(categoryResponse.details));
+        emitter(CategorySuccessState(data: categoryResponse.details));
       }, failure: (AppException ex) async {
-        emitter(ApiResponseState.error(ex));
+        emitter(ApiErrorState(exception: ex));
       });
-    } on AppException catch (e) {
-      emitter(ApiResponseState.error(e));
+    } on AppException catch (ex) {
+      emitter(ApiErrorState(exception: ex));
     }
   }
 }

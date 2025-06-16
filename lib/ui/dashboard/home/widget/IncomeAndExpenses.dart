@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/transactionAnalytics/TransactionAnalyticsView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/transactionAnalytics/bloc/TransactionAnalyticsBloc.dart';
+
 import '../../../../configs/Dimens.dart';
 import '../../../../configs/Palette.dart';
 import '../../../../network/apiResponse/TransactionAnalyticsResponseDetails.dart';
-import '../../../../network/base/ApiResponseState.dart';
 import '../../../../network/repository/TransactionAnalyticsRepository.dart';
 import '../../../../support/RouteTransition/route_transition.dart';
-import '../../../widgets/reusableWidget/NoDataFoundView.dart';
 
 class IncomeAndExpensesView extends StatelessWidget {
   const IncomeAndExpensesView({super.key});
@@ -76,13 +75,13 @@ class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
                 style: regularTextStyle(context.regularTextColor, false),
               ),
               const SizedBox(height: 20),
-              BlocBuilder<TransactionAnalyticsBloc, ApiResponseState>(
+              BlocBuilder<TransactionAnalyticsBloc, GlobalApiResponseState>(
                 builder: (context, state) {
-                  if (state.status == Status.loading) {
+                  if (state.status == GlobalApiStatus.loading) {
                     return const Center(child: CircularProgressIndicator());
-                  } else if (state.status == Status.completed) {
+                  } else if (state.status == GlobalApiStatus.completed) {
                     return incomeAndExpenses(state.data);
-                  } else if (state.status == Status.error) {
+                  } else if (state.status == GlobalApiStatus.error) {
                     return const Center(child: Text("Oops Something went wrong"));
                   }
                   return Container(); // Fallback if no condition matches

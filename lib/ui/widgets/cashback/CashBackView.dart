@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CashbackApiResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/CashbackPojo.dart';
@@ -12,6 +11,8 @@ import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackEvent.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/repository/CashbackRepository.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../../network/base/GlobalApiResponseState.dart';
 
 class CashBackView extends StatelessWidget {
   final String service, serviceId;
@@ -85,11 +86,11 @@ class _CashBackPageState extends State<CashBackPage> {
         .read<CashbackBloc>()
         .add(GetCashbackEvent(cashbackPojo: widget.cashbackPojo));
 
-    return BlocListener<CashbackBloc, ApiResponseState>(
+    return BlocListener<CashbackBloc, GlobalApiResponseState>(
       listener: (context, state) {
-        if (state.status == Status.loading) {
+        if (state.status == GlobalApiStatus.loading) {
           Container();
-        } else if (state.status == Status.completed) {
+        } else if (state.status == GlobalApiStatus.completed) {
           setState(() {
             cashbackApiResponse = state.data;
           });

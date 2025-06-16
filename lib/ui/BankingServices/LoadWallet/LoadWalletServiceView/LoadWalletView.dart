@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletInputView/LoadWalletInputView.dart';
@@ -22,14 +22,11 @@ class LoadwalletView extends StatefulWidget {
 }
 
 class _LoadwalletViewState extends State<LoadwalletView> {
-
   @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
         providers: [
-          RepositoryProvider<LoadWalletRespository>(
-              create: (context) => LoadWalletRespository()
-          ),
+          RepositoryProvider<LoadWalletRespository>(create: (context) => LoadWalletRespository()),
         ],
         child: MultiBlocProvider(
           providers: [
@@ -45,7 +42,6 @@ class _LoadwalletViewState extends State<LoadwalletView> {
         ));
   }
 }
-
 
 class LoadwalletViews extends StatefulWidget {
   const LoadwalletViews({super.key});
@@ -65,20 +61,16 @@ class _LoadwalletviewsState extends State<LoadwalletViews> {
           children: [
             CurvedToolBar(titleName: AppLocalizations.of(context)!.loadWallet),
             Padding(
-              padding: const EdgeInsets.only(
-                  top: curvedToolbarBottomMargin,
-                  left: padding,
-                  right: padding),
-              child: BlocListener<LoadWalletViewBloc, ApiResponseState>(
+              padding: const EdgeInsets.only(top: curvedToolbarBottomMargin, left: padding, right: padding),
+              child: BlocListener<LoadWalletViewBloc, GlobalApiResponseState>(
                 listener: (context, state) {
-                  if (state.status == Status.loading) {
-                  } else if (state.status == Status.completed) {
+                  if (state.status == GlobalApiStatus.loading) {
+                  } else if (state.status == GlobalApiStatus.completed) {
                     final loadWalletResponse = state.data as LoadWalletResponse;
                     setState(() {
                       loadWalletList.addAll(loadWalletResponse.details ?? []);
                     });
-                  } else if (state.status == Status.error) {
-                  }
+                  } else if (state.status == GlobalApiStatus.error) {}
                 },
                 child: Container(
                   height: MediaQuery.of(context).size.height,
@@ -87,8 +79,7 @@ class _LoadwalletviewsState extends State<LoadwalletViews> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       elevation: 4,
-                      child: loadWallet()
-                  ),
+                      child: loadWallet()),
                 ),
               ),
             ),
@@ -97,6 +88,7 @@ class _LoadwalletviewsState extends State<LoadwalletViews> {
       ),
     );
   }
+
   Widget loadWallet() {
     return GridView.builder(
       shrinkWrap: true,
@@ -112,13 +104,16 @@ class _LoadwalletviewsState extends State<LoadwalletViews> {
         return GestureDetector(
           onTap: () {
             Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => LoadWalletInputView(loadWalletResponseDetails: loadWalletList[index],)));
+                builder: (context) => LoadWalletInputView(
+                      loadWalletResponseDetails: loadWalletList[index],
+                    )));
           },
           child: loadWalletListBuild(loadWalletList[index]),
         );
       },
     );
   }
+
   Widget loadWalletListBuild(LoadWalletResponseDetails details) {
     final textColor = Theme.of(context).textTheme.bodySmall!.color;
 
@@ -146,5 +141,4 @@ class _LoadwalletviewsState extends State<LoadwalletViews> {
       ),
     );
   }
-
 }

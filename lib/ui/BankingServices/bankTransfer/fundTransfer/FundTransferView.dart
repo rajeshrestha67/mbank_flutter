@@ -16,7 +16,6 @@ import 'package:mbank_app_flutter/network/apiResponse/LimitResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LimitResponseDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OtpRequestResponse/OtpRequestResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/AmountLimitRepository.dart';
 import 'package:mbank_app_flutter/network/repository/CoopBranchRepository.dart';
@@ -479,19 +478,18 @@ class _FundTransferPageState extends State<FundTransferPage> {
   }
 
   Widget informationIcon() {
-    return BlocListener<AmountLimitBloc, ApiResponseState>(
+    return BlocListener<AmountLimitBloc, GlobalApiResponseState>(
       listener: (context, state) {
-        if (state.status == Status.loading) {
-        } else if (state.status == Status.completed) {
+        if (state.status == GlobalApiStatus.loading) {
+        } else if (state.status == GlobalApiStatus.completed) {
           if (state.data != null) {
             showLimitDialog(context, state.data);
           }
-        } else if (state.status == Status.error) {
+        } else if (state.status == GlobalApiStatus.error) {
           DialogManager.showErrorDialog(
               title: "Error", description: "InValid data");
           LoadingDialog.hide(context);
-          Toastutils.showToast(state.exception.message);
-          ErrorHandler.handleError(state.exception);
+          ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
         } else {}
       },
       child: GestureDetector(

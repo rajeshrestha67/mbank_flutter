@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/productResponse/productAppResponse/ProductAppResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/ProductAndServiceRepository.dart';
-import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/productAndServices/bloc/productAndServiceBloc.dart';
 
 class ProductView extends StatefulWidget {
@@ -26,11 +26,9 @@ class _ProductViewState extends State<ProductView> {
       child: MultiBlocProvider(
         providers: [
           BlocProvider<ProductAndServicesBloc>(
-            create: (context) => ProductAndServicesBloc(
-              productAndServicesRepository:
-              context.read<ProductAndServicesRepository>(),
-            )
-          ),
+              create: (context) => ProductAndServicesBloc(
+                    productAndServicesRepository: context.read<ProductAndServicesRepository>(),
+                  )),
         ],
         child: const ProductViewPage(),
       ),
@@ -42,12 +40,10 @@ class ProductViewPage extends StatefulWidget {
   const ProductViewPage({super.key});
 
   @override
-  State<ProductViewPage> createState() =>
-      _ProductViewPageState();
+  State<ProductViewPage> createState() => _ProductViewPageState();
 }
 
 class _ProductViewPageState extends State<ProductViewPage> {
-
   @override
   void initState() {
     // TODO: implement initState
@@ -57,17 +53,16 @@ class _ProductViewPageState extends State<ProductViewPage> {
 
   @override
   Widget build(BuildContext context) {
-    return   Padding(
+    return Padding(
       padding: const EdgeInsets.all(padding),
-      child: BlocBuilder<ProductAndServicesBloc, ApiResponseState>(
+      child: BlocBuilder<ProductAndServicesBloc, GlobalApiResponseState>(
         builder: (context, state) {
-          if (state.status == Status.loading) {
+          if (state.status == GlobalApiStatus.loading) {
             return const Center(child: CircularProgressIndicator());
-          } else if (state.status == Status.completed) {
+          } else if (state.status == GlobalApiStatus.completed) {
             return productDetails(state.data);
-          } else if (state.status == Status.error) {
-            return Text(
-                "Oops! Something Went Wrong ${state.message}");
+          } else if (state.status == GlobalApiStatus.error) {
+            return Text("Oops! Something Went Wrong ${state.message}");
           }
           return Container(); // Fallback if no condition matches
         },
@@ -75,8 +70,7 @@ class _ProductViewPageState extends State<ProductViewPage> {
     );
   }
 
-  Widget productDetails(
-      ProductAppResponse productAppResponse){
+  Widget productDetails(ProductAppResponse productAppResponse) {
     return Padding(
       padding: const EdgeInsets.all(halfPadding),
       child: Container(
@@ -114,5 +108,4 @@ class _ProductViewPageState extends State<ProductViewPage> {
               })),
     );
   }
-
 }

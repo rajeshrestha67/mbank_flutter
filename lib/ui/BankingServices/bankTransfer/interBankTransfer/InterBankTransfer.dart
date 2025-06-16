@@ -12,10 +12,8 @@ import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/Inter
 import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/IpsChargeResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
@@ -26,21 +24,20 @@ import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/bankList/repos
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/bloc/BankBloc.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/bloc/BankEvent.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/bloc/BankTransferState.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/model/AccountValidationPojo.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/model/BankTransferPojo.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/model/ChargeAndValidationPojo.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/model/IpsChargePojo.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/model/OtpRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/repository/BankRepository.dart';
 import 'package:mbank_app_flutter/ui/Login/authentication/otpVerificationView/OtpVerificationView.dart';
-
-import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/model/AccountValidationPojo.dart';
-
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_state.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
@@ -126,6 +123,7 @@ class _BankTransferViewState extends State<BankTransferView> {
   void initState() {
     super.initState();
     context.read<BankListBloc>().add(BankListFetch(isCoop: false));
+    context.read<CustomerDetailBloc>().add(FetchCustomerDetailFromDBEvent());
 
     if (widget.qPayMerchantDetails != null) {
       if (widget.qPayMerchantDetails != null) {
@@ -240,11 +238,11 @@ class _BankTransferViewState extends State<BankTransferView> {
   }
 
   BlocListener bankListBloc() {
-    return BlocListener<BankListBloc, ApiResponseState>(
+    return BlocListener<BankListBloc, GlobalApiResponseState>(
       listener: (context, state) {
-        if (state.status == Status.loading) {
+        if (state.status == GlobalApiStatus.loading) {
           const Center(child: CircularProgressIndicator());
-        } else if (state.status == Status.completed) {
+        } else if (state.status == GlobalApiStatus.completed) {
           List<BankDetails> bankList = state.data ?? [];
           if (widget.qPayMerchantDetails != null) {
             var bankName = widget.qPayMerchantDetails?.accountDetails?.bankName ?? "";
@@ -258,8 +256,8 @@ class _BankTransferViewState extends State<BankTransferView> {
               }
             }
           }
-        } else if (state.status == Status.error) {
-          ErrorHandler.handleError(state.exception);
+        } else if (state.status == GlobalApiStatus.error) {
+          ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
         }
       },
     );

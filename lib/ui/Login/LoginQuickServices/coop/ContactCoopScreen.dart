@@ -1,10 +1,9 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/repository/CoopRepository.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/bloc/CoopContactBloc.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/widgets/ContactCoopView.dart';
+
 import 'bloc/CoopContactEvent.dart';
 
 class CoopContactScreen extends StatelessWidget {
@@ -20,7 +19,7 @@ class CoopContactScreen extends StatelessWidget {
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider<GetCoopContactBloc>(
+          BlocProvider<CoopContactBloc>(
             create: (context) => CoopContactBloc(
               coopRepository: context.read<CoopRepository>(),
             )..add(CoopContactDetailEvent()),

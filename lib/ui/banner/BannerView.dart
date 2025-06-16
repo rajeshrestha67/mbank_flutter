@@ -6,7 +6,7 @@ import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/ui/banner/BannerItemView.dart';
 
 import '../../configs/Dimens.dart';
-import '../../network/base/ApiResponseState.dart';
+import '../../network/base/GlobalApiResponseState.dart';
 import '../../network/repository/BankBannerRepository.dart';
 import 'bloc/BannerBloc.dart';
 import 'bloc/BannerEvent.dart';
@@ -36,17 +36,14 @@ class _BannerViewState extends State<BannerView> {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider<BankBannerRepository>(
-            create: (context) => BankBannerRepository()),
+        RepositoryProvider<BankBannerRepository>(create: (context) => BankBannerRepository()),
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider<GeneralBannerBloc>(
+          BlocProvider<BannerBloc>(
             create: (context) => BannerBloc(
               bankBannerRepository: context.read<BankBannerRepository>(),
-            )..add(BannerFetchEvent(
-                bannerPojo: BannerPojo(
-                    bannerService: widget.bannerService, type: widget.type))),
+            )..add(BannerFetchEvent(bannerPojo: BannerPojo(bannerService: widget.bannerService, type: widget.type))),
           )
         ],
         child: banner(context),
@@ -57,9 +54,8 @@ class _BannerViewState extends State<BannerView> {
   Widget banner(BuildContext context) {
     return Column(
       children: [
-        BlocBuilder<GeneralBannerBloc, ApiResponseState>(
-            builder: (context, state) {
-          if (state.status == Status.completed) {
+        BlocBuilder<BannerBloc, GlobalApiResponseState>(builder: (context, state) {
+          if (state.status == GlobalApiStatus.completed) {
             return loadBanner(state.data);
           } else {
             return Container();
@@ -87,9 +83,7 @@ class _BannerViewState extends State<BannerView> {
                   aspectRatio: 1.0,
                 ),
                 //carouselController: CarouselController(),
-                items: bannerDetailList
-                    .map((item) => BannerItemView(detail: item))
-                    .toList()),
+                items: bannerDetailList.map((item) => BannerItemView(detail: item)).toList()),
           )),
     );
   }

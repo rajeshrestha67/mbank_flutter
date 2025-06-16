@@ -6,10 +6,8 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/bankTransferResponse/BankListApiResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
-import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
-import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
-import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/bankList/BankListItem.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/bankList/bloc/BankListBloc.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/bankList/bloc/BankListEvent.dart';
@@ -76,10 +74,7 @@ class _BankListPageState extends State<BankListPage> {
               titleName: localizations.selectBank,
             ),
             Padding(
-              padding: const EdgeInsets.only(
-                  left: halfPadding,
-                  right: halfPadding,
-                  top: curvedToolbarBottomMargin),
+              padding: const EdgeInsets.only(left: halfPadding, right: halfPadding, top: curvedToolbarBottomMargin),
               child: Card(
                 color: Palette.white,
                 child: bankList(),
@@ -92,16 +87,16 @@ class _BankListPageState extends State<BankListPage> {
   }
 
   Widget bankList() {
-    return BlocConsumer<BankListBloc, ApiResponseState>(
+    return BlocConsumer<BankListBloc, GlobalApiResponseState>(
       listener: (context, state) {
-        if (state.status == Status.loading) {
+        if (state.status == GlobalApiStatus.loading) {
           const Center(child: CircularProgressIndicator());
-        } else if (state.status == Status.error) {
-          ErrorHandler.handleError(state.exception);
+        } else if (state.status == GlobalApiStatus.error) {
+          ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
         }
       },
       builder: (context, state) {
-        if (state.status == Status.completed) {
+        if (state.status == GlobalApiStatus.completed) {
           List<BankDetails> bankList = state.data ?? [];
           return loadBankList(bankList);
         }
@@ -143,13 +138,11 @@ class _BankListPageState extends State<BankListPage> {
               fontFamily: Strings.fontFamily,
             ),
             enabledBorder: OutlineInputBorder(
-              borderSide: const BorderSide(
-                  color: Palette.editTextStrokeColor, width: 0.6),
+              borderSide: const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
               borderRadius: BorderRadius.circular(textFieldRadius),
             ),
             focusedBorder: OutlineInputBorder(
-              borderSide: const BorderSide(
-                  color: Palette.editTextStrokeColor, width: 0.6),
+              borderSide: const BorderSide(color: Palette.editTextStrokeColor, width: 0.6),
               borderRadius: BorderRadius.circular(30.0),
             ),
             contentPadding: const EdgeInsets.all(0.0),

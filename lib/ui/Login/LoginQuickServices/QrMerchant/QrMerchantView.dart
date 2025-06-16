@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LoginQuickServices/QrMerchantResponse/QrMerchantListDetails.dart';
 import 'package:mbank_app_flutter/network/apiResponse/LoginQuickServices/QrMerchantResponse/QrMerchantListResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/QrMerchant/Repository/QrMerchantRepository.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/QrMerchant/bloc/QrMerchantViewBloc.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/QrMerchant/bloc/QrMerchantViewBlocEvent.dart';
@@ -93,10 +93,10 @@ class _QrMerchantViewsState extends State<QrMerchantViews> {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.all(extraSmallPadding),
-                  child: BlocListener<QrMerchantBloc, ApiResponseState>(
+                  child: BlocListener<QrMerchantBloc, GlobalApiResponseState>(
                     listener: (context, state) {
-                      if (state.status == Status.loading) {
-                      } else if (state.status == Status.completed) {
+                      if (state.status == GlobalApiStatus.loading) {
+                      } else if (state.status == GlobalApiStatus.completed) {
                         final qrMerchantResponse = state.data as QrMerchantListResponse;
                         setState(() {
                           qrMerhchantList.addAll(qrMerchantResponse.details ?? []);
@@ -107,7 +107,7 @@ class _QrMerchantViewsState extends State<QrMerchantViews> {
                             _hasMoreData = false;
                           }
                         });
-                      } else if (state.status == Status.error) {
+                      } else if (state.status == GlobalApiStatus.error) {
                       }
                     },
                     child: merchantView(),

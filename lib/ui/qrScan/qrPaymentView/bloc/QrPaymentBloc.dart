@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/apiResponse/OtpRequestResponse/OtpRequestResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
@@ -15,6 +16,7 @@ class QrPaymentBloc extends Bloc<QrPaymentEvent, GlobalApiResponseState> {
   QrPaymentBloc({required this.repository}) : super(const InitialState()) {
     on<QrETellerPaymentEvent>(qrETellerPayment);
     on<QrPaymentDetailsFetchEvent>(fetchQPayMerchantDetails);
+    on<CheckOtpRequiredEvent>(checkOtpRequired);
   }
 
   qrETellerPayment(QrETellerPaymentEvent event, Emitter<GlobalApiResponseState> emitter) async {
@@ -28,6 +30,7 @@ class QrPaymentBloc extends Bloc<QrPaymentEvent, GlobalApiResponseState> {
       'accountNumber': event.qrETellerPaymentPojo.accountNumber,
       'amount': event.qrETellerPaymentPojo.amount,
       'remarks': event.qrETellerPaymentPojo.remarks,
+      'otp': event.qrETellerPaymentPojo.otp
     };
 
     try {
@@ -57,6 +60,28 @@ class QrPaymentBloc extends Bloc<QrPaymentEvent, GlobalApiResponseState> {
       });
     } on AppException catch (e) {
       emitter(ApiErrorState(exception: e));
+    }
+  }
+
+
+  void checkOtpRequired(CheckOtpRequiredEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    emitter(const ApiLoadingState());
+    var params = {
+      "serviceInfoType": event.otpRequestPojo.serviceInfo,
+      "associatedId": event.otpRequestPojo.associatedID,
+      "amount": event.otpRequestPojo.amount,
+      "coop": event.otpRequestPojo.isCoop
+    };
+
+    try {
+      ApiResult<OtpRequestResponse> otpRequestResponse = await repository.isOtpRequired(params);
+      otpRequestResponse.when(success: (OtpRequestResponse response) async {
+        emitter(QPayCheckOtpSuccessState<OtpRequestResponse>(data: response));
+      }, failure: (AppException ex) {
+        emitter(ApiErrorState(exception: ex));
+      });
+    } on AppException catch (ex) {
+      emitter(ApiErrorState(exception: ex));
     }
   }
 }

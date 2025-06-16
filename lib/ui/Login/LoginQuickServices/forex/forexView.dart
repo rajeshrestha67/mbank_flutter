@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/ForexResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/ForexRepository.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+
 import 'bloc/forex_bloc.dart';
 
 class ForexView extends StatefulWidget {
@@ -57,13 +58,13 @@ class _ForexViewPageState extends State<ForexViewPage> {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.all(halfPadding),
-                  child: BlocBuilder<ForexBloc, ApiResponseState>(
+                  child: BlocBuilder<ForexBloc, GlobalApiResponseState>(
                     builder: (context, state) {
-                      if (state.status == Status.loading) {
+                      if (state.status == GlobalApiStatus.loading) {
                         return const Center(child: CircularProgressIndicator());
-                      } else if (state.status == Status.completed) {
+                      } else if (state.status == GlobalApiStatus.completed) {
                         return forexDetails(state.data);
-                      } else if (state.status == Status.error) {
+                      } else if (state.status == GlobalApiStatus.error) {
                         return Text("Oops! ${state.message}");
                       }
                       return Container(); // Fallback if no condition matches

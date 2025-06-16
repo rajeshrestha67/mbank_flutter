@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CoopContactResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/bloc/CoopContactBloc.dart';
@@ -22,14 +22,14 @@ class _ContactCoopViewState extends State<ContactCoopView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.primary,
-      body: BlocBuilder<GetCoopContactBloc, ApiResponseState>(
+      body: BlocBuilder<CoopContactBloc, GlobalApiResponseState>(
         builder: (context, state) {
-          if (state.status == Status.loading) {
+          if (state.status == GlobalApiStatus.loading) {
             return const Center(child: CircularProgressIndicator());
-          } else if (state.status == Status.completed) {
+          } else if (state.status == GlobalApiStatus.completed) {
             AppLog.i("coop detail:", " ${jsonEncode(state.data)}");
             return coopContactDetails(state.data, context);
-          } else if (state.status == Status.error) {
+          } else if (state.status == GlobalApiStatus.error) {
             return Text("Oops! ${state.message}");
           }
 

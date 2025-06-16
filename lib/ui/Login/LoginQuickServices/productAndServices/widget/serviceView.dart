@@ -3,10 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/apiResponse/productResponse/serviceAppResponse/ServiceAppResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/ProductAndServiceRepository.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/productAndServices/bloc/productAndServiceBloc.dart';
-
 
 class ServiceView extends StatefulWidget {
   const ServiceView({super.key});
@@ -28,10 +27,8 @@ class _ServiceViewState extends State<ServiceView> {
         providers: [
           BlocProvider<ProductAndServicesBloc>(
               create: (context) => ProductAndServicesBloc(
-                productAndServicesRepository:
-                context.read<ProductAndServicesRepository>(),
-              )
-          ),
+                    productAndServicesRepository: context.read<ProductAndServicesRepository>(),
+                  )),
         ],
         child: const ServiceViewPage(),
       ),
@@ -43,12 +40,10 @@ class ServiceViewPage extends StatefulWidget {
   const ServiceViewPage({super.key});
 
   @override
-  State<ServiceViewPage> createState() =>
-      _ServiceViewPageState();
+  State<ServiceViewPage> createState() => _ServiceViewPageState();
 }
 
 class _ServiceViewPageState extends State<ServiceViewPage> {
-
   @override
   void initState() {
     // TODO: implement initState
@@ -58,17 +53,16 @@ class _ServiceViewPageState extends State<ServiceViewPage> {
 
   @override
   Widget build(BuildContext context) {
-    return   Padding(
+    return Padding(
       padding: const EdgeInsets.all(padding),
-      child: BlocBuilder<ProductAndServicesBloc, ApiResponseState>(
+      child: BlocBuilder<ProductAndServicesBloc, GlobalApiResponseState>(
         builder: (context, state) {
-          if (state.status == Status.loading) {
+          if (state.status == GlobalApiStatus.loading) {
             return const Center(child: CircularProgressIndicator());
-          } else if (state.status == Status.completed) {
+          } else if (state.status == GlobalApiStatus.completed) {
             return serviceDetails(state.data);
-          } else if (state.status == Status.error) {
-            return Text(
-                "Oops! Something Went Wrong ${state.message}");
+          } else if (state.status == GlobalApiStatus.error) {
+            return Text("Oops! Something Went Wrong ${state.message}");
           }
           return Container(); // Fallback if no condition matches
         },
@@ -76,8 +70,7 @@ class _ServiceViewPageState extends State<ServiceViewPage> {
     );
   }
 
-  Widget serviceDetails(
-      ServiceAppResponse serviceAppResponse) {
+  Widget serviceDetails(ServiceAppResponse serviceAppResponse) {
     return Padding(
       padding: const EdgeInsets.all(halfPadding),
       child: Container(

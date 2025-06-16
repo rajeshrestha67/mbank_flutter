@@ -4,7 +4,7 @@ import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OfferAndServicesResponse.dart';
-import 'package:mbank_app_flutter/network/base/ApiResponseState.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/OfferAndServicesRepository.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'bloc/offerAndServices_bloc.dart';
@@ -29,8 +29,7 @@ class _OfferAndServicesViewState extends State<OfferAndServicesView> {
         providers: [
           BlocProvider<OfferAndServicesBloc>(
             create: (context) => OfferAndServicesBloc(
-              offerAndServicesRepository:
-                  context.read<OfferAndServicesRepository>(),
+              offerAndServicesRepository: context.read<OfferAndServicesRepository>(),
             )..add(FetchOfferAndServicesDetails()),
           ),
         ],
@@ -44,8 +43,7 @@ class OfferAndServicesViewPage extends StatefulWidget {
   const OfferAndServicesViewPage({super.key});
 
   @override
-  State<OfferAndServicesViewPage> createState() =>
-      _OfferAndServicesViewPageState();
+  State<OfferAndServicesViewPage> createState() => _OfferAndServicesViewPageState();
 }
 
 class _OfferAndServicesViewPageState extends State<OfferAndServicesViewPage> {
@@ -60,15 +58,14 @@ class _OfferAndServicesViewPageState extends State<OfferAndServicesViewPage> {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(padding),
-                child: BlocBuilder<OfferAndServicesBloc, ApiResponseState>(
+                child: BlocBuilder<OfferAndServicesBloc, GlobalApiResponseState>(
                   builder: (context, state) {
-                    if (state.status == Status.loading) {
+                    if (state.status == GlobalApiStatus.loading) {
                       return const Center(child: CircularProgressIndicator());
-                    } else if (state.status == Status.completed) {
+                    } else if (state.status == GlobalApiStatus.completed) {
                       return offerAndServicesDetails(state.data);
-                    } else if (state.status == Status.error) {
-                      return Text(
-                          "Oops! Something Went Wrong ${state.message}");
+                    } else if (state.status == GlobalApiStatus.error) {
+                      return Text("Oops! Something Went Wrong ${state.message}");
                     }
                     return Container(); // Fallback if no condition matches
                   },
@@ -81,8 +78,7 @@ class _OfferAndServicesViewPageState extends State<OfferAndServicesViewPage> {
     );
   }
 
-  Widget offerAndServicesDetails(
-      OfferAndServicesResponse offerAndServicesResponse) {
+  Widget offerAndServicesDetails(OfferAndServicesResponse offerAndServicesResponse) {
     return Padding(
       padding: const EdgeInsets.all(halfPadding),
       child: Container(

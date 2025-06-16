@@ -36,6 +36,7 @@ class CustomerDetails {
       this.unseenNotificationCount,
       this.idtype,
       this.idnumber,
+      this.isEtellerEnabled,
       this.registered,});
 
   CustomerDetails.fromJson(dynamic json) {
@@ -75,6 +76,7 @@ class CustomerDetails {
     unseenNotificationCount = json['unseenNotificationCount'];
     idtype = json['idtype'];
     idnumber = json['idnumber'];
+    isEtellerEnabled = json['isEtellerEnabled'];
     registered = json['registered'];
   }
   String? fullName;
@@ -109,6 +111,7 @@ class CustomerDetails {
   int? unseenNotificationCount;
   String? idtype;
   String? idnumber;
+  String? isEtellerEnabled;
   bool? registered;
 CustomerDetails copyWith({  String? fullName,
   String? addressOne,
@@ -141,6 +144,7 @@ CustomerDetails copyWith({  String? fullName,
   int? unseenNotificationCount,
   String? idtype,
   String? idnumber,
+  String? isEtellerEnabled,
   bool? registered,
 }) => CustomerDetails(  fullName: fullName ?? this.fullName,
   addressOne: addressOne ?? this.addressOne,
@@ -173,6 +177,7 @@ CustomerDetails copyWith({  String? fullName,
   unseenNotificationCount: unseenNotificationCount ?? this.unseenNotificationCount,
   idtype: idtype ?? this.idtype,
   idnumber: idnumber ?? this.idnumber,
+  isEtellerEnabled: isEtellerEnabled ?? this.isEtellerEnabled,
   registered: registered ?? this.registered,
 );
   Map<String, dynamic> toJson() {
@@ -210,6 +215,7 @@ CustomerDetails copyWith({  String? fullName,
     map['unseenNotificationCount'] = unseenNotificationCount;
     map['idtype'] = idtype;
     map['idnumber'] = idnumber;
+    map['isEtellerEnabled'] = isEtellerEnabled;
     map['registered'] = registered;
     return map;
   }

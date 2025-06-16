@@ -19,6 +19,12 @@ import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletInputView/LoadWalletInputView.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/Model/LoadWalletResponse.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/Model/LoadWalletResponseDetails.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/bloc/LoadWalletViewBloc.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/bloc/LoadWalletViewEvent.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/bloc/Repository/LoadWalletViewRepository.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/BankTransferView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/fundTransfer/FundTransferView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/InterBankTransfer.dart';
@@ -48,9 +54,8 @@ class _QrScannerViewState extends State<QrScannerView> {
       body: SafeArea(
         child: MultiRepositoryProvider(
           providers: [
-            RepositoryProvider<QrPaymentRepository>(
-              create: (context) => QrPaymentRepository(),
-            ),
+            RepositoryProvider<QrPaymentRepository>(create: (context) => QrPaymentRepository()),
+            RepositoryProvider<LoadWalletRespository>(create: (context) => LoadWalletRespository()),
           ],
           child: MultiBlocProvider(
             providers: [
@@ -58,6 +63,9 @@ class _QrScannerViewState extends State<QrScannerView> {
                 create: (context) => QrPaymentBloc(
                   repository: context.read<QrPaymentRepository>(),
                 ),
+              ),
+              BlocProvider<LoadWalletViewBloc>(
+                create: (context) => LoadWalletViewBloc(loadWalletRespository: context.read<LoadWalletRespository>()),
               ),
             ],
             child: const QrScanner(),
@@ -85,6 +93,8 @@ class _QrScannerState extends State<QrScanner> {
 
   bool isScanning = false;
   bool hasPermission = false;
+
+  QPayMerchantDetails? qPayMerchantDetails;
 
   @override
   void initState() {
@@ -123,23 +133,48 @@ class _QrScannerState extends State<QrScanner> {
   @override
   Widget build(BuildContext context) {
     localizations = AppLocalizations.of(context)!;
-    return BlocListener<QrPaymentBloc, GlobalApiResponseState>(
-      listener: (context, state) {
-        if (state.status == GlobalApiStatus.loading) {
-          LoadingDialog.show(context, key: UniqueKey());
-        } else if (state.status == GlobalApiStatus.completed) {
-          LoadingDialog.hide(context);
-          if (state is QPayDetailFetchApiSuccessState) {
-            QPayMerchantDetailResponse response = state.data;
-            handleResponse(response);
-          }
-        } else {
-          LoadingDialog.hide(context);
-          if (state.exception != null) {
-            ErrorHandler.handleError(state.exception!); // Handle error properly
-          }
-        }
-      },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<QrPaymentBloc, GlobalApiResponseState>(
+          listener: (context, state) {
+            if (state.status == GlobalApiStatus.loading) {
+              LoadingDialog.show(context, key: UniqueKey());
+            } else if (state.status == GlobalApiStatus.completed) {
+              LoadingDialog.hide(context);
+              if (state is QPayDetailFetchApiSuccessState) {
+                QPayMerchantDetailResponse response = state.data;
+                qPayMerchantDetails = response.qPayMerchantDetails;
+                handleResponse(response);
+              }
+            } else {
+              LoadingDialog.hide(context);
+              if (state.exception != null) {
+                ErrorHandler.handleError(state.exception!); // Handle error properly
+              }
+            }
+          },
+        ),
+        BlocListener<LoadWalletViewBloc, GlobalApiResponseState>(
+          listener: (context, state) {
+            if (state.status == GlobalApiStatus.loading) {
+            } else if (state.status == GlobalApiStatus.completed) {
+              final loadWalletResponse = state.data as LoadWalletResponse;
+              List<LoadWalletResponseDetails> walletList = loadWalletResponse.details ?? [];
+              for (var wallet in walletList) {
+                if (wallet.name?.toLowerCase() == qPayMerchantDetails?.walletType?.toLowerCase()) {
+                  navigateToPage(
+                      context,
+                      LoadWalletInputView(
+                        loadWalletResponseDetails: wallet,
+                        qPayMerchantDetails: qPayMerchantDetails,
+                      ));
+                  break;
+                }
+              }
+            } else if (state.status == GlobalApiStatus.error) {}
+          },
+        ),
+      ],
       child: Scaffold(
         body: SafeArea(
           child: hasPermission ? mainView() : const Center(child: Text("No camera access!")),
@@ -284,12 +319,15 @@ class _QrScannerState extends State<QrScanner> {
         String? decryptedData = decrypt(qrCodeResult!, AppConstants.clientId);
         AppLog.i(TAG, "decrypted data: $decryptedData");
         if (decryptedData != null) {
-          Toastutils.showToast("service: " + "ETeller");
           Map<String, dynamic> jsonMap = jsonDecode(decryptedData);
           QrPayload qrPayload = QrPayload.fromJson(jsonMap);
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => QrPaymentView(qrPayload: qrPayload)),
+            MaterialPageRoute(
+                builder: (_) => QrPaymentView(
+                      qrPayload: qrPayload,
+                      isEteller: true,
+                    )),
           ).then((_) {
             isScanning = false;
             controller.resumeCamera();
@@ -358,15 +396,14 @@ class _QrScannerState extends State<QrScanner> {
   }
 
   void handleResponse(QPayMerchantDetailResponse response) {
-    Toastutils.showToast("got response");
     if (response.qPayMerchantDetails != null) {
       QPayMerchantDetails qPayMerchantDetails = response.qPayMerchantDetails!;
       if (qPayMerchantDetails.bankTransfer != null && qPayMerchantDetails.bankTransfer!) {
-        navigateToPage(context, InterBankTransfer(qPayMerchantDetails:qPayMerchantDetails ));
+        navigateToPage(context, InterBankTransfer(qPayMerchantDetails: qPayMerchantDetails));
       } else if (qPayMerchantDetails.internalFundTransfer != null && qPayMerchantDetails.internalFundTransfer!) {
         navigateToPage(context, FundTransferView(qPayMerchantDetails: qPayMerchantDetails));
       } else if (qPayMerchantDetails.loadWallet != null && qPayMerchantDetails.loadWallet!) {
-        Toastutils.showToast("service: " + "Load wallet");
+        context.read<LoadWalletViewBloc>().add(FetchLoadWalletEvent());
       } else {
         Toastutils.showToast("service: " + "Fone Pay");
       }

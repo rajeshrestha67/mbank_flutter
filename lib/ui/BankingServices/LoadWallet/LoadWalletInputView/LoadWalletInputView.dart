@@ -22,15 +22,16 @@ import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dar
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
+import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/response/QPayMerchantDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LoadWalletInputView extends StatefulWidget {
   final LoadWalletResponseDetails loadWalletResponseDetails;
-  const LoadWalletInputView({Key? key, required this.loadWalletResponseDetails}) :
-super(key:
-  key);
+  QPayMerchantDetails? qPayMerchantDetails;
+
+  LoadWalletInputView({Key? key, required this.loadWalletResponseDetails, this.qPayMerchantDetails}) : super(key: key);
 
   @override
   State<LoadWalletInputView> createState() => _LoadWalletInputViewState();
@@ -38,6 +39,7 @@ super(key:
 
 class _LoadWalletInputViewState extends State<LoadWalletInputView> {
   late LoadWalletResponseDetails loadWalletDetails;
+
   @override
   void initState() {
     super.initState();
@@ -61,15 +63,21 @@ class _LoadWalletInputViewState extends State<LoadWalletInputView> {
                   ),
                 ),
               ],
-              child: LoadWalletSetupView(loadWalletDetails: loadWalletDetails,),
+              child: LoadWalletSetupView(
+                loadWalletDetails: loadWalletDetails,
+                qPayMerchantDetails: widget.qPayMerchantDetails,
+              ),
             )),
       ),
     );
   }
 }
+
 class LoadWalletSetupView extends StatefulWidget {
   final LoadWalletResponseDetails loadWalletDetails;
-  const LoadWalletSetupView({Key? key, required this.loadWalletDetails}) : super(key: key);
+  QPayMerchantDetails? qPayMerchantDetails;
+
+  LoadWalletSetupView({Key? key, required this.loadWalletDetails, this.qPayMerchantDetails}) : super(key: key);
 
   @override
   State<LoadWalletSetupView> createState() => _LoadWalletSetupViewState();
@@ -86,8 +94,7 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
   final amountKey = GlobalKey<FormFieldState>();
   final remarksKey = GlobalKey<FormFieldState>();
 
-  TextEditingController walletNumberController =
-  TextEditingController();
+  TextEditingController walletNumberController = TextEditingController();
   TextEditingController amountController = TextEditingController();
   TextEditingController remarksController = TextEditingController();
 
@@ -97,70 +104,65 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
   late DefaultResponse validationResponse;
 
   @override
-
   void initState() {
     super.initState();
     loadWalletDetails = widget.loadWalletDetails;
+    if (widget.qPayMerchantDetails != null && widget.qPayMerchantDetails?.walletId != null) {
+      walletNumberController.text = widget.qPayMerchantDetails?.walletId ?? "";
+    }
   }
 
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     localizations = AppLocalizations.of(context)!;
     return BlocListener<LoadWalletInputBloc, GlobalApiResponseState>(
-        listener: (context, state) {
-          if (state.status == GlobalApiStatus.loading) {
-            LoadingDialog.show(context, key: UniqueKey());
-          } else if (state.status == GlobalApiStatus.completed) {
-            LoadingDialog.hide(context);
-            // Ensure state.data is of type DefaultResponse for validation
-            if (state is ValidationApiSuccessState<DefaultResponse>) {
-              final responseData = state.data;
-              if (responseData != null) {
-                showConfirmView(responseData);
-                validationResponse = responseData;
-              }
-            }else if (state is PaymentApiSuccessState<DefaultResponse>) {
-              final responseData = state.data;
-              if (responseData != null) {
-                Navigator.push(context, MaterialPageRoute(builder: (context) {
-                  String message = responseData.message ?? "";
-                  String transId = responseData.details_TransactionIdentifier ?? "";
-                  Map<String, String> data = {
-                    'Transaction Id': transId,
-                    'Service Name': "${loadWalletDetails.name}",
-                    'Service To': walletNumberController.text.toString(),
-                    'Amount': amountController.text.toString(),
-                    'Remarks': remarksController.text.toString()
-                  };
-                  return TransactionSuccessView(
-                    data: data,
-                    transactionId: transId,
-                    message: message,
-                  );
-                }));
-              }
+      listener: (context, state) {
+        if (state.status == GlobalApiStatus.loading) {
+          LoadingDialog.show(context, key: UniqueKey());
+        } else if (state.status == GlobalApiStatus.completed) {
+          LoadingDialog.hide(context);
+          // Ensure state.data is of type DefaultResponse for validation
+          if (state is ValidationApiSuccessState<DefaultResponse>) {
+            final responseData = state.data;
+            if (responseData != null) {
+              showConfirmView(responseData);
+              validationResponse = responseData;
             }
-            } else {
-            LoadingDialog.hide(context);
-            if (state.exception != null) {
-              ErrorHandler.handleError(state.exception!); // Handle error properly
+          } else if (state is PaymentApiSuccessState<DefaultResponse>) {
+            final responseData = state.data;
+            if (responseData != null) {
+              Navigator.push(context, MaterialPageRoute(builder: (context) {
+                String message = responseData.message ?? "";
+                String transId = responseData.details_TransactionIdentifier ?? "";
+                Map<String, String> data = {'Transaction Id': transId, 'Service Name': "${loadWalletDetails.name}", 'Service To': walletNumberController.text.toString(), 'Amount': amountController.text.toString(), 'Remarks': remarksController.text.toString()};
+                return TransactionSuccessView(
+                  data: data,
+                  transactionId: transId,
+                  message: message,
+                );
+              }));
             }
           }
-        },
+        } else {
+          LoadingDialog.hide(context);
+          if (state.exception != null) {
+            ErrorHandler.handleError(state.exception!); // Handle error properly
+          }
+        }
+      },
       child: formView(),
     );
   }
-  Widget formView(){
+
+  Widget formView() {
     return Stack(
       children: [
         CurvedToolBar(titleName: loadWalletDetails.name),
         Padding(
-          padding:
-          const EdgeInsets.only(top: curvedToolbarBottomMargin),
+          padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Padding(
             padding: const EdgeInsets.all(halfPadding),
             child: Card(
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(cardRadius)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
               child: Padding(
                 padding: const EdgeInsets.all(padding),
                 child: SingleChildScrollView(child: inputFormView()),
@@ -171,6 +173,7 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
       ],
     );
   }
+
   Widget inputFormView() {
     return Form(
       key: formKey,
@@ -192,36 +195,28 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
       ),
     );
   }
+
   Widget proceedBtn() {
     return AppButton(
-        text: localizations.proceed,
-        onPressed: () {
-          if (validateData()) {
-            context.read<LoadWalletInputBloc>().add(
-              LoadWalletInputValidationRequest(
-                walletNumber: walletNumberController.text.toString(),
-                amount: amountController.text.toString(),
-                walletId: (loadWalletDetails.id ?? 0).toString(),
-                remarks: remarksController.text.toString(),
-              ),
-            );
-          }
-        },
+      text: localizations.proceed,
+      onPressed: () {
+        if (validateData()) {
+          context.read<LoadWalletInputBloc>().add(
+                LoadWalletInputValidationRequest(
+                  walletNumber: walletNumberController.text.toString(),
+                  amount: amountController.text.toString(),
+                  walletId: (loadWalletDetails.id ?? 0).toString(),
+                  remarks: remarksController.text.toString(),
+                ),
+              );
+        }
+      },
       // ),
     );
   }
 
   void showConfirmView(DefaultResponse validationResponse) {
-    Map<String, String> data = {
-      "Service Name": loadWalletDetails.name ?? "",
-      "Account Number": selectedAccount.accountNumber ?? "",
-      "Amount":"${localizations.currency} ${amountController.text.toString()}",
-      if (validationResponse.detail_CustomerName != null && validationResponse
-          .detail_CustomerName!.isNotEmpty)
-        "Customer Name": validationResponse.detail_CustomerName ?? "",
-      "Customer Id": walletNumberController.text.toString(),
-      "Remarks": remarksController.text.toString()
-    };
+    Map<String, String> data = {"Service Name": loadWalletDetails.name ?? "", "Account Number": selectedAccount.accountNumber ?? "", "Amount": "${localizations.currency} ${amountController.text.toString()}", if (validationResponse.detail_CustomerName != null && validationResponse.detail_CustomerName!.isNotEmpty) "Customer Name": validationResponse.detail_CustomerName ?? "", "Customer Id": walletNumberController.text.toString(), "Remarks": remarksController.text.toString()};
 
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return ConfirmView(
@@ -233,29 +228,28 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
       );
     }));
   }
+
   void proceedToAuthorization(bool confirmed) {
     if (confirmed) {
       Navigator.push(
         context,
-        MaterialPageRoute(
-            builder: (context) =>
-                PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
+        MaterialPageRoute(builder: (context) => PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
       );
     }
   }
+
   void mPinAuthenticated(String mPin) {
     if (mPin.isNotEmpty) {
       context.read<LoadWalletInputBloc>().add(
-        LoadWalletInputPaymentRequest(
-          walletNumber: walletNumberController.text,
-          amount: amountController.text,
-          walletId: (loadWalletDetails.id ?? 0).toString(),
-          remarks: remarksController.text,
-          accountNumber: selectedAccount.accountNumber ?? "",
-          validationIdentifier: validationResponse
-              .detail_ValidationIdentifier ?? "",
-        ),
-      );
+            LoadWalletInputPaymentRequest(
+              walletNumber: walletNumberController.text,
+              amount: amountController.text,
+              walletId: (loadWalletDetails.id ?? 0).toString(),
+              remarks: remarksController.text,
+              accountNumber: selectedAccount.accountNumber ?? "",
+              validationIdentifier: validationResponse.detail_ValidationIdentifier ?? "",
+            ),
+          );
     }
   }
 
@@ -268,11 +262,10 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
     if (!formKey.currentState!.validate()) {
       return false;
     }
-    if (loadWalletDetails.descTwoFixedLength == true){
-      if (remarksController.text.toString().length > (loadWalletDetails
-          .descTwoMaxLength ?? 0)){
+    if (loadWalletDetails.descTwoFixedLength == true) {
+      if (remarksController.text.toString().length > (loadWalletDetails.descTwoMaxLength ?? 0)) {
         Toastutils.showToast("Remarks should be less than ${loadWalletDetails.descTwoMaxLength ?? 0} text.");
-          return false;
+        return false;
       }
     }
     if (amount != null) {
@@ -290,8 +283,8 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
         Toastutils.showToast("Amount cannot be greater than $maxAmount");
         return false;
       }
-      if (loadWalletDetails.name == "IMEPay"){
-        if (amount < 100){
+      if (loadWalletDetails.name == "IMEPay") {
+        if (amount < 100) {
           Toastutils.showToast("Cannot load amount less then 100}");
           return false;
         }
@@ -300,6 +293,7 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
 
     return true;
   }
+
   Widget walletNumberView() {
     return AppTextField(
       label: "Wallet Id",
@@ -316,6 +310,7 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
       },
     );
   }
+
   Widget amountView() {
     return AppTextField(
       label: localizations.amount,
@@ -333,6 +328,7 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
       onChanged: (value) {},
     );
   }
+
   Widget remarksField() {
     return AppTextField(
       label: localizations.remarks,
@@ -350,4 +346,3 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
     );
   }
 }
-
