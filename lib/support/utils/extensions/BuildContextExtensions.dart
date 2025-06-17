@@ -21,8 +21,12 @@ extension BuildContextExtensions on BuildContext{
   ScaffoldState get scaffold => Scaffold.of(this);
 
   ScaffoldMessengerState get scaffoldMessenger => ScaffoldMessenger.of(this);
+
 }
 
+extension ThemeModeExtension on BuildContext {
+  bool get isLightMode => Theme.of(this).brightness == Brightness.light;
+}
 
 extension ThemeColorExtensions on BuildContext {
 
@@ -30,6 +34,8 @@ extension ThemeColorExtensions on BuildContext {
   Color scheme
    */
   ColorScheme get colorScheme => Theme.of(this).colorScheme;
+
+
 
   Color get primaryColor => colorScheme.primary;
   Color get primaryContainerColor => colorScheme.onPrimaryContainer;

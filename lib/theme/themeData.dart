@@ -45,11 +45,10 @@ ThemeData darkTheme = ThemeData(
       primaryContainer: Palette.primaryColorDim,
       onSecondaryContainer: Colors.black54,
     ),
-    iconTheme: IconThemeData(
-      // color:  Color(0xffECDBBA),
+    iconTheme: const IconThemeData(
       color: Palette.iconColorDark,
     ),
-    textTheme: TextTheme(
+    textTheme: const TextTheme(
       bodySmall: TextStyle(color: Palette.textColorWhite),
       bodyMedium: TextStyle(color: Palette.textColorWhite),
       bodyLarge: TextStyle(color: Palette.textColorWhite),
