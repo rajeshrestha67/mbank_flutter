@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/banner/BannerView.dart';
 import 'package:mbank_app_flutter/ui/banner/footerBanner/FooterBannerView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
@@ -82,7 +83,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Container(
-        color: Theme.of(context).colorScheme.surface,
+        color: context.backgroundColor,
         child: Column(
           children: [
             Stack(

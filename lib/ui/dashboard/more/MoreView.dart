@@ -1,10 +1,17 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/RouteTransition/route_transition.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/amountLimit/AmountLimitView.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/contact_mbank/contact_mbank.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/ContactCoopScreen.dart';
@@ -12,6 +19,10 @@ import 'package:mbank_app_flutter/ui/MoreServices/beneficiary/SelectBeneficiaryV
 import 'package:mbank_app_flutter/ui/MoreServices/biometricSetup/BiometricSetupView.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/transactionHistoryView.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/change_mPin/change_mPin.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_state.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/widget/gesture_detector.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/modeSetting/mode_setting.dart';
 import '../../../configs/Dimens.dart';
@@ -39,23 +50,13 @@ class More extends StatelessWidget {
       body: SafeArea(
         child: MultiRepositoryProvider(
           providers: [
+            RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()),
             RepositoryProvider(create: (context) => AmountLimitRepository()),
-            RepositoryProvider<HomeRepository>(
-              create: (context) => HomeRepository(),
-            ),
           ],
           child: MultiBlocProvider(
             providers: [
-              /*BlocProvider<CustomerDetailBloc>(
-                create: (context) => HomeBloc(
-                  homeRepository: context.read<HomeRepository>(),
-                )..add(FetchUserDetail()),
-              ),*/
-              BlocProvider<AccountBloc>(
-                create: (context) => AccountBloc(
-                  accountRepository: context.read<AccountRepository>(),
-                ),
-              ),
+              BlocProvider<CustomerDetailBloc>(create: (context) => CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>()) /*..add(FetchCustomerDetailFromDBEvent())*/),
+              BlocProvider<AccountBloc>(create: (context) => AccountBloc(accountRepository: context.read<AccountRepository>())),
             ],
             child: const MorePage(),
           ),
@@ -88,83 +89,89 @@ class _MorePageState extends State<MorePage> {
   late AccountDetail selectedAccount;
   bool selectedAccountError = false;
 
-  late CustomerDetails customerDetails;
+  CustomerDetails? customerDetails;
   late LimitResponseDetail limitResponseDetail;
 
   @override
+  void initState() {
+    super.initState();
+    context.read<CustomerDetailBloc>().add(FetchCustomerDetailFromDBEvent());
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.vertical,
-      child: Column(
-        children: [
-          Stack(
+    return BlocListener<CustomerDetailBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        switch (state.status) {
+          case GlobalApiStatus.completed:
+            /*
+                fetch customer details from db
+                */
+            if (state is FetchCustomerDetailFromDbSuccessState) {
+              AppLog.i("MoreView", "customer details from db: ${jsonEncode(customerDetails)}");
+              setState(() {
+                customerDetails = state.data;
+              });
+            }
+
+            break;
+
+          case GlobalApiStatus.error:
+            ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+            break;
+
+          default:
+        }
+      },
+      child: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        child: Container(
+          color: context.backgroundColor,
+          width: MediaQuery.of(context).size.width,
+          child: Column(
             children: [
-              SizedBox(
-                height: 300,
-                child: ClipPath(
-                  clipper: BottomCircularClipper(),
-                  child: CustomPaint(
-                    painter: AbstractBackgroundPainter(),
-                    child: const Column(
-                      children: [
-                        BankBannerView(),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              moreView(),
+              userDetail(),
+              basicInformation(),
+              securitySetting(),
+              generalSetting(),
+              others(),
+              const SizedBox(height: 100),
             ],
           ),
-        ],
+        ),
       ),
     );
   }
 
-  Widget moreView() {
-    return Stack(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 100),
-          child: Container(
-            width: MediaQuery.of(context).size.width,
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(40.0),
-                topRight: Radius.circular(40.0),
-              ),
-              color: context.backgroundColor,
-            ),
-            child: Column(
-              children: [
-                _buildCustomerInformation(),
-                const SizedBox(height: 16),
-                const Divider(color: Colors.grey),
-                basicInformation(),
-                securitySetting(),
-                generalSetting(),
-                others(),
-                const SizedBox(height: 100),
-              ],
+  Widget userDetail() {
+    return Padding(
+      padding: const EdgeInsets.all(padding),
+      child: Row(
+        children: [
+          GestureDetector(
+            onTap: () {
+              Navigator.of(context).push(profileDetailViewRoute());
+            },
+            child: SizedBox(
+              child: ImageManager().loadUserImage('https://mf.b37mrtl.ru/rbthmedia/images/2023.01/article/63c54448fa390f007f458924.jpg',50),
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 65.0, left: 170),
-          child: Hero(
-            tag: 'Profile',
-            child: GestureDetector(
-              onTap: () {
-                Navigator.of(context).push(profileDetailViewRoute());
-              },
-              child: const CircleAvatar(
-                radius: 40,
-                backgroundImage: AssetImage('assets/images/profile_img.jpeg'),
+          const SizedBox(width: halfPadding),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                customerDetails?.fullName ?? "",
+                style: largeTextStyle(context.regularTextColor, true),
               ),
-            ),
-          ),
-        ),
-      ],
+              Text(
+                customerDetails?.mobileNumber ?? "",
+                style: semiMediumTextStyle(context.regularTextColor, false),
+              ),
+            ],
+          )
+        ],
+      ),
     );
   }
 
@@ -175,7 +182,7 @@ class _MorePageState extends State<MorePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Information's",
+            "User's Information",
             style: mediumTextStyleForHeading(context.regularTextColor),
           ),
           Container(
@@ -467,26 +474,6 @@ class _MorePageState extends State<MorePage> {
     );
   }
 
-  Widget _buildCustomerInformation() {
-    /* return BlocBuilder<CustomerDetailBloc, ApiResponseState>(
-      builder: (context, state) {
-        if (state.status == Status.loading) {
-          return const Center(child: CircularProgressIndicator());
-          // return Container();
-        } else if (state.status == Status.completed) {
-          return personalInformation(state.data);
-        } else if (state.status == Status.error) {
-          return const Text("There is an error in fetching account details");
-        } else {
-          return Container();
-        }
-      },
-    );*/
-    return Container(
-      child: Text("build customer Info"),
-    );
-  }
-
   Widget personalInformation(CustomerDetails userDetails) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -500,10 +487,7 @@ class _MorePageState extends State<MorePage> {
                 text: TextSpan(
                   style: regularTextStyle(Palette.primaryColor, false),
                   children: <TextSpan>[
-                    TextSpan(
-                        text: userDetails.fullName,
-                        // text: "Luis Shrestha",
-                        style: regularTextStyleWithOutColorAndLargerText(true)),
+                    TextSpan(text: userDetails.fullName, style: regularTextStyleWithOutColorAndLargerText(true)),
                   ],
                 ),
               ),

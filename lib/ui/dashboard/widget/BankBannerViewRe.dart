@@ -41,8 +41,7 @@ Widget bannerParentView(BuildContext context) {
             Navigator.of(context).push(MaterialPageRoute(builder: (context) => ProfileDetailsView(titleName: "Account Info")));
           },
           child: SizedBox(
-            height: 35,
-            child: ImageManager().loadUserImage('https://mf.b37mrtl.ru/rbthmedia/images/2023.01/article/63c54448fa390f007f458924.jpg'),
+            child: ImageManager().loadUserImage('https://mf.b37mrtl.ru/rbthmedia/images/2023.01/article/63c54448fa390f007f458924.jpg', 30),
           ),
         ),
       ),

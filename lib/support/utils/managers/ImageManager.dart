@@ -33,22 +33,25 @@ class ImageManager {
         ));
   }
 
-  Widget loadUserImage(String url) {
+  Widget loadUserImage(String url, double radius) {
+
+    double innerRadius = radius - 2;
+    double rad = radius + 15;
     return CircleAvatar(
       backgroundColor: Palette.white,
-      radius: 25,
+      radius: radius,
       child: CircleAvatar(
-        radius: 23,
+        radius: innerRadius,
         child: CachedNetworkImage(
           imageUrl: url,
           placeholder: (context, url) => const CupertinoActivityIndicator(),
           imageBuilder: (context, image) => CircleAvatar(
             backgroundImage: image,
-            radius: 40,
+            radius: rad,
           ),
           errorWidget: (context, url, error) => CircleAvatar(
             backgroundColor: Colors.grey,
-            radius: 40,
+            radius: rad,
             child: Image.asset(
               'assets/icons/ic_user_placeholder_colored.png',
             ),

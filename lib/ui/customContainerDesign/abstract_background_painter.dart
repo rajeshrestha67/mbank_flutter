@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 
 class AbstractBackgroundPainter extends CustomPainter {
+
   @override
   void paint(Canvas canvas, Size size) {
     Paint paint = Paint();

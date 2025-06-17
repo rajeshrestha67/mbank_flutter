@@ -70,9 +70,17 @@ class _MobileTopUpViewState extends State<MobileTopUpView> {
     return Scaffold(
         body: SafeArea(
       child: MultiRepositoryProvider(
-        providers: [RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()), RepositoryProvider<MobileTopUpRepository>(create: (context) => MobileTopUpRepository()), RepositoryProvider<CashbackRepository>(create: (context) => CashbackRepository())],
+        providers: [
+          RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()),
+          RepositoryProvider<MobileTopUpRepository>(create: (context) => MobileTopUpRepository()),
+          RepositoryProvider<CashbackRepository>(create: (context) => CashbackRepository()),
+        ],
         child: MultiBlocProvider(
-          providers: [BlocProvider<TopUpBloc>(create: (context) => TopUpBloc(mobileTopUpRepository: context.read<MobileTopUpRepository>())), BlocProvider<CashbackBloc>(create: (context) => CashbackBloc(cashbackRepository: context.read<CashbackRepository>())), BlocProvider<CustomerDetailBloc>(create: (context) => CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>()) /*..add(FetchCustomerDetailFromDBEvent())*/)],
+          providers: [
+            BlocProvider<TopUpBloc>(create: (context) => TopUpBloc(mobileTopUpRepository: context.read<MobileTopUpRepository>())),
+            BlocProvider<CashbackBloc>(create: (context) => CashbackBloc(cashbackRepository: context.read<CashbackRepository>())),
+            BlocProvider<CustomerDetailBloc>(create: (context) => CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>()) /*..add(FetchCustomerDetailFromDBEvent())*/),
+          ],
           child: TopupPage(categoryDetails: categoryDetails),
         ),
       ),
