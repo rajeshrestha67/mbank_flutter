@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/chequeRequest/ChequeRequestView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/bank/model/BankingDetails.dart';
@@ -51,53 +52,57 @@ class _BankViewState extends State<BankView> {
   Widget build(BuildContext context) {
     return ScaffoldWrapper(
       body: SafeArea(
-      child: Container(
-        color: Theme.of(context).colorScheme.surface,
-        child: Column(
-          children: [
-            Expanded(
-              flex: 4,
-              child: Stack(
-                children: [
-                  SizedBox(
-                    height: 300,
-                    child: ClipPath(
-                      clipper: BottomCircularClipper(),
-                      child: CustomPaint(
-                        painter: AbstractBackgroundPainter(),
-                        child: const Column(
-                          children: [
-                            BankBannerView(),
-                          ],
+        child: Container(
+          color: context.backgroundColor,
+          child: Column(
+            children: [
+              Expanded(
+                flex: 4,
+                child: Stack(
+                  children: [
+                    SizedBox(
+                      height: 300,
+                      child: ClipPath(
+                        clipper: BottomCircularClipper(),
+                        child: CustomPaint(
+                          painter: AbstractBackgroundPainter(),
+                          child: const Column(
+                            children: [
+                              BankBannerView(),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(
-                      left: padding,
-                      top: 80,
-                      right: padding,
-                      bottom: 20,
-                    ),
-                    child: Container(
+                    Padding(
                       padding: const EdgeInsets.only(
                         left: padding,
-                        top: padding,
+                        top: 80,
                         right: padding,
-                        bottom: padding,
+                        bottom: 20,
                       ),
-                      height: double.infinity,
-                      decoration: getCircularEdgeWhiteBg(context),
-                      child: bankingDetailGridView(context),
+                      child: Container(
+                        padding: const EdgeInsets.only(
+                          left: padding,
+                          top: padding,
+                          right: padding,
+                          bottom: padding,
+                        ),
+                        height: double.infinity,
+                        decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.all(Radius.circular(12)),
+                          // color: Palette.white,
+                          color: context.surfaceColor,
+                        ),
+                        child: bankingDetailGridView(context),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
@@ -125,7 +130,7 @@ class _BankViewState extends State<BankView> {
                       width: 35,
                       height: 35,
                       // color: Palette.primaryColor,
-                      color: Theme.of(context).iconTheme.color,
+                      color: context.iconColor,
                     ),
                   ),
                 ),
@@ -138,8 +143,7 @@ class _BankViewState extends State<BankView> {
                 maxLines: 2,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  // color: Palette.textColor,
-                  color: Theme.of(context).textTheme.bodySmall!.color,
+                  color: context.regularTextColor,
                   fontSize: smallTextSize,
                   fontFamily: Strings.fontFamily,
                   fontWeight: FontWeight.normal,

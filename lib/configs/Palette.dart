@@ -8,7 +8,15 @@ class Palette {
   static Color accentColor = Color(0xffdd7643);
 
   // static const Color backgroundColor = Color(0xFFefefed);
-  static const Color backgroundColor = Color(0xFFffffff);
+  static const Color backgroundColor = Color(0xFFfafafa);
+  static const Color surfaceColor = Color(0xFFffffff);
+  static const Color onSurfaceColor = Color(0xFF333333);
+
+  static const Color backgroundColorDark = Color(0xFF212529);
+  static const Color surfaceColorDark = Color(0xFF2a2e32);
+  static const Color onSurfaceColorDark = Color(0xFF057415);
+
+
   static const Color ltGrey = Color(0xFFd3d3d3);
   static const Color liteGrey = Color(0xFFf3f3f3);
 
@@ -22,7 +30,7 @@ class Palette {
   static const Color grey = Color(0xFFaeaeae);
   static const Color boxShadowColor = Color(0xFFaeaeae);
 
-  static const Color textColor = Color(0xFF555555);
+  static const Color textColor = Color(0xFF333333);
   static const Color textColorBlack = Color(0xFF000000);
   static const Color textColorWhite = Color(0xFFFFFFFF);
   static const Color secondaryTextColor = Color(0xFF9d9d9d);

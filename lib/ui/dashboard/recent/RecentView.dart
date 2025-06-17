@@ -20,6 +20,7 @@ import 'package:mbank_app_flutter/ui/dashboard/recent/RecentDetailView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentItemView.dart';
 import 'package:mbank_app_flutter/ui/fileViewer/FilePdfView.dart';
 import 'package:mbank_app_flutter/ui/fileViewer/FileViewer.dart';
+import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
 import '../../../configs/Dimens.dart';
 import '../../customContainerDesign/abstract_background_painter.dart';
 import '../../customContainerDesign/bottom_circular_clipper.dart';
@@ -51,7 +52,7 @@ class RecentViewState extends State<RecentView> {
                 ),
               ),
             ],
-            child: RecentViews(),
+            child: const RecentViews(),
           ),
         ),
       ),
@@ -88,9 +89,7 @@ class _RecentViewsState extends State<RecentViews> {
   }
 
   void _onScroll() {
-    if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent &&
-        _transactionHistoryHasMore &&
-        !_isLoading) {
+    if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent && _transactionHistoryHasMore && !_isLoading) {
       setState(() {
         _isLoading = true;
         pageNumber++;
@@ -99,10 +98,10 @@ class _RecentViewsState extends State<RecentViews> {
     }
   }
 
+  @override
   Widget build(BuildContext context) {
     return Container(
-      // color: Palette.backgroundColor,
-      color: Theme.of(context).colorScheme.surface,
+      color: context.backgroundColor,
       height: double.infinity,
       child: Column(
         children: [
@@ -132,9 +131,10 @@ class _RecentViewsState extends State<RecentViews> {
                     bottom: 20,
                   ),
                   child: Container(
-                    // height: double.infinity,
-                    // height: MediaQuery.of(context).size.height,
-                    decoration: getCircularEdgeWhiteBg(context),
+                    decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.all(Radius.circular(containerRadius)),
+                      color: context.surfaceColor,
+                    ),
                     child: buildRecentHistory(),
                   ),
                 )
@@ -196,18 +196,20 @@ class _RecentViewsState extends State<RecentViews> {
   Widget listView() {
     return Padding(
       padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 20, bottom: 20),
-      child: ListView.builder(
-          controller: _scrollController,
-          itemCount: transactionHistory.length,
-          itemBuilder: (BuildContext context, int index) {
-            return GestureDetector(
-                onTap: () {
-                  showRecentTransactionDetailView(transactionHistory[index]);
-                },
-                child: RecentItemView(
-                  transactionDetails: transactionHistory[index],
-                ));
-          }),
+      child: (transactionHistory.isNotEmpty)
+          ? ListView.builder(
+              controller: _scrollController,
+              itemCount: transactionHistory.length,
+              itemBuilder: (BuildContext context, int index) {
+                return GestureDetector(
+                    onTap: () {
+                      showRecentTransactionDetailView(transactionHistory[index]);
+                    },
+                    child: RecentItemView(
+                      transactionDetails: transactionHistory[index],
+                    ));
+              })
+          : const NoDataFoundView(),
     );
   }
 
@@ -225,16 +227,16 @@ class _RecentViewsState extends State<RecentViews> {
                     url: transactionDetail.airlinesPdfUrl ?? "",
                     fileName: transactionDetail.service ?? "",
                   ));
-            }else if (isTicketStatus == true){
+            } else if (isTicketStatus == true) {
               navigateToPage(
                   context,
-                  FileViewer(transactionId: transactionDetail.transactionIdentifier ?? "",
-                uniqueIdentifier: transactionDetail.uniqueIdentifier,
-                isticketStatusEnabled: transactionDetail.ticketStatus,
+                  FileViewer(
+                    transactionId: transactionDetail.transactionIdentifier ?? "",
+                    uniqueIdentifier: transactionDetail.uniqueIdentifier,
+                    isticketStatusEnabled: transactionDetail.ticketStatus,
                     fileName: transactionDetail.service,
                   ));
-            }
-            else {
+            } else {
               navigateToPage(
                   context,
                   FileViewer(

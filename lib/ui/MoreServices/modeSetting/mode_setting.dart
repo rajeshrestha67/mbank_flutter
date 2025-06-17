@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/l10n/localizatoinBloc/localization_bloc.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 
@@ -32,6 +33,7 @@ class _ModeSettingViewState extends State<ModeSettingView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.backgroundColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -61,14 +63,12 @@ class _ModeSettingViewState extends State<ModeSettingView> {
   }
 
   Widget themeModeSetting() {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
-
     return Container(
       height: 160,
       width: MediaQuery.of(context).size.width,
       margin: const EdgeInsets.symmetric(vertical: margin),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onPrimaryContainer,
+        color: context.surfaceColor,
         borderRadius: BorderRadius.circular(20.0),
         boxShadow: const [
           BoxShadow(spreadRadius: 1, color: Colors.black26, blurRadius: 2)
@@ -82,7 +82,7 @@ class _ModeSettingViewState extends State<ModeSettingView> {
           children: [
             Text("Choose Theme Mode",
               style: TextStyle(
-                color: textColor!,
+                color: context.regularTextColor,
                 fontWeight: FontWeight.w600,
                 fontSize: 18,
               ),
@@ -146,14 +146,13 @@ class _ModeSettingViewState extends State<ModeSettingView> {
   }
 
   Widget languageSetting() {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
 
     return Container(
       height: 160,
       margin: const EdgeInsets.symmetric(vertical: 10.0), // Adjust as necessary
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onPrimaryContainer,
+        color: context.surfaceColor,
         borderRadius: BorderRadius.circular(20.0),
         boxShadow: const [
           BoxShadow(spreadRadius: 1, color: Colors.black26, blurRadius: 2)
@@ -167,7 +166,7 @@ class _ModeSettingViewState extends State<ModeSettingView> {
             Text(
               "Choose Language",
               style: TextStyle(
-                color: textColor!,
+                color: context.regularTextColor,
                 fontWeight: FontWeight.w600,
                 fontSize: 18,
               ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 
 class NoDataFoundView extends StatelessWidget {
   const NoDataFoundView({super.key});
@@ -8,17 +10,15 @@ class NoDataFoundView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Image(
             image: AssetImage("assets/images/noDataFound.png"),
-            width: 250,
+            width: 100,
           ),
           Text(
             AppLocalizations.of(context)!.noDataFound,
-            style: TextStyle(
-                fontWeight: FontWeight.w500,
-                fontSize: 28,
-                color: Theme.of(context).textTheme.bodyLarge!.color),
+            style: mediumTextStyle(context.regularTextColor, false),
           ),
         ],
       ),

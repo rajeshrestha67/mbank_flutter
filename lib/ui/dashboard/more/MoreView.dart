@@ -4,6 +4,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/RouteTransition/route_transition.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/amountLimit/AmountLimitView.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/contact_mbank/contact_mbank.dart';
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/ContactCoopScreen.dart';
@@ -132,24 +133,18 @@ class _MorePageState extends State<MorePage> {
                 topLeft: Radius.circular(40.0),
                 topRight: Radius.circular(40.0),
               ),
-              color: Theme.of(context).colorScheme.onPrimaryContainer,
+              color: context.backgroundColor,
             ),
             child: Column(
               children: [
                 _buildCustomerInformation(),
-                const SizedBox(
-                  height: 16,
-                ),
-                const Divider(
-                  color: Colors.grey,
-                ),
+                const SizedBox(height: 16),
+                const Divider(color: Colors.grey),
                 basicInformation(),
                 securitySetting(),
                 generalSetting(),
                 others(),
-                const SizedBox(
-                  height: 100,
-                ),
+                const SizedBox(height: 100),
               ],
             ),
           ),
@@ -174,7 +169,6 @@ class _MorePageState extends State<MorePage> {
   }
 
   Widget basicInformation() {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: mediumMarin),
       child: Column(
@@ -182,12 +176,12 @@ class _MorePageState extends State<MorePage> {
         children: [
           Text(
             "Information's",
-            style: mediumTextStyleForHeading(textColor!),
+            style: mediumTextStyleForHeading(context.regularTextColor),
           ),
           Container(
             margin: const EdgeInsets.symmetric(vertical: mediumMarin),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.secondary,
+              color: context.surfaceColor,
               borderRadius: BorderRadius.circular(8.0),
               boxShadow: const [
                 BoxShadow(
@@ -247,7 +241,6 @@ class _MorePageState extends State<MorePage> {
                   subTitle: 'See Your download history and download more',
                   onTap: () {},
                   iconColor: Theme.of(context).iconTheme.color,
-
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
               ],
@@ -259,7 +252,6 @@ class _MorePageState extends State<MorePage> {
   }
 
   Widget securitySetting() {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: mediumMarin),
       child: Column(
@@ -267,12 +259,12 @@ class _MorePageState extends State<MorePage> {
         children: [
           Text(
             "Security Settings",
-            style: mediumTextStyleForHeading(textColor!),
+            style: mediumTextStyleForHeading(context.regularTextColor),
           ),
           Container(
             margin: const EdgeInsets.symmetric(vertical: mediumMarin),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.secondary,
+              color: context.surfaceColor,
               borderRadius: BorderRadius.circular(8.0),
               boxShadow: const [
                 BoxShadow(
@@ -288,14 +280,11 @@ class _MorePageState extends State<MorePage> {
                 CustomGestureDetector(
                   icon: Icons.fingerprint,
                   title: "Setup Biometric",
-                  subTitle:
-                      'Setup your Fingerprint and face unlock while login',
+                  subTitle: 'Setup your Fingerprint and face unlock while login',
                   onTap: () {
-                    Navigator.of(context).push(
-                        customPageRouteBuilder(const BiometricSetupView()));
+                    Navigator.of(context).push(customPageRouteBuilder(const BiometricSetupView()));
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -306,11 +295,9 @@ class _MorePageState extends State<MorePage> {
                   title: "Change mPin",
                   subTitle: 'Change Your mPin',
                   onTap: () {
-                    Navigator.of(context)
-                        .push(customPageRouteBuilder(const ChangeMPin()));
+                    Navigator.of(context).push(customPageRouteBuilder(const ChangeMPin()));
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -321,11 +308,9 @@ class _MorePageState extends State<MorePage> {
                   title: "My limit",
                   subTitle: 'my limit',
                   onTap: () {
-                    Navigator.of(context)
-                        .push(customPageRouteBuilder(const AmountLimitView()));
+                    Navigator.of(context).push(customPageRouteBuilder(const AmountLimitView()));
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
               ],
@@ -337,7 +322,6 @@ class _MorePageState extends State<MorePage> {
   }
 
   Widget generalSetting() {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: mediumMarin),
       child: Column(
@@ -345,12 +329,12 @@ class _MorePageState extends State<MorePage> {
         children: [
           Text(
             "General Settings",
-            style: mediumTextStyleForHeading(textColor!),
+            style: mediumTextStyleForHeading(context.regularTextColor),
           ),
           Container(
             margin: const EdgeInsets.symmetric(vertical: mediumMarin),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.secondary,
+              color: context.surfaceColor,
               borderRadius: BorderRadius.circular(8.0),
               boxShadow: const [
                 BoxShadow(
@@ -366,8 +350,7 @@ class _MorePageState extends State<MorePage> {
                 CustomGestureDetector(
                   icon: Icons.settings_applications_rounded,
                   title: "Mode Settings",
-                  subTitle:
-                      'change theme to dark/light and language to \nenglish/nepali',
+                  subTitle: 'change theme to dark/light and language to \nenglish/nepali',
                   onTap: () {
                     Navigator.of(context).push(
                       customPageRouteBuilder(
@@ -376,7 +359,6 @@ class _MorePageState extends State<MorePage> {
                     );
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
               ],
@@ -388,7 +370,6 @@ class _MorePageState extends State<MorePage> {
   }
 
   Widget others() {
-    final textColor = Theme.of(context).textTheme.bodyLarge!.color;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: mediumMarin),
       child: Column(
@@ -396,12 +377,12 @@ class _MorePageState extends State<MorePage> {
         children: [
           Text(
             "Others",
-            style: mediumTextStyleForHeading(textColor!),
+            style: mediumTextStyleForHeading(context.regularTextColor),
           ),
           Container(
             margin: const EdgeInsets.symmetric(vertical: mediumMarin),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.secondary,
+              color: context.surfaceColor,
               borderRadius: BorderRadius.circular(8.0),
               boxShadow: const [
                 BoxShadow(
@@ -424,7 +405,6 @@ class _MorePageState extends State<MorePage> {
                     );
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -442,7 +422,6 @@ class _MorePageState extends State<MorePage> {
                     );
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -454,7 +433,6 @@ class _MorePageState extends State<MorePage> {
                   subTitle: '',
                   onTap: () {},
                   iconColor: Theme.of(context).iconTheme.color,
-
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -466,7 +444,6 @@ class _MorePageState extends State<MorePage> {
                   subTitle: '',
                   onTap: () {},
                   iconColor: Theme.of(context).iconTheme.color,
-
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
                 Divider(
@@ -480,7 +457,6 @@ class _MorePageState extends State<MorePage> {
                     _showLogoutDialog();
                   },
                   iconColor: Theme.of(context).iconTheme.color,
-
                   subtitleColor: Theme.of(context).textTheme.bodySmall?.color,
                 ),
               ],
@@ -492,7 +468,7 @@ class _MorePageState extends State<MorePage> {
   }
 
   Widget _buildCustomerInformation() {
-   /* return BlocBuilder<CustomerDetailBloc, ApiResponseState>(
+    /* return BlocBuilder<CustomerDetailBloc, ApiResponseState>(
       builder: (context, state) {
         if (state.status == Status.loading) {
           return const Center(child: CircularProgressIndicator());
@@ -506,7 +482,9 @@ class _MorePageState extends State<MorePage> {
         }
       },
     );*/
-    return Container(child: Text("build customer Info"),);
+    return Container(
+      child: Text("build customer Info"),
+    );
   }
 
   Widget personalInformation(CustomerDetails userDetails) {
@@ -514,8 +492,7 @@ class _MorePageState extends State<MorePage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Container(
-          padding:
-              const EdgeInsets.only(top: largePadding, left: mediumPadding),
+          padding: const EdgeInsets.only(top: largePadding, left: mediumPadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -553,8 +530,7 @@ class _MorePageState extends State<MorePage> {
     setState(() {
       selectedBeneficiary = beneficiary;
       isSelectBranch = true;
-      accountNumberController.text =
-          selectedBeneficiary.accountNumber.toString().substring(3);
+      accountNumberController.text = selectedBeneficiary.accountNumber.toString().substring(3);
       accountHolderController.text = selectedBeneficiary.name.toString();
       branchName = selectedBeneficiary.bankBranchName.toString();
     });

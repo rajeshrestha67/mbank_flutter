@@ -5,10 +5,15 @@ ThemeData lightTheme = ThemeData(
     brightness: Brightness.light,
     colorScheme: ColorScheme.light(
       primary: Palette.primaryColor,
-      onPrimaryContainer: Palette.white, // eg: background for parent container
-      surface: Palette.offWhite, //eg : for card or child container
+      onPrimaryContainer: Palette.white,
+      background: Palette.backgroundColor,
+      //for background color
+      surface: Palette.surfaceColor,
+      // for UI on top of background container like: container, card, bottom sheet,
+      onSurface: Palette.onSurfaceColor,
+      //for UI on top of surface view eg: text/icons
+      //eg : for card or child container
       secondary: Palette.ltGrey,
-
       onSecondaryContainer: Palette.iconBackground,
     ),
     iconTheme: IconThemeData(
@@ -30,15 +35,17 @@ ThemeData darkTheme = ThemeData(
       primary: Palette.primaryColorDark,
       //primary dark color
       onPrimaryContainer: Palette.primaryColorDarkDim,
+      background: Palette.backgroundColorDark,
       //eg: background for parent container
-      surface: const Color(0xFF1e1f22),
+      surface: Palette.surfaceColorDark,
+      onSurface: Palette.onSurfaceColorDark,
       //for card background color
       secondary: const Color(0xFF1e1f22),
 
       primaryContainer: Palette.primaryColorDim,
       onSecondaryContainer: Colors.black54,
     ),
-    iconTheme:  IconThemeData(
+    iconTheme: IconThemeData(
       // color:  Color(0xffECDBBA),
       color: Palette.iconColorDark,
     ),
@@ -51,5 +58,3 @@ ThemeData darkTheme = ThemeData(
     bottomAppBarTheme: BottomAppBarTheme(
       color: const Color(0xff02092C).withAlpha(255),
     ));
-
-
