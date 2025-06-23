@@ -570,15 +570,18 @@ class _LoginPageState extends State<LoginPage> {
                     child: Card(
                       elevation: 3,
                       shadowColor: context.shadowColor,
-                      color: context.onPrimaryColor,
+                      color: context.backgroundColor,
                       child: Center(
                         child: SizedBox(
-                          height: 32,
+                          height: 36,
                           child: category['icon'] != null
-                              ? Image.asset(
-                                  category['icon'],
-                                  color: context.iconColor,
-                                )
+                              ? Padding(
+                                padding: const EdgeInsets.all(4.0),
+                                child: Image.asset(
+                                    category['icon'],
+                                    color: context.iconColor,
+                                  ),
+                              )
                               : const Icon(Icons.error),
                         ),
                       ),

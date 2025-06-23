@@ -68,7 +68,7 @@ class _BankingServiceViewState extends State<BankingServiceView> {
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 12.0),
             decoration: BoxDecoration(
-              color: context.onPrimaryColor,
+              color: context.surfaceColor,
               borderRadius: const BorderRadius.all(Radius.circular(15)),
               boxShadow: [
                 BoxShadow(

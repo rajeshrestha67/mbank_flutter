@@ -6,24 +6,29 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
-import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CoopContactResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/ProfileImageResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
-import 'package:mbank_app_flutter/network/repository/CoopRepository.dart';
 import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/network/repository/ProfileRepository.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
-import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
-import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/bloc/CoopContactBloc.dart';
-import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/bloc/CoopContactEvent.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/AccountListItem.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/bloc/ProfileEvent.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/view/share/ShareView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
+import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
+
 import 'bloc/ProfileBloc.dart';
 
 class ProfileDetailsView extends StatefulWidget {
@@ -43,26 +48,14 @@ class _ProfileDetailsViewState extends State<ProfileDetailsView> {
       body: SafeArea(
         child: MultiRepositoryProvider(
             providers: [
-              RepositoryProvider<HomeRepository>(
-                create: (context) => HomeRepository(),
-              ),
-              RepositoryProvider<CoopRepository>(
-                create: (context) => CoopRepository(),
-              ),
-              RepositoryProvider<ProfileRepository>(
-                create: (context) => ProfileRepository(),
-              ),
+              RepositoryProvider<HomeRepository>(create: (context) => HomeRepository()),
+              RepositoryProvider<ProfileRepository>(create: (context) => ProfileRepository()),
+              RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()),
             ],
             child: MultiBlocProvider(
               providers: [
-                BlocProvider<CoopContactBloc>(
-                    create: (context) => CoopContactBloc(
-                          coopRepository: context.read<CoopRepository>(),
-                        )..add(CoopContactDetailEvent())),
-                BlocProvider<ProfileBloc>(
-                    create: (context) => ProfileBloc(
-                          profileRepository: context.read<ProfileRepository>(),
-                        )),
+                BlocProvider<ProfileBloc>(create: (context) => ProfileBloc(profileRepository: context.read<ProfileRepository>())),
+                BlocProvider<CustomerDetailBloc>(create: (context) => CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>()) /*..add(FetchCustomerDetailFromDBEvent())*/),
               ],
               child: ProfileDetailsViewPage(
                 titleName: widget.titleName,
@@ -100,901 +93,163 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
   String email = "";
   String webLink = "";
 
-  late CustomerDetails customerDetails;
+  CustomerDetails? customerDetails;
 
   late List<AccountDetail> accountDetails;
   late ProfileImageResponse profileImageResponse;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    setState(() {});
-  }
-
-  //Image Picker function to get image from gallery
-
-  Future getImageFromGallery() async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? imageFile = await picker.pickImage(source: ImageSource.gallery);
-    File file = File(imageFile!.path);
-
-    context.read<ProfileBloc>().add(ProfileImage(file));
-  }
-
-  //Image Picker function to get image from camera
-  Future getImageFromCamera() async {
-    var pickedImage = await picker.pickImage(source: ImageSource.camera);
-    setState(() {
-      if (pickedImage != null) {
-        // imagePath = pickedImage!.path;
-      }
-    });
-  }
-
-  void getExpandableView() async {
-    bool isExpandableView = await SharedPreferenceManager.getExpandableLayoutHideShowView();
-    setState(() {
-      if (isExpandableView) {
-        isPersonalDetail = false;
-        isMoreExpandable = true;
-        isLessExpandable = false;
-        SharedPreferenceManager.setExpandableLayoutHideShowView(false);
-      } else {
-        isPersonalDetail = true;
-        isMoreExpandable = false;
-        isLessExpandable = true;
-        SharedPreferenceManager.setExpandableLayoutHideShowView(true);
-        isPersonalDetail = true;
-        isMoreExpandable = false;
-        isLessExpandable = true;
-        username = customerDetails.fullName.toString();
-        mobileNumber = customerDetails.mobileNumber.toString();
-        address = customerDetails.addressOne.toString();
-        if (customerDetails.email != null) {
-          email = customerDetails.email.toString();
-        } else {
-          isEmail = false;
-        }
-      }
-    });
+    context.read<CustomerDetailBloc>().add(FetchCustomerDetailFromDBEvent());
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Palette.primaryColor.withOpacity(0.1),
-      child: Column(
-        children: [
-          AppToolbarView(titleName: widget.titleName),
-          Expanded(
-            /*child: BlocBuilder<CustomerDetailBloc, ApiResponseState>(
-              builder: (context, state) {
-                if (state.status == Status.loading) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
-                } else if (state.status == Status.completed) {
-                  return mainProfileView(state.data);
-                } else if (state.status == Status.error) {
-                  ErrorHandler.handleError(state.exception);
-                  return Container();
-                } else {
-                  return Container();
-                }
-              },
-            ),*/
-            child: Text("Customer data"),
-          ),
-        ],
-      ),
+    return BlocListener<CustomerDetailBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        if (state.status == GlobalApiStatus.loading) {
+          LoadingDialog.show(context, key: const ObjectKey(""));
+        } else if (state.status == GlobalApiStatus.completed) {
+          setState(() {
+            customerDetails = state.data;
+          });
+        } else if (state.status == GlobalApiStatus.error) {
+          ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+        }
+      },
+      child: mainProfileView(),
     );
   }
 
-  Widget mainProfileView(CustomerDetails userDetails) {
-    customerDetails = userDetails;
-    SharedPreferenceManager.setExpandableLayoutHideShowView(true);
+  Widget mainProfileView() {
+    TabController tabController = TabController(length: 2, vsync: this);
+    return Stack(
+      children: [
+        //CurvedToolBar(titleName: context.localizations.profile),
+        AppToolbarView(titleName: widget.titleName),
 
-    return Expanded(
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            profileDetailsView(),
-            tabLayoutView(),
-          ],
-        ),
-      ),
-      // ),
+        Padding(
+          padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
+          child: Column(
+            children: [
+              profileDetailsView(),
+              Material(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                child: TabBar(
+                  controller: tabController,
+                  labelColor: context.primaryColor,
+                  isScrollable: false,
+                  dividerHeight: 0.0,
+                  labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
+                  indicatorColor: context.primaryColor,
+                  indicatorSize: TabBarIndicatorSize.label,
+                  // unselectedLabelColor: Palette.grey,
+                  unselectedLabelColor: Theme.of(context).textTheme.bodyLarge!.color,
+                  labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  tabs: [
+                    Tab(text: AppLocalizations.of(context)!.accountList),
+                    Tab(text: "Share"),
+                  ],
+                ),
+              ),
+              Container(
+                child: Expanded(
+                  child: TabBarView(
+                    controller: tabController,
+                    children: [
+                      accountList(),
+                      ShareView(),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        )
+      ],
     );
   }
 
   Widget profileDetailsView() {
-    return BlocListener<ProfileBloc, GlobalApiResponseState>(
-      listener: (context, state) {
-        switch (state.status) {
-          case GlobalApiStatus.loading:
-            LoadingDialog.show(context, key: const ObjectKey("requesting topup.."));
-            break;
-          case GlobalApiStatus.completed:
-            LoadingDialog.hide(context);
-            profileImageResponse = state.data;
-            print("Success");
-            break;
-
-          case GlobalApiStatus.error:
-            LoadingDialog.hide(context);
-            ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
-            break;
-
-          default:
-            LoadingDialog.hide(context);
-        }
-      },
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Container(
-          margin: const EdgeInsets.only(top: 10.0, left: 20.0, right: 20.0, bottom: 10),
-          decoration: BoxDecoration(
-            // color: Palette.white,
-            color: Theme.of(context).colorScheme.secondary,
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(height: 20),
-              Stack(
-                alignment: Alignment.topRight,
-                children: [
-                  Container(
-                    width: MediaQuery.of(context).size.width,
-                    height: 100,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              // color: Palette.primaryColor,
-                              color: Theme.of(context).colorScheme.primary,
-                              width: 1,
-                            ),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Padding(
-                            padding: EdgeInsets.all(3.0),
-                            child: Hero(
-                              tag: 'Profile',
-                              child: CircleAvatar(
-                                radius: 100,
-                                backgroundImage: AssetImage('assets/images/profile_img.jpeg'),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          left: 200,
-                          top: 70,
-                          child: GestureDetector(
-                            onTap: showOptions,
-                            child: Container(
-                              width: 20,
-                              height: 20,
-                              decoration: BoxDecoration(
-                                  borderRadius: const BorderRadius.all(Radius.circular(8)),
-                                  // color: Palette.white,
-                                  color: Theme.of(context).colorScheme.onBackground,
-                                  border: Border.all(
-                                    color: Palette.primaryColor,
-                                    // color: Theme.of(context).iconTheme.color,
-                                    width: 1.5,
-                                  )),
-                              child: Center(
-                                child: Icon(
-                                  Icons.add,
-                                  color: Palette.primaryColor,
-                                  size: 15,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(padding),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.qr_code_sharp,
-                          size: 15,
-                          color: Theme.of(context).iconTheme.color,
-                        ),
-                        const SizedBox(
-                          width: 4,
-                        ),
-                        Text(
-                          Strings.showQr,
-                          // style: TextStyle(fontSize: 12),
-                          style: TextStyle(
-                            color: Theme.of(context).textTheme.bodySmall!.color,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              Column(
-                children: [
-                  SizedBox(
-                    child: Text(
-                      customerDetails.fullName!,
-                      style: TextStyle(
-                          // color: Palette.textColor,
-                          color: Theme.of(context).textTheme.bodySmall!.color,
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  SizedBox(
-                      child: Text(
-                    customerDetails.mobileNumber,
-                    style: TextStyle(
-                        // color: Palette.textColor,
-                        color: Theme.of(context).textTheme.bodySmall!.color,
-                        fontSize: 14,
-                        fontWeight: FontWeight.normal),
-                  )),
-                ],
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget tabLayoutView() {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: SizedBox(
-        height: 500,
-        child: configureTabLayout(),
-      ),
-    );
-  }
-
-  Widget configureTabLayout() {
-    TabController tabController = TabController(length: 3, vsync: this);
-    return Padding(
-      padding: const EdgeInsets.only(top: 10.0, left: 20.0, right: 20.0),
-      child: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            // color: Palette.white,
-            color: Theme.of(context).colorScheme.primary,
-            child: Align(
-              alignment: Alignment.center,
-              child: TabBar(
-                controller: tabController,
-                labelColor: Palette.white,
-                // labelColor: Theme.of(context).textTheme.bodySmall!.color,
-                isScrollable: false,
-                labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
-                // indicatorColor: Palette.primaryColor,
-                indicatorColor: Theme.of(context).colorScheme.secondary,
-                indicatorSize: TabBarIndicatorSize.label,
-                // unselectedLabelColor: Palette.grey,
-                unselectedLabelColor: Theme.of(context).textTheme.bodyLarge!.color,
-                labelStyle: const TextStyle(fontSize: 12),
-                tabs: [
-                  Tab(
-                    text: AppLocalizations.of(context)!.generalInfo,
-                  ),
-                  Tab(
-                    text: AppLocalizations.of(context)!.accountList,
-                  ),
-                  Tab(
-                    text: AppLocalizations.of(context)!.contactUs,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          Expanded(
-            child: SizedBox(
-              child: TabBarView(
-                controller: tabController,
-                children: [
-                  generalInfo(),
-                  accountList(),
-                  BlocBuilder<CoopContactBloc, GlobalApiResponseState>(
-                    builder: (context, state) {
-                      if (state.status == GlobalApiStatus.loading) {
-                        return const CircularProgressIndicator();
-                      } else if (state.status == GlobalApiStatus.completed) {
-                        return contactUsView(state.data);
-                      } else if (state.status == GlobalApiStatus.error) {
-                        ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
-                        return Container();
-                      } else {
-                        return Container();
-                      }
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget generalInfo() {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Container(
-          margin: const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
-          decoration: BoxDecoration(
-            // color: Palette.white,
-            color: Theme.of(context).colorScheme.onPrimaryContainer,
-            boxShadow: [
-              BoxShadow(
-                blurRadius: 3.0,
-                color: Theme.of(context).shadowColor,
-              ),
-            ],
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
-          ),
-          child: Column(
-            children: [
-              GestureDetector(
-                onTap: () {
-                  getExpandableView();
-                },
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Expanded(
-                        flex: 1,
-                        child: SizedBox(
-                            child: Icon(
-                          Icons.account_circle_outlined,
-                          size: 30,
-                          // color: Palette.primaryColor,
-                          color: Theme.of(context).iconTheme.color,
-                        )),
-                      ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      Expanded(
-                        flex: 3,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              AppLocalizations.of(context)!.personalDetails,
-                              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.normal, color: Palette.black),
-                            ),
-                            const SizedBox(
-                              height: 5,
-                            ),
-                            Text(
-                              'Phone Number, Name, Address etc. ',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.normal,
-                                // color: Palette.grey,
-                                color: Theme.of(context).textTheme.bodySmall!.color,
-                              ),
-                              maxLines: 4,
-                            )
-                          ],
-                        ),
-                      ),
-                      Visibility(
-                        visible: isMoreExpandable,
-                        child: Expanded(
-                          flex: 1,
-                          child: Icon(
-                            Icons.keyboard_arrow_right_outlined,
-                            size: 30,
-                            // color: Palette.primaryColor,
-                            color: Theme.of(context).iconTheme.color,
-                          ),
-                        ),
-                      ),
-                      Visibility(
-                        visible: isLessExpandable,
-                        child: Expanded(
-                          flex: 1,
-                          child: Icon(
-                            Icons.keyboard_arrow_down_outlined,
-                            size: 30,
-                            // color: Palette.primaryColor,
-                            color: Theme.of(context).iconTheme.color,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Visibility(
-                visible: isPersonalDetail,
-                child: Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(color: Palette.grey.withOpacity(0.2), borderRadius: const BorderRadius.only(bottomRight: Radius.circular(12), bottomLeft: Radius.circular(12))),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            AppLocalizations.of(context)!.name + username,
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            AppLocalizations.of(context)!.address + address,
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            AppLocalizations.of(context)!.phoneNo + mobileNumber,
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        Visibility(
-                          visible: isEmail,
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(
-                              AppLocalizations.of(context)!.email + email,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        Container(
-          margin: const EdgeInsets.only(bottom: 10, left: 10, right: 10),
-          decoration: BoxDecoration(
-              // color: Palette.white,
-              color: Theme.of(context).colorScheme.onPrimaryContainer,
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 3.0,
-                  color: Theme.of(context).shadowColor,
-                ),
-              ],
-              borderRadius: const BorderRadius.all(Radius.circular(12))),
-          child: Padding(
-            padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0, bottom: 10.0),
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 1,
-                  child: SizedBox(
-                      child: Icon(
-                    Icons.logout,
-                    size: 30,
-                    // color: Palette.primaryColor,
-                    color: Theme.of(context).iconTheme.color,
-                  )),
-                ),
-                const SizedBox(
-                  width: 10,
-                ),
-                Expanded(
-                  flex: 3,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppLocalizations.of(context)!.logout,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.normal,
-                          color: Palette.black,
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Logout from this application. ',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.normal,
-                          color: Theme.of(context).textTheme.bodySmall!.color,
-                        ),
-                        maxLines: 4,
-                      )
-                    ],
-                  ),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: Icon(
-                    Icons.chevron_right,
-                    size: 30,
-                    // color: Palette.primaryColor,
-                    color: Theme.of(context).iconTheme.color,
-                  ),
-                ),
-              ],
+        profileImage(),
+        const SizedBox(height: 10),
+        Column(
+          children: [
+            Text(
+              customerDetails?.fullName ?? "",
+              style: semiMediumTextStyle(context.regularTextColor, true),
             ),
-          ),
+            const SizedBox(height: halfPadding),
+            Text(
+              customerDetails?.mobileNumber ?? "",
+              style: regularTextStyle(context.regularTextColor, false),
+            ),
+          ],
         ),
       ],
     );
   }
 
+  Widget profileImage() {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      height: 100,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: context.primaryColor,
+                width: 1,
+              ),
+              shape: BoxShape.circle,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(3.0),
+              child: ImageManager().loadUserImage(AppConstants.baseUrl + (customerDetails?.imageUrl ?? ""), 50),
+            ),
+          ),
+          Positioned(
+            left: 200,
+            top: 70,
+            child: GestureDetector(
+              onTap: showOptions,
+              child: Container(
+                width: 20,
+                height: 20,
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    color: context.backgroundColor,
+                    border: Border.all(
+                      color: context.primaryColor,
+                      width: 1.5,
+                    )),
+                child: Center(
+                  child: Icon(
+                    Icons.add,
+                    color: Palette.primaryColor,
+                    size: 15,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget accountList() {
-    accountDetails = customerDetails.accountDetail!;
+    accountDetails = customerDetails?.accountDetail ?? [];
     return ListView.builder(
         itemCount: accountDetails.length,
         itemBuilder: (BuildContext context, int index) {
-          return Container(
-            margin: const EdgeInsets.only(top: 20, bottom: 10, left: 10, right: 10),
-            width: double.infinity,
-            decoration: BoxDecoration(
-                // color: Palette.white,
-                color: Theme.of(context).colorScheme.onPrimaryContainer,
-                borderRadius: const BorderRadius.all(Radius.circular(12))),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.max,
-              children: [
-                const SizedBox(
-                  height: 5,
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 8.0, left: 15, right: 15),
-                  child: Text(
-                    accountDetails[index].primary.toString().toLowerCase() == "true" ? "Primary Account" : "Secondary Account",
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Palette.black),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 8.0, left: 15, right: 15),
-                  child: Text(
-                    AppLocalizations.of(context)!.accountNo + accountDetails[index].accountNumber.toString(),
-                    style: TextStyle(
-                        // color: Palette.grey,
-                        color: Theme.of(context).textTheme.bodySmall!.color,
-                        fontSize: 12),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 8.0, left: 15, right: 15, bottom: 8.0),
-                  child: Text(
-                    AppLocalizations.of(context)!.branch + accountDetails[index].branchCode.toString(),
-                    style: TextStyle(
-                        // color: Palette.grey,
-                        color: Theme.of(context).textTheme.bodySmall!.color,
-                        fontSize: 12),
-                  ),
-                ),
-                Container(
-                  decoration: BoxDecoration(color: Palette.grey.withOpacity(0.2), borderRadius: const BorderRadius.only(bottomRight: Radius.circular(12), bottomLeft: Radius.circular(12))),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 8.0, bottom: 20),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            children: [
-                              //account types
-                              Padding(
-                                padding: const EdgeInsets.only(top: 10.0),
-                                child: Row(
-                                  children: [
-                                    Center(
-                                        child: Image.asset(
-                                      'assets/icons/ic_bank_transfer.png',
-                                      height: 20,
-                                      width: 20,
-                                      // color: Palette.primaryColor,
-                                      color: Theme.of(context).iconTheme.color,
-                                    )),
-                                    const SizedBox(
-                                      width: 8,
-                                    ),
-                                    Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          AppLocalizations.of(context)!.accountType,
-                                          style: TextStyle(
-                                              // color: Palette.grey,
-                                              color: Theme.of(context).textTheme.bodySmall!.color,
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.normal),
-                                        ),
-                                        const SizedBox(
-                                          height: 5,
-                                        ),
-                                        Text(
-                                          accountDetails[index].accountType.toString(),
-                                          style: const TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.normal,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              //accrued interest
-                              Padding(
-                                padding: const EdgeInsets.only(top: 10.0),
-                                child: Row(
-                                  children: [
-                                    Center(
-                                        child: Image.asset(
-                                      'assets/icons/ic_accrued_interest.png',
-                                      height: 20,
-                                      width: 20,
-                                      // color: Palette.primaryColor,
-                                      color: Theme.of(context).iconTheme.color,
-                                    )),
-                                    const SizedBox(
-                                      width: 8,
-                                    ),
-                                    Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          AppLocalizations.of(context)!.accruedInterest,
-                                          style: TextStyle(
-                                              // color: Palette.grey,
-                                              color: Theme.of(context).textTheme.bodySmall!.color,
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.normal),
-                                        ),
-                                        const SizedBox(
-                                          height: 5,
-                                        ),
-                                        Text(
-                                          AppLocalizations.of(context)!.npr + accountDetails[index].accruedInterest.toString(),
-                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              //actual balance
-                              Padding(
-                                padding: const EdgeInsets.only(top: 10.0),
-                                child: Row(
-                                  children: [
-                                    Center(
-                                        child: Image.asset(
-                                      'assets/icons/ic_actual_balance.png',
-                                      height: 20,
-                                      width: 20,
-                                      color: Palette.primaryColor,
-                                    )),
-                                    const SizedBox(
-                                      width: 8,
-                                    ),
-                                    Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          AppLocalizations.of(context)!.actualBalance,
-                                          style: TextStyle(
-                                              // color: Palette.grey,
-                                              color: Theme.of(context).textTheme.bodySmall!.color,
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.normal),
-                                        ),
-                                        const SizedBox(
-                                          height: 5,
-                                        ),
-                                        Text(
-                                          AppLocalizations.of(context)!.npr + accountDetails[index].actualBalance.toString(),
-                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Expanded(
-                          child: Column(
-                            children: [
-                              //client code
-                              Padding(
-                                padding: const EdgeInsets.only(top: 10.0),
-                                child: Row(
-                                  children: [
-                                    Center(
-                                        child: Image.asset(
-                                      'assets/icons/ic_client_code.png',
-                                      height: 20,
-                                      width: 20,
-                                      color: Palette.primaryColor,
-                                    )),
-                                    const SizedBox(
-                                      width: 8,
-                                    ),
-                                    Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          AppLocalizations.of(context)!.clientCode,
-                                          style: TextStyle(
-                                              // color: Palette.grey,
-                                              color: Theme.of(context).textTheme.bodySmall!.color,
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.normal),
-                                        ),
-                                        const SizedBox(
-                                          height: 5,
-                                        ),
-                                        Text(
-                                          accountDetails[index].clientCode.toString(),
-                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(
-                                      width: 5,
-                                    ),
-                                    const Icon(
-                                      Icons.share,
-                                      color: Palette.grey,
-                                      size: 20,
-                                    )
-                                  ],
-                                ),
-                              ),
-                              //interest rate
-                              Padding(
-                                padding: const EdgeInsets.only(top: 10.0),
-                                child: Row(
-                                  children: [
-                                    Center(
-                                        child: Image.asset(
-                                      'assets/icons/Ic_interest_rate.png',
-                                      height: 20,
-                                      width: 20,
-                                      color: Palette.primaryColor,
-                                    )),
-                                    const SizedBox(
-                                      width: 8,
-                                    ),
-                                    Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          AppLocalizations.of(context)!.interestRate,
-                                          style: TextStyle(
-                                              // color: Palette.grey,
-                                              color: Theme.of(context).textTheme.bodySmall!.color,
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.normal),
-                                        ),
-                                        const SizedBox(
-                                          height: 5,
-                                        ),
-                                        Text(
-                                          accountDetails[index].interestRate.toString(),
-                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              //available balance
-                              Padding(
-                                padding: const EdgeInsets.only(top: 10.0),
-                                child: Row(
-                                  children: [
-                                    Center(
-                                        child: Image.asset(
-                                      'assets/icons/ic_available_balance.png',
-                                      height: 20,
-                                      width: 20,
-                                      color: Palette.primaryColor,
-                                    )),
-                                    const SizedBox(
-                                      width: 8,
-                                    ),
-                                    Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          AppLocalizations.of(context)!.availableBalance,
-                                          style: TextStyle(
-                                              // color: Palette.grey,
-                                              color: Theme.of(context).textTheme.bodySmall!.color,
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.normal),
-                                        ),
-                                        const SizedBox(
-                                          height: 5,
-                                        ),
-                                        Text(
-                                          AppLocalizations.of(context)!.npr + accountDetails[index].availableBalance.toString(),
-                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
+          return AccountListItem(accountDetail: accountDetails[index]);
         });
   }
 
@@ -1213,5 +468,24 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
         ],
       ),
     );
+  }
+
+  //Image Picker function to get image from gallery
+  Future getImageFromGallery() async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? imageFile = await picker.pickImage(source: ImageSource.gallery);
+    File file = File(imageFile!.path);
+
+    context.read<ProfileBloc>().add(ProfileImage(file));
+  }
+
+  //Image Picker function to get image from camera
+  Future getImageFromCamera() async {
+    var pickedImage = await picker.pickImage(source: ImageSource.camera);
+    setState(() {
+      if (pickedImage != null) {
+        // imagePath = pickedImage!.path;
+      }
+    });
   }
 }

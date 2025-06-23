@@ -6,15 +6,14 @@ class UatCreds {
   // static String clientId = "VBMRDWEVFV";
   // static String clientSecret = "199204";
 
-
   //chandragiri data
   // static String baseUrl = "http://172.16.56.67:8080/";
   static String baseUrl = "http://103.198.9.222:8080/";
+
   // static String baseUrl = "https://103.198.9.222:8080/";
   static String clientId = "JGUPGKBN2M";
   static String clientSecret = "205249";
 }
-
 
 class ApiConstants {
   static const bool isProductionMode = true;
@@ -118,11 +117,16 @@ class ApiConstants {
   static String getGenericRemittanceIdDescription = "api/remit-receive/get-id-description";
   static String getGenericRemittanceOccupation = "api/remit-receive/get-occupation-list";
   static String payGenericRemittanceConfirm = "api/remit-receive/pay-confirm-transaction";
+
   //Ime Remittance
   static String getImeRemittanceReceiveDetails = "api/imeremittance/search-pay-transaction";
 
   //CableCar
   static String getCableCarDetails = "api/getCableCarDetails";
   static String payCableCar = "api/cablecarpay";
-}
 
+  //Share
+  static String shareDetail = "/api/bank_customer_details/share";
+
+
+}

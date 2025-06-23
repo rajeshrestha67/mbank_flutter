@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/BankTransferOptionPojo.dart';
 
 class SendMoneyListItem extends StatelessWidget {
@@ -12,7 +13,6 @@ class SendMoneyListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = Theme.of(context).textTheme.bodySmall!.color;
     return Card(
       child: Column(
         children: [
@@ -36,14 +36,14 @@ class SendMoneyListItem extends StatelessWidget {
                     children: [
                       Text(
                         sendMoneyModel.title,
-                        style: regularTextStyle(textColor!, true),
+                        style: regularTextStyle(context.regularTextColor, true),
                       ),
                       const SizedBox(
                         height: 5,
                       ),
                       Text(
                         sendMoneyModel.description,
-                        style: regularTextStyle(textColor, false),
+                        style: regularTextStyle(context.regularTextColor, false),
                       ),
                     ],
                   ),

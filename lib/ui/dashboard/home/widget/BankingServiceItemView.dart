@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 
 import '../../../../configs/Dimens.dart';
 import '../../../../network/apiResponse/BankingServiceResponse.dart';
@@ -10,8 +11,7 @@ import '../../../../network/apiResponse/BankingServiceResponse.dart';
 class BankingServiceItemView extends StatelessWidget {
   final BankingServiceDetails bankingServiceDetail;
 
-  const BankingServiceItemView({Key? key, required this.bankingServiceDetail})
-      : super(key: key);
+  const BankingServiceItemView({Key? key, required this.bankingServiceDetail}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +40,7 @@ class BankingServiceItemView extends StatelessWidget {
                 fontFamily: Strings.fontFamily,
                 fontSize: regularTextSize,
                 fontWeight: FontWeight.w600,
-                color: Palette.primaryColor,
+                color: context.regularTextColor,
                 // color: currentTheme == lightTheme? Colors.black: Colors.white
               ),
               // style: smallTextStyle(Palette.toastTextColor),

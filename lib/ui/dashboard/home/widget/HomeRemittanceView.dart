@@ -4,6 +4,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/services/Remittance/RemittanceServiceProviderView/RemittanceDetailsReceiveView.dart';
 
 class HomeRemittanceView extends StatefulWidget {
@@ -19,7 +20,7 @@ class _HomeRemittanceViewState extends State<HomeRemittanceView> {
   Widget build(BuildContext context) {
 
     return Container(
-      color: Palette.white,
+      color: context.backgroundColor,
       width: double.infinity,
       height: 70,
       padding: EdgeInsets.all(smallPadding),

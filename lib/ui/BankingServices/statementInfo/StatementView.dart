@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/statementInfo/fullStatement/FullStatementView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/statementInfo/miniStatement/MiniStatement.dart';
@@ -54,7 +55,7 @@ class _StatementInfoViewPageState extends State<StatementInfoViewPage> {
           'assets/icons/ic_mini_statement.png',
           height: 30,
           width: 30,
-          color: Palette.primaryColor,
+          color: context.primaryColor,
         ),
         'destination': () {
           Navigator.push(
@@ -71,7 +72,7 @@ class _StatementInfoViewPageState extends State<StatementInfoViewPage> {
           'assets/icons/ic_full_statement.png',
           height: 30,
           width: 30,
-          color: Palette.primaryColor,
+          color: context.primaryColor,
         ),
         'destination': (){
           Navigator.push(
@@ -92,8 +93,8 @@ class _StatementInfoViewPageState extends State<StatementInfoViewPage> {
           GestureDetector(
             onTap: item['destination'],
             child: Container(
-              decoration: const BoxDecoration(
-                  color: Palette.ltGrey,
+              decoration:  BoxDecoration(
+                  color: context.backgroundColor,
                   borderRadius: BorderRadius.all(Radius.circular(halfMargin))),
               margin: const EdgeInsets.all(halfMargin),
               child: Padding(
