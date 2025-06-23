@@ -168,6 +168,19 @@ BoxDecoration shadowEffect() {
   );
 }
 
+///another shadow effect
+/*decoration: BoxDecoration(
+color: context.onPrimaryColor,
+boxShadow: [
+BoxShadow(
+color: context.shadowColor,
+spreadRadius: 0,
+blurRadius: 10,
+),
+],
+borderRadius: BorderRadius.circular(12.0),
+)*/
+
 BoxDecoration linearGradient(BuildContext context) {
   final isDarkMode = Theme.of(context).brightness == Brightness.dark;
   var lightGradient = [

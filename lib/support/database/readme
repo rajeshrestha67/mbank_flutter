@@ -1,0 +1,7 @@
+run this command after database is altered:
+
+flutter pub run build_runner build
+
+
+
+-------------------------------------------------

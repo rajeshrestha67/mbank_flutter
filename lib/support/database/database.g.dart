@@ -6,21 +6,32 @@ part of 'database.dart';
 // FloorGenerator
 // **************************************************************************
 
+abstract class $AppDatabaseBuilderContract {
+  /// Adds migrations to the builder.
+  $AppDatabaseBuilderContract addMigrations(List<Migration> migrations);
+
+  /// Adds a database [Callback] to the builder.
+  $AppDatabaseBuilderContract addCallback(Callback callback);
+
+  /// Creates the database and initializes it.
+  Future<AppDatabase> build();
+}
+
 // ignore: avoid_classes_with_only_static_members
 class $FloorAppDatabase {
   /// Creates a database builder for a persistent database.
   /// Once a database is built, you should keep a reference to it and re-use it.
-  static _$AppDatabaseBuilder databaseBuilder(String name) =>
+  static $AppDatabaseBuilderContract databaseBuilder(String name) =>
       _$AppDatabaseBuilder(name);
 
   /// Creates a database builder for an in memory database.
   /// Information stored in an in memory database disappears when the process is killed.
   /// Once a database is built, you should keep a reference to it and re-use it.
-  static _$AppDatabaseBuilder inMemoryDatabaseBuilder() =>
+  static $AppDatabaseBuilderContract inMemoryDatabaseBuilder() =>
       _$AppDatabaseBuilder(null);
 }
 
-class _$AppDatabaseBuilder {
+class _$AppDatabaseBuilder implements $AppDatabaseBuilderContract {
   _$AppDatabaseBuilder(this.name);
 
   final String? name;
@@ -29,19 +40,19 @@ class _$AppDatabaseBuilder {
 
   Callback? _callback;
 
-  /// Adds migrations to the builder.
-  _$AppDatabaseBuilder addMigrations(List<Migration> migrations) {
+  @override
+  $AppDatabaseBuilderContract addMigrations(List<Migration> migrations) {
     _migrations.addAll(migrations);
     return this;
   }
 
-  /// Adds a database [Callback] to the builder.
-  _$AppDatabaseBuilder addCallback(Callback callback) {
+  @override
+  $AppDatabaseBuilderContract addCallback(Callback callback) {
     _callback = callback;
     return this;
   }
 
-  /// Creates the database and initializes it.
+  @override
   Future<AppDatabase> build() async {
     final path = name != null
         ? await sqfliteDatabaseFactory.getDatabasePath(name!)
@@ -63,13 +74,15 @@ class _$AppDatabase extends AppDatabase {
 
   CustomerDetailsDao? _customerDetailsDaoInstance;
 
+  ShareDetailsDao? _shareDetailsDaoInstance;
+
   Future<sqflite.Database> open(
     String path,
     List<Migration> migrations, [
     Callback? callback,
   ]) async {
     final databaseOptions = sqflite.OpenDatabaseOptions(
-      version: 1,
+      version: 2,
       onConfigure: (database) async {
         await database.execute('PRAGMA foreign_keys = ON');
         await callback?.onConfigure?.call(database);
@@ -85,7 +98,9 @@ class _$AppDatabase extends AppDatabase {
       },
       onCreate: (database, version) async {
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `CustomerDetails` (`fullName` TEXT, `addressOne` TEXT, `mobileNumber` TEXT NOT NULL, `firstName` TEXT, `addressTwo` TEXT, `middleName` TEXT, `lastName` TEXT, `city` TEXT, `state` TEXT, `email` TEXT, `bank` TEXT, `bankBranch` TEXT, `alertType` INTEGER, `mobileBanking` INTEGER, `smsService` INTEGER, `bankBranchCode` TEXT, `appVerification` INTEGER, `beneficiaryFlag` INTEGER, `deviceToken` TEXT, `bankCode` TEXT, `accountDetail` TEXT, `oauthTokenCount` INTEGER, `firebaseToken` INTEGER, `gender` TEXT, `dateOfBirth` TEXT, `imageUrl` TEXT, `otpString` TEXT, `bankTransferOtp` INTEGER, `unseenNotificationCount` INTEGER, `idtype` TEXT, `idnumber` TEXT, `registered` INTEGER, PRIMARY KEY (`mobileNumber`))');
+            'CREATE TABLE IF NOT EXISTS `CustomerDetails` (`fullName` TEXT, `addressOne` TEXT, `mobileNumber` TEXT NOT NULL, `firstName` TEXT, `addressTwo` TEXT, `middleName` TEXT, `lastName` TEXT, `city` TEXT, `state` TEXT, `email` TEXT, `bank` TEXT, `bankBranch` TEXT, `alertType` INTEGER, `mobileBanking` INTEGER, `smsService` INTEGER, `bankBranchCode` TEXT, `appVerification` INTEGER, `beneficiaryFlag` INTEGER, `deviceToken` TEXT, `bankCode` TEXT, `accountDetail` TEXT, `oauthTokenCount` INTEGER, `firebaseToken` INTEGER, `gender` TEXT, `dateOfBirth` TEXT, `imageUrl` TEXT, `otpString` TEXT, `bankTransferOtp` INTEGER, `unseenNotificationCount` INTEGER, `idtype` TEXT, `idnumber` TEXT, `isEtellerEnabled` TEXT, `registered` INTEGER, PRIMARY KEY (`mobileNumber`))');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `ShareDetails` (`profileId` TEXT, `creationDateNP` TEXT, `accountNumber` TEXT, `balance` TEXT, `kittaNumber` TEXT, PRIMARY KEY (`accountNumber`))');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -97,6 +112,12 @@ class _$AppDatabase extends AppDatabase {
   CustomerDetailsDao get customerDetailsDao {
     return _customerDetailsDaoInstance ??=
         _$CustomerDetailsDao(database, changeListener);
+  }
+
+  @override
+  ShareDetailsDao get shareDetailsDao {
+    return _shareDetailsDaoInstance ??=
+        _$ShareDetailsDao(database, changeListener);
   }
 }
 
@@ -154,6 +175,7 @@ class _$CustomerDetailsDao extends CustomerDetailsDao {
                   'unseenNotificationCount': item.unseenNotificationCount,
                   'idtype': item.idtype,
                   'idnumber': item.idnumber,
+                  'isEtellerEnabled': item.isEtellerEnabled,
                   'registered': item.registered == null
                       ? null
                       : (item.registered! ? 1 : 0)
@@ -217,6 +239,7 @@ class _$CustomerDetailsDao extends CustomerDetailsDao {
             unseenNotificationCount: row['unseenNotificationCount'] as int?,
             idtype: row['idtype'] as String?,
             idnumber: row['idnumber'] as String?,
+            isEtellerEnabled: row['isEtellerEnabled'] as String?,
             registered: row['registered'] == null
                 ? null
                 : (row['registered'] as int) != 0));
@@ -231,6 +254,60 @@ class _$CustomerDetailsDao extends CustomerDetailsDao {
   Future<void> insertCustomerDetails(CustomerDetails customerDetails) async {
     await _customerDetailsInsertionAdapter.insert(
         customerDetails, OnConflictStrategy.replace);
+  }
+}
+
+class _$ShareDetailsDao extends ShareDetailsDao {
+  _$ShareDetailsDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _shareDetailsInsertionAdapter = InsertionAdapter(
+            database,
+            'ShareDetails',
+            (ShareDetails item) => <String, Object?>{
+                  'profileId': item.profileId,
+                  'creationDateNP': item.creationDateNP,
+                  'accountNumber': item.accountNumber,
+                  'balance': item.balance,
+                  'kittaNumber': item.kittaNumber
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<ShareDetails> _shareDetailsInsertionAdapter;
+
+  @override
+  Future<List<ShareDetails>> getAllShareDetails() async {
+    return _queryAdapter.queryList('SELECT * FROM ShareDetails',
+        mapper: (Map<String, Object?> row) => ShareDetails(
+            profileId: row['profileId'] as String?,
+            creationDateNP: row['creationDateNP'] as String?,
+            accountNumber: row['accountNumber'] as String?,
+            balance: row['balance'] as String?,
+            kittaNumber: row['kittaNumber'] as String?));
+  }
+
+  @override
+  Future<void> deleteAllShareDetails() async {
+    await _queryAdapter.queryNoReturn('DELETE * FROM ShareDetails');
+  }
+
+  @override
+  Future<void> insertShareDetails(ShareDetails shareDetails) async {
+    await _shareDetailsInsertionAdapter.insert(
+        shareDetails, OnConflictStrategy.replace);
+  }
+
+  @override
+  Future<void> insertShareDetailsList(
+      List<ShareDetails> shareDetailList) async {
+    await _shareDetailsInsertionAdapter.insertList(
+        shareDetailList, OnConflictStrategy.replace);
   }
 }
 

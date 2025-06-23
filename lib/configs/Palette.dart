@@ -24,6 +24,7 @@ class Palette {
   static const Color primaryColorDarkDim = Color(0xff454545);
 
   static const Color white = Color(0xFFFFFFFF);
+  static const Color whiteTextColor = Color(0xFFFFFFFF);
   static const Color offWhite = Color(0xFFFAF9F6);
 
   static const Color black = Color(0xFF000000);
