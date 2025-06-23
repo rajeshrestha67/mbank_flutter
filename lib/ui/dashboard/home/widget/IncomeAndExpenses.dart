@@ -101,13 +101,13 @@ class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
         TransactionAnalyticsContainer(
           title: 'Income',
           icon: Icons.arrow_downward_rounded,
-          amount: transactionAnalyticsResponseDetails.incomingTotal!.toDouble(),
+          amount: (transactionAnalyticsResponseDetails.incomingTotal ?? 0).toDouble(),
           color: Palette.primaryColor,
         ),
         TransactionAnalyticsContainer(
           title: 'Expenses',
           icon: Icons.arrow_upward_rounded,
-          amount: transactionAnalyticsResponseDetails.outgoingTotal!.toDouble(),
+          amount: (transactionAnalyticsResponseDetails.outgoingTotal ?? 0).toDouble(),
           color: Palette.red,
         ),
       ],

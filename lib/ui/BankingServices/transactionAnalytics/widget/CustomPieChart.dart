@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:mbank_app_flutter/configs/Dimens.dart';
 
 class CustomPieChart extends StatefulWidget {
   final String title;
@@ -28,13 +29,16 @@ class _CustomPieChartState extends State<CustomPieChart>
   void initState() {
     super.initState();
 
+    final safePercentage = (widget.percentage.isNaN || widget.percentage < 0)
+        ? 0.0
+        : widget.percentage;
+
     _animationController = AnimationController(
       duration: const Duration(seconds: 1),
       vsync: this,
     );
 
-    _animation = Tween<double>(begin: 0, end: widget.percentage).animate(
-        _animationController)
+    _animation = Tween<double>(begin: 0, end: safePercentage).animate(_animationController)
       ..addListener(() {
         setState(() {});
       });
@@ -61,7 +65,7 @@ class _CustomPieChartState extends State<CustomPieChart>
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(0),
+        padding: const EdgeInsets.all(halfPadding),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

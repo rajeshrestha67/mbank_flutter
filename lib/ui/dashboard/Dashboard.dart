@@ -148,6 +148,8 @@ class _DashboardState extends State<Dashboard> {
             // backgroundColor: Palette.white.withAlpha(0),
             //backgroundColor: context.isLightMode ? Palette.white.withAlpha(0) : Palette.black,
             selectedIconTheme: IconThemeData(color: Palette.primaryColor),
+            selectedLabelStyle: const TextStyle(fontSize: 12),
+            unselectedLabelStyle: const TextStyle(fontSize: 12),
             selectedItemColor: Palette.primaryColor,
             unselectedIconTheme: const IconThemeData(color: Palette.grey),
             unselectedItemColor: Palette.grey,
