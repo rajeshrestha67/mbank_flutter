@@ -17,13 +17,15 @@ import 'package:mbank_app_flutter/network/repository/ProfileRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/AccountListItem.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/bloc/ProfileEvent.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/bloc/ProfileState.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/view/share/ShareView.dart';
-import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
@@ -81,16 +83,9 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
 
   // String imagePath="";
 
-  bool isPersonalDetail = false;
-  bool isMoreExpandable = true;
-  bool isLessExpandable = false;
   bool isEmail = false;
   bool isWeb = false;
 
-  String username = "";
-  String mobileNumber = "";
-  String address = "";
-  String email = "";
   String webLink = "";
 
   CustomerDetails? customerDetails;
@@ -106,18 +101,38 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<CustomerDetailBloc, GlobalApiResponseState>(
-      listener: (context, state) {
-        if (state.status == GlobalApiStatus.loading) {
-          LoadingDialog.show(context, key: const ObjectKey(""));
-        } else if (state.status == GlobalApiStatus.completed) {
-          setState(() {
-            customerDetails = state.data;
-          });
-        } else if (state.status == GlobalApiStatus.error) {
-          ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
-        }
-      },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<CustomerDetailBloc, GlobalApiResponseState>(
+          listener: (context, state) {
+            if (state.status == GlobalApiStatus.loading) {
+            } else if (state.status == GlobalApiStatus.completed) {
+              setState(() {
+                AppLog.i("Profile", "got customerDetails");
+                customerDetails = state.data;
+              });
+            } else if (state.status == GlobalApiStatus.error) {
+              ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+            }
+          },
+        ),
+        BlocListener<ProfileBloc, GlobalApiResponseState>(
+          listener: (context, state) {
+            if (state.status == GlobalApiStatus.loading) {
+              LoadingDialog.show(context, key: const ObjectKey(""));
+            } else if (state.status == GlobalApiStatus.completed) {
+              LoadingDialog.hide(context);
+              if(state is ProfileApiSuccessState){
+                Toastutils.showToast("Profile Picture updated successfully");
+                context.read<CustomerDetailBloc>().add(FetchCustomerDetailEvent());///reload customer detail from server
+              }
+            } else if (state.status == GlobalApiStatus.error) {
+              LoadingDialog.hide(context);
+              ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+            }
+          },
+        ),
+      ],
       child: mainProfileView(),
     );
   }
@@ -126,8 +141,8 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
     TabController tabController = TabController(length: 2, vsync: this);
     return Stack(
       children: [
-        //CurvedToolBar(titleName: context.localizations.profile),
-        AppToolbarView(titleName: widget.titleName),
+        CurvedToolBar(titleName: context.localizations.profile),
+        // AppToolbarView(titleName: widget.titleName),
 
         Padding(
           padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
@@ -204,26 +219,26 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
           Container(
             decoration: BoxDecoration(
               border: Border.all(
-                color: context.primaryColor,
-                width: 1,
+                color: context.backgroundColor,
+                width: 4,
               ),
               shape: BoxShape.circle,
             ),
             child: Padding(
-              padding: const EdgeInsets.all(3.0),
+              padding: const EdgeInsets.all(0.0),
               child: ImageManager().loadUserImage(AppConstants.baseUrl + (customerDetails?.imageUrl ?? ""), 50),
             ),
           ),
           Positioned(
-            left: 200,
+            left: 220,
             top: 70,
             child: GestureDetector(
               onTap: showOptions,
               child: Container(
-                width: 20,
-                height: 20,
+                width: 25,
+                height: 25,
                 decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    borderRadius: const BorderRadius.all(Radius.circular(10)),
                     color: context.backgroundColor,
                     border: Border.all(
                       color: context.primaryColor,
@@ -231,7 +246,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
                     )),
                 child: Center(
                   child: Icon(
-                    Icons.add,
+                    Icons.edit,
                     color: Palette.primaryColor,
                     size: 15,
                   ),
@@ -445,9 +460,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
               ),
             ),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from gallery
               getImageFromGallery();
             },
           ),
@@ -459,9 +472,7 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
               ),
             ),
             onPressed: () {
-              // close the options modal
               Navigator.of(context).pop();
-              // get image from camera
               getImageFromCamera();
             },
           ),
@@ -470,21 +481,20 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
     );
   }
 
-  //Image Picker function to get image from gallery
   Future getImageFromGallery() async {
     final ImagePicker picker = ImagePicker();
     final XFile? imageFile = await picker.pickImage(source: ImageSource.gallery);
-    File file = File(imageFile!.path);
+    if(imageFile!= null){
+      context.read<ProfileBloc>().add(UploadProfileImageEvent(File(imageFile.path)));
+    }
 
-    context.read<ProfileBloc>().add(ProfileImage(file));
   }
 
-  //Image Picker function to get image from camera
   Future getImageFromCamera() async {
     var pickedImage = await picker.pickImage(source: ImageSource.camera);
     setState(() {
       if (pickedImage != null) {
-        // imagePath = pickedImage!.path;
+        context.read<ProfileBloc>().add(UploadProfileImageEvent(File(pickedImage.path)));
       }
     });
   }

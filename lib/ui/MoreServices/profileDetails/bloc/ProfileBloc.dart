@@ -11,10 +11,10 @@ class ProfileBloc extends Bloc<ProfileEvent, GlobalApiResponseState> {
   final ProfileRepository profileRepository;
 
   ProfileBloc({required this.profileRepository}) : super(const InitialState()) {
-    on<ProfileImage>(setImage);
+    on<UploadProfileImageEvent>(uploadProfileImage);
   }
 
-  setImage(ProfileImage event, Emitter<GlobalApiResponseState> emitter) async {
+  uploadProfileImage(UploadProfileImageEvent event, Emitter<GlobalApiResponseState> emitter) async {
     emitter(const ApiLoadingState());
     try {
       ApiResult<ProfileImageResponse> profileImageResponse = await profileRepository.imageUpload(event.image);

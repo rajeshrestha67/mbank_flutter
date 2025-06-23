@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/errorResponse/ResponseError.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
@@ -14,6 +15,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../errorResponse/OAuthError.dart';
 import 'interceptors/authorization_interceptor.dart';
 import 'interceptors/logger_interceptor.dart';
+import 'package:http/http.dart' as http;
 
 class NetworkService {
   final String tag = "NetworkService";
@@ -64,7 +66,7 @@ class NetworkService {
     String endpointUrl,
     Map<String, dynamic>? params,
     Map<String, dynamic>? headers,
-      dynamic bodyParams,
+    dynamic bodyParams,
   ) async {
     if (headers != null) {
       dioNetworkService.options.headers = headers;
@@ -85,29 +87,27 @@ class NetworkService {
     }
   }
 
-  Future<dynamic> postMultiPart(
-    String endpointUrl,
-    File image,
-  ) async {
+  Future<dynamic> postMultiPart(String endpointUrl, File imageFile, {String? token}) async {
     try {
-      var formData = FormData.fromMap({
-        'image': await MultipartFile.fromFile(image.path, filename: 'image'),
+      final formData = FormData.fromMap({
+        'image': await MultipartFile.fromFile(imageFile.path),
       });
-      final response = await Dio().post(
-        endpointUrl,
+
+      final response = await dioNetworkService.post(
+        AppConstants.baseUrl + endpointUrl,
         data: formData,
       );
-      if (response.statusCode == 200) {
-      } else if (response.statusCode == 200) {
-        //BotToast is a package for toasts available on pub.dev
 
-        Toastutils.showToast('Validation Error Occurs');
+      AppLog.e("FileUploadRepository", "Response Status: ${response.statusCode}");
+      AppLog.e("FileUploadRepository", "Response Body: ${response.data}");
 
-        return false;
-      }
-    } on DioError catch (error) {
-    } catch (_) {
-      throw 'Something Went Wrong';
+      return handleResponse(response);
+    } on DioException catch (error) {
+      String errorBody = "${error.response}";
+      handleError(errorBody);
+    } on Exception catch (error) {
+      AppLog.e("Network service", "Error on post method : " + error.toString());
+      throw AppException(error.toString());
     }
   }
 

@@ -24,7 +24,7 @@ class CustomerDetailBloc extends Bloc<CustomerDetailEvent, GlobalApiResponseStat
     if (event is FetchCustomerDetailEvent) {
       emitter(const ApiLoadingState());
       try {
-        Map<String, String> params = {'additionalDetails': 'true', 'getBalanceOfPrimaryOnly': 'true'};
+        Map<String, String> params = {'additionalDetails': 'true', 'getBalanceOfPrimaryOnly': 'false'};
 
         ///Load from database
         CustomerDetails? customerDetails = await repository.getCustomerDetailsFromDB();
