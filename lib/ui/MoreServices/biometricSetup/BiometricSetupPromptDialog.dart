@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
+import 'package:mbank_app_flutter/support/utils/BiometricUtils.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'BiometricSetupView.dart';
 
@@ -15,8 +17,14 @@ class BiometricSetupPromptDialog extends StatefulWidget {
 class _BiometricSetupPromptDialogState
     extends State<BiometricSetupPromptDialog> {
   bool rememberChecked = false;
-
+  String biometricTag = 'none';
   bool rememberMe = false;
+
+  @override
+  void initState() {
+    super.initState();
+    initBiometricTag();
+  }
 
   void loginRemember(bool value) {
     setState(() {
@@ -78,13 +86,14 @@ class _BiometricSetupPromptDialogState
           ),
         ),
         const SizedBox(height: 10),
-        const Padding(
+         Padding(
           padding: EdgeInsets.all(8.0),
           child: Center(
-            child: Text(
-              Strings.lockSetUpDescription,
+            child: Text(biometricTag == 'face'
+                  ? Strings.lockSetUpFaceIdDescription
+                  : Strings.lockSetUpFingerprintDescription,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 color: Palette.textColor,
                 fontSize: 14,
                 fontWeight: FontWeight.normal,
@@ -123,7 +132,9 @@ class _BiometricSetupPromptDialogState
         child: Column(
           children: [
             Image.asset(
-              'assets/icons/ic_fingerprint.png',
+              biometricTag == 'face'
+                  ? 'assets/icons/ic_FaceId.png'
+                  : 'assets/icons/ic_fingerprint_android.png',
               height: 60,
               width: 60,
               color: Palette.primaryColor,
@@ -131,8 +142,9 @@ class _BiometricSetupPromptDialogState
             const SizedBox(
               height: 10,
             ),
-            const Text(
-              Strings.fingerPrint,
+            Text(biometricTag == 'face'
+                ? Strings.faceId
+                : Strings.fingerPrint,
               style: TextStyle(
                 color: Palette.textColor,
                 fontSize: 16,
@@ -231,5 +243,12 @@ class _BiometricSetupPromptDialogState
         ],
       ),
     );
+  }
+  void initBiometricTag() async {
+    final localAuth = LocalAuthentication();
+    final tag = await localAuth.getBiometricTag();
+    setState(() {
+      biometricTag = tag;
+    });
   }
 }

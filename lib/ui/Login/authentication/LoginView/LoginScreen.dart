@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
@@ -13,6 +14,7 @@ import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
+import 'package:mbank_app_flutter/support/utils/BiometricUtils.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/Validation.dart';
@@ -92,8 +94,9 @@ class _LoginPageState extends State<LoginPage> {
   final formKey = GlobalKey<FormState>();
 
   double width = 0;
-
+  final biometricAuth = BiometricAuthenticator();
   bool loginWithBiometric = false;
+  String biometricTag = 'none';
 
   final List<Map<String, dynamic>> quickServiceCategoriesDetails = [
     {
@@ -147,6 +150,12 @@ class _LoginPageState extends State<LoginPage> {
       'destination': const LoginFeedBackView(),
     },
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    initBiometricTag();
+  }
 
   retrieveLoginWithBiometrics() async {
     loginWithBiometric =
@@ -495,30 +504,33 @@ class _LoginPageState extends State<LoginPage> {
       padding: const EdgeInsets.all(halfPadding),
       child: AppButton(
         text: context.localizations.login,
-        onPressed: () async {
-          final uuid = Uuid();
-          String? storedUserNumber =
-              await SharedPreferenceManager.getUserNumber();
-          String? storedDeviceId = await SharedPreferenceManager.getDeviceId();
-          String inputNumber = mobileNumberController.text.trim();
-          if (inputNumber != storedUserNumber) {
-            deviceId = uuid.v4();
-          } else {
-            if (storedDeviceId == "") {
-              deviceId = uuid.v4();
-            } else {
-              deviceId = storedDeviceId;
-            }
-          }
-          print("device Id:" + deviceId);
-          context.read<LoginBloc>().add(DoLogin(
-              username: inputNumber,
-              password: passwordController.text,
-              otp: "",
-              deviceId: deviceId));
+        onPressed: ()  {
+          loginAction(password: passwordController.text);
         },
       ),
     );
+  }
+  void loginAction({required String password}) async {
+    const uuid = Uuid();
+    String? storedUserNumber =
+        await SharedPreferenceManager.getUserNumber();
+    String? storedDeviceId = await SharedPreferenceManager.getDeviceId();
+    String inputNumber = mobileNumberController.text.trim();
+    if (inputNumber != storedUserNumber) {
+      deviceId = uuid.v4();
+    } else {
+      if (storedDeviceId == "") {
+        deviceId = uuid.v4();
+      } else {
+        deviceId = storedDeviceId;
+      }
+    }
+    print("device Id:" + deviceId);
+    context.read<LoginBloc>().add(DoLogin(
+        username: inputNumber,
+        password: password,
+        otp: "",
+        deviceId: deviceId));
   }
 
   Widget quickServices() {
@@ -611,20 +623,27 @@ class _LoginPageState extends State<LoginPage> {
           padding: const EdgeInsets.all(halfPadding),
           child: GestureDetector(
             onTap: () {
-              Toastutils.showToast("show auth dialog");
-              BiometricAuthenticator().authenticate();
+              // Toastutils.showToast("show auth dialog");
+              biometricAuth.authenticate((mPin){
+                loginAction(password: mPin);
+              });
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Image.asset(
-                  "assets/icons/ic_fingerprint.png",
+                  biometricTag == 'face'
+                      ? 'assets/icons/ic_FaceId.png'
+                      : 'assets/icons/ic_fingerprint_android.png',
                   height: 40,
                   width: 40,
                   color: Palette.primaryColor,
                 ),
                 const SizedBox(width: padding),
-                Text(Strings.loginWithBiometrics)
+                Text( biometricTag == 'face'
+                    ? Strings.loginWithFaceId
+                    : Strings.loginWithFingerPrint
+                )
               ],
             ),
           )),
@@ -649,5 +668,12 @@ class _LoginPageState extends State<LoginPage> {
     } else {
       return Validation(true, 'success');
     }
+  }
+  void initBiometricTag() async {
+    final localAuth = LocalAuthentication();
+    final tag = await localAuth.getBiometricTag();
+    setState(() {
+      biometricTag = tag;
+    });
   }
 }
