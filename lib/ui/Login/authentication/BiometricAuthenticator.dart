@@ -10,22 +10,26 @@ class BiometricAuthenticator {
   final LocalAuthentication _localAuth = LocalAuthentication();
 
   Function(String)? biometricAuthenticated;
-  
-  Future<void> authenticate() async {
+
+  Future<void> authenticate([Function(String)? onAuthenticated]) async {
     bool authenticated = false;
     try {
       authenticated = await _localAuth.authenticate(
-          localizedReason: 'Authenticate to Login',
-          options: const AuthenticationOptions(
-              useErrorDialogs: false, biometricOnly: true));
+        localizedReason: 'Authenticate to Login',
+        options: const AuthenticationOptions(
+          useErrorDialogs: false,
+          biometricOnly: true,
+        ),
+      );
     } catch (e) {
       AppLog.e(tag, 'Error: $e');
     }
 
     if (authenticated) {
       mPin = await SharedPreferenceManager.getMpin();
-      if (mPin.isNotEmpty && biometricAuthenticated != null) {
-        biometricAuthenticated!(mPin);
+      final callback = onAuthenticated ?? biometricAuthenticated;
+      if (mPin.isNotEmpty && callback != null) {
+        callback(mPin);
       }
     }
   }

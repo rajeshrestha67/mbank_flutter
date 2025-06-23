@@ -4,9 +4,12 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/BiometricUtils.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/Utils.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/ui/Login/authentication/BiometricAuthenticator.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -33,6 +36,8 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
   bool showMPinVerificationPrompt = false;
 
   final LocalAuthentication _localAuth = LocalAuthentication();
+  final biometricAuth = BiometricAuthenticator();
+  String biometricTag = 'none';
 
   mPinRetriever() async {
     mPin = await SharedPreferenceManager.getMpin();
@@ -58,6 +63,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
     super.initState();
     mPinRetriever();
     checkBiometricEnabled();
+    initBiometricTag();
   }
 
   @override
@@ -264,7 +270,11 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
           ),
           GestureDetector(
             onTap: () {
-              authenticate();
+              // authenticate();
+              biometricAuth.authenticate((mPin){
+                widget.mPinResult(mPin);
+                Navigator.of(context).pop();
+              });
             },
             child: Column(
               children: [
@@ -275,7 +285,9 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                     decoration: BoxDecoration(color: Palette.primaryColor, shape: BoxShape.circle),
                     child: Center(
                         child: Image.asset(
-                      'assets/icons/ic_fingerprint.png',
+                          biometricTag == 'face'
+                              ? 'assets/icons/ic_FaceId.png'
+                              : 'assets/icons/ic_fingerprint_android.png',
                       width: 50,
                       height: 50,
                       color: Palette.white,
@@ -289,7 +301,9 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                   padding: const EdgeInsets.only(left: 12.0, right: 12.0, top: 10, bottom: 10),
                   child: Center(
                     child: Text(
-                      AppLocalizations.of(context)!.fingerprintOnTapDescription,
+                      biometricTag == 'face'
+                          ? AppLocalizations.of(context)!.faceIdTapDescription
+                          : AppLocalizations.of(context)!.fingerprintOnTapDescription,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                           fontFamily: Strings.fontFamily, color: Palette.textColor, fontSize: regularTextSize, fontWeight: FontWeight.w600),
@@ -374,17 +388,22 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Center(
-                    child: Icon(
-                  Icons.fingerprint,
-                  color: Palette.primaryColor,
-                  size: 30,
-                )),
+                    child: Image.asset(
+                      biometricTag == 'face'
+                          ? 'assets/icons/ic_FaceId.png'
+                          : 'assets/icons/ic_fingerprint_android.png',
+                      width: 50,
+                      height: 50,
+                      color: Palette.primaryColor,
+                    )),
                 const SizedBox(
                   width: 10,
                 ),
                 Center(
                   child: Text(
-                    AppLocalizations.of(context)!.useFingerPrint,
+                    biometricTag == 'face'
+                        ? AppLocalizations.of(context)!.useFaceId
+                        : AppLocalizations.of(context)!.useFingerPrint,
                     style: TextStyle(color: Palette.primaryColor, fontSize: 14, fontFamily: Strings.fontFamily, fontWeight: FontWeight.bold),
                   ),
                 )
@@ -398,27 +417,11 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
       ),
     );
   }
-
-  Future<void> authenticate() async {
-    bool authenticated = false;
-    try {
-      authenticated = await _localAuth.authenticate(
-          localizedReason: 'Authenticate to proceed', options: const AuthenticationOptions(useErrorDialogs: false, biometricOnly: true));
-    } catch (e) {
-      AppLog.e(TAG, 'Error: $e');
-    }
-
-    if (authenticated) {
-      if (mPinFromPrefs.isNotEmpty) {
-        widget.mPinResult(mPinFromPrefs);
-        Navigator.of(context).pop();
-      }
-
-      // Fingerprint authentication successful, perform desired action
-      AppLog.e(TAG, 'Fingerprint authentication successful');
-    } else {
-      // Fingerprint authentication failed
-      AppLog.e(TAG, 'Fingerprint authentication failed');
-    }
+  void initBiometricTag() async {
+    final localAuth = LocalAuthentication();
+    final tag = await localAuth.getBiometricTag();
+    setState(() {
+      biometricTag = tag;
+    });
   }
 }

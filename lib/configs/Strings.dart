@@ -133,6 +133,7 @@ class Strings {
   static const String useFingerPrint = "Use fingerprint";
   static const String lockSetUp = "Lock Setup";
   static const String fingerPrint = "Fingerprint";
+  static const String faceId = "Face Id";
   static const String fingerPrintEnable = "Enable Fingerprint";
   static const String fingerPrintSetUp = "Fingerprint Setup";
   static const String fingerPrintTouchDescription =
@@ -143,8 +144,10 @@ class Strings {
   static const String fingerPrintEnableForPayment =
       "Enable fingerprint for Payment";
   static const String pinLock = "PIN Lock";
-  static const String lockSetUpDescription =
+  static const String lockSetUpFingerprintDescription =
       "Now use your fingerprint scanner for quick and easy access of mBank app and its services";
+  static const String lockSetUpFaceIdDescription =
+      "Now use your Face Id scanner for quick and easy access of mBank app and its services";
   static const String scanQrForPayment = "Scan QR code for payment";
   static const String ourPartners = "Our Partners";
   static const String showMyQr = "Show My QR";
@@ -178,6 +181,8 @@ class Strings {
       "Send Money to account maintained at different bank";
 
   static String loginWithBiometrics = "Login with biometrics";
+  static String loginWithFingerPrint = "Login with FingerPrint";
+  static String loginWithFaceId = "Login with Face Id";
 
   static String quickPayments = "Quick Payments";
 

@@ -29,5 +29,7 @@ class Utils {
     return multipartFile;
   }
 
-
+  //PlatformHelper
+  static bool get isIOS => Platform.isIOS;
+  static bool get isAndroid => Platform.isAndroid;
 }
