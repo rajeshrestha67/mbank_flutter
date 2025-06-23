@@ -634,7 +634,7 @@ class _LoginPageState extends State<LoginPage> {
                 Image.asset(
                   biometricTag == 'face'
                       ? 'assets/icons/ic_FaceId.png'
-                      : 'assets/icons/ic_fingerprint_android.png',
+                      : 'assets/icons/ic_fingerprint.png',
                   height: 40,
                   width: 40,
                   color: Palette.primaryColor,

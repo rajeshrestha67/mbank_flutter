@@ -134,7 +134,7 @@ class _BiometricSetupPromptDialogState
             Image.asset(
               biometricTag == 'face'
                   ? 'assets/icons/ic_FaceId.png'
-                  : 'assets/icons/ic_fingerprint_android.png',
+                  : 'assets/icons/ic_fingerprint.png',
               height: 60,
               width: 60,
               color: Palette.primaryColor,

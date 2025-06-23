@@ -287,7 +287,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                         child: Image.asset(
                           biometricTag == 'face'
                               ? 'assets/icons/ic_FaceId.png'
-                              : 'assets/icons/ic_fingerprint_android.png',
+                              : 'assets/icons/ic_fingerprint.png',
                       width: 50,
                       height: 50,
                       color: Palette.white,
@@ -391,7 +391,7 @@ class _PaymentAuthenticationViewState extends State<PaymentAuthenticationView> {
                     child: Image.asset(
                       biometricTag == 'face'
                           ? 'assets/icons/ic_FaceId.png'
-                          : 'assets/icons/ic_fingerprint_android.png',
+                          : 'assets/icons/ic_fingerprint.png',
                       width: 50,
                       height: 50,
                       color: Palette.primaryColor,
