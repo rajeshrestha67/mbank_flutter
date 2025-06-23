@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/TransactionAnalyticsResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/TransactionAnalyticsRepository.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/transactionAnalytics/bloc/TransactionAnalyticsBloc.dart';
@@ -138,23 +139,10 @@ class _TransactionAnalyticsViewPageState
             ],
           ),
           const SizedBox(
-            height: 12,
+            height: padding,
           ),
           Expanded(
             child: Container(
-              // height: MediaQuery.of(context).size.height,
-              // width: MediaQuery.of(context).size.width,
-              // decoration: BoxDecoration(
-              //   boxShadow: [
-              //     BoxShadow(
-              //       spreadRadius: 0,
-              //       blurRadius: 8,
-              //       color: Theme.of(context).shadowColor,
-              //     ),
-              //   ],
-              //   borderRadius: BorderRadius.circular(10.0),
-              //   color: Theme.of(context).colorScheme.onPrimaryContainer,
-              // ),
               child: configureTabLayout(transactionAnalyticsResponseDetails),
             ),
           ),
@@ -166,57 +154,53 @@ class _TransactionAnalyticsViewPageState
   Widget configureTabLayout(
       TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
     TabController tabController = TabController(length: 2, vsync: this);
-    return Padding(
-      padding: const EdgeInsets.only(top: 10.0, left: 20.0, right: 20.0),
-      child: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: extraSmallPadding, horizontal: extraSmallPadding),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.secondary,
-              borderRadius: BorderRadius.circular(12.0),
-            ),
-            child: Align(
-              alignment: Alignment.center,
-              child: TabBar(
-                controller: tabController,
-                labelColor: Theme.of(context).textTheme.bodySmall!.color,
-                isScrollable: false,
-                labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
-                  dividerHeight:0,
-                indicator: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: Palette.white,
+    return Column(
+      children: [
+        Container(
+          height: 50,
+          padding: const EdgeInsets.symmetric(vertical: extraSmallPadding, horizontal: extraSmallPadding),
+          decoration: BoxDecoration(
+            color: Colors.grey[300],
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+          child: Align(
+            alignment: Alignment.center,
+            child: TabBar(
+              controller: tabController,
+              labelColor: Colors.grey[700],
+              isScrollable: false,
+              labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
+              dividerHeight:0,
+              indicator: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: Palette.white,
+              ),
+              indicatorSize: TabBarIndicatorSize.tab,
+              unselectedLabelColor: Colors.grey[700],
+              labelStyle: semiMediumTextStyle(Colors.white, false),
+              tabs: const [
+                Tab(
+                  text: "Income",
                 ),
-                indicatorSize: TabBarIndicatorSize.tab,
-                unselectedLabelColor:
-                    Theme.of(context).textTheme.bodyLarge!.color,
-                labelStyle: const TextStyle(fontSize: 13),
-                tabs: const [
-                  Tab(
-                    text: "Income",
-                  ),
-                  Tab(
-                    text: "Expenses",
-                  ),
-                ],
-              ),
+                Tab(
+                  text: "Expenses",
+                ),
+              ],
             ),
           ),
-          Expanded(
-            child: SizedBox(
-              child: TabBarView(
-                controller: tabController,
-                children: [
-                  incomeInfo(transactionAnalyticsResponseDetails),
-                  expensesInfo(transactionAnalyticsResponseDetails),
-                ],
-              ),
+        ),
+        Expanded(
+          child: SizedBox(
+            child: TabBarView(
+              controller: tabController,
+              children: [
+                incomeInfo(transactionAnalyticsResponseDetails),
+                expensesInfo(transactionAnalyticsResponseDetails),
+              ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
