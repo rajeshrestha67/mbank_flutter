@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_state.dart';
@@ -17,18 +18,20 @@ import '../bloc/HomeBloc.dart';
 import 'UserAccountItem.dart';
 
 class UserDetailView extends StatefulWidget {
-  const UserDetailView({super.key});
+  final Function(CustomerDetails) customerDetails;
+
+  const UserDetailView({super.key, required this.customerDetails});
 
   @override
   State<UserDetailView> createState() => _UserDetailViewState();
 }
 
 class _UserDetailViewState extends State<UserDetailView> {
-
   final PageController controller = PageController(
     initialPage: 0,
     keepPage: true,
   );
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CustomerDetailBloc, GlobalApiResponseState>(
@@ -36,9 +39,15 @@ class _UserDetailViewState extends State<UserDetailView> {
         if (state.status == GlobalApiStatus.loading) {
           return const CircularProgressIndicator();
         } else if (state.status == GlobalApiStatus.completed) {
-          if(state is FetchCustomerDetailFromApiSuccessState){
+          if (state is FetchCustomerDetailFromApiSuccessState) {
+            CustomerDetails userDetails = state.data;
+            if(state.data is CustomerDetails){
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                widget.customerDetails.call(userDetails);
+              });
+            }
             return profileView(state.data);
-          }else{
+          } else {
             return const SizedBox.shrink();
           }
         } else if (state.status == GlobalApiStatus.error) {
@@ -51,7 +60,6 @@ class _UserDetailViewState extends State<UserDetailView> {
       },
     );
   }
-
 
   Widget profileView(CustomerDetails userDetails) {
     return Padding(
@@ -69,9 +77,9 @@ class _UserDetailViewState extends State<UserDetailView> {
     if (userDetails.accountDetail != null) {
       final pages = List.generate(
           userDetails.accountDetail!.length,
-              (index) => UserAccountItem(
-            accountDetail: userDetails.accountDetail![index],
-          ));
+          (index) => UserAccountItem(
+                accountDetail: userDetails.accountDetail![index],
+              ));
       return Column(
         children: [
           SizedBox(

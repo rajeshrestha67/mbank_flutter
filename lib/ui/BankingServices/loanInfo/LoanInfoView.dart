@@ -18,7 +18,6 @@ class _LoanInfoViewState extends State<LoanInfoView> {
         child: Text(
           'Loan Details Page',style: TextStyle(
             fontFamily: Strings.fontFamily,
-
             color: Palette.textColor,fontWeight:FontWeight.bold,fontSize: 25
         ),
         ),

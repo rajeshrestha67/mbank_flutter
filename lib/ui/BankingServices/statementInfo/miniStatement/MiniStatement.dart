@@ -127,8 +127,8 @@ class _MiniStatementSelectAccountViewState extends State<MiniStatementSelectAcco
 
   Widget miniStatement(MiniStatementResponse? miniStatementResponse) {
     const textColor = Palette.textColor;
-    final oddRowColor = Theme.of(context).colorScheme.surface;
-    final evenRowColor = Theme.of(context).colorScheme.onBackground;
+    final oddRowColor = Palette.ltGrey;
+    final evenRowColor = Palette.offWhite;
     //return Container(height: 200, color: Palette.primaryColor, child: Text("has data"));
     if (miniStatementResponse != null && miniStatementResponse.details != null) {
       return Column(

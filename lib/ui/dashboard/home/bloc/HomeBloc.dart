@@ -28,6 +28,7 @@ class HomeBloc extends Bloc<HomeEvent, GlobalApiResponseState> {
     try {
       ApiResult<BankingServiceResponse> apiResult = await homeRepository.getBankingService();
       apiResult.when(success: (BankingServiceResponse bankingServiceResponse) async {
+
         emitter(BankingServiceSuccessState(data: bankingServiceResponse.details));
       }, failure: (AppException ex) async {
         emitter(ApiErrorState(exception: ex));

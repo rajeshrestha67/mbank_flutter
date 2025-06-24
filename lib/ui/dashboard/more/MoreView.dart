@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
@@ -18,29 +17,24 @@ import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/contact_mbank/cont
 import 'package:mbank_app_flutter/ui/Login/LoginQuickServices/coop/ContactCoopScreen.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/beneficiary/SelectBeneficiaryView.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/biometricSetup/BiometricSetupView.dart';
-import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/transactionHistoryView.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/change_mPin/change_mPin.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/modeSetting/mode_setting.dart';
+import 'package:mbank_app_flutter/ui/MoreServices/transactionHistory/transactionHistoryView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_state.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/widget/gesture_detector.dart';
-import 'package:mbank_app_flutter/ui/MoreServices/modeSetting/mode_setting.dart';
+
 import '../../../configs/Dimens.dart';
 import '../../../network/apiResponse/BeneficiaryResponseDetails.dart';
 import '../../../network/apiResponse/LimitResponseDetail.dart';
 import '../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import '../../../network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import '../../../network/repository/AmountLimitRepository.dart';
-import '../../../network/repository/HomeRepository.dart';
 import '../../../support/RouteContants.dart';
-import '../../customContainerDesign/abstract_background_painter.dart';
-import '../../customContainerDesign/bottom_circular_clipper.dart';
 import '../../widgets/accounts/bloc/AccountBloc.dart';
 import '../../widgets/accounts/repository/AccountRepository.dart';
-import '../home/bloc/HomeBloc.dart';
-import '../home/bloc/HomeEvent.dart';
-import '../widget/BankBannerView.dart';
 
 class More extends StatelessWidget {
   const More({Key? key}) : super(key: key);

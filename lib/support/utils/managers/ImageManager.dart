@@ -34,7 +34,6 @@ class ImageManager {
   }
 
   Widget loadUserImage(String url, double radius) {
-
     double innerRadius = radius - 2;
     double rad = radius + 15;
     return CircleAvatar(
