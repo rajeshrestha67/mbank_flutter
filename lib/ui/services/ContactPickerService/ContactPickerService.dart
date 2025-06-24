@@ -9,25 +9,22 @@ class ContactPickerService {
 
   ContactPickerService({required this.localizations});
 
-  // Method to pick a contact and return the selected phone number
   Future<String?> pickContact() async {
     try {
       final Contact? contact = await _contactPicker.selectContact();
 
-      // If a contact is selected and it has phone numbers
       if (contact != null && contact.phoneNumbers != null && contact.phoneNumbers!.isNotEmpty) {
         final selectedNumber = contact.phoneNumbers!.first;
-        return _cleanPhoneNumber(selectedNumber); // Return the first phone number
+        return _cleanPhoneNumber(selectedNumber);
       } else {
-        return null; // No phone number available
+        return null;
       }
     } catch (e) {
       debugPrint("Error picking contact: $e");
       return null;
     }
   }
-  // Helper method to remove hyphens from the phone number
   String _cleanPhoneNumber(String phoneNumber) {
-    return phoneNumber.replaceAll(localizations.countryExtensionCodePhoneNumber, '').replaceAll('-', ''); // Remove all hyphens
+    return phoneNumber.replaceAll(localizations.countryExtensionCodePhoneNumber, '').replaceAll('-', '');
   }
 }

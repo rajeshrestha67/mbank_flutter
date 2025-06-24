@@ -179,10 +179,10 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
               const SizedBox(width: margin),
               GestureDetector(
                 onTap: () async {
-                  final ContactPickerService _contactPickerService = ContactPickerService(localizations: localizations);
-                  final selectedNumber = await _contactPickerService.pickContact();
+                  final ContactPickerService contactPickerService = ContactPickerService(localizations: localizations);
+                  final selectedNumber = await contactPickerService.pickContact();
                   if (selectedNumber != null) {
-                    _onNumberSelected(selectedNumber);
+                    onNumberSelected(selectedNumber);
                   } else {
                     Toastutils.showToast(localizations.nophonenumberavailable);
                   }
@@ -213,7 +213,7 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
     );
   }
 
-  void _onNumberSelected(String selectedNumber) {
+  void onNumberSelected(String selectedNumber) {
     setState(() {
       this.numberController.text = selectedNumber;
     });

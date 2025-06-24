@@ -45,11 +45,16 @@ extension extString on String {
   }
 
   String getLetterInitials() {
-    List<String> nameParts = trim().split(" ");
+    final trimmed = trim();
+    if (trimmed.isEmpty) return "";
+
+    List<String> nameParts = trimmed.split(" ").where((part) => part.isNotEmpty).toList();
     if (nameParts.isEmpty) return "";
+
     if (nameParts.length == 1) {
-      return nameParts[0][0].toUpperCase(); // Handle single-name cases
+      return nameParts[0][0].toUpperCase();
     }
+
     return nameParts[0][0].toUpperCase() + nameParts.last[0].toUpperCase();
   }
 }

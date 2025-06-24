@@ -4,6 +4,7 @@ import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadFund/ChooseNLoadOptionView/ChooseNLoadOptionView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/LoadWalletView.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/ExpressBankTransfer/ExpressBankTransferView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeState.dart';
 import 'package:mbank_app_flutter/ui/widgets/immediateService/ImmediateServiceScreen.dart';
@@ -172,6 +173,8 @@ class _BankingServiceViewState extends State<BankingServiceView> {
             .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));*/
         view = const ImmediateServiceScreen();
         break;
+      case BankingServiceConstants.express_bank_transfer:
+        view =  ExpressBankTransferView(titleName: bankingService.name ?? "" ,);
       default:
         /*ComingSoonDialogue comingSoonDialogue = new ComingSoonDialogue();
         comingSoonDialogue.show(getChildFragmentManager(), "");*/
