@@ -13,7 +13,7 @@ import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../qrScan/QrScannerView.dart';
-import 'bank/model/BankingDetails.dart';
+import 'bank/model/BankingDetailsPojo.dart';
 import 'home/HomeView.dart';
 
 class Dashboard extends StatefulWidget {
@@ -26,26 +26,7 @@ class Dashboard extends StatefulWidget {
 class _DashboardState extends State<Dashboard> {
   final LocalAuthentication _localAuth = LocalAuthentication();
 
-  late List<BankingDetails> details;
-
-  void initializeBankingDetails() {
-    // Ensure that context is available before accessing AppLocalizations
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      setState(() {
-        details = [
-          BankingDetails(image: 'assets/icons/ic_nav_home.png', name: AppLocalizations.of(context)!.home),
-          BankingDetails(image: 'assets/icons/ic_fingerprint.png', name: AppLocalizations.of(context)!.enableDisableFingerPrint),
-          BankingDetails(image: 'assets/icons/ic_add_beneficiary.png', name: AppLocalizations.of(context)!.addBeneficiary),
-          BankingDetails(image: 'assets/icons/ic_transaction_history.png', name: AppLocalizations.of(context)!.transactionHistory),
-          BankingDetails(image: 'assets/icons/ic_setting.png', name: AppLocalizations.of(context)!.setting),
-          BankingDetails(image: 'assets/icons/ic_contact_bank.png', name: AppLocalizations.of(context)!.contactUs),
-          BankingDetails(image: 'assets/icons/ic_contact_mbank.png', name: AppLocalizations.of(context)!.contactmBank),
-          BankingDetails(image: 'assets/icons/ic_download.png', name: AppLocalizations.of(context)!.download),
-          BankingDetails(image: 'assets/icons/ic_more.png', name: AppLocalizations.of(context)!.more),
-        ];
-      });
-    });
-  }
+  late List<BankingDetailsPojo> details;
 
   int selectedIndex = 0;
   int counter = 0;

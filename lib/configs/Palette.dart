@@ -20,7 +20,7 @@ class Palette {
   static const Color ltGrey = Color(0xFFd3d3d3);
   static const Color liteGrey = Color(0xFFf3f3f3);
 
-  static const Color primaryColorDark = Color(0xFF1e1f22);
+  static const Color primaryColorDark = Color(0xFFff0000);
   static const Color primaryColorDarkDim = Color(0xff454545);
 
   static const Color white = Color(0xFFFFFFFF);

@@ -58,7 +58,7 @@ extension ThemeColorExtensions on BuildContext {
   Color get regularTextColor => textTheme.bodyMedium?.color ?? Palette.textColor;
   Color? get largeTextColor => textTheme.bodyLarge?.color  ?? Palette.textColor;
 
-  Color? get ltGreyTextColor => textTheme.bodyLarge?.color  ?? Palette.textColor;
+  Color get ltGreyTextColor => textTheme.bodyLarge?.color  ?? Palette.textColor;
 
 
   /*

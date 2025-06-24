@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
-import 'package:mbank_app_flutter/support/decoration/Styles.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/chequeRequest/ChequeRequestView.dart';
-import 'package:mbank_app_flutter/ui/dashboard/bank/model/BankingDetails.dart';
-import 'package:mbank_app_flutter/ui/BankingServices/loanInfo/LoanInfoView.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/LoanView.dart';
+import 'package:mbank_app_flutter/ui/dashboard/bank/model/BankingDetailsPojo.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/ProfileDetailsView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/statementInfo/StatementView.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';
 import '../../BankingServices/bankTransfer/fundTransfer/FundTransferView.dart';
@@ -24,30 +27,6 @@ class BankView extends StatefulWidget {
 }
 
 class _BankViewState extends State<BankView> {
-  late List<BankingDetails> details = [];
-
-  void initializeBankingDetails() {
-    // Ensure that context is available before accessing AppLocalizations
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      setState(() {
-        details = [
-          BankingDetails(image: 'assets/icons/ic_account_info.png', name: AppLocalizations.of(context)!.accountInfo),
-          BankingDetails(image: 'assets/icons/ic_statement.png', name: AppLocalizations.of(context)!.statement),
-          BankingDetails(image: 'assets/icons/ic_loan.png', name: AppLocalizations.of(context)!.loan),
-          BankingDetails(image: 'assets/icons/ic_cheque.png', name: AppLocalizations.of(context)!.chequeRequest),
-          BankingDetails(image: 'assets/icons/ic_fund_transfer.png', name: AppLocalizations.of(context)!.fundTransfer),
-        ];
-      });
-    });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    // Initialize details in a function to avoid issues with context
-    initializeBankingDetails();
-  }
-
   @override
   Widget build(BuildContext context) {
     return ScaffoldWrapper(
@@ -75,26 +54,16 @@ class _BankViewState extends State<BankView> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(
-                        left: padding,
-                        top: 80,
-                        right: padding,
-                        bottom: 20,
-                      ),
+                      padding: const EdgeInsets.only(left: padding, top: 80, right: padding, bottom: 20),
                       child: Container(
-                        padding: const EdgeInsets.only(
-                          left: padding,
-                          top: padding,
-                          right: padding,
-                          bottom: padding,
-                        ),
+                        padding: const EdgeInsets.only(left: padding, top: padding, right: padding, bottom: padding),
                         height: double.infinity,
                         decoration: BoxDecoration(
                           borderRadius: const BorderRadius.all(Radius.circular(12)),
                           // color: Palette.white,
                           color: context.surfaceColor,
                         ),
-                        child: bankingDetailGridView(context),
+                        child: bankingServiceList(),
                       ),
                     ),
                   ],
@@ -107,14 +76,39 @@ class _BankViewState extends State<BankView> {
     );
   }
 
-  Widget bankingDetailGridView(BuildContext context) {
+  Widget bankingServiceList() {
+    return FutureBuilder<List<BankingServiceDetails>>(
+        future: SharedPreferenceManager.getBankingService(),
+        builder: (context, snapshot) {
+          final serviceDetailList = snapshot.data;
+          if (serviceDetailList != null && serviceDetailList.isNotEmpty) {
+            List<BankingDetailsPojo> details = [];
+            details.add(BankingDetailsPojo(id: 1, image: 'assets/icons/ic_account_info.png', name: context.localizations.accountInfo));
+            details.add(BankingDetailsPojo(id: 2, image: 'assets/icons/ic_statement.png', name: context.localizations.statement));
+
+            for (var bankingService in serviceDetailList) {
+              if (bankingService.uniqueIdentifier?.toLowerCase() == "fund_transfer" && bankingService.status?.toLowerCase() == "active") {
+                details.add(BankingDetailsPojo(id: 4, image: 'assets/icons/ic_fund_transfer.png', name: context.localizations.fundTransfer));
+              }
+              if (bankingService.uniqueIdentifier?.toLowerCase() == "loan_payment" && bankingService.status?.toLowerCase() == "active") {
+                details.add(BankingDetailsPojo(id: 3, image: 'assets/icons/ic_loan.png', name: context.localizations.loan));
+              }
+            }
+            details.add(BankingDetailsPojo(id: 5, image: 'assets/icons/ic_cheque.png', name: context.localizations.chequeRequest));
+            return bankingDetailGridView(details);
+          }
+          return const NoDataFoundView();
+        });
+  }
+
+  Widget bankingDetailGridView(List<BankingDetailsPojo> details) {
     return GridView.count(
       crossAxisCount: 3,
       crossAxisSpacing: 10,
       children: List.generate(details.length, (index) {
         return GestureDetector(
           onTap: () {
-            _goToPage(index, context);
+            _goToPage(details[index], context);
           },
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -124,30 +118,26 @@ class _BankViewState extends State<BankView> {
                   radius: 25,
                   backgroundColor: Palette.primaryColor.withOpacity(0.1),
                   child: Center(
-                    child: Image.asset(
-                      details[index].image,
-                      fit: BoxFit.cover,
-                      width: 35,
-                      height: 35,
-                      // color: Palette.primaryColor,
-                      color: context.iconColor,
+                    child: Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: Image.asset(
+                        details[index].image,
+                        fit: BoxFit.cover,
+                        width: 35,
+                        height: 35,
+                        // color: Palette.primaryColor,
+                        color: context.iconColor,
+                      ),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(
-                height: 4,
-              ),
+              const SizedBox(height: 4),
               Text(
                 details[index].name,
                 maxLines: 2,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: context.regularTextColor,
-                  fontSize: smallTextSize,
-                  fontFamily: Strings.fontFamily,
-                  fontWeight: FontWeight.normal,
-                ),
+                style: regularTextStyle(context.regularTextColor, false),
               ),
             ],
           ),
@@ -156,24 +146,24 @@ class _BankViewState extends State<BankView> {
     );
   }
 
-  void _goToPage(int index, BuildContext context) {
+  void _goToPage(BankingDetailsPojo bankingPojo, BuildContext context) {
     Widget page;
 
-    switch (index) {
-      case 0:
+    switch (bankingPojo.id) {
+      case 1:
         page = ProfileDetailsView(titleName: AppLocalizations.of(context)!.accountInfo);
         break;
-      case 1:
+      case 2:
         page = const StatementInfoView();
         break;
-      case 2:
-        page = const LoanInfoView();
-        break;
       case 3:
-        page = const ChequeRequestView();
+        page = const LoanView();
         break;
       case 4:
         page = const FundTransferView();
+        break;
+      case 5:
+        page = const ChequeRequestView();
         break;
 
       default:

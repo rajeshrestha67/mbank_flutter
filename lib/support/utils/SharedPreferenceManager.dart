@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OAuth.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,18 +13,16 @@ class SharedPreferenceManager {
   static const String expandableLayout = "finger_print_dialog";
   static const String deviceID = "device_Id";
   static const String userNumber = "userNumber";
-  static const String fingerPrintEnablePaymentClicked =
-      "finger_print_enable_payment_clicked";
+  static const String fingerPrintEnablePaymentClicked = "finger_print_enable_payment_clicked";
 
-  static const String showBioMetricFingerPrintDialog =
-      "show_bio_metric_finger_print_dialog";
-  static const String fingerPrintEnableLoginClicked =
-      "finger_print_enable_login_clicked";
+  static const String showBioMetricFingerPrintDialog = "show_bio_metric_finger_print_dialog";
+  static const String fingerPrintEnableLoginClicked = "finger_print_enable_login_clicked";
   static const String oauth = "oauth";
   static const String pin = "pin";
   static const String mPin = "mpin";
   static const String customerDetails_key = "customerDetails";
   static const String isLoadFundConnectIPS = "isLoadFundConnectIPS";
+  static const String bankingServices = "bankingServices";
 
   static Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
 
@@ -134,10 +133,10 @@ class SharedPreferenceManager {
   static Future<bool> get getIsLoadFundConnectIPS async {
     return (await prefs).getBool(isLoadFundConnectIPS) ?? false;
   }
+
   static setIsLoadFundConnectIPS(bool connectIps) async {
     (await prefs).setBool(isLoadFundConnectIPS, connectIps);
   }
-
 
   //setMpinString
 
@@ -173,8 +172,7 @@ class SharedPreferenceManager {
   }
 
   static Future<CustomerDetails?> getCustomerDetails() async {
-    String customerDetailsData =
-        (await prefs).getString(customerDetails_key) ?? '';
+    String customerDetailsData = (await prefs).getString(customerDetails_key) ?? '';
     if (customerDetailsData.isNotEmpty) {
       Map json = jsonDecode(customerDetailsData);
       var customerDetails = CustomerDetails.fromJson(json);
@@ -190,5 +188,21 @@ class SharedPreferenceManager {
 
   static getExpandableLayoutHideShowView() async {
     return (await prefs).getBool(expandableLayout) ?? false;
+  }
+
+  static setBankingService(List<BankingServiceDetails> services) async {
+    // Convert the list of BankingServiceDetails to List<Map> and then to JSON
+    final List<Map<String, dynamic>> serviceList = services.map((d) => d.toJson()).toList();
+    (await prefs).setString(bankingServices, jsonEncode(serviceList));
+  }
+
+  static Future<List<BankingServiceDetails>> getBankingService() async {
+    String services = (await prefs).getString(bankingServices) ?? '';
+    if (services.isNotEmpty) {
+      List<dynamic> decodedList = jsonDecode(services);
+      return decodedList.map((item) => BankingServiceDetails.fromJson(item)).toList();
+    } else {
+      return [];
+    }
   }
 }

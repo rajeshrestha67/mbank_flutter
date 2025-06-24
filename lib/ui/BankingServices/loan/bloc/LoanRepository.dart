@@ -1,0 +1,23 @@
+import 'package:mbank_app_flutter/network/ApiConstants.dart';
+import 'package:mbank_app_flutter/network/base/ApiResult.dart';
+import 'package:mbank_app_flutter/network/base/NetworkService.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/model/LoanDetailResponse.dart';
+
+class LoanRepository {
+  String tag = "LoanRepository";
+  NetworkService networkService = NetworkService();
+
+  LoanRepository();
+
+  Future<ApiResult<LoanDetailResponse>> getLoanDetails(dynamic queryParamsArgs) async {
+    try {
+      final response = await networkService.get(ApiConstants.loanDetails, queryParamsArgs, null);
+      return ApiResult.success(data: LoanDetailResponse.fromJson(response));
+    } on AppException catch (ex) {
+      AppLog.e(tag, ex.message);
+      return ApiResult.failure(error: ex);
+    }
+  }
+}

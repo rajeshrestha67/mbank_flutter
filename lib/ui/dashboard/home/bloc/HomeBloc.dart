@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeState.dart';
 
@@ -29,6 +30,9 @@ class HomeBloc extends Bloc<HomeEvent, GlobalApiResponseState> {
       ApiResult<BankingServiceResponse> apiResult = await homeRepository.getBankingService();
       apiResult.when(success: (BankingServiceResponse bankingServiceResponse) async {
 
+        if(bankingServiceResponse.details!= null && bankingServiceResponse.details!.isNotEmpty){
+          SharedPreferenceManager.setBankingService(bankingServiceResponse.details!);
+        }
         emitter(BankingServiceSuccessState(data: bankingServiceResponse.details));
       }, failure: (AppException ex) async {
         emitter(ApiErrorState(exception: ex));
