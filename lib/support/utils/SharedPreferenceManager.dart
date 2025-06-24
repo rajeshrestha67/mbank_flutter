@@ -191,20 +191,4 @@ class SharedPreferenceManager {
   static getExpandableLayoutHideShowView() async {
     return (await prefs).getBool(expandableLayout) ?? false;
   }
-
-
-  static setBankingService(OAuth oAuth) async {
-    (await prefs).setString(oauth, jsonEncode(oAuth));
-  }
-
-  static Future<OAuth?> getOAuth() async {
-    String oAuthData = (await prefs).getString(oauth) ?? '';
-    if (oAuthData.isNotEmpty) {
-      Map json = jsonDecode(oAuthData);
-      var oAuth = OAuth.fromJson(json);
-      return oAuth;
-    } else {
-      return null;
-    }
-  }
 }
