@@ -55,6 +55,7 @@ class _TransactionAnalyticsViewPageState
   @override
   Widget build(BuildContext context) {
     return ScaffoldWrapper(
+      backgroundColor: context.backgroundColor,
       body: SafeArea(
           child: Stack(
             children: [
@@ -65,6 +66,7 @@ class _TransactionAnalyticsViewPageState
                     left: halfPadding,
                     right: halfPadding),
                 child: Card(
+                  color: context.surfaceColor,
                   child: Padding(
                     padding: EdgeInsets.all(halfPadding),
                     child: BlocBuilder<TransactionAnalyticsBloc, GlobalApiResponseState>(
@@ -82,14 +84,6 @@ class _TransactionAnalyticsViewPageState
                   ),
                 ),
               ),
-              // Container(
-              //   color: context.backgroundColor,
-              //   child: Column(
-              //     children: [
-              //
-              //     ],
-              //   ),
-              // )
             ],
           )
       ),
@@ -189,6 +183,7 @@ class _TransactionAnalyticsViewPageState
             ),
           ),
         ),
+        const SizedBox(height: halfPadding,),
         Expanded(
           child: SizedBox(
             child: TabBarView(
@@ -204,39 +199,33 @@ class _TransactionAnalyticsViewPageState
     );
   }
 
-  Widget incomeInfo(
-      TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+  Widget incomeInfo(TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+    final incomingDetails = transactionAnalyticsResponseDetails.incomingDetails ?? [];
+    final totalAmount = transactionAnalyticsResponseDetails.incomingTotal?.toDouble() ?? 0.0;
     return ListView.builder(
-      itemCount: transactionAnalyticsResponseDetails.incomingDetails!.length,
+      itemCount: incomingDetails.length,
       itemBuilder: (context, index) {
+        final item = incomingDetails[index];
         return CustomContainer(
-          title: transactionAnalyticsResponseDetails
-              .incomingDetails![index].title
-              .toString(),
-          amount: transactionAnalyticsResponseDetails
-              .incomingDetails![index].amount!
-              .toDouble(),
-          totalAmount:
-              transactionAnalyticsResponseDetails.incomingTotal!.toDouble(),
+          title: item.title ?? "",
+          amount: item.amount?.toDouble() ?? 0.0,
+          totalAmount: totalAmount,
         );
       },
     );
   }
 
-  Widget expensesInfo(
-      TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+  Widget expensesInfo(TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+    final outgoingDetails = transactionAnalyticsResponseDetails.outgoingDetails ?? [];
+    final outgoingTotal = transactionAnalyticsResponseDetails.outgoingTotal?.toDouble() ?? 0.0;
     return ListView.builder(
-      itemCount: transactionAnalyticsResponseDetails.outgoingDetails!.length,
+      itemCount: outgoingDetails.length,
       itemBuilder: (context, index) {
+        final item = outgoingDetails[index];
         return CustomContainer(
-          title: transactionAnalyticsResponseDetails
-              .outgoingDetails![index].title
-              .toString(),
-          amount: transactionAnalyticsResponseDetails
-              .outgoingDetails![index].amount!
-              .toDouble(),
-          totalAmount:
-              transactionAnalyticsResponseDetails.outgoingTotal!.toDouble(),
+          title: item.title ?? "",
+          amount: item.amount?.toDouble() ?? 0.0,
+          totalAmount: outgoingTotal
         );
       },
     );
