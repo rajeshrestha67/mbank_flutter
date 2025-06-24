@@ -11,5 +11,6 @@ enum BankingServiceConstants {
   downloaded_pdf,
   change_mpin,
   suggestion_box,
-  coop_transfer
+  coop_transfer,
+  express_bank_transfer
 }

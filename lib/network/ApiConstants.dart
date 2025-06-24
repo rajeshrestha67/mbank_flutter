@@ -16,7 +16,7 @@ class UatCreds {
 }
 
 class ApiConstants {
-  static const bool isProductionMode = true;
+  static const bool isProductionMode = false;
   static String grantType = "grant_type";
   static String bannerImage = "get/bannerimage";
   static String footerImage = "get/footerimages";
@@ -38,6 +38,10 @@ class ApiConstants {
   static String loadFundBankList = "api/load_from_bank";
   static String bankList = "api/ips/bank";
   static String ipsCharge = "api/ips/scheme/charge";
+  //ExpressBankTransfer
+  static String getExpressBankTransferNpsValidation = "api/nps/doAccountValidation";
+  static String getExpresBankTransferNpsBankList = "api/nps/getBankList";
+
 
   static String coopContactDetail = "appcontactdetail/get/";
   static String profileImageUpload = "api/profilePicture/upload";
