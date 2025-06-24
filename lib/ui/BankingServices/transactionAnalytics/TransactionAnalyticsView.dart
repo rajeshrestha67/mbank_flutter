@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/TransactionAnalyticsResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/TransactionAnalyticsRepository.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/transactionAnalytics/bloc/TransactionAnalyticsBloc.dart';
@@ -54,6 +55,7 @@ class _TransactionAnalyticsViewPageState
   @override
   Widget build(BuildContext context) {
     return ScaffoldWrapper(
+      backgroundColor: context.backgroundColor,
       body: SafeArea(
           child: Stack(
             children: [
@@ -64,6 +66,7 @@ class _TransactionAnalyticsViewPageState
                     left: halfPadding,
                     right: halfPadding),
                 child: Card(
+                  color: context.surfaceColor,
                   child: Padding(
                     padding: EdgeInsets.all(halfPadding),
                     child: BlocBuilder<TransactionAnalyticsBloc, GlobalApiResponseState>(
@@ -81,14 +84,6 @@ class _TransactionAnalyticsViewPageState
                   ),
                 ),
               ),
-              // Container(
-              //   color: context.backgroundColor,
-              //   child: Column(
-              //     children: [
-              //
-              //     ],
-              //   ),
-              // )
             ],
           )
       ),
@@ -138,23 +133,10 @@ class _TransactionAnalyticsViewPageState
             ],
           ),
           const SizedBox(
-            height: 12,
+            height: padding,
           ),
           Expanded(
             child: Container(
-              // height: MediaQuery.of(context).size.height,
-              // width: MediaQuery.of(context).size.width,
-              // decoration: BoxDecoration(
-              //   boxShadow: [
-              //     BoxShadow(
-              //       spreadRadius: 0,
-              //       blurRadius: 8,
-              //       color: Theme.of(context).shadowColor,
-              //     ),
-              //   ],
-              //   borderRadius: BorderRadius.circular(10.0),
-              //   color: Theme.of(context).colorScheme.onPrimaryContainer,
-              // ),
               child: configureTabLayout(transactionAnalyticsResponseDetails),
             ),
           ),
@@ -166,93 +148,84 @@ class _TransactionAnalyticsViewPageState
   Widget configureTabLayout(
       TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
     TabController tabController = TabController(length: 2, vsync: this);
-    return Padding(
-      padding: const EdgeInsets.only(top: 10.0, left: 20.0, right: 20.0),
-      child: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: extraSmallPadding, horizontal: extraSmallPadding),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.secondary,
-              borderRadius: BorderRadius.circular(12.0),
-            ),
-            child: Align(
-              alignment: Alignment.center,
-              child: TabBar(
-                controller: tabController,
-                labelColor: Theme.of(context).textTheme.bodySmall!.color,
-                isScrollable: false,
-                labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
-                  dividerHeight:0,
-                indicator: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: Palette.white,
+    return Column(
+      children: [
+        Container(
+          height: 50,
+          padding: const EdgeInsets.symmetric(vertical: extraSmallPadding, horizontal: extraSmallPadding),
+          decoration: BoxDecoration(
+            color: Colors.grey[300],
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+          child: Align(
+            alignment: Alignment.center,
+            child: TabBar(
+              controller: tabController,
+              labelColor: Colors.grey[700],
+              isScrollable: false,
+              labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
+              dividerHeight:0,
+              indicator: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: Palette.white,
+              ),
+              indicatorSize: TabBarIndicatorSize.tab,
+              unselectedLabelColor: Colors.grey[700],
+              labelStyle: semiMediumTextStyle(Colors.white, false),
+              tabs: const [
+                Tab(
+                  text: "Income",
                 ),
-                indicatorSize: TabBarIndicatorSize.tab,
-                unselectedLabelColor:
-                    Theme.of(context).textTheme.bodyLarge!.color,
-                labelStyle: const TextStyle(fontSize: 13),
-                tabs: const [
-                  Tab(
-                    text: "Income",
-                  ),
-                  Tab(
-                    text: "Expenses",
-                  ),
-                ],
-              ),
+                Tab(
+                  text: "Expenses",
+                ),
+              ],
             ),
           ),
-          Expanded(
-            child: SizedBox(
-              child: TabBarView(
-                controller: tabController,
-                children: [
-                  incomeInfo(transactionAnalyticsResponseDetails),
-                  expensesInfo(transactionAnalyticsResponseDetails),
-                ],
-              ),
+        ),
+        const SizedBox(height: halfPadding,),
+        Expanded(
+          child: SizedBox(
+            child: TabBarView(
+              controller: tabController,
+              children: [
+                incomeInfo(transactionAnalyticsResponseDetails),
+                expensesInfo(transactionAnalyticsResponseDetails),
+              ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
-  Widget incomeInfo(
-      TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+  Widget incomeInfo(TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+    final incomingDetails = transactionAnalyticsResponseDetails.incomingDetails ?? [];
+    final totalAmount = transactionAnalyticsResponseDetails.incomingTotal?.toDouble() ?? 0.0;
     return ListView.builder(
-      itemCount: transactionAnalyticsResponseDetails.incomingDetails!.length,
+      itemCount: incomingDetails.length,
       itemBuilder: (context, index) {
+        final item = incomingDetails[index];
         return CustomContainer(
-          title: transactionAnalyticsResponseDetails
-              .incomingDetails![index].title
-              .toString(),
-          amount: transactionAnalyticsResponseDetails
-              .incomingDetails![index].amount!
-              .toDouble(),
-          totalAmount:
-              transactionAnalyticsResponseDetails.incomingTotal!.toDouble(),
+          title: item.title ?? "",
+          amount: item.amount?.toDouble() ?? 0.0,
+          totalAmount: totalAmount,
         );
       },
     );
   }
 
-  Widget expensesInfo(
-      TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+  Widget expensesInfo(TransactionAnalyticsResponseDetails transactionAnalyticsResponseDetails) {
+    final outgoingDetails = transactionAnalyticsResponseDetails.outgoingDetails ?? [];
+    final outgoingTotal = transactionAnalyticsResponseDetails.outgoingTotal?.toDouble() ?? 0.0;
     return ListView.builder(
-      itemCount: transactionAnalyticsResponseDetails.outgoingDetails!.length,
+      itemCount: outgoingDetails.length,
       itemBuilder: (context, index) {
+        final item = outgoingDetails[index];
         return CustomContainer(
-          title: transactionAnalyticsResponseDetails
-              .outgoingDetails![index].title
-              .toString(),
-          amount: transactionAnalyticsResponseDetails
-              .outgoingDetails![index].amount!
-              .toDouble(),
-          totalAmount:
-              transactionAnalyticsResponseDetails.outgoingTotal!.toDouble(),
+          title: item.title ?? "",
+          amount: item.amount?.toDouble() ?? 0.0,
+          totalAmount: outgoingTotal
         );
       },
     );

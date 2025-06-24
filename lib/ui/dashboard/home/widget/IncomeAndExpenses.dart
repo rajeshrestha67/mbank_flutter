@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/transactionAnalytics/TransactionAnalyticsView.dart';
@@ -53,7 +54,7 @@ class _IncomeAndExpensesViewPageState extends State<IncomeAndExpensesViewPage> {
   Widget _buildIncomeAndExpenses() {
     return GestureDetector(
       onTap: () {
-        Navigator.push(context, customPageRouteBuilder(const TransactionAnalyticsView()));
+        navigateToPage(context, const TransactionAnalyticsView());
       },
       child: Container(
         // height: MediaQuery.of(context).size.height * .18,

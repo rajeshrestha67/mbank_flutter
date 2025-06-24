@@ -79,13 +79,13 @@ class _CustomPieChartState extends State<CustomPieChart>
                         PieChartSectionData(
                             color: widget.chartColor,
                             value: _animation.value,
-                            radius: 20,
+                            radius: 10,
                             title: ''
                         ),
                         PieChartSectionData(
                             color: Colors.white,
                             value: 100 - _animation.value,
-                            radius: 15,
+                            radius: 10,
                             title: ''
                         ),
                       ],
