@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 
 import '../../../configs/Palette.dart';
 
@@ -54,7 +56,7 @@ class AppTextField extends StatefulWidget {
 class AppTextFieldState extends State<AppTextField> {
   Color currentBorderColor = Palette.borderColor;
   FocusNode focusNode = FocusNode();
-  double width = 0.6;
+  double width = 1;
 
   @override
   void initState() {
@@ -85,6 +87,7 @@ class AppTextFieldState extends State<AppTextField> {
           maxLines: widget.maxLines,
           validator: widget.validator,
           key: widget.formFieldKey,
+          style: regularTextStyle(context.regularTextColor, true),
           onEditingComplete: widget.onEditingComplete,
           onChanged: (text) {
             widget.onChanged(text);
@@ -106,7 +109,7 @@ class AppTextFieldState extends State<AppTextField> {
             // hintStyle: const TextStyle(color: Palette.hintTextColor, fontFamily: Strings.fontFamily),
             labelStyle: TextStyle(
                 color: focusNode.hasFocus ? (widget.hasError ? Palette.editTextErrorColor : Palette.textColor) : Palette.hintTextColor,
-                fontSize: smallTextSize),
+                fontSize: regularTextSize),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(color: getBorderColor(), width: width),
               borderRadius: BorderRadius.circular(textFieldRadius),

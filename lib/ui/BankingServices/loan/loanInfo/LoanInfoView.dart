@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
@@ -13,6 +14,7 @@ import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/LoanRepository.da
 import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/loan_bloc.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/loan_event.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/loan_state.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/loanPayment/LoanPaymentView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/model/LoanDetails.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
@@ -157,11 +159,11 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
                       children: [
                         Text(
                           "Disbursed Amount",
-                          style: semiMediumTextStyle(context.regularTextColor, true),
+                          style: regularTextStyle(context.regularTextColor, true),
                         ),
                         Text(
                           "NPR. ${loanDetail.disbursedAmount ?? ""}",
-                          style: semiMediumTextStyle(context.regularTextColor, false),
+                          style: regularTextStyle(context.regularTextColor, false),
                         ),
                       ],
                     ),
@@ -171,11 +173,11 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
                       children: [
                         Text(
                           "Remaining Loan",
-                          style: semiMediumTextStyle(context.regularTextColor, true),
+                          style: regularTextStyle(context.regularTextColor, true),
                         ),
                         Text(
                           "NPR. ${loanDetail.balance ?? ""}",
-                          style: semiMediumTextStyle(context.regularTextColor, false),
+                          style: regularTextStyle(context.regularTextColor, false),
                         ),
                       ],
                     )
@@ -190,11 +192,11 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
                       children: [
                         Text(
                           "Interest Rate",
-                          style: semiMediumTextStyle(context.regularTextColor, true),
+                          style: regularTextStyle(context.regularTextColor, true),
                         ),
                         Text(
                           "${loanDetail.interestRate ?? ""}%",
-                          style: semiMediumTextStyle(context.regularTextColor, false),
+                          style: regularTextStyle(context.regularTextColor, false),
                         ),
                       ],
                     ),
@@ -204,11 +206,11 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
                       children: [
                         Text(
                           "Due Interest",
-                          style: semiMediumTextStyle(context.regularTextColor, true),
+                          style: regularTextStyle(context.regularTextColor, true),
                         ),
                         Text(
                           "NPR. ${loanDetail.dueInterest ?? "0"}",
-                          style: semiMediumTextStyle(context.regularTextColor, false),
+                          style: regularTextStyle(context.regularTextColor, false),
                         ),
                       ],
                     )
@@ -223,11 +225,11 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
                       children: [
                         Text(
                           "Due Installment",
-                          style: semiMediumTextStyle(context.regularTextColor, true),
+                          style: regularTextStyle(context.regularTextColor, true),
                         ),
                         Text(
                           "NPR. ${loanDetail.dueInstallment ?? "0"}",
-                          style: semiMediumTextStyle(context.regularTextColor, false),
+                          style: regularTextStyle(context.regularTextColor, false),
                         ),
                       ],
                     ),
@@ -237,11 +239,11 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
                       children: [
                         Text(
                           "Due Fine",
-                          style: semiMediumTextStyle(context.regularTextColor, true),
+                          style: regularTextStyle(context.regularTextColor, true),
                         ),
                         Text(
                           "NPR. ${loanDetail.dueFine ?? "0"}",
-                          style: semiMediumTextStyle(context.regularTextColor, false),
+                          style: regularTextStyle(context.regularTextColor, false),
                         ),
                       ],
                     )
@@ -256,11 +258,11 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
                       children: [
                         Text(
                           "Issue Date",
-                          style: semiMediumTextStyle(context.regularTextColor, true),
+                          style: regularTextStyle(context.regularTextColor, true),
                         ),
                         Text(
                           loanDetail.issuedOn ?? "",
-                          style: semiMediumTextStyle(context.regularTextColor, false),
+                          style: regularTextStyle(context.regularTextColor, false),
                         ),
                       ],
                     ),
@@ -270,11 +272,11 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
                       children: [
                         Text(
                           "Rebate",
-                          style: semiMediumTextStyle(context.regularTextColor, true),
+                          style: regularTextStyle(context.regularTextColor, true),
                         ),
                         Text(
                           "NPR. ${loanDetail.discount ?? "0"}",
-                          style: semiMediumTextStyle(context.regularTextColor, false),
+                          style: regularTextStyle(context.regularTextColor, false),
                         ),
                       ],
                     )
@@ -289,11 +291,11 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
                       children: [
                         Text(
                           "Matured Date",
-                          style: semiMediumTextStyle(context.regularTextColor, true),
+                          style: regularTextStyle(context.regularTextColor, true),
                         ),
                         Text(
                           loanDetail.maturesOn ?? "",
-                          style: semiMediumTextStyle(context.regularTextColor, false),
+                          style: regularTextStyle(context.regularTextColor, false),
                         ),
                       ],
                     ),
@@ -302,7 +304,12 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
                 const SizedBox(height: padding),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
-                  children: [payDueBtn()],
+                  children: [Padding(
+                    padding: const EdgeInsets.all(halfPadding),
+                    child: AppButton(minWidth: 150, text: "Pay Due Amount", onPressed: () {
+                      navigateToPage(context, LoanPaymentView(loanDetail: loanDetail, customerDetails: widget.customerDetails));
+                    }),
+                  )],
                 ),
               ],
             )
@@ -312,10 +319,4 @@ class _LoanInfoPageState extends State<LoanInfoPage> {
     );
   }
 
-  Widget payDueBtn() {
-    return Padding(
-      padding: const EdgeInsets.all(halfPadding),
-      child: AppButton(minWidth: 150, text: "Pay Due Amount", onPressed: () {}),
-    );
-  }
 }

@@ -14,14 +14,14 @@ class AccountListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.only(top:halfPadding, left: halfPadding,right: halfPadding),
       child: Container(
         margin: const EdgeInsets.only(top: halfMargin),
         padding: const EdgeInsets.symmetric(horizontal: halfPadding),
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(12)),
-          color: context.backgroundColor,
+          color: context.surfaceColor,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

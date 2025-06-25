@@ -4,11 +4,10 @@ import 'FlavorConfig.dart';
 import 'network/ApiConstants.dart';
 
 void main() {
-  // String clientId = "H6FXNHXS61";
-  // String clientSecret = "175391";
+  String clientId = "H6FXNHXS61";
+  String clientSecret = "175391";
 
-  String clientId = "CPP7YLRJ97";
-  String clientSecret = "151666";
+
   String baseUrl = "https://www.mbank.com.np/";
   String copyRight = "";
   String appName = "";

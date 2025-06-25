@@ -8,7 +8,8 @@ class Palette {
   static Color accentColor = Color(0xffdd7643);
 
   // static const Color backgroundColor = Color(0xFFefefed);
-  static const Color backgroundColor = Color(0xFFfafafa);
+  // static const Color backgroundColor = Color(0xFFfafafa);
+  static const Color backgroundColor = Color(0xFFedf1f6);
   static const Color surfaceColor = Color(0xFFffffff);
   static const Color onSurfaceColor = Color(0xFF333333);
 

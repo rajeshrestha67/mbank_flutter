@@ -4,8 +4,13 @@ import 'FlavorConfig.dart';
 import 'network/ApiConstants.dart';
 
 void main() {
-  String clientId = "JGUPGKBN2M";
-  String clientSecret = "205249";
+  // String clientId = "JGUPGKBN2M";
+  // String clientSecret = "205249";
+
+  ///suryadarshan
+  String clientId = "CPP7YLRJ97";
+  String clientSecret = "151666";
+
   String baseUrl = "https://www.mbank.com.np/";
   String copyRight = "© Chandragiri Saving and Credit Cooperative Ltd. All "
       "Right Reserved.";

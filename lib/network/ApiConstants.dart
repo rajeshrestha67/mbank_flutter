@@ -16,7 +16,7 @@ class UatCreds {
 }
 
 class ApiConstants {
-  static const bool isProductionMode = false;
+  static const bool isProductionMode = true;
   static String grantType = "grant_type";
   static String bannerImage = "get/bannerimage";
   static String footerImage = "get/footerimages";

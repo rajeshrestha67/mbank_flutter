@@ -20,4 +20,5 @@ class LoanRepository {
       return ApiResult.failure(error: ex);
     }
   }
+
 }

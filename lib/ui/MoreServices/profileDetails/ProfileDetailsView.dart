@@ -21,6 +21,7 @@ import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/AccountListItem.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/bloc/ProfileEvent.dart';
@@ -45,7 +46,8 @@ class ProfileDetailsView extends StatefulWidget {
 class _ProfileDetailsViewState extends State<ProfileDetailsView> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScaffoldWrapper(
+      backgroundColor: context.backgroundColor,
       resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: MultiRepositoryProvider(
@@ -149,24 +151,21 @@ class _ProfileDetailsViewPageState extends State<ProfileDetailsViewPage> with Ti
           child: Column(
             children: [
               profileDetailsView(),
-              Material(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                child: TabBar(
-                  controller: tabController,
-                  labelColor: context.primaryColor,
-                  isScrollable: false,
-                  dividerHeight: 0.0,
-                  labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
-                  indicatorColor: context.primaryColor,
-                  indicatorSize: TabBarIndicatorSize.label,
-                  // unselectedLabelColor: Palette.grey,
-                  unselectedLabelColor: Theme.of(context).textTheme.bodyLarge!.color,
-                  labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                  tabs: [
-                    Tab(text: AppLocalizations.of(context)!.accountList),
-                    Tab(text: "Share"),
-                  ],
-                ),
+              TabBar(
+                controller: tabController,
+                labelColor: context.primaryColor,
+                isScrollable: false,
+                dividerHeight: 0.0,
+                labelPadding: const EdgeInsets.only(left: 15.0, right: 15.0),
+                indicatorColor: context.primaryColor,
+                indicatorSize: TabBarIndicatorSize.label,
+                // unselectedLabelColor: Palette.grey,
+                unselectedLabelColor: Theme.of(context).textTheme.bodyLarge!.color,
+                labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                tabs: [
+                  Tab(text: AppLocalizations.of(context)!.accountList),
+                  Tab(text: "Share"),
+                ],
               ),
               Container(
                 child: Expanded(
