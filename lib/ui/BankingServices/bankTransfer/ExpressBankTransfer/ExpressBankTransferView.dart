@@ -7,17 +7,26 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/LimitResponse.dart';
+import 'package:mbank_app_flutter/network/apiResponse/LimitResponseDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OtpRequestResponse/OtpRequestResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/network/repository/AmountLimitRepository.dart';
+import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/amountLimit/AccountLimitViewDialog.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/amountLimit/bloc/AmountLimitBloc.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/amountLimit/bloc/AmountLimitEvent.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/amountLimit/bloc/AmountLimitState.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/ExpressBankTransfer/ExpressBankTransferBankList/ExpressBankTransferBankListView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/ExpressBankTransfer/ExpressBankTransferLoadOptionalAmountItemView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/ExpressBankTransfer/bloc/ExpressBankTransferBloc.dart';
@@ -66,6 +75,7 @@ class _ExpressBankTransferViewState extends State<ExpressBankTransferView> {
         RepositoryProvider(create: (context) => ExpressBankTransferRepository()),
         RepositoryProvider<CustomerDetailsRepository>(create: (context) => CustomerDetailsRepository()),
         RepositoryProvider<BankRepository>(create: (context) => BankRepository()),
+        RepositoryProvider(create: (context) => AmountLimitRepository()),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -74,6 +84,7 @@ class _ExpressBankTransferViewState extends State<ExpressBankTransferView> {
                   ExpressBankTransferBloc(expressBankTransferRepository: context.read<ExpressBankTransferRepository>())),
           BlocProvider<CustomerDetailBloc>(create: (context) => CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>())),
           BlocProvider<BankBloc>(create: (context) => BankBloc(repository: context.read<BankRepository>())),
+          BlocProvider<AmountLimitBloc>(create: (context) => AmountLimitBloc(amountLimitRepository: context.read<AmountLimitRepository>())),
         ],
         child: ExpressBankTransferViews(titleName: widget.titleName,),
       ),
@@ -110,6 +121,7 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
   bool remarkError = false;
   final remarkKey = GlobalKey<FormFieldState>();
 
+  late LimitResponseDetail limitResponseDetail;
   late AccountDetail selectedAccount;
   CustomerDetails? customerDetails;
   ExpressBankTrasnsferBankListDetails? selectedBankDetails;
@@ -134,11 +146,13 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
       listeners: [
         npsValidation(),
         customerDetailBlocListener(),
-        npsOtpCheckBlocListener()
+        npsOtpCheckBlocListener(),
+        amountLimitInfoBlocListener()
       ],
       child: formView(),
     );
   }
+  /// Bloc Listeners
   BlocListener npsValidation() {
     return BlocListener<ExpressBankTransferBloc, GlobalApiResponseState>(
       listener: (context, state) {
@@ -160,7 +174,7 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
             }else if (state is ExpressBankTransferPaymentApiSuccessState){
               final responseData = state.data;
               if (responseData != null) {
-
+                navigateToSuccessView(responseData);
               }
             }
             break;
@@ -202,11 +216,14 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
     );
   }
   BlocListener npsOtpCheckBlocListener() {
-  return BlocListener<BankBloc, GlobalApiResponseState>(
-    listener: (context, state) {
+    return BlocListener<BankBloc, GlobalApiResponseState>(listener: (context, state) {
       switch (state.status) {
+        case GlobalApiStatus.loading:
+          LoadingDialog.show(context, key: UniqueKey());
+          break;
         case GlobalApiStatus.completed:
           if (state is CheckOtpSuccessState) {
+            LoadingDialog.hide(context);
             OtpRequestResponse otpCheckResponse = state.data;
             if (otpCheckResponse.detail?.otpRequired == true) {
               navigateToVerificationView();
@@ -217,17 +234,35 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
           break;
 
         case GlobalApiStatus.error:
-          // LoadingDialog.hide(context);
+          LoadingDialog.hide(context);
           ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
           break;
 
         default:
-          // LoadingDialog.hide(context);
+          LoadingDialog.hide(context);
       }
-    }
-  );
+    });
   }
-
+  BlocListener amountLimitInfoBlocListener(){
+    return BlocListener<AmountLimitBloc, GlobalApiResponseState>(
+        listener: (context, state) {
+          if (state.status == GlobalApiStatus.loading) {
+          } else if (state.status == GlobalApiStatus.completed) {
+            if (state is AmountLimitSuccessState){
+              if (state.data != null) {
+                showLimitDialog(context, state.data);
+              }
+            }
+          } else if (state.status == GlobalApiStatus.error) {
+            DialogManager.showErrorDialog(
+                title: "Error", description: "InValid data");
+            LoadingDialog.hide(context);
+            ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+          } else {}
+        }
+    );
+  }
+/// Form Main View
   Widget formView(){
     return Stack(
       children: [
@@ -313,7 +348,7 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
       isAmountDissmissBtnHide = true;
     });
   }
-///Form Main View
+///Form TextField views
   Widget fieldView() {
     return Form(
       key: formKey,
@@ -369,12 +404,19 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
           ],
           Stack(
             children: [
-              amountField(),
+              Row(
+                children: [
+                  Expanded(child: amountField()),
+                  SizedBox(width: smallPadding,),
+                  amountLimitInfo()
+                ],
+              ),
+              
               !isAmountDissmissBtnHide ?
               Align(
                 alignment: Alignment.centerRight,
                 child: Padding(
-                  padding: EdgeInsets.only(top: 14,right: 12),
+                  padding: EdgeInsets.only(top: 14,right: 60),
                   child: GestureDetector(
                     onTap: (){
                       setState(() {
@@ -531,6 +573,31 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
       },
     );
   }
+  /// amount Limit Info view
+  Widget amountLimitInfo() {
+    return GestureDetector(
+      onTap: () {
+        context.read<AmountLimitBloc>().add(
+          AmountLimitRequest(ProfileTypes.BankTransferProfile,
+              selectedAccount.accountNumber!),
+        );
+      },
+      child: const Icon(
+        Icons.info_outline_rounded,
+        size: 30,
+        // color: Palette.black,
+      ),
+    );
+  }
+  void showLimitDialog(BuildContext context, LimitResponse data) {
+    limitResponseDetail = data.detail!;
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AccountLimitViewDialog(limitResponseDetail: limitResponseDetail);
+      },
+    );
+  }
   /// Grid Amount List
   void loadAmountList() {
     final amtList0 = ExpressNpsAmountType(amount:100,id: 0);
@@ -542,33 +609,29 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
     amountOptionList = [amtList0,amtList1,amtList2,amtList3,amtList4,amtList5];
   }
   Widget loadOptionalAmount() {
-    return GridView.builder(
-      shrinkWrap: true,
-      // physics: const NeverScrollableScrollPhysics(), // Prevents inner scrolling
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        crossAxisSpacing: 1,
-        mainAxisSpacing: 1,
-        childAspectRatio: 2.5,
+    return SizedBox(
+      height: 40,
+      child: ListView.builder(
+        itemCount: amountOptionList.length,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (BuildContext context, int index) {
+          return GestureDetector(
+            onTap: () {
+              setState(() {
+                final amt  = amountOptionList[index].amount;
+                selectedAmount += amt ?? 0;
+                amountController.text = selectedAmount.toString();
+                isAmountDissmissBtnHide = false;
+                amountKey.currentState?.validate();
+              });
+            },
+            child: ExpressBankTransferLoadOptionalAmountItemView(npsAmountType: amountOptionList[index]),
+          );
+        },
       ),
-      itemCount: amountOptionList.length,
-      itemBuilder: (BuildContext context, int index) {
-        return GestureDetector(
-          onTap: () {
-            setState(() {
-              final amt  = amountOptionList[index].amount;
-              selectedAmount += amt ?? 0;
-              amountController.text = selectedAmount.toString();
-              isAmountDissmissBtnHide = false;
-              amountKey.currentState?.validate();
-            });
-          },
-          child: ExpressBankTransferLoadOptionalAmountItemView(npsAmountType: amountOptionList[index]),
-        );
-      },
     );
   }
-/// Text fields validations
+/// Text field validations
   bool validateData() {
     if (selectedBankDetails == null) {
       Toastutils.showToast("Please select bank");
@@ -601,6 +664,7 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
       },
     );
   }
+  ///Confirmation View
   void showConfirmView(NpsValidationResponse validationResponse) {
     Map<String, String> data = {
       "From Account": selectedAccount.mainCode ?? "",
@@ -622,6 +686,17 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
       );
     }));
   }
+  /// OTP  Required or not check
+  void checkOtpRequirementAndProceed(bool confirmed) {
+    if (customerDetails != null && customerDetails!.bankTransferOtp != null) {
+      var otpRequestPojo = OtpRequestPojo("NPS", "0", amountController.text.toString(), false);
+      if (confirmed) {
+        context.read<BankBloc>().add(CheckOtpRequiredEvent(otpRequestPojo: otpRequestPojo));
+      }
+    } else {
+      proceedToAuthorization();
+    }
+  }
   void navigateToVerificationView() async {
     final otp = await Navigator.push(
       context,
@@ -635,22 +710,13 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
       proceedToAuthorization();
     }
   }
-  void checkOtpRequirementAndProceed(bool confirmed) {
-    if (customerDetails != null && customerDetails!.bankTransferOtp != null) {
-      var otpRequestPojo = OtpRequestPojo("NPS", "0", amountController.text.toString(), false);
-      if (confirmed) {
-        context.read<BankBloc>().add(CheckOtpRequiredEvent(otpRequestPojo: otpRequestPojo));
-      }
-    } else {
-      proceedToAuthorization();
-    }
-  }
   void proceedToAuthorization() {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
       );
   }
+  /// NPS payment
   void mPinAuthenticated(String mPin) {
     if (mPin.isNotEmpty) {
       final paymentRequest = ExpressNpsPaymentDTORequestPojo(
@@ -669,8 +735,8 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
   }
   void navigateToSuccessView(DefaultResponse responseData) {
     Navigator.push(context, MaterialPageRoute(builder: (context) {
-      String message = responseData.message ?? "";
-      String transId = responseData.details_TransactionIdentifier ?? "";
+      String message = responseData.stringDetails ?? "";
+      String transId = responseData.detail_TransactionIdentifier ?? "";
 
       DateTime now = DateTime.now();
       String formattedDate = DateFormat('EEE d MMM kk:mm:ss').format(now);
@@ -685,8 +751,9 @@ class _ExpressBankTransferViewsState extends State<ExpressBankTransferViews> {
         'Bank Name': customerDetails?.bank ?? "",
         'From Account': selectedAccount.mainCode ?? "",
         "Receiver's Bank Name": selectedBankDetails?.institutionName ?? "",
-        'Amount': amountController.text,
-        'Charge': charge ?? "",
+        isMobileReceiverSelected ? "Receiver's Mobile Number" : "Receiver's Account Number": receiversAccountNumber,
+        'Amount': "NPR. ${amountController.text}",
+        'Charge': "NPR. $charge",
         'Status': "SUCCESS",
         'Remarks': remarkController.text,
       };

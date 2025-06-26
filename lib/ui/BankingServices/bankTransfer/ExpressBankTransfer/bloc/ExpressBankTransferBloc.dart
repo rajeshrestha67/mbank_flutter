@@ -60,12 +60,15 @@ class ExpressBankTransferBloc extends Bloc<ExpressBankTransferEvent, GlobalApiRe
   }
   payExpresBankTransferNps(ExpressBankTransferEvent event, Emitter<GlobalApiResponseState> emitter,) async {
     if (event is RequestPaymentExpresBankTransferNps) {
+      var param = {
+        'otp' : event.otp,
+      };
       var header = {
         'Content-Type': 'application/json'
       };
       emitter(const ApiLoadingState());
       try {
-        ApiResult<DefaultResponse> apiResult = await expressBankTransferRepository.payExpressBankTransferNps(null, header,event
+        ApiResult<DefaultResponse> apiResult = await expressBankTransferRepository.payExpressBankTransferNps(param, header,event
             .npsPaymentDTOPojo);
         apiResult.when(success: (DefaultResponse response) async {
           emitter(ExpressBankTransferPaymentApiSuccessState<DefaultResponse>(

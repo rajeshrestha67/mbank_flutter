@@ -43,27 +43,24 @@ class TransactionSuccessView extends StatelessWidget {
             width: width,
             child: Column(
               children: [
-                const SizedBox(height: 32),
-                const Text(
+                const SizedBox(height: 14),
+                Text(
                   Strings.paymentSuccessful,
-                  style: TextStyle(
-                      color: Palette.textColor,
-                      fontFamily: Strings.fontFamily,
-                      fontWeight: FontWeight.w600,
-                      fontSize: largeTextSize),
+                  style: mediumTextStyle(Palette.textColor,true),
                 ),
                 Image.asset(
                   "assets/images/img_tran_success.png",
-                  height: 130,
-                  width: 130,
+                  height: 120,
+                  width: 120,
                 ),
-                Expanded(
+                Flexible(
                   child: Padding(
-                    padding: const EdgeInsets.all(margin),
+                    padding: const EdgeInsets.all(extraSmallMargin),
                     child: Card(
                       child: Padding(
                         padding: const EdgeInsets.all(padding),
                         child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             //message
                             Text(
@@ -71,16 +68,16 @@ class TransactionSuccessView extends StatelessWidget {
                               textAlign: TextAlign.center,
                               style: regularTextStyle(Palette.textColor, false),
                             ),
-                            const SizedBox(height: margin),
+                            const SizedBox(height: halfMargin),
                             DottedDivider(),
-                            const SizedBox(height: margin),
+                            const SizedBox(height: halfMargin),
                             //detail
                             Text(
                               Strings.transactionDetails,
-                              style: mediumHeadingStyle(Palette.textColor),
+                              style: semiMediumTextStyle(Palette.textColor,false),
                             ),
-                            const SizedBox(height: margin),
-                            Expanded(
+                            const SizedBox(height: halfMargin),
+                            Flexible(
                               child: ListView.builder(
                                 shrinkWrap: true,
                                 itemCount: data.length,
@@ -91,7 +88,7 @@ class TransactionSuccessView extends StatelessWidget {
                                 },
                               ),
                             ),
-                            const SizedBox(height: margin),
+                            const SizedBox(height: extraHalfMargin),
                             downloadPdfView(context)
                           ],
                         ),
@@ -99,14 +96,14 @@ class TransactionSuccessView extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: margin),
+                const SizedBox(height: halfMargin),
                 TextButton(
                   onPressed: () {
                     Utils().goToDashboard(context);
                   },
                   child: const Text('Go to Dashboard'),
                 ),
-                const SizedBox(height: 50),
+                const SizedBox(height: 12),
               ],
             ),
           ),

@@ -13,21 +13,24 @@ class ExpressBankTransferLoadOptionalAmountItemView extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Container(
-          width: 70,
-          padding: const EdgeInsets.all(halfPadding),
-          decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(8)),
-              border: Border.all(
-                  width: 1, color: context.primaryColor
-              )
-          ),
-          child: Text(
-            npsAmountType.amount.toString(),
-            style: regularTextStyle(context.primaryColor, true),
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+        Padding(
+          padding: const EdgeInsets.only(left: 2,right: 6),
+          child: Container(
+            width: 70,
+            padding: const EdgeInsets.all(halfPadding),
+            decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(8)),
+                border: Border.all(
+                    width: 1, color: context.primaryColor
+                )
+            ),
+            child: Text(
+              npsAmountType.amount.toString(),
+              style: regularTextStyle(context.primaryColor, true),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ],
