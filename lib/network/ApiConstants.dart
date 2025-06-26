@@ -8,7 +8,8 @@ class UatCreds {
 
   //chandragiri data
   // static String baseUrl = "http://172.16.56.67:8080/";
-  static String baseUrl = "http://103.198.9.222:8080/";
+  static String baseUrl = "http://172.16.55.154:8080/";//sachin local
+  // static String baseUrl = "http://103.198.9.222:8080/";
 
   // static String baseUrl = "https://103.198.9.222:8080/";
   static String clientId = "JGUPGKBN2M";
@@ -41,6 +42,7 @@ class ApiConstants {
   //ExpressBankTransfer
   static String getExpressBankTransferNpsValidation = "api/nps/doAccountValidation";
   static String getExpresBankTransferNpsBankList = "api/nps/getBankList";
+  static String payExpresBankTransferNps = "api/nps/doFundtransfer";
 
 
   static String coopContactDetail = "appcontactdetail/get/";

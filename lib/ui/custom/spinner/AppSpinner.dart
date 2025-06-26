@@ -22,7 +22,7 @@ class AppSpinner extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: regularTextStyle(Palette.textColor, false),
+                style: regularTextStyle(Palette.textColor, true),
                 softWrap: true,
                 maxLines: null, // No line limit
                 overflow: TextOverflow.visible, // Prevent truncation

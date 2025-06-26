@@ -46,6 +46,7 @@ class _LoadWalletInputViewState extends State<LoadWalletInputView> {
     loadWalletDetails = widget.loadWalletResponseDetails;
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
