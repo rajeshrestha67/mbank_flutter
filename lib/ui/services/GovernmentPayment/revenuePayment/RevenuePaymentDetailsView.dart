@@ -192,7 +192,7 @@ class _RevenuePaymentDetailsViewPageState extends State<RevenuePaymentDetailsVie
       String transId = responseData.transactionIdentifier ?? "";
       Map<String, String> data = {
         context.localizations.service: widget.governmentRevenuePaymentPojo.service?.service ?? "",
-        context.localizations.transactionId: responseData.transactionIdentifier ?? "",
+        context.localizations.transactionId: transId,
         context.localizations.amount: "${context.localizations.npr} ${widget.revenueResponseDetails?.hashResponse?.amount ?? ""}"
       };
 

@@ -179,7 +179,6 @@ class _TrafficPaymentViewsState extends State<TrafficPaymentViews> {
         serviceIdentifier: widget.trafficPaymentPojo.service?.uniqueIdentifier ?? "",
         accountNo: selectedAccount.accountNumber ?? "",
         trafficPaymentPojo: paymentPojo
-
     ));
   }
   void navigateToTxnSuccessView(DefaultResponse responseData) {
@@ -188,12 +187,11 @@ class _TrafficPaymentViewsState extends State<TrafficPaymentViews> {
       String transId = responseData.details_TransactionIdentifier ?? "";
       Map<String, String> data = {
         context.localizations.service: widget.trafficPaymentPojo.service?.service ?? "",
-        context.localizations.transactionId: responseData.transactionIdentifier ?? "",
+        context.localizations.transactionId: transId,
         context.localizations.amount: widget.trafficPaymentPojo.trafficBillDetails?.hashResponse
       ?.formattedFinalAmount ?? "",
         context.localizations.remarks: widget.trafficPaymentPojo.trafficBillDetails?.hashResponse?.remarks ?? ""
       };
-
       return TransactionSuccessView(
         data: data,
         transactionId: transId,
