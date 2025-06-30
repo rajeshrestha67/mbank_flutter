@@ -38,10 +38,10 @@ class ApiConstants {
   static String loadFundBankList = "api/load_from_bank";
   static String bankList = "api/ips/bank";
   static String ipsCharge = "api/ips/scheme/charge";
+
   //ExpressBankTransfer
   static String getExpressBankTransferNpsValidation = "api/nps/doAccountValidation";
   static String getExpresBankTransferNpsBankList = "api/nps/getBankList";
-
 
   static String coopContactDetail = "appcontactdetail/get/";
   static String profileImageUpload = "api/profilePicture/upload";
@@ -133,6 +133,5 @@ class ApiConstants {
   static String shareDetail = "/api/bank_customer_details/share";
 
   static String loanDetails = "api/bank_customer_details/loan";
-
-
+  static String loanStatement = "api/loan/statement";
 }
