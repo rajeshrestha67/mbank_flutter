@@ -1,38 +1,19 @@
 class DefaultResponse {
   DefaultResponse({
-      this.status, 
-      this.code, 
-      this.message, 
-      this.details, 
-      this.detail,
+    this.status,
+    this.code,
+    this.message,
+    this.details,
+    this.detail,
     this.doubleDetails,
+    this.stringDetails,
     this.transactionIdentifier,
     this.detail_CustomerName,
     this.detail_ValidationIdentifier,
     this.details_TransactionIdentifier,
     this.detail_TransactionIdentifier,
-    this.detail_Url
+    this.detail_Url,
   });
-
-  DefaultResponse.fromJson(dynamic json) {
-    status = json['status'];
-    code = json['code'];
-    message = json['message'];
-
-    if (json['details'] is Map) {
-      details = json['details'];
-      details_TransactionIdentifier = json['details']?['transactionIdentifier'];
-    } else if (json['details'] is num) {
-      doubleDetails = (json['details'] as num).toDouble();
-    }
-
-    detail = json['detail'];
-    detail_CustomerName = json['detail']?['customerName'];
-    detail_TransactionIdentifier = json['detail']?['transactionIdentifier'];
-    transactionIdentifier = json['transactionIdentifier'];
-    detail_ValidationIdentifier = json['detail']?['validationIdentifier'];
-    detail_Url = json['detail']?['URL'];
-  }
 
   String? status;
   String? code;
@@ -43,9 +24,37 @@ class DefaultResponse {
   String? detail_TransactionIdentifier;
   String? detail_ValidationIdentifier;
   String? detail_Url;
+
   double? doubleDetails;
+  String? stringDetails;
   dynamic details;
   dynamic detail;
+
+  DefaultResponse.fromJson(dynamic json) {
+    status = json['status'];
+    code = json['code'];
+    message = json['message'];
+
+    final dynamic detailsJson = json['details'];
+    if (detailsJson is Map) {
+      details = detailsJson;
+      details_TransactionIdentifier = detailsJson['transactionIdentifier'];
+    } else if (detailsJson is num) {
+      doubleDetails = detailsJson.toDouble();
+    } else if (detailsJson is String) {
+      stringDetails = detailsJson;
+    }
+
+    detail = json['detail'];
+    if (detail is Map) {
+      detail_CustomerName = detail['customerName'];
+      detail_TransactionIdentifier = detail['transactionIdentifier'];
+      detail_ValidationIdentifier = detail['validationIdentifier'];
+      detail_Url = detail['URL'];
+    }
+
+    transactionIdentifier = json['transactionIdentifier'];
+  }
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -53,30 +62,30 @@ class DefaultResponse {
     map['code'] = code;
     map['message'] = message;
 
-    if (details != null && details is Map) {
+    if (details is Map) {
       map['details'] = details;
-    } else {
-      map['details'] = doubleDetails; // Only store double if it's not a Map
+    } else if (doubleDetails != null) {
+      map['details'] = doubleDetails;
+    } else if (stringDetails != null) {
+      map['details'] = stringDetails;
     }
 
-    map['detail'] = detail;
+    if (detail_CustomerName != null ||
+        detail_TransactionIdentifier != null ||
+        detail_ValidationIdentifier != null ||
+        detail_Url != null) {
+      map['detail'] = {
+        'customerName': detail_CustomerName,
+        'transactionIdentifier': detail_TransactionIdentifier,
+        'validationIdentifier': detail_ValidationIdentifier,
+        'URL': detail_Url,
+      };
+    } else {
+      map['detail'] = detail;
+    }
+
     map['transactionIdentifier'] = transactionIdentifier;
 
-    if (details is Map) {
-      map['details'] = {'transactionIdentifier': details_TransactionIdentifier};
-    }
-
-    if (detail is Map) {
-      map['detail'] = {'validationIdentifier': detail_ValidationIdentifier};
-    }
-    map['detail'] = {
-      'customerName': detail_CustomerName,
-      'transactionIdentifier': detail_TransactionIdentifier,
-      'validationIdentifier': detail_ValidationIdentifier,
-      'URL': detail_Url,
-    };
     return map;
   }
-
-
 }
