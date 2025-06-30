@@ -3,6 +3,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/Extensions.dart';
 import 'package:mbank_app_flutter/ui/services/Broker/Model/BrokerListResponseDetails.dart';
+import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/model/GovernmentProvince/GovernmentProvinceDetails.dart';
+import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/model/TrafficDistrict/TrafficDistrictDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
 import 'package:mbank_app_flutter/ui/services/ReuseModels/GetDistrictModel/DistrictDetails.dart';
@@ -30,6 +32,12 @@ class GenericSearchListItem<T> extends StatelessWidget {
     } else if (item is DistrictDetails){
       final details = item as DistrictDetails;
       return displayView(details.name ?? '');
+    }else if (item is GovernmentProvinceDetails){
+      final details = item as GovernmentProvinceDetails;
+      return displayView(details.name ?? '');
+    }else if (item is TrafficDistrictDetails){
+      final details = item as TrafficDistrictDetails;
+      return displayView(details.display ?? '');
     }
     else {
       return const SizedBox.shrink(); // Handle unknown types

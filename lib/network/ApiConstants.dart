@@ -8,8 +8,8 @@ class UatCreds {
 
   //chandragiri data
   // static String baseUrl = "http://172.16.56.67:8080/";
-  static String baseUrl = "http://172.16.55.154:8080/";//sachin local
-  // static String baseUrl = "http://103.198.9.222:8080/";
+  // static String baseUrl = "http://172.16.55.154:8080/";//sachin local
+  static String baseUrl = "http://103.198.9.222:8080/";
 
   // static String baseUrl = "https://103.198.9.222:8080/";
   static String clientId = "JGUPGKBN2M";
@@ -17,7 +17,7 @@ class UatCreds {
 }
 
 class ApiConstants {
-  static const bool isProductionMode = true;
+  static const bool isProductionMode = false;
   static String grantType = "grant_type";
   static String bannerImage = "get/bannerimage";
   static String footerImage = "get/footerimages";
@@ -56,6 +56,12 @@ class ApiConstants {
   static String fullStatement = "api/accountStatement";
   static String offerAndServices = "get/serviceapp";
   static String revenueDetails = "api/governmentpayment/revenueDetail";
+  static String govRevenuePayment = "api/governmentpayment/pay";
+  static String govTrafficDetails = "api/governmentpayment/trafficFineDetail";
+  static String getTrafficFiscalYear = "api/governmentpayment/possibleFiscalYears";
+  static String getProvince = "api/governmentpayment/getProvance";
+  static String getTrafficDistrict = "api/governmentpayment/getDistrict";
+  static String payTrafficBill = "api/governmentpayment/traffic-fine-payment";
   static String qrMerchantLists = "get/qPayMerchantDetails";
   static String dataPackPackage = "api/data_pack/packages"; //params: "service_identifier"
   static String dataPackPay = "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin
