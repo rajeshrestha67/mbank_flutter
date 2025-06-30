@@ -13,7 +13,7 @@ import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtension
 import 'package:mbank_app_flutter/ui/BankingServices/loan/loanInfo/LoanInfoView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/loanSchedule/LoanScheduleView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/loanStatement/LoanStatementView.dart';
-import 'package:mbank_app_flutter/ui/BankingServices/loan/pojo/LoanMenuPojo.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/model/pojo/LoanMenuPojo.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';

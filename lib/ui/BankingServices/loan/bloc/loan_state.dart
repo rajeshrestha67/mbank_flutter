@@ -13,3 +13,10 @@ class FetchLoanStatementSuccessState<T> extends GlobalApiResponseState<T> {
     String message = '',
   }) : super(status: GlobalApiStatus.completed, message: message, data: data);
 }
+
+class FetchLoanScheduleSuccessState<T> extends GlobalApiResponseState<T> {
+  const FetchLoanScheduleSuccessState({
+    T? data,
+    String message = '',
+  }) : super(status: GlobalApiStatus.completed, message: message, data: data);
+}

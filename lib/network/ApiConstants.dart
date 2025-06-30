@@ -136,4 +136,5 @@ class ApiConstants {
 
   static String loanDetails = "api/bank_customer_details/loan";
   static String loanStatement = "api/loan/statement";
+  static String loanSchedule = "api/loan/schedule";
 }

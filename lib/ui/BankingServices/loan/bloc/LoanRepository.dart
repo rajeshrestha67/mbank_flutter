@@ -4,6 +4,7 @@ import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/model/LoanDetailResponse.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanSchedule/LoanScheduleResponse.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanStatement/LoanStatementResponse.dart';
 
 class LoanRepository {
@@ -26,6 +27,16 @@ class LoanRepository {
     try {
       final response = await networkService.get(ApiConstants.loanStatement, queryParamsArgs, null);
       return ApiResult.success(data: LoanStatementResponse.fromJson(response));
+    } on AppException catch (ex) {
+      AppLog.e(tag, ex.message);
+      return ApiResult.failure(error: ex);
+    }
+  }
+
+  Future<ApiResult<LoanScheduleResponse>> getLoanSchedule(dynamic queryParamsArgs) async {
+    try {
+      final response = await networkService.get(ApiConstants.loanSchedule, queryParamsArgs, null);
+      return ApiResult.success(data: LoanScheduleResponse.fromJson(response));
     } on AppException catch (ex) {
       AppLog.e(tag, ex.message);
       return ApiResult.failure(error: ex);

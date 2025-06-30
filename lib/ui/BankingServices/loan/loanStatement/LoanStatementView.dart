@@ -75,7 +75,7 @@ class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
                     days(),
                     const SizedBox(height: margin),
                     selectedAccount == null
-                        ? const Center(child: Text('Please select an account.'))
+                        ? const SizedBox.shrink()
                         : LoanAccountStatement(
                             selectedAccount: selectedAccount!.accountNumber.toString(),
                             fromDate: DateFormat('yyyy-MM-dd').format(fromDate!),
