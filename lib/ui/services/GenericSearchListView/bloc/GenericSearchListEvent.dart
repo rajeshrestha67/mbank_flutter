@@ -4,9 +4,15 @@ class GenericSelectCounterListFetchEvent extends GenericSearchListEvent {}
 class NeaCounterListFetchEvent extends GenericSearchListEvent {}
 class BrokerListFetchEvent extends GenericSearchListEvent{}
 class DistrictListFetchEvent extends GenericSearchListEvent{}
-
 class GenericSelectMonthListFetchEvent extends GenericSearchListEvent {}
-
+class GovernmentProvinceListFetchEvent extends GenericSearchListEvent{
+  final serviceIdentifier;
+  GovernmentProvinceListFetchEvent({required this.serviceIdentifier});
+}
+class TrafficDistrictListFetchEvent extends GenericSearchListEvent{
+  final provinceId;
+  TrafficDistrictListFetchEvent({required this.provinceId});
+}
 class GenericListSearchEvent extends GenericSearchListEvent {
   final String searchText;
   GenericListSearchEvent({required this.searchText});

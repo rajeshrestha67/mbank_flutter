@@ -1,30 +1,37 @@
 class GovernmentRevenueResponseDetails {
   GovernmentRevenueResponseDetails({
-    HashResponse? hashResponse,}){
-    _hashResponse = hashResponse;
-  }
+    this.hashResponse,
+    this.hashMapResponse,
+  });
 
-  GovernmentRevenueResponseDetails.fromJson(dynamic json) {
-    _hashResponse = json['hashResponse'] != null ? HashResponse.fromJson(json['hashResponse']) : null;
+  GovernmentRevenueDetailsHashResponse? hashResponse;
+  Map<String, String>? hashMapResponse;
+
+  GovernmentRevenueResponseDetails.fromJson(Map<String, dynamic> json) {
+    final rawHash = json['hashResponse'];
+
+    if (rawHash is Map<String, dynamic>) {
+      // Try parsing into model
+      hashResponse = GovernmentRevenueDetailsHashResponse.fromJson(rawHash);
+
+      // Also store as raw map of strings
+      hashMapResponse = rawHash.map((key, value) =>
+          MapEntry(key.toString(), value.toString()));
+    }
   }
-  HashResponse? _hashResponse;
-  GovernmentRevenueResponseDetails copyWith({  HashResponse? hashResponse,
-  }) => GovernmentRevenueResponseDetails(  hashResponse: hashResponse ?? _hashResponse,
-  );
-  HashResponse? get hashResponse => _hashResponse;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    if (_hashResponse != null) {
-      map['hashResponse'] = _hashResponse?.toJson();
+    if (hashResponse != null) {
+      map['hashResponse'] = hashResponse!.toJson();
     }
     return map;
   }
-
 }
 
-class HashResponse {
-  HashResponse({
+
+class GovernmentRevenueDetailsHashResponse {
+  GovernmentRevenueDetailsHashResponse({
     String? officeName,
     String? totalAmount,
     String? resultMessage,
@@ -49,7 +56,7 @@ class HashResponse {
     _billerCode = billerCode;
   }
 
-  HashResponse.fromJson(dynamic json) {
+  GovernmentRevenueDetailsHashResponse.fromJson(dynamic json) {
     _officeName = json['officeName'];
     _totalAmount = json['totalAmount'];
     _resultMessage = json['Result Message'];
@@ -73,7 +80,7 @@ class HashResponse {
   String? _remarks;
   String? _status;
   String? _billerCode;
-  HashResponse copyWith({  String? officeName,
+  GovernmentRevenueDetailsHashResponse copyWith({  String? officeName,
     String? totalAmount,
     String? resultMessage,
     String? amount,
@@ -84,7 +91,7 @@ class HashResponse {
     String? remarks,
     String? status,
     String? billerCode,
-  }) => HashResponse(  officeName: officeName ?? _officeName,
+  }) => GovernmentRevenueDetailsHashResponse(  officeName: officeName ?? _officeName,
     totalAmount: totalAmount ?? _totalAmount,
     resultMessage: resultMessage ?? _resultMessage,
     amount: amount ?? _amount,
