@@ -1,24 +1,34 @@
 class GovernmentRevenueResponseDetails {
-  GovernmentRevenueResponseDetails({GovernmentRevenueDetailsHashResponse? hashResponse,}){
-    _hashResponse = hashResponse;
-  }
+  GovernmentRevenueResponseDetails({
+    this.hashResponse,
+    this.hashMapResponse,
+  });
 
-  GovernmentRevenueResponseDetails.fromJson(dynamic json) {
-    _hashResponse = json['hashResponse'] != null ? GovernmentRevenueDetailsHashResponse.fromJson(json['hashResponse']) : null;
+  GovernmentRevenueDetailsHashResponse? hashResponse;
+  Map<String, String>? hashMapResponse;
+
+  GovernmentRevenueResponseDetails.fromJson(Map<String, dynamic> json) {
+    final rawHash = json['hashResponse'];
+
+    if (rawHash is Map<String, dynamic>) {
+      // Try parsing into model
+      hashResponse = GovernmentRevenueDetailsHashResponse.fromJson(rawHash);
+
+      // Also store as raw map of strings
+      hashMapResponse = rawHash.map((key, value) =>
+          MapEntry(key.toString(), value.toString()));
+    }
   }
-  GovernmentRevenueDetailsHashResponse? _hashResponse;
-  GovernmentRevenueResponseDetails copyWith({  GovernmentRevenueDetailsHashResponse? hashResponse,}) => GovernmentRevenueResponseDetails(  hashResponse: hashResponse ?? _hashResponse,);
-  GovernmentRevenueDetailsHashResponse? get hashResponse => _hashResponse;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    if (_hashResponse != null) {
-      map['hashResponse'] = _hashResponse?.toJson();
+    if (hashResponse != null) {
+      map['hashResponse'] = hashResponse!.toJson();
     }
     return map;
   }
-
 }
+
 
 class GovernmentRevenueDetailsHashResponse {
   GovernmentRevenueDetailsHashResponse({

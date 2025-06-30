@@ -249,7 +249,6 @@ class _LandlineTopViewsState extends State<LandlineTopViews> {
           );
         }
       },
-      // ),
     );
   }
 

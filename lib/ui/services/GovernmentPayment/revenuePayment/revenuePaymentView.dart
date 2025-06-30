@@ -1,25 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
-import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
+import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
-import 'package:mbank_app_flutter/ui/services/revenuePayment/bloc/RevenuePaymentState.dart';
-import 'package:mbank_app_flutter/ui/services/revenuePayment/bloc/repository/GovernmentRevenueRepository.dart';
+import 'package:mbank_app_flutter/ui/services/GovernmentPayment/revenuePayment/bloc/RevenuePaymentState.dart';
+import 'package:mbank_app_flutter/ui/services/GovernmentPayment/revenuePayment/bloc/repository/GovernmentRevenueRepository.dart';
+import 'package:mbank_app_flutter/ui/services/GovernmentPayment/revenuePayment/bloc/revenuePayment_bloc.dart';
+import 'package:mbank_app_flutter/ui/services/GovernmentPayment/revenuePayment/model/GovernmentRevenuePaymentPojo.dart';
+import 'package:mbank_app_flutter/ui/services/GovernmentPayment/revenuePayment/model/GovernmentRevenueResponse.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
-import 'package:mbank_app_flutter/ui/services/revenuePayment/bloc/revenuePayment_bloc.dart';
-import 'package:mbank_app_flutter/ui/services/revenuePayment/model/GovernementRevenueResponse.dart';
-import 'package:mbank_app_flutter/ui/services/revenuePayment/model/GovernmentRevenueResponseDetails.dart';
 import 'RevenuePaymentDetailsView.dart';
 
-class RevenuePaymentView extends StatelessWidget {
-  const RevenuePaymentView({super.key});
+class RevenuePaymentView extends StatefulWidget {
+  final Services service;
+  const RevenuePaymentView({super.key, required this.service});
 
+  @override
+  State<RevenuePaymentView> createState() => _RevenuePaymentViewState();
+}
+
+class _RevenuePaymentViewState extends State<RevenuePaymentView> {
   @override
   Widget build(BuildContext context) {
     return ScaffoldWrapper(
@@ -38,7 +44,7 @@ class RevenuePaymentView extends StatelessWidget {
                 ),
               ),
             ],
-            child: const RevenuePaymentViewPage(),
+            child:  RevenuePaymentViewPage(service: widget.service),
           ),
         ),
       ),
@@ -47,7 +53,8 @@ class RevenuePaymentView extends StatelessWidget {
 }
 
 class RevenuePaymentViewPage extends StatefulWidget {
-  const RevenuePaymentViewPage({super.key});
+  final Services service;
+  const RevenuePaymentViewPage({super.key,required this.service});
 
   @override
   State<RevenuePaymentViewPage> createState() => _RevenuePaymentViewPageState();
@@ -74,16 +81,18 @@ class _RevenuePaymentViewPageState extends State<RevenuePaymentViewPage> {
         } else if (state.status == GlobalApiStatus.completed) {
           LoadingDialog.hide(context);
           if (state is RevenueDetailsSuccessState<GovernmentRevenueResponse>) {
-            print("objectGete");
             final response = state.data;
             if (response != null) {
               setState(() {
+                final payPojo = GovernmentRevenuePaymentPojo(
+                    service: widget.service,
+                    voucherCode: voucherCodeController.text,
+                    amount: amountController.text);
                 navigateToPage(
                     context,
                     RevenuePaymentDetailsView(
-                      voucherCode: voucherCodeController.text,
-                      amount: amountController.text,
                       revenueResponseDetails: response.details,
+                      governmentRevenuePaymentPojo: payPojo,
                     ));
               });
             }
@@ -101,7 +110,7 @@ class _RevenuePaymentViewPageState extends State<RevenuePaymentViewPage> {
   Widget formView() {
     return Stack(
       children: [
-        CurvedToolBar(titleName: "Revenue"),
+        CurvedToolBar(titleName: widget.service.service),
         Padding(
           padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Padding(
@@ -130,13 +139,13 @@ class _RevenuePaymentViewPageState extends State<RevenuePaymentViewPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          revenuePaymentForm(),
+          revenueForm(),
         ],
       ),
     );
   }
 
-  Widget revenuePaymentForm(){
+  Widget revenueForm(){
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -150,7 +159,7 @@ class _RevenuePaymentViewPageState extends State<RevenuePaymentViewPage> {
   }
   Widget voucherField() {
     return AppTextField(
-      label: "EBP Number/Request Code",
+      label: "EBP Number / Request Code / करोबार संकेत नं",
       keyboardType: TextInputType.text,
       controller: voucherCodeController,
       maxLines: 1,
@@ -159,7 +168,7 @@ class _RevenuePaymentViewPageState extends State<RevenuePaymentViewPage> {
       onChanged: (value) {},
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return "Request Code cannot be empty";
+          return "EBP Number / Request Code cannot be empty";
         }
         return null;
       },
@@ -207,6 +216,7 @@ class _RevenuePaymentViewPageState extends State<RevenuePaymentViewPage> {
               FetchRevenuePaymentDetails(
                 voucherCode: voucherCodeController.text,
                 amount: amount,
+                serviceIdentifier: widget.service.uniqueIdentifier ?? "",
               ),
             );
           } else {

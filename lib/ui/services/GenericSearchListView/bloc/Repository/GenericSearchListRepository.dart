@@ -12,11 +12,11 @@ class GenericSearchListRepository<T> {
   khanepani counters,
   Nea counters
    */
-  Future<List<T>> fetchList(String apiEndpoint) async {
+  Future<List<T>> fetchList(String apiEndpoint,Map<String, dynamic>? params) async {
     try {
       final response = await networkService.get(
        apiEndpoint, //
-        null, // Query parameters
+        params, // Query parameters
         null, // Headers
       );
 

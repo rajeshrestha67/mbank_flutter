@@ -60,7 +60,7 @@ class _CurvedToolBarState extends State<CurvedToolBar> {
                 Expanded(
                   child: Text(
                     (widget.titleName != null) ? widget.titleName! : "",
-                    style: mediumTextStyle(Palette.white, false),
+                    style: semiMediumTextStyle(Palette.white,false),
                   ),
                 ),
               ],

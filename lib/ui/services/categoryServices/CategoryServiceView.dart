@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
-import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/constants/CategoryServiceConstants.dart';
 import 'package:mbank_app_flutter/ui/services/Broker/BrokerView.dart';
 import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaView.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/CableCarView.dart';
+import 'package:mbank_app_flutter/ui/services/GovernmentPayment/revenuePayment/revenuePaymentView.dart';
+import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/TrafficView.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
 import 'package:mbank_app_flutter/ui/services/internetPayment/InternetPaymentView.dart';
-import 'package:mbank_app_flutter/ui/services/revenuePayment/revenuePaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/Landline/LandlineTopUpView.dart';
 import 'package:mbank_app_flutter/ui/services/dataPack/DataPackPagkagesView.dart';
 
@@ -164,27 +164,21 @@ class CategoryServiceView extends StatelessWidget {
         return defaultView();
 
       case CategoryServiceConstants.government_revenue_payment:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return const RevenuePaymentView();
-
+      case CategoryServiceConstants.government_cro_payment:
+      case CategoryServiceConstants.government_doc_payment:
+      case CategoryServiceConstants.government_ird_payment:
+      case CategoryServiceConstants.government_loksewa_payment:
+      case CategoryServiceConstants.government_passport_payment:
       case CategoryServiceConstants.government_teacher_service_commission:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return defaultView();
-      case CategoryServiceConstants
-            .government_department_of_consular_services_attestation_payment:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return defaultView();
+      case CategoryServiceConstants.government_department_of_consular_services_attestation_payment:
       case CategoryServiceConstants.government_no_objection_letter:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return defaultView();
-      case CategoryServiceConstants
-            .government_department_of_information_and_broadcasting:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return defaultView();
-
+      case CategoryServiceConstants.government_department_of_information_and_broadcasting:
       case CategoryServiceConstants.government_merokitta_survey_department:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), GovernmentPaymentFragment.getInstance(serviceDetail)).commit();
-        return defaultView();
+        return RevenuePaymentView(service: services,);
+
+      case CategoryServiceConstants.traffic_fine_payments:
+        return TrafficView(service: services);
+
       case CategoryServiceConstants.cit_pension_yojana:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), CitInquiryPaymentFragment.newInstance(serviceDetail)).commit();
         return defaultView();
@@ -205,9 +199,6 @@ class CategoryServiceView extends StatelessWidget {
 
       case CategoryServiceConstants.KUKL:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), KuklFragment.getInstance(serviceDetail)).commit();
-        return defaultView();
-      case CategoryServiceConstants.traffic_fine_payments:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TrafficPaymentFragment.getInstance(serviceDetail)).commit();
         return defaultView();
       case CategoryServiceConstants.watermark_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), WatermarkPaymentFragment.getInstance(serviceDetail)).commit();
