@@ -5,39 +5,17 @@ import 'package:mbank_app_flutter/ui/Login/authentication/LoginView/ForgotPasswo
 const String tag = "TestUI";
 
 class TestUI extends StatelessWidget {
-  double width = 0;
 
   TestUI({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    width = MediaQuery.of(context).size.width;
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => ForgotPasswordNewPin(
-                            mobileNumber: "9840173991",
-                            otp: "123456",
-                          )),
-                );
-              },
-              child: Text(
-                "click me",
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
-              )),
-        ),
-      ),
+      body: SafeArea(child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Text("hello World"),
+      )),
     );
   }
 
-  void mPinAuthenticated(String mPin) {
-    if (mPin.isNotEmpty) {
-      Toastutils.showToast("mpin: $mPin");
-    }
-  }
 }

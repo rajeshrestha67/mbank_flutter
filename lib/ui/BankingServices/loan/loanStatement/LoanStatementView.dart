@@ -8,9 +8,11 @@ import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/Acc
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/DateTimeUtility.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/LoanRepository.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/loan_bloc.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/loan_event.dart';
@@ -97,7 +99,8 @@ class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
   }
 
   Widget mainView() {
-    return Scaffold(
+    return ScaffoldWrapper(
+      backgroundColor: context.backgroundColor,
       body: SafeArea(
         child: Stack(
           children: [
@@ -105,6 +108,7 @@ class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
             Padding(
               padding: const EdgeInsets.only(left: halfPadding, right: halfPadding, top: curvedToolbarBottomMargin),
               child: Card(
+                color: context.surfaceColor,
                 child: Column(
                   children: [
                     selectAccount(),
@@ -236,7 +240,7 @@ class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
         ? Padding(
             padding: const EdgeInsets.all(halfPadding),
             child: Card(
-              color: Palette.white,
+              color: context.backgroundColor,
               child: Padding(
                 padding: const EdgeInsets.all(halfPadding),
                 child: Column(
@@ -245,12 +249,12 @@ class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
                   children: [
                     Row(
                       children: [
-                        Text("${context.localizations.accountNumber}: ", style: regularTextStyle(Palette.textColor, true)),
-                        //Text(widget.selectedAccountNumber, style: regularTextStyle(Palette.textColorBlack, false)),
+                        Text("${context.localizations.accountNumber}: ", style: regularTextStyle(context.regularTextColor, true)),
+                        Text("${selectedAccount?.accountNumber ?? ""}", style: regularTextStyle(context.regularTextColor, true)),
                       ],
                     ),
                     Text(
-                      "${context.localizations.balanceOfDate} : From Date ${context.localizations.to} To_Date",
+                      "${context.localizations.balanceOfDate} : ${DateTimeUtility.getFormatedDate(fromDate ?? DateTime.now(), DateTimeUtility.FORMAT_1)} ${context.localizations.to} ${DateTimeUtility.getFormatedDate(toDate ?? DateTime.now(), DateTimeUtility.FORMAT_1)}",
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: halfPadding),

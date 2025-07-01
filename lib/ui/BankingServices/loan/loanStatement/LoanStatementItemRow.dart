@@ -4,6 +4,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FullStatementResponseDetails.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanStatement/LoanStatementDetails.dart';
 import 'package:mbank_app_flutter/ui/custom/divider/DottedDivider.dart';
 
@@ -31,13 +32,13 @@ class _LoanStatementItemRowState extends State<LoanStatementItemRow> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Flexible(child: Text(widget.accountStatement.statementReference ?? "", style: regularTextStyle(Palette.textColor, false))),
-              Text(widget.accountStatement.tranDate ?? "", style: smallTextStyle(Palette.textColor)),
+              Flexible(child: Text(widget.accountStatement.statementReference ?? "", style: regularTextStyle(context.regularTextColor, false))),
+              Text(widget.accountStatement.tranDate ?? "", style: smallTextStyle(context.regularTextColor)),
             ],
           ),
           const SizedBox(height: halfMargin),
-         // debitCreditView(),
-          Text("${localizations.currency} ${widget.accountStatement.balance}", style: regularTextStyle(Palette.textColor, false)),
+          // debitCreditView(),
+          Text("${localizations.currency} ${widget.accountStatement.balance}", style: regularTextStyle(context.regularTextColor, false)),
           const SizedBox(height: halfMargin),
           const DottedDivider(color: Colors.grey),
           const SizedBox(height: halfMargin),
@@ -46,7 +47,7 @@ class _LoanStatementItemRowState extends State<LoanStatementItemRow> {
     );
   }
 
-  /*Widget debitCreditView() {
+/*Widget debitCreditView() {
     return (widget.accountStatement.debit != null && widget.accountStatement.debit! > 0)
         ? Text("${localizations.currency} ${widget.accountStatement.debit}", style: regularTextStyle(Palette.red, true))
         : Text("${localizations.currency} ${widget.accountStatement.credit}", style: regularTextStyle(Palette.green, true));
