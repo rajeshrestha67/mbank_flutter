@@ -133,7 +133,7 @@ class _AccountSelectorView extends State<AccountSpinnerView> {
                   borderRadius: BorderRadius.circular(16),
                 ),
               ),
-              iconStyleData: const IconStyleData(iconEnabledColor: Colors.white),
+              iconStyleData: const IconStyleData(iconEnabledColor: Colors.black),
               style: regularTextStyle(Palette.textColor, false),
             ),
           ),

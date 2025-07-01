@@ -1,5 +1,6 @@
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/InternetGenericPojo.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
 
 class GenericSearchListRepository<T> {
@@ -56,6 +57,5 @@ class GenericSearchListRepository<T> {
       throw Exception('Failed to fetch list: $e');
     }
   }
-
 
 }
