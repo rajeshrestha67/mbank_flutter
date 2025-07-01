@@ -9,6 +9,7 @@ class GovernmentProvinceListFetchEvent extends GenericSearchListEvent{
   final serviceIdentifier;
   GovernmentProvinceListFetchEvent({required this.serviceIdentifier});
 }
+class InterneGenericPackagesFetchEvent extends GenericSearchListEvent {}
 class TrafficDistrictListFetchEvent extends GenericSearchListEvent{
   final provinceId;
   TrafficDistrictListFetchEvent({required this.provinceId});

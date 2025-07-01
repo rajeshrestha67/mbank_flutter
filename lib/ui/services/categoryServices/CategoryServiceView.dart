@@ -6,8 +6,8 @@ import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaView.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/CableCarView.dart';
 import 'package:mbank_app_flutter/ui/services/GovernmentPayment/revenuePayment/revenuePaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/TrafficView.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/InternetView.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
-import 'package:mbank_app_flutter/ui/services/internetPayment/InternetPaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/Landline/LandlineTopUpView.dart';
 import 'package:mbank_app_flutter/ui/services/dataPack/DataPackPagkagesView.dart';
 
@@ -35,9 +35,7 @@ class CategoryServiceView extends StatelessWidget {
       }
 
     switch (serviceConstants) {
-      case CategoryServiceConstants.arrownet_topup:
       case CategoryServiceConstants.broadlink_topup:
-      case CategoryServiceConstants.techmind_topup:
       case CategoryServiceConstants.barahi_topup:
       case CategoryServiceConstants.classictech_topup:
       case CategoryServiceConstants.reliant_topup:
@@ -47,15 +45,18 @@ class CategoryServiceView extends StatelessWidget {
       case CategoryServiceConstants.firstlink_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), InternetPaymentFragment.newInstance(serviceDetail)).commit();
 
-        return InternetPaymentView(services: services);
+        return defaultView();
       case CategoryServiceConstants.websurfer_topup:
       case CategoryServiceConstants.skyinternet_topup:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), InternetPaymentFragment1.newInstance(serviceDetail)).commit();
-        return defaultView();
       case CategoryServiceConstants.worldlink_online_topup:
-      case CategoryServiceConstants.vianet_online_topup:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TopUpWlinkFragment.getInstance(serviceDetail)).commit();
         return defaultView();
+      case CategoryServiceConstants.arrownet_topup:
+      case CategoryServiceConstants.vianet_online_topup:
+      case CategoryServiceConstants.wifi_nepal:
+      case CategoryServiceConstants.webnetwork_topup:
+      case CategoryServiceConstants.techmind_topup:
+        return InternetView(service: services);
+
       case CategoryServiceConstants.cgnet_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), CGNetCustomerDetailFragment.getInstance(serviceDetail)).commit();
         return defaultView();

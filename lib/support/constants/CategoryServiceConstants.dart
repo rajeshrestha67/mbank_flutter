@@ -20,6 +20,7 @@ enum CategoryServiceConstants {
   smartcell_online_payment,
   dishhome_online_payment,
   vianet_online_topup,
+  wifi_nepal,
   ARS,
   khanepani_online_topup,
   khanipani,
