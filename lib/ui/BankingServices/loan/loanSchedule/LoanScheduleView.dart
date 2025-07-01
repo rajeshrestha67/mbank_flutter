@@ -53,18 +53,6 @@ class _LoanScheduleViewPageState extends State<LoanScheduleViewPage> {
   ScheduleLoanDetails? scheduleLoanDetails;
   List<LoanScheduleDetails> loanScheduleDetailsList = [];
 
-  bool selectedAccountError = false;
-
-  String selectedDuration = "7 Days";
-
-  TextEditingController fromDateController = TextEditingController();
-  TextEditingController toDateController = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocListener<LoanBloc, GlobalApiResponseState>(
@@ -128,15 +116,10 @@ class _LoanScheduleViewPageState extends State<LoanScheduleViewPage> {
       padding: const EdgeInsets.all(padding),
       child: SelectLoanAccountWidget(
         onAccountSelected: (AccountDetail accountDetails) {
-          AppLog.i(tag, "on account selected: ${accountDetails.mainCode}");
           WidgetsBinding.instance.addPostFrameCallback((_) {
             setState(() {
               selectedAccount = accountDetails;
-              selectedAccountError = false;
-              AppLog.i(tag, "requesting api");
               context.read<LoanBloc>().add( FetchScheduleLoanDetailEvent(accountNumber: selectedAccount?.accountNumber ?? ""));
-
-
             });
           });
         },
