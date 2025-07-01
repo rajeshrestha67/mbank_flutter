@@ -2,12 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
+import 'package:mbank_app_flutter/configs/Palette.dart';
+import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
+import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/LoanRepository.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/loan_bloc.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/loan_event.dart';
-import 'package:mbank_app_flutter/ui/BankingServices/loan/loanStatement/LoanAccountStatement.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/loan_state.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/loanStatement/LoanStatementItemRow.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanStatement/LoanStatementDetails.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanStatement/LoanStatementResponse.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/widget/SelectLoanAccountWidget.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/statementInfo/fullStatement/widget/customFilterButton.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
@@ -42,6 +52,8 @@ class LoanStatementViewPage extends StatefulWidget {
 
 class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
   AccountDetail? selectedAccount;
+  LoanStatementResponse? loanStatementResponse;
+
   bool selectedAccountError = false;
 
   String selectedDuration = "7 Days";
@@ -61,6 +73,30 @@ class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
 
   @override
   Widget build(BuildContext context) {
+    return BlocListener<LoanBloc, GlobalApiResponseState>(
+      listener: (context, state) {
+        if (state.status case GlobalApiStatus.loading) {
+          LoadingDialog.show(context, key: UniqueKey());
+        } else if (state.status case GlobalApiStatus.completed) {
+          LoadingDialog.hide(context);
+
+          if (state is FetchLoanStatementSuccessState) {
+            setState(() {
+              loanStatementResponse = state.data;
+            });
+          }
+        } else if (state.status case GlobalApiStatus.error) {
+          LoadingDialog.hide(context);
+          ErrorHandler.handleError(state.exception ?? AppException("Something went wrong"));
+        } else {
+          LoadingDialog.hide(context);
+        }
+      },
+      child: mainView(),
+    );
+  }
+
+  Widget mainView() {
     return Scaffold(
       body: SafeArea(
         child: Stack(
@@ -72,19 +108,13 @@ class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
                 child: Column(
                   children: [
                     selectAccount(),
-                    days(),
+                    filter(),
                     const SizedBox(height: margin),
-                    selectedAccount == null
-                        ? const SizedBox.shrink()
-                        : LoanAccountStatement(
-                            selectedAccount: selectedAccount!.accountNumber.toString(),
-                            fromDate: DateFormat('yyyy-MM-dd').format(fromDate!),
-                            toDate: DateFormat('yyyy-MM-dd').format(toDate!),
-                          ),
+                    loanStatement(),
                   ],
                 ),
               ),
-            ),
+            )
           ],
         ),
       ),
@@ -101,6 +131,7 @@ class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
             setState(() {
               selectedAccount = accountDetails;
               selectedAccountError = false;
+              _fetchStatement();
             });
           });
         },
@@ -108,7 +139,7 @@ class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
     );
   }
 
-  Widget days() {
+  Widget filter() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -187,6 +218,69 @@ class _LoanStatementViewPageState extends State<LoanStatementViewPage> {
         ),
       ],
     );
+  }
+
+  Widget loanStatement() {
+    return Expanded(
+      child: Column(
+        children: [
+          accountDetailsView(),
+          fullStatementListView(),
+        ],
+      ),
+    );
+  }
+
+  Widget accountDetailsView() {
+    return (loanStatementResponse != null)
+        ? Padding(
+            padding: const EdgeInsets.all(halfPadding),
+            child: Card(
+              color: Palette.white,
+              child: Padding(
+                padding: const EdgeInsets.all(halfPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Text("${context.localizations.accountNumber}: ", style: regularTextStyle(Palette.textColor, true)),
+                        //Text(widget.selectedAccountNumber, style: regularTextStyle(Palette.textColorBlack, false)),
+                      ],
+                    ),
+                    Text(
+                      "${context.localizations.balanceOfDate} : From Date ${context.localizations.to} To_Date",
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: halfPadding),
+                  ],
+                ),
+              ),
+            ),
+          )
+        : Container();
+  }
+
+  Widget fullStatementListView() {
+    List<LoanStatementDetails> loanStatementList = loanStatementResponse?.details ?? [];
+    return (loanStatementList.isNotEmpty)
+        ? Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(left: halfPadding, right: halfPadding, bottom: halfPadding),
+              child: Card(
+                color: Palette.white,
+                child: ListView.builder(
+                  itemCount: loanStatementList.length,
+                  itemBuilder: (context, index) {
+                    LoanStatementDetails loanStatementObj = loanStatementList[index];
+                    return LoanStatementItemRow(accountStatement: loanStatementObj);
+                  },
+                ),
+              ),
+            ),
+          )
+        : Container();
   }
 
   void _fetchStatement() {

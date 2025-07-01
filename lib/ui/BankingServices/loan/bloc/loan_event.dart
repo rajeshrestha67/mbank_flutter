@@ -38,3 +38,14 @@ class FetchLoanScheduleEvent extends LoanEvent {
   @override
   List<Object?> get props => [selectedAccountNumber];
 }
+
+class FetchScheduleLoanDetailEvent extends LoanEvent {
+  final String accountNumber;
+
+  const FetchScheduleLoanDetailEvent({
+    required this.accountNumber,
+  });
+
+  @override
+  List<Object?> get props => [accountNumber];
+}

@@ -140,7 +140,9 @@ class ApiConstants {
   //Share
   static String shareDetail = "/api/bank_customer_details/share";
 
-  static String loanDetails = "api/bank_customer_details/loan";
+  static String customerLoanDetails = "api/bank_customer_details/loan";
   static String loanStatement = "api/loan/statement";
   static String loanSchedule = "api/loan/schedule";
+  static String loanDetails = "api/api/loan/details";
+  static String scheduleLoanDetails = "api/loan/details";
 }

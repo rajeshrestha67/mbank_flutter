@@ -8,18 +8,20 @@ import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/loan_event.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/bloc/loan_state.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/model/LoanDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanSchedule/LoanScheduleResponse.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanSchedule/ScheduleLoanDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanStatement/LoanStatementResponse.dart';
 
 class LoanBloc extends Bloc<LoanEvent, GlobalApiResponseState> {
   final LoanRepository loanRepository;
 
   LoanBloc({required this.loanRepository}) : super(const InitialState()) {
-    on<FetchLoanDetailEvent>(fetchLoanDetails);
+    on<FetchLoanDetailEvent>(fetchCustomerLoanDetails);
     on<FetchLoanStatementEvent>(fetchLoanStatement);
     on<FetchLoanScheduleEvent>(fetchLoanSchedule);
+    on<FetchScheduleLoanDetailEvent>(fetchScheduledLoanDetails);
   }
 
-  void fetchLoanDetails(FetchLoanDetailEvent event, Emitter<GlobalApiResponseState> emitter) async {
+  void fetchCustomerLoanDetails(FetchLoanDetailEvent event, Emitter<GlobalApiResponseState> emitter) async {
     emitter(const ApiLoadingState());
     String mPin = await SharedPreferenceManager.getMpin();
     var queryParams = <String, String>{
@@ -28,7 +30,7 @@ class LoanBloc extends Bloc<LoanEvent, GlobalApiResponseState> {
     };
 
     try {
-      ApiResult<LoanDetailResponse> apiResult = await loanRepository.getLoanDetails(queryParams);
+      ApiResult<LoanDetailResponse> apiResult = await loanRepository.getCustomerLoanDetails(queryParams);
       apiResult.when(success: (LoanDetailResponse loanDetailResponse) async {
         emitter(LoanDetailFetchSuccessState(data: loanDetailResponse.details));
       }, failure: (AppException ex) async {
@@ -53,7 +55,7 @@ class LoanBloc extends Bloc<LoanEvent, GlobalApiResponseState> {
       };
       ApiResult<LoanStatementResponse> apiResult = await loanRepository.getLoanStatement(paramsArgs);
       apiResult.when(success: (LoanStatementResponse loanStatementResponse) async {
-        emitter(FetchLoanStatementSuccessState(data: loanStatementResponse.details));
+        emitter(FetchLoanStatementSuccessState(data: loanStatementResponse));
       }, failure: (AppException ex) async {
         emitter(ApiErrorState(exception: ex));
       });
@@ -74,6 +76,26 @@ class LoanBloc extends Bloc<LoanEvent, GlobalApiResponseState> {
       ApiResult<LoanScheduleResponse> apiResult = await loanRepository.getLoanSchedule(paramsArgs);
       apiResult.when(success: (LoanScheduleResponse loanScheduleResponse) async {
         emitter(FetchLoanScheduleSuccessState(data: loanScheduleResponse.details));
+      }, failure: (AppException ex) async {
+        emitter(ApiErrorState(exception: ex));
+      });
+    } on AppException catch (ex) {
+      emitter(ApiErrorState(exception: ex));
+    }
+  }
+
+  void fetchScheduledLoanDetails(FetchScheduleLoanDetailEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    emitter(const ApiLoadingState());
+    String mPin = await SharedPreferenceManager.getMpin();
+    var queryParams = <String, String>{
+      'accountNumber': event.accountNumber,
+      'mPin': mPin,
+    };
+
+    try {
+      ApiResult<ScheduleLoanDetailResponse> apiResult = await loanRepository.getScheduledLoanDetails(queryParams);
+      apiResult.when(success: (ScheduleLoanDetailResponse loanDetailResponse) async {
+        emitter(FetchScheduledLoanDetailSuccessState(data: loanDetailResponse.details));
       }, failure: (AppException ex) async {
         emitter(ApiErrorState(exception: ex));
       });

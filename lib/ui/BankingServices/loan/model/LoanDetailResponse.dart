@@ -1,5 +1,6 @@
 import 'LoanDetails.dart';
 
+///Customer Loan Detail
 class LoanDetailResponse {
   LoanDetailResponse({
       String? status, 

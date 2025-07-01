@@ -120,9 +120,6 @@ class _LoanPageState extends State<LoanPage> {
   bool checkIfHasLoanAccount(CustomerDetails customerDetails) {
     List<AccountDetail> accountDetail = customerDetails.accountDetail ?? [];
     bool hasLoan = false;
-
-    AppLog.i("LoanView", "Loan data: ${jsonEncode(accountDetail)}");
-
     for (var details in accountDetail) {
       if (details.accountType?.toLowerCase() == "loan") {
         hasLoan = true;

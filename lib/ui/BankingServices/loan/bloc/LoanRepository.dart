@@ -5,6 +5,7 @@ import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/model/LoanDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanSchedule/LoanScheduleResponse.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanSchedule/ScheduleLoanDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/loan/model/loanStatement/LoanStatementResponse.dart';
 
 class LoanRepository {
@@ -13,10 +14,20 @@ class LoanRepository {
 
   LoanRepository();
 
-  Future<ApiResult<LoanDetailResponse>> getLoanDetails(dynamic queryParamsArgs) async {
+  Future<ApiResult<LoanDetailResponse>> getCustomerLoanDetails(dynamic queryParamsArgs) async {
     try {
-      final response = await networkService.get(ApiConstants.loanDetails, queryParamsArgs, null);
+      final response = await networkService.get(ApiConstants.customerLoanDetails, queryParamsArgs, null);
       return ApiResult.success(data: LoanDetailResponse.fromJson(response));
+    } on AppException catch (ex) {
+      AppLog.e(tag, ex.message);
+      return ApiResult.failure(error: ex);
+    }
+  }
+
+  Future<ApiResult<ScheduleLoanDetailResponse>> getScheduledLoanDetails(dynamic queryParamsArgs) async {
+    try {
+      final response = await networkService.get(ApiConstants.scheduleLoanDetails, queryParamsArgs, null);
+      return ApiResult.success(data: ScheduleLoanDetailResponse.fromJson(response));
     } on AppException catch (ex) {
       AppLog.e(tag, ex.message);
       return ApiResult.failure(error: ex);
@@ -42,4 +53,6 @@ class LoanRepository {
       return ApiResult.failure(error: ex);
     }
   }
+
+
 }

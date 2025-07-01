@@ -10,6 +10,7 @@ import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/Acc
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/support/constants/AccountType.dart';
+import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_bloc.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/customer_detail_event.dart';
@@ -80,13 +81,15 @@ class _AccountSelectorView extends State<SelectLoanAccountWidget> {
     List<AccountDetail> accountList = [];
     List<String> accountNumberList = [];
 
-    AppLog.i("LoanView", "Loan data: ${jsonEncode(accountDetailsList)}");
+    AppLog.i("SelectLoanAccountWidget", "Loan data: ${jsonEncode(accountDetailsList)}");
 
 
     for (var element in accountDetailsList) {
       if ((element.accountType!) == loanAccount) {
-        accountNumberList.add('${element.mainCode}');
-        accountList.add(element);
+        if(!accountNumberList.contains('${element.mainCode}')){
+          accountNumberList.add('${element.mainCode}');
+          accountList.add(element);
+        }
       }
     }
     if (selectAccountValue.isEmpty && accountList.isNotEmpty) {
