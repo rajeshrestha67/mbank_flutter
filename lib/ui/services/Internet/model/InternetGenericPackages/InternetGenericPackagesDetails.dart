@@ -13,18 +13,6 @@ class InternetGenericPackagesDetails {
     this.hashMapedResponse
   });
 
-
-  // TrafficBillDetails.fromJson(Map<String, dynamic> json) {
-  //   final rawHash = json['hashResponse'];
-  //
-  //   if (rawHash is Map<String, dynamic>) {
-  //     hashResponse = TrafficBillHashResponse.fromJson(rawHash);
-  //
-  //     hashMapResponse = rawHash.map((key, value) =>
-  //         MapEntry(key.toString(), value.toString()));
-  //   }
-  // }
-
   InternetGenericPackagesHashResponse? hashResponse;
   List<InternetGenericPackages>? packages;
   dynamic currentPackages;

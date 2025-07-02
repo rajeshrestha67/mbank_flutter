@@ -6,7 +6,10 @@ import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaView.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/CableCarView.dart';
 import 'package:mbank_app_flutter/ui/services/GovernmentPayment/revenuePayment/revenuePaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/TrafficView.dart';
-import 'package:mbank_app_flutter/ui/services/Internet/InternetView.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/DishHomeInternetTv/DishHomeInternetView.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/GenericInternet/InternetGenericView.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/InternetGeneralView/InternetGeneralView.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/InternetTopUp/InternetTopUpView.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
 import 'package:mbank_app_flutter/ui/services/Landline/LandlineTopUpView.dart';
 import 'package:mbank_app_flutter/ui/services/dataPack/DataPackPagkagesView.dart';
@@ -35,27 +38,34 @@ class CategoryServiceView extends StatelessWidget {
       }
 
     switch (serviceConstants) {
-      case CategoryServiceConstants.broadlink_topup:
+      case CategoryServiceConstants.adslv_online_topup:
+      case CategoryServiceConstants.adslu_online_topup:
+      case CategoryServiceConstants.nt_wimax_internet_topup:
+      case CategoryServiceConstants.nt_ftth_internet_topup:
+        return InternetTopUpView(service: services);
+      case CategoryServiceConstants.dishhome_online_topup:
+        return DishHomeInternetView(service: services,);
       case CategoryServiceConstants.barahi_topup:
-      case CategoryServiceConstants.classictech_topup:
-      case CategoryServiceConstants.reliant_topup:
       case CategoryServiceConstants.sunfarmer_topup:
-      case CategoryServiceConstants.loop_topup:
-      case CategoryServiceConstants.ultranet_topup:
-      case CategoryServiceConstants.firstlink_topup:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), InternetPaymentFragment.newInstance(serviceDetail)).commit();
-
-        return defaultView();
       case CategoryServiceConstants.websurfer_topup:
       case CategoryServiceConstants.skyinternet_topup:
-      case CategoryServiceConstants.worldlink_online_topup:
         return defaultView();
-      case CategoryServiceConstants.arrownet_topup:
+      //General Internet
+      case CategoryServiceConstants.worldlink_online_topup:
+      case CategoryServiceConstants.firstlink_topup:
+      case CategoryServiceConstants.classictech_topup:
+      case CategoryServiceConstants.broadlink_topup:
+      case CategoryServiceConstants.reliant_topup:
+      case CategoryServiceConstants.loop_topup:
+      case CategoryServiceConstants.ultranet_topup:
+      return InternetGeneralView(service: services);
+      //Generic Internet
       case CategoryServiceConstants.vianet_online_topup:
+      case CategoryServiceConstants.arrownet_topup:
       case CategoryServiceConstants.wifi_nepal:
       case CategoryServiceConstants.webnetwork_topup:
       case CategoryServiceConstants.techmind_topup:
-        return InternetView(service: services);
+        return InternetGenericView(service: services);
 
       case CategoryServiceConstants.cgnet_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), CGNetCustomerDetailFragment.getInstance(serviceDetail)).commit();

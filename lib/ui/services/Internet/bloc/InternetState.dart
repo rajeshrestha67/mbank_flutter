@@ -6,6 +6,12 @@ class InternetGenericPackagesSuccessState<T> extends GlobalApiResponseState<T> {
     String message = '',
   }) : super(status: GlobalApiStatus.completed, message: message, data: data);
 }
+class InternetGeneralPackagesSuccessState<T> extends GlobalApiResponseState<T> {
+  InternetGeneralPackagesSuccessState({
+    T? data,
+    String message = '',
+  }) : super(status: GlobalApiStatus.completed, message: message, data: data);
+}
 class InternetPaymentSuccessState<T> extends GlobalApiResponseState<T> {
   InternetPaymentSuccessState({
     T? data,

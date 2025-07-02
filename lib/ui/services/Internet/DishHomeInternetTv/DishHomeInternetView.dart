@@ -12,24 +12,17 @@ import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/Sca
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
-import 'package:mbank_app_flutter/ui/services/Internet/GenericInternetDetailsView/GenericInternetDetailsView.dart';
-import 'package:mbank_app_flutter/ui/services/Internet/InternetGenericPojo.dart';
-import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGenericPackages/InternetGenericPackagesResponse.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/DishHomeInternetTv/DishHomeInternetDetailsView.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetBloc.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetEvent.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetState.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/bloc/repository/InternetRepository.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/DishHomeInternetTv/DishHomeInternetResponse.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/InternetPojo.dart';
 
-import 'bloc/InternetBloc.dart';
-import 'bloc/InternetEvent.dart';
-import 'bloc/InternetState.dart';
-import 'bloc/repository/InternetRepository.dart';
-
-class InternetView extends StatefulWidget {
+class DishHomeInternetView extends StatelessWidget {
   final Services service;
-  const InternetView({super.key, required this.service});
-
-  @override
-  State<InternetView> createState() => _InternetViewState();
-}
-
-class _InternetViewState extends State<InternetView> {
+  const DishHomeInternetView({super.key, required this.service});
 
   @override
   Widget build(BuildContext context) {
@@ -50,22 +43,22 @@ class _InternetViewState extends State<InternetView> {
                 ),
               ),
             ],
-            child:  InternetViews(service: widget.service),
+            child:  DishHomeInternetViews(service: service),
           ),
         ),
       ),
     );
   }
 }
-class InternetViews extends StatefulWidget {
+class DishHomeInternetViews extends StatefulWidget {
   final Services service;
-  const InternetViews({super.key, required this.service});
+  const DishHomeInternetViews({super.key, required this.service});
 
   @override
-  State<InternetViews> createState() => _InternetViewsState();
+  State<DishHomeInternetViews> createState() => _DishHomeInternetViewsState();
 }
 
-class _InternetViewsState extends State<InternetViews> {
+class _DishHomeInternetViewsState extends State<DishHomeInternetViews> {
   TextEditingController userNameController = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
@@ -79,19 +72,18 @@ class _InternetViewsState extends State<InternetViews> {
         if (state.status == GlobalApiStatus.loading) {
           LoadingDialog.show(context, key: UniqueKey());
         } else if (state.status == GlobalApiStatus.completed) {
-          if (state is InternetGenericPackagesSuccessState<InternetGenericPackagesResponse>) {
+          if (state is InternetGeneralPackagesSuccessState<DishHomeInternetResponse>) {
             LoadingDialog.hide(context);
             final response = state.data;
             if (response != null) {
               setState(() {
-                final pojo = InternetGenericPojo(
+                final pojo = InternetPojo(
                   service: widget.service,
-                  internetGenericPackagesDetails: response.details,
-                  hashResponse: response.details?.hashMapedResponse,
+                  dishHomeInternetDetails: response.details,
                   userName: userNameController.text,
                   customerId: userNameController.text,
                 );
-                navigateToPage(context, GenericInternetDetailsView(internetGenericPojo: pojo,));
+                navigateToPage(context, DishHomeInternetDetailsView(internetPojo: pojo,));
               });
             }
           }
@@ -181,9 +173,9 @@ class _InternetViewsState extends State<InternetViews> {
       text: context.localizations.proceed,
       onPressed: () async {
         if (validateData()) {
-          context.read<InternetBloc>().add(FetchInternetPackagesEvent(
-              username: userNameController.text,
-              customerId: userNameController.text,
+          context.read<InternetBloc>().add(FetchDishHomeInternetPackagesEvent(
+            username: userNameController.text,
+            customerId: userNameController.text,
             serviceIdentifier: widget.service.uniqueIdentifier ?? "",)
           );
         }
@@ -191,3 +183,4 @@ class _InternetViewsState extends State<InternetViews> {
     );
   }
 }
+

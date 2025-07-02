@@ -4,7 +4,7 @@ import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
-import 'package:mbank_app_flutter/ui/services/Internet/GenericInternetDetailsView/GenericInternetPackgesItemView.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/GenericInternet/GenericInternetDetailsView/GenericInternetPackgesItemView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGenericPackages/InternetGenericPackages.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
 
@@ -33,7 +33,7 @@ class _GenericInternetPackgesViewState extends State<GenericInternetPackgesView>
       body: SafeArea(
         child: Stack(
           children: [
-            CurvedToolBar(titleName: "Search Location"),
+            CurvedToolBar(titleName: "Search here.."),
             Padding(
               padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
               child: Padding(

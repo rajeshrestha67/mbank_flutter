@@ -6,17 +6,21 @@ import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetEvent.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetState.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/repository/InternetRepository.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/DishHomeInternetTv/DishHomeInternetResponse.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGeneralPackages/InternetGeneralPackageResponse.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGenericPackages/InternetGenericPackagesResponse.dart';
 
 class InternetBloc extends Bloc<InternetEvent, GlobalApiResponseState> {
   final InternetRepository internetRepository;
 
   InternetBloc({required this.internetRepository}) : super(const InitialState()) {
-    on<FetchInternetPackagesEvent>(fetchInternetGenricPackages);
+    on<FetchInternetPackagesEvent>(fetchInternetGenericPackages);
     on<RequestInternetPaymentEvent>(paymentInternet);
+    on<FetchInternetGeneralPackagesEvent>(fetchInternetGeneralPackages);
+    on<FetchDishHomeInternetPackagesEvent>(fetchDisHomeInternetPackages);
   }
 
-  fetchInternetGenricPackages(InternetEvent event,
+  fetchInternetGenericPackages(InternetEvent event,
       Emitter<GlobalApiResponseState> emitter,) async {
     if (event is FetchInternetPackagesEvent) {
       emitter(const ApiLoadingState());
@@ -29,6 +33,54 @@ class InternetBloc extends Bloc<InternetEvent, GlobalApiResponseState> {
         ApiResult<InternetGenericPackagesResponse> apiResult = await internetRepository.fetchInternetGenericPackages(params);
         apiResult.when(success: (InternetGenericPackagesResponse response) async {
           emitter(InternetGenericPackagesSuccessState<InternetGenericPackagesResponse>(
+            data: response, message: '',));
+        },
+          failure: (AppException ex) async {
+            emitter(ApiErrorState(exception: ex));
+          },
+        );
+      } on AppException catch (e) {
+        emitter(ApiErrorState(exception: e));
+      }
+    }
+  }
+  fetchInternetGeneralPackages(InternetEvent event,
+      Emitter<GlobalApiResponseState> emitter,) async {
+    if (event is FetchInternetGeneralPackagesEvent) {
+      emitter(const ApiLoadingState());
+      var params = {
+        'username': event.username,
+        'customer_id':event.customerId,
+        'service_identifier': event.serviceIdentifier
+      };
+      try {
+        ApiResult<InternetGeneralPackageResponse> apiResult = await internetRepository.fetchInternetGeneralPackages(params);
+        apiResult.when(success: (InternetGeneralPackageResponse response) async {
+          emitter(InternetGeneralPackagesSuccessState<InternetGeneralPackageResponse>(
+            data: response, message: '',));
+        },
+          failure: (AppException ex) async {
+            emitter(ApiErrorState(exception: ex));
+          },
+        );
+      } on AppException catch (e) {
+        emitter(ApiErrorState(exception: e));
+      }
+    }
+  }
+  fetchDisHomeInternetPackages(InternetEvent event,
+      Emitter<GlobalApiResponseState> emitter,) async {
+    if (event is FetchDishHomeInternetPackagesEvent) {
+      emitter(const ApiLoadingState());
+      var params = {
+        'username': event.username,
+        'customer_id':event.customerId,
+        'service_identifier': event.serviceIdentifier
+      };
+      try {
+        ApiResult<DishHomeInternetResponse> apiResult = await internetRepository.fetchDishHomeInternetPackages(params);
+        apiResult.when(success: (DishHomeInternetResponse response) async {
+          emitter(InternetGeneralPackagesSuccessState<DishHomeInternetResponse>(
             data: response, message: '',));
         },
           failure: (AppException ex) async {

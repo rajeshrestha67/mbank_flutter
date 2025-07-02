@@ -6,7 +6,6 @@ import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
-import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
@@ -14,33 +13,22 @@ import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtension
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
-import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
-import 'package:mbank_app_flutter/ui/services/GenericSearchListView/GenericSearchListView.dart';
-import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListBloc.dart';
-import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListEvent.dart';
-import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/Repository/GenericSearchListRepository.dart';
-import 'package:mbank_app_flutter/ui/services/Internet/GenericInternetDetailsView/GenericInternetDetailsItemView.dart';
-import 'package:mbank_app_flutter/ui/services/Internet/GenericInternetDetailsView/GenericInternetPackgesView.dart';
-import 'package:mbank_app_flutter/ui/services/Internet/InternetGenericPojo.dart';
+import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/TrafficPaymentItemViews.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/DishHomeInternetTv/DishHomeInternetPackgesView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetBloc.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetEvent.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetState.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/repository/InternetRepository.dart';
-import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGenericPackages/InternetGenericPackages.dart';
-import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGenericPackages/InternetGenericPackagesDetails.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/DishHomeInternetTv/DishHomeInternetHasMapResponsePackages.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/InternetPojo.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
-class GenericInternetDetailsView extends StatefulWidget {
-  final InternetGenericPojo internetGenericPojo;
-  const GenericInternetDetailsView({super.key, required this.internetGenericPojo});
+class DishHomeInternetDetailsView extends StatelessWidget {
+  final InternetPojo internetPojo;
+  const DishHomeInternetDetailsView({super.key, required this.internetPojo});
 
-  @override
-  State<GenericInternetDetailsView> createState() => _GenericInternetDetailsViewState();
-}
-
-class _GenericInternetDetailsViewState extends State<GenericInternetDetailsView> {
   @override
   Widget build(BuildContext context) {
     return ScaffoldWrapper(
@@ -60,26 +48,26 @@ class _GenericInternetDetailsViewState extends State<GenericInternetDetailsView>
                 ),
               ),
             ],
-            child:  GenericInternetDetailsViews(internetGenericPojo: widget.internetGenericPojo,),
+            child:  DishHomeInternetDetailsViews(internetPojo: internetPojo,),
           ),
         ),
       ),
     );
   }
 }
-class GenericInternetDetailsViews extends StatefulWidget {
-  final InternetGenericPojo internetGenericPojo;
-  const GenericInternetDetailsViews({super.key, required this.internetGenericPojo});
+class DishHomeInternetDetailsViews extends StatefulWidget {
+  final InternetPojo internetPojo;
+  const DishHomeInternetDetailsViews({super.key, required this.internetPojo});
 
   @override
-  State<GenericInternetDetailsViews> createState() => _GenericInternetDetailsViewsState();
+  State<DishHomeInternetDetailsViews> createState() => _DishHomeInternetDetailsViewsState();
 }
 
-class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsViews> {
+class _DishHomeInternetDetailsViewsState extends State<DishHomeInternetDetailsViews> {
   late AccountDetail selectedAccount;
   bool selectedAccountError = false;
 
-  InternetGenericPackages? selectedInternetGenericPackages;
+  DishHomeInternetHasMapResponsePackages? selectedInternetDishHomePackages;
   String selectedPackage = "";
   bool isAmount = false;
 
@@ -112,7 +100,7 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
   Widget formView() {
     return Stack(
       children: [
-        CurvedToolBar(titleName: widget.internetGenericPojo.service?.service ?? ""),
+        CurvedToolBar(titleName:  widget.internetPojo.service?.service ?? ""),
         Padding(
           padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
           child: Padding(
@@ -121,7 +109,6 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
               children: [
                 Card(
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
-                  color: context.surfaceColor,
                   child: Padding(
                     padding: const EdgeInsets.all(padding),
                     child: SingleChildScrollView(child: inputFormView()),
@@ -135,7 +122,17 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
     );
   }
   Widget inputFormView() {
-    final details = widget.internetGenericPojo.internetGenericPackagesDetails?.response;
+    final details = widget.internetPojo.dishHomeInternetDetails?.hashMapResponse;
+    Map<String, String> data = {
+      'Expiry Date:': details?.expiryDate ?? "",
+      'Yearly Price:': details?.yearlyPrice ?? "",
+      'Customer Status:': details?.customerStatus ?? "",
+      'Zone:': details?.zone ?? "",
+      'District': details?.district ?? "",
+      'Customer Id:': details?.customerId ?? "",
+      'Customer Type:': details?.customerType ?? "",
+      'Package Name:': details?.package ?? ""
+    };
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,9 +149,11 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
         Flexible(
           child: ListView.builder(
             shrinkWrap: true,
-            itemCount: details?.length,
-            itemBuilder: (BuildContext context, index) {
-              return GenericInternetDetailsItemView(internetGenericKeyValue: details?[index],);
+            itemCount: data.length,
+            itemBuilder: (BuildContext context, int index) {
+              String key = data.keys.elementAt(index);
+              return TrafficPaymentItemViews(
+                  title: key, detail: "${data[key]}");
             },
           ),
         ),
@@ -182,9 +181,9 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
       child: GestureDetector(
         onTap: () {
           Navigator.push(context, MaterialPageRoute(builder: (context) {
-            return  GenericInternetPackgesView(
-              internetGenericPackages: widget.internetGenericPojo.internetGenericPackagesDetails?.packages ?? [],
-              didClickedOnPackages: packagesResult
+            return  DishHomeInternetPackgesView(
+                internetPackages: widget.internetPojo.dishHomeInternetDetails?.hashMapResponse?.packages ?? [],
+                didClickedOnPackages: packagesResult
             );
           }));
         },
@@ -193,23 +192,25 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
           children: [
             Text("Package", style: smallTextStyle(Palette.textColor)),
             const SizedBox(height: halfPadding),
-           Row(
-             children: [
-               (selectedPackage == "") ?
-               Text("Select Packages", style: mediumTextStyle(Palette.primaryColor, true)) : Text(selectedPackage, style: mediumTextStyle
-                 (Palette.primaryColor, true)),
-                Icon(Icons.arrow_drop_down, color: Palette.grey,),
-             ],
-           )
+            Row(
+              children: [
+                (selectedPackage == "") ?
+                Text("Select Packages", style: semiMediumTextStyle(Palette.primaryColor, true)) : Expanded(
+                  child: Text(selectedPackage, style: semiMediumTextStyle
+                    (Palette.primaryColor, true)),
+                ),
+                const Icon(Icons.arrow_drop_down, color: Palette.grey,),
+              ],
+            )
           ],
         ),
       ),
     );
   }
-  void packagesResult(InternetGenericPackages packages) {
+  void packagesResult(DishHomeInternetHasMapResponsePackages packages) {
     setState(() {
-      selectedInternetGenericPackages = packages;
-      selectedPackage = packages.label ?? "";
+      selectedInternetDishHomePackages = packages;
+      selectedPackage = packages.description ?? "";
       isAmount = true;
     });
   }
@@ -217,16 +218,16 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
     return Card(
       // color: context.backgroundColor,
       child: Padding(
-        padding: EdgeInsets.all(halfPadding),
+        padding: const EdgeInsets.all(halfPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Amount"),
+            const Text("Amount"),
             Row(
               children: [
                 const Text("Total Paying Amount:"),
                 const SizedBox(width: extraHalfPadding,),
-                Text("${context.localizations.npr} ${selectedInternetGenericPackages?.amount ?? ""}",
+                Text("${context.localizations.npr} ${selectedInternetDishHomePackages?.price ?? ""}",
                   style: semiMediumTextStyle(Palette.textColor, false),),
               ],
             ),
@@ -236,7 +237,7 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
     );
   }
   bool validateData() {
-    if (selectedInternetGenericPackages == null) {
+    if (selectedInternetDishHomePackages == null) {
       Toastutils.showToast("Select Packages");
       return false;
     }
@@ -246,27 +247,30 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
     return AppButton(
         text: context.localizations.proceed,
         onPressed: () async {
-           if (validateData()) {
-             Navigator.push(
-               context,
-               MaterialPageRoute(builder: (context) => PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
-             );
-           }
+          if (validateData()) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
+            );
+          }
         }
     );
   }
   void mPinAuthenticated(String mPin) {
-    InternetGenericPojo paymentPojo = InternetGenericPojo(
-      hashResponse: widget.internetGenericPojo.hashResponse,
+    final addNewHashMap = Map<String, String>.from(widget.internetPojo.hashResponse ?? {});
+    addNewHashMap["idx"] = selectedInternetDishHomePackages?.idx ?? "";
+    addNewHashMap["session_id"] = widget.internetPojo.dishHomeInternetDetails?.hashMapResponse?.sessionId.toString() ?? "";
+    InternetPojo paymentPojo = InternetPojo(
+      hashResponse: addNewHashMap,
     );
     context.read<InternetBloc>().add(RequestInternetPaymentEvent(
-        serviceIdentifier: widget.internetGenericPojo.service?.uniqueIdentifier ?? "",
-        username: widget.internetGenericPojo.userName ?? "",
-        customerId: widget.internetGenericPojo.customerId ?? "",
-        amount: selectedInternetGenericPackages?.amount ?? "",
-        accountNumber: selectedAccount.accountNumber ?? "",
-        mPin: mPin,
-        internetGenericPojo: paymentPojo,
+      serviceIdentifier: widget.internetPojo.service?.uniqueIdentifier ?? "",
+      username: widget.internetPojo.userName ?? "",
+      customerId: widget.internetPojo.customerId ?? "",
+      amount: selectedInternetDishHomePackages?.price ?? "",
+      accountNumber: selectedAccount.accountNumber ?? "",
+      mPin: mPin,
+      internetGenericPojo: paymentPojo,
     ));
   }
   void navigateToTxnSuccessView(DefaultResponse responseData) {
@@ -274,10 +278,10 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
       String message = responseData.message ?? "";
       String transId = responseData.transactionIdentifier ?? "";
       Map<String, String> data = {
-        context.localizations.service: widget.internetGenericPojo.service?.service ?? "",
+        context.localizations.service: widget.internetPojo.service?.service ?? "",
         context.localizations.transactionId: transId,
-        'Service To': widget.internetGenericPojo.userName ?? "",
-        context.localizations.amount: "${context.localizations.npr} ${selectedInternetGenericPackages?.amount ?? ""}",
+        'Service To': widget.internetPojo.userName ?? "",
+        context.localizations.amount: "${context.localizations.npr} ${selectedInternetDishHomePackages?.price ?? ""}",
       };
       return TransactionSuccessView(
         data: data,

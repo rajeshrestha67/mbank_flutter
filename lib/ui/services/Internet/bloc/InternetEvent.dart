@@ -1,4 +1,4 @@
-import 'package:mbank_app_flutter/ui/services/Internet/InternetGenericPojo.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/InternetPojo.dart';
 
 abstract class InternetEvent {
   const InternetEvent();
@@ -9,6 +9,18 @@ class FetchInternetPackagesEvent extends InternetEvent {
   final String serviceIdentifier;
   FetchInternetPackagesEvent({required this.username, required this.customerId, required this.serviceIdentifier});
 }
+class FetchInternetGeneralPackagesEvent extends InternetEvent {
+  final String username;
+  final String customerId;
+  final String serviceIdentifier;
+  FetchInternetGeneralPackagesEvent({required this.username, required this.customerId, required this.serviceIdentifier});
+}
+class FetchDishHomeInternetPackagesEvent extends InternetEvent {
+  final String username;
+  final String customerId;
+  final String serviceIdentifier;
+  FetchDishHomeInternetPackagesEvent({required this.username, required this.customerId, required this.serviceIdentifier});
+}
 class RequestInternetPaymentEvent extends InternetEvent {
   final String serviceIdentifier;
   final String username;
@@ -16,7 +28,7 @@ class RequestInternetPaymentEvent extends InternetEvent {
   final String amount;
   final String accountNumber;
   final String mPin;
-  final InternetGenericPojo internetGenericPojo;
+  final InternetPojo internetGenericPojo;
   RequestInternetPaymentEvent({
     required this.serviceIdentifier,
     required this.username,
