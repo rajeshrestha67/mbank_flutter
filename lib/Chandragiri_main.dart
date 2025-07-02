@@ -4,11 +4,11 @@ import 'FlavorConfig.dart';
 import 'network/ApiConstants.dart';
 
 void main() {
-  // String clientId = "JGUPGKBN2M";
-  // String clientSecret = "205249";
+  String clientId = "JGUPGKBN2M";
+  String clientSecret = "205249";
 //Imiliya
-  String clientId = "G1WCOE56NC";
-  String clientSecret = "217011";
+//   String clientId = "G1WCOE56NC";
+//   String clientSecret = "217011";
 
   ///suryadarshan
   // String clientId = "CPP7YLRJ97";

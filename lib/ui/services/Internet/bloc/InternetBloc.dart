@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetEvent.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetState.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/repository/InternetRepository.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/CgInternet/CgInternetResponse.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/model/DishHomeInternetTv/DishHomeInternetResponse.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGeneralPackages/InternetGeneralPackageResponse.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGenericPackages/InternetGenericPackagesResponse.dart';
@@ -18,6 +19,7 @@ class InternetBloc extends Bloc<InternetEvent, GlobalApiResponseState> {
     on<RequestInternetPaymentEvent>(paymentInternet);
     on<FetchInternetGeneralPackagesEvent>(fetchInternetGeneralPackages);
     on<FetchDishHomeInternetPackagesEvent>(fetchDisHomeInternetPackages);
+    on<FetchCgNetDetailsEvent>(fetchCgNetDetails);
   }
 
   fetchInternetGenericPackages(InternetEvent event,
@@ -115,6 +117,28 @@ class InternetBloc extends Bloc<InternetEvent, GlobalApiResponseState> {
         });
       } on AppException catch (ex) {
         emitter(ApiErrorState(exception: ex));
+      }
+    }
+  }
+  fetchCgNetDetails(InternetEvent event,
+      Emitter<GlobalApiResponseState> emitter,) async {
+    if (event is FetchCgNetDetailsEvent) {
+      emitter(const ApiLoadingState());
+      var params = {
+        'userId': event.userId,
+      };
+      try {
+        ApiResult<CgInternetResponse> apiResult = await internetRepository.fetchCgNetDetails(params);
+        apiResult.when(success: (CgInternetResponse response) async {
+          emitter(InternetGeneralPackagesSuccessState<CgInternetResponse>(
+            data: response, message: '',));
+        },
+          failure: (AppException ex) async {
+            emitter(ApiErrorState(exception: ex));
+          },
+        );
+      } on AppException catch (e) {
+        emitter(ApiErrorState(exception: e));
       }
     }
   }

@@ -39,3 +39,7 @@ class RequestInternetPaymentEvent extends InternetEvent {
     required this.internetGenericPojo
   });
 }
+class FetchCgNetDetailsEvent extends InternetEvent {
+  final String userId;
+  FetchCgNetDetailsEvent({required this.userId});
+}

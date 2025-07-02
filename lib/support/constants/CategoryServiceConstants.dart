@@ -130,7 +130,8 @@ enum CategoryServiceConstants {
   government_department_of_information_and_broadcasting,
   government_merokitta_survey_department,
   bright_school_fee,
-  KUKL, cgnet_topup,
+  KUKL,
+  cgnet_topup,
   fifa_worldcup_nettv,
   fifa_worldcup_dishhome
 }

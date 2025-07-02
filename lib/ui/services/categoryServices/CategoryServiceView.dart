@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaView.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/CableCarView.dart';
 import 'package:mbank_app_flutter/ui/services/GovernmentPayment/revenuePayment/revenuePaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/TrafficView.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/CgInternet/CgInternetView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/DishHomeInternetTv/DishHomeInternetView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/GenericInternet/InternetGenericView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/InternetGeneralView/InternetGeneralView.dart';
@@ -38,6 +39,8 @@ class CategoryServiceView extends StatelessWidget {
       }
 
     switch (serviceConstants) {
+      case CategoryServiceConstants.cgnet_topup:
+    return CgInternetView(service: services);
       case CategoryServiceConstants.adslv_online_topup:
       case CategoryServiceConstants.adslu_online_topup:
       case CategoryServiceConstants.nt_wimax_internet_topup:
@@ -67,9 +70,6 @@ class CategoryServiceView extends StatelessWidget {
       case CategoryServiceConstants.techmind_topup:
         return InternetGenericView(service: services);
 
-      case CategoryServiceConstants.cgnet_topup:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), CGNetCustomerDetailFragment.getInstance(serviceDetail)).commit();
-        return defaultView();
       case CategoryServiceConstants.nea_online_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TopUpNeaFragment.getInstance(serviceDetail)).commit();
         return defaultView();

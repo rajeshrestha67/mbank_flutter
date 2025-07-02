@@ -3,6 +3,7 @@ import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultRes
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/CgInternet/CgInternetResponse.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/model/DishHomeInternetTv/DishHomeInternetResponse.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGeneralPackages/InternetGeneralPackageResponse.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGenericPackages/InternetGenericPackagesResponse.dart';
@@ -36,11 +37,18 @@ class InternetRepository {
       return ApiResult.failure(error: e);
     }
   }
-
   Future<ApiResult<DefaultResponse>> internetPayment(dynamic params, dynamic body) async {
     try {
       final response = await networkService.post(ApiConstants.payInternetBill, params, null,body);
       return ApiResult.success(data: DefaultResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
+  Future<ApiResult<CgInternetResponse>> fetchCgNetDetails(Map<String, dynamic>? params) async {
+    try {
+      final response = await networkService.get(ApiConstants.getCgNetCustomerDetails, params, null);
+      return ApiResult.success(data: CgInternetResponse.fromJson(response));
     } on AppException catch (e) {
       return ApiResult.failure(error: e);
     }

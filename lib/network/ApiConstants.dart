@@ -59,6 +59,7 @@ class ApiConstants {
   static String govRevenuePayment = "api/governmentpayment/pay";
   static String govTrafficDetails = "api/governmentpayment/trafficFineDetail";
   static String getInternetPackage = "api/internetpackages";
+  static String getCgNetCustomerDetails = "api/cg_net/customer_details";
   static String payInternetBill = "api/internetpay";
   static String getTrafficFiscalYear = "api/governmentpayment/possibleFiscalYears";
   static String getProvince = "api/governmentpayment/getProvance";
