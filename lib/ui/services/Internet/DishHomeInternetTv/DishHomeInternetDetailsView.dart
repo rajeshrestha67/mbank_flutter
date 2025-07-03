@@ -107,11 +107,13 @@ class _DishHomeInternetDetailsViewsState extends State<DishHomeInternetDetailsVi
             padding: const EdgeInsets.all(halfPadding),
             child: Column(
               children: [
-                Card(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
-                  child: Padding(
-                    padding: const EdgeInsets.all(padding),
-                    child: SingleChildScrollView(child: inputFormView()),
+                Flexible(
+                  child: Card(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
+                    child: Padding(
+                      padding: const EdgeInsets.all(padding),
+                      child: SingleChildScrollView(child: inputFormView()),
+                    ),
                   ),
                 ),
               ],
@@ -134,7 +136,6 @@ class _DishHomeInternetDetailsViewsState extends State<DishHomeInternetDetailsVi
       'Package Name:': details?.package ?? ""
     };
     return Column(
-      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AccountSpinnerView(
@@ -146,16 +147,15 @@ class _DishHomeInternetDetailsViewsState extends State<DishHomeInternetDetailsVi
           },
         ),
         const SizedBox(height: halfPadding,),
-        Flexible(
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: data.length,
-            itemBuilder: (BuildContext context, int index) {
-              String key = data.keys.elementAt(index);
-              return TrafficPaymentItemViews(
-                  title: key, detail: "${data[key]}");
-            },
-          ),
+        ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: data.length,
+          itemBuilder: (BuildContext context, int index) {
+            String key = data.keys.elementAt(index);
+            return TrafficPaymentItemViews(
+                title: key, detail: "${data[key]}");
+          },
         ),
         const SizedBox(height: halfPadding,),
         packagesField(),

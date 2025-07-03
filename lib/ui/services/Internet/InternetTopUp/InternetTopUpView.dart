@@ -12,12 +12,14 @@ import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
+import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/ExpressBankTransfer/ExpressBankTransferLoadOptionalAmountItemView.dart';
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmDataView.dart';
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/InternetTopUp/InternetTopUpPriceRangeItemView.dart';
 import 'package:mbank_app_flutter/ui/services/topUp/bloc/TopUpBloc.dart';
 import 'package:mbank_app_flutter/ui/services/topUp/bloc/TopUpEvent.dart';
 import 'package:mbank_app_flutter/ui/services/topUp/bloc/TopUpState.dart';
@@ -134,6 +136,8 @@ class _InternetTopUpViewsState extends State<InternetTopUpViews> {
     );
   }
   Widget internetForm(){
+    final priceRange = widget.service.priceRange?.split(",").length;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -142,6 +146,8 @@ class _InternetTopUpViewsState extends State<InternetTopUpViews> {
         userNameField(),
         const SizedBox(height: halfPadding),
         amountField(),
+        const SizedBox(height: halfPadding),
+        loadPriceRangeAmount(),
         const SizedBox(height: halfPadding),
         proceedBtn(),
       ],
@@ -196,6 +202,32 @@ class _InternetTopUpViewsState extends State<InternetTopUpViews> {
       },
     );
   }
+  Widget loadPriceRangeAmount() {
+    final rawPriceRange = widget.service.priceRange;
+    final priceRange = (rawPriceRange?.isNotEmpty ?? false) ? rawPriceRange!.split(",") : [];
+
+    return priceRange.isEmpty
+        ? const SizedBox.shrink()
+        : SizedBox(
+      height: 40,
+      child: ListView.builder(
+        itemCount: priceRange.length,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (BuildContext context, int index) {
+          final price = priceRange[index];
+          return GestureDetector(
+            onTap: () {
+              setState(() {
+                amountController.text = price.toString();
+              });
+            },
+            child: InternetTopUpPriceRangeItemView(priceRange: price),
+          );
+        },
+      ),
+    );
+  }
+
   bool validateData() {
     if (!formKey.currentState!.validate()) {
       return false;

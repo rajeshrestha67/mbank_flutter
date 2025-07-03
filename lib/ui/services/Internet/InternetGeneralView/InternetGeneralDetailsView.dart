@@ -109,11 +109,13 @@ class _InternetGeneralDetailsViewsState extends State<InternetGeneralDetailsView
             padding: const EdgeInsets.all(halfPadding),
             child: Column(
               children: [
-                Card(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
-                  child: Padding(
-                    padding: const EdgeInsets.all(padding),
-                    child: SingleChildScrollView(child: inputFormView()),
+                Flexible(
+                  child: Card(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
+                    child: Padding(
+                      padding: const EdgeInsets.all(padding),
+                      child: SingleChildScrollView(child: inputFormView()),
+                    ),
                   ),
                 ),
               ],
@@ -132,7 +134,6 @@ class _InternetGeneralDetailsViewsState extends State<InternetGeneralDetailsView
       'Full Name:': details?.customerName ?? ""
     };
     return Column(
-      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AccountSpinnerView(
@@ -146,16 +147,15 @@ class _InternetGeneralDetailsViewsState extends State<InternetGeneralDetailsView
         const SizedBox(height: halfPadding,),
         Text(details?.reserveInfo ?? "",style: regularTextStyle(Palette.textColor, true),),
         const SizedBox(height: halfPadding,),
-        Flexible(
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: data.length,
-            itemBuilder: (BuildContext context, int index) {
-              String key = data.keys.elementAt(index);
-              return TrafficPaymentItemViews(
-                  title: key, detail: "${data[key]}");
-            },
-          ),
+        ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: data.length,
+          itemBuilder: (BuildContext context, int index) {
+            String key = data.keys.elementAt(index);
+            return TrafficPaymentItemViews(
+                title: key, detail: "${data[key]}");
+          },
         ),
         const SizedBox(height: halfPadding,),
         packagesField(),
@@ -268,15 +268,27 @@ class _InternetGeneralDetailsViewsState extends State<InternetGeneralDetailsView
     InternetPojo paymentPojo = InternetPojo(
       hashResponse: addNewHashMap,
     );
-    context.read<InternetBloc>().add(RequestInternetPaymentEvent(
-      serviceIdentifier: widget.internetPojo.service?.uniqueIdentifier ?? "",
-      username: widget.internetPojo.userName ?? "",
-      customerId: widget.internetPojo.customerId ?? "",
-      amount: amount.toString(),
-      accountNumber: selectedAccount.accountNumber ?? "",
-      mPin: mPin,
-      internetGenericPojo: paymentPojo,
-    ));
+    if (widget.internetPojo.serviceCategoryId == "tv"){
+      context.read<InternetBloc>().add(RequestTVPaymentEvent(
+        serviceIdentifier: widget.internetPojo.service?.uniqueIdentifier ?? "",
+        username: widget.internetPojo.userName ?? "",
+        customerId: widget.internetPojo.customerId ?? "",
+        amount: amount.toString(),
+        accountNumber: selectedAccount.accountNumber ?? "",
+        mPin: mPin,
+        internetGenericPojo: paymentPojo,
+      ));
+    }else {
+      context.read<InternetBloc>().add(RequestInternetPaymentEvent(
+        serviceIdentifier: widget.internetPojo.service?.uniqueIdentifier ?? "",
+        username: widget.internetPojo.userName ?? "",
+        customerId: widget.internetPojo.customerId ?? "",
+        amount: amount.toString(),
+        accountNumber: selectedAccount.accountNumber ?? "",
+        mPin: mPin,
+        internetGenericPojo: paymentPojo,
+      ));
+    }
   }
   void navigateToTxnSuccessView(DefaultResponse responseData) {
     Navigator.push(context, MaterialPageRoute(builder: (context) {

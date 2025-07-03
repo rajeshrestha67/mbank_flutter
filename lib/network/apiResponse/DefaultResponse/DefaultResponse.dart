@@ -10,6 +10,7 @@ class DefaultResponse {
     this.transactionIdentifier,
     this.detail_CustomerName,
     this.detail_ValidationIdentifier,
+    this.details_message,
     this.details_TransactionIdentifier,
     this.detail_TransactionIdentifier,
     this.detail_Url,
@@ -18,6 +19,7 @@ class DefaultResponse {
   String? status;
   String? code;
   String? message;
+  String? details_message;
   String? detail_CustomerName;
   String? transactionIdentifier;
   String? details_TransactionIdentifier;
@@ -39,6 +41,7 @@ class DefaultResponse {
     if (detailsJson is Map) {
       details = detailsJson;
       details_TransactionIdentifier = detailsJson['transactionIdentifier'];
+      details_message = detailsJson['message'];
     } else if (detailsJson is num) {
       doubleDetails = detailsJson.toDouble();
     } else if (detailsJson is String) {

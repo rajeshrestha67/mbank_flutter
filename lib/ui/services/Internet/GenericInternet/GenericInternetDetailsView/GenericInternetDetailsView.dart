@@ -118,12 +118,14 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
             padding: const EdgeInsets.all(halfPadding),
             child: Column(
               children: [
-                Card(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
-                  color: context.surfaceColor,
-                  child: Padding(
-                    padding: const EdgeInsets.all(padding),
-                    child: SingleChildScrollView(child: inputFormView()),
+                Flexible(
+                  child: Card(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
+                    color: context.surfaceColor,
+                    child: Padding(
+                      padding: const EdgeInsets.all(padding),
+                      child: SingleChildScrollView(child: inputFormView()),
+                    ),
                   ),
                 ),
               ],
@@ -136,7 +138,6 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
   Widget inputFormView() {
     final details = widget.internetGenericPojo.internetGenericPackagesDetails?.response;
     return Column(
-      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AccountSpinnerView(
@@ -148,14 +149,13 @@ class _GenericInternetDetailsViewsState extends State<GenericInternetDetailsView
           },
         ),
         const SizedBox(height: halfPadding,),
-        Flexible(
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: details?.length,
-            itemBuilder: (BuildContext context, index) {
-              return GenericInternetDetailsItemView(internetGenericKeyValue: details?[index],);
-            },
-          ),
+        ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: details?.length,
+          itemBuilder: (BuildContext context, index) {
+            return GenericInternetDetailsItemView(internetGenericKeyValue: details?[index],);
+          },
         ),
         const SizedBox(height: halfPadding,),
         packagesField(),

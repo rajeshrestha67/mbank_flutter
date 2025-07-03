@@ -1,0 +1,21 @@
+import 'package:mbank_app_flutter/network/ApiConstants.dart';
+import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
+import 'package:mbank_app_flutter/network/base/ApiResult.dart';
+import 'package:mbank_app_flutter/network/base/NetworkService.dart';
+import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGeneralPackages/InternetGeneralPackageResponse.dart';
+
+class TvRepository {
+  NetworkService networkService = NetworkService();
+
+  TvRepository();
+
+  Future<ApiResult<InternetGeneralPackageResponse>> fetchInternetGenericPackages(Map<String, dynamic>? params) async {
+    try {
+      final response = await networkService.get(ApiConstants.getTvPackages, params, null);
+      return ApiResult.success(data: InternetGeneralPackageResponse.fromJson(response));
+    } on AppException catch (e) {
+      return ApiResult.failure(error: e);
+    }
+  }
+}

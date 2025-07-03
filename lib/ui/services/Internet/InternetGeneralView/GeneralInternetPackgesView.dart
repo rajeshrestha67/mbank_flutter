@@ -33,7 +33,7 @@ class _GeneralInternetPackgesViewState extends State<GeneralInternetPackgesView>
       body: SafeArea(
         child: Stack(
           children: [
-            CurvedToolBar(titleName: "Search here.."),
+            CurvedToolBar(titleName: "Select Package"),
             Padding(
               padding: const EdgeInsets.only(top: curvedToolbarBottomMargin),
               child: Padding(

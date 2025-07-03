@@ -5,17 +5,20 @@ import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/AppButton.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/CgInternet/CgInternetPaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetBloc.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetEvent.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/InternetState.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/bloc/repository/InternetRepository.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/model/CgInternet/CgInternetResponse.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/model/InternetPojo.dart';
 
 class CgInternetView extends StatelessWidget {
   final Services service;
@@ -74,13 +77,16 @@ class _CgInternetViewsState extends State<CgInternetViews> {
             final response = state.data;
             if (response != null) {
               setState(() {
-                // final pojo = InternetPojo(
-                //   service: widget.service,
-                //   dishHomeInternetDetails: response.details,
-                //   userName: userNameController.text,
-                //   customerId: userNameController.text,
-                // );
-                // navigateToPage(context, DishHomeInternetDetailsView(internetPojo: pojo,));
+                final pojo = InternetPojo(
+                  service: widget.service,
+                  userName: userNameController.text,
+                  cgInternetResponseDetails: response.details,
+                );
+                navigateToPage(
+                    context,
+                    CgInternetPaymentView(
+                      internetPojo: pojo,
+                    ));
               });
             }
           }

@@ -17,7 +17,7 @@ class UatCreds {
 }
 
 class ApiConstants {
-  static const bool isProductionMode = true;
+  static const bool isProductionMode = false;
   static String grantType = "grant_type";
   static String bannerImage = "get/bannerimage";
   static String footerImage = "get/footerimages";
@@ -61,10 +61,14 @@ class ApiConstants {
   static String getInternetPackage = "api/internetpackages";
   static String getCgNetCustomerDetails = "api/cg_net/customer_details";
   static String payInternetBill = "api/internetpay";
+  static String cgNetPayment = "api/cg_net/paymet";
+  static String getTvPackages = "api/tvpackages";
+  static String payTvPayment = "api/tvpay";
   static String getTrafficFiscalYear = "api/governmentpayment/possibleFiscalYears";
   static String getProvince = "api/governmentpayment/getProvance";
   static String getTrafficDistrict = "api/governmentpayment/getDistrict";
   static String payTrafficBill = "api/governmentpayment/traffic-fine-payment";
+  static String getCgInternetPackages = "api/cg_net/bill_inquiry";
   static String qrMerchantLists = "get/qPayMerchantDetails";
   static String dataPackPackage = "api/data_pack/packages"; //params: "service_identifier"
   static String dataPackPay = "api/data_pack/pay"; //params:  service_identifier account_number phone_number amount mPin

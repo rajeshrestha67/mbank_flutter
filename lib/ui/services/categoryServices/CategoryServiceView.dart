@@ -9,10 +9,12 @@ import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/T
 import 'package:mbank_app_flutter/ui/services/Internet/CgInternet/CgInternetView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/DishHomeInternetTv/DishHomeInternetView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/GenericInternet/InternetGenericView.dart';
+import 'package:mbank_app_flutter/ui/services/Internet/InternetDefaultTopUpView/InternetDefaultTopUpView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/InternetGeneralView/InternetGeneralView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/InternetTopUp/InternetTopUpView.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
 import 'package:mbank_app_flutter/ui/services/Landline/LandlineTopUpView.dart';
+import 'package:mbank_app_flutter/ui/services/TV/TvView.dart';
 import 'package:mbank_app_flutter/ui/services/dataPack/DataPackPagkagesView.dart';
 
 
@@ -30,8 +32,54 @@ class CategoryServiceView extends StatelessWidget {
     CategoryServiceConstants? serviceConstants;
       if (serviceCatUid == "cable_car"){
         return CableCarView(services: services);
-      }else{
-        try {
+      }else if (serviceCatUid == "internet"){
+        serviceConstants = CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
+        switch (serviceConstants) {
+          //CG Internet
+          case CategoryServiceConstants.cgnet_topup:
+            return CgInternetView(service: services);
+            //Internet TopUP
+          case CategoryServiceConstants.adslv_online_topup:
+          case CategoryServiceConstants.adslu_online_topup:
+          case CategoryServiceConstants.nt_wimax_internet_topup:
+          case CategoryServiceConstants.nt_ftth_internet_topup:
+            return InternetTopUpView(service: services);
+            // DishHome Internet
+          case CategoryServiceConstants.dishhome_online_topup:
+            return DishHomeInternetView(service: services);
+        //General Internet
+          case CategoryServiceConstants.worldlink_online_topup:
+          case CategoryServiceConstants.firstlink_topup:
+          case CategoryServiceConstants.classictech_topup:
+          case CategoryServiceConstants.broadlink_topup:
+          case CategoryServiceConstants.reliant_topup:
+          case CategoryServiceConstants.loop_topup:
+          case CategoryServiceConstants.ultranet_topup:
+            return InternetGeneralView(service: services);
+        //Generic Internet
+          case CategoryServiceConstants.vianet_online_topup:
+          case CategoryServiceConstants.arrownet_topup:
+          case CategoryServiceConstants.wifi_nepal:
+          case CategoryServiceConstants.webnetwork_topup:
+          case CategoryServiceConstants.techmind_topup:
+            return InternetGenericView(service: services);
+          default:
+            return InternetDefaultTopUpView(service: services);
+        }
+      } else if (serviceCatUid == "tv") {
+        serviceConstants = CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
+      switch (serviceConstants) {
+      // For DishHome TV also
+        case CategoryServiceConstants.dishhome_online_topup:
+          return DishHomeInternetView(service: services);
+        case CategoryServiceConstants.simtv_online_topup:
+        case CategoryServiceConstants.prabhutv_topup:
+          return InternetTopUpView(service: services);
+        default:
+          return TvView(service: services, serviceCategoryId: serviceCatUid,);
+      }
+    } else {
+      try {
         serviceConstants = CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
         } catch (e) {
           serviceConstants = null;
@@ -39,37 +87,11 @@ class CategoryServiceView extends StatelessWidget {
       }
 
     switch (serviceConstants) {
-      case CategoryServiceConstants.cgnet_topup:
-    return CgInternetView(service: services);
-      case CategoryServiceConstants.adslv_online_topup:
-      case CategoryServiceConstants.adslu_online_topup:
-      case CategoryServiceConstants.nt_wimax_internet_topup:
-      case CategoryServiceConstants.nt_ftth_internet_topup:
-        return InternetTopUpView(service: services);
-      case CategoryServiceConstants.dishhome_online_topup:
-        return DishHomeInternetView(service: services,);
       case CategoryServiceConstants.barahi_topup:
       case CategoryServiceConstants.sunfarmer_topup:
       case CategoryServiceConstants.websurfer_topup:
       case CategoryServiceConstants.skyinternet_topup:
         return defaultView();
-      //General Internet
-      case CategoryServiceConstants.worldlink_online_topup:
-      case CategoryServiceConstants.firstlink_topup:
-      case CategoryServiceConstants.classictech_topup:
-      case CategoryServiceConstants.broadlink_topup:
-      case CategoryServiceConstants.reliant_topup:
-      case CategoryServiceConstants.loop_topup:
-      case CategoryServiceConstants.ultranet_topup:
-      return InternetGeneralView(service: services);
-      //Generic Internet
-      case CategoryServiceConstants.vianet_online_topup:
-      case CategoryServiceConstants.arrownet_topup:
-      case CategoryServiceConstants.wifi_nepal:
-      case CategoryServiceConstants.webnetwork_topup:
-      case CategoryServiceConstants.techmind_topup:
-        return InternetGenericView(service: services);
-
       case CategoryServiceConstants.nea_online_topup:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), TopUpNeaFragment.getInstance(serviceDetail)).commit();
         return defaultView();
