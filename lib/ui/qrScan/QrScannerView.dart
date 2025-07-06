@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -19,6 +20,7 @@ import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletInputView/LoadWalletInputView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/Model/LoadWalletResponse.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/Model/LoadWalletResponseDetails.dart';
@@ -51,6 +53,7 @@ class _QrScannerViewState extends State<QrScannerView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.backgroundColor,
       body: SafeArea(
         child: MultiRepositoryProvider(
           providers: [
@@ -83,7 +86,7 @@ class QrScanner extends StatefulWidget {
   State<QrScanner> createState() => _QrScannerState();
 }
 
-class _QrScannerState extends State<QrScanner> {
+class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
   final String TAG = "QrScannerView";
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
   QRViewController? controller;
@@ -100,12 +103,25 @@ class _QrScannerState extends State<QrScanner> {
   void initState() {
     super.initState();
     checkCameraPermission();
+    WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void dispose() {
     controller?.dispose();
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // print("App lifecycle state changed: $state");
+    if (state == AppLifecycleState.resumed) {
+      Future.delayed(const Duration(milliseconds: 400), () {
+        if (mounted) {
+          checkCameraPermission();
+        }
+      });
+    }
   }
 
   void onPermissionSet(BuildContext context, QRViewController ctrl, bool p) {
@@ -115,19 +131,62 @@ class _QrScannerState extends State<QrScanner> {
       );
     }
   }
-
   Future<void> checkCameraPermission() async {
     final status = await Permission.camera.status;
+
     if (status.isGranted) {
-      setState(() => hasPermission = true);
+      Future.delayed(const Duration(milliseconds: 300), () {
+        if (mounted) {
+          setState(() {
+            hasPermission = true;
+          });
+        }
+      });
     } else {
       final result = await Permission.camera.request();
+
       if (result.isGranted) {
-        setState(() => hasPermission = true);
+        Future.delayed(const Duration(milliseconds: 300), () {
+          if (mounted) {
+            setState(() {
+              hasPermission = true;
+            });
+          }
+        });
+      } else if (result.isPermanentlyDenied || result.isRestricted) {
+        _showDialog();
       } else {
         Toastutils.showToast("Camera permission denied");
       }
     }
+  }
+  void _showDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(
+            'Camera permission required. Please enable it from settings.',
+            style: regularTextStyle(Palette.black, false),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: const Text('OK'),
+              onPressed: () async {
+                await openAppSettings();
+                SystemNavigator.pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -177,13 +236,14 @@ class _QrScannerState extends State<QrScanner> {
       ],
       child: Scaffold(
         body: SafeArea(
-          child: hasPermission ? mainView() : const Center(child: Text("No camera access!")),
+          child: hasPermission ? openQrCameraView() : const Center(child: Text("No camera access!")),
+          // const Center(child: Text("No camera access!")),
         ),
       ),
     );
   }
 
-  Widget mainView() {
+  Widget openQrCameraView() {
     return Stack(
       children: [
         qrScannerView(),
