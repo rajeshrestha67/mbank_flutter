@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/ui/services/BusSewa/BusSewaView.dart';
 import 'package:mbank_app_flutter/ui/services/CableCar/CableCarView.dart';
 import 'package:mbank_app_flutter/ui/services/GovernmentPayment/revenuePayment/revenuePaymentView.dart';
 import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/TrafficView.dart';
+import 'package:mbank_app_flutter/ui/services/Insurance/ui/InsuranceGenericView/InsuranceGenericView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/CgInternet/CgInternetView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/DishHomeInternetTv/DishHomeInternetView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/GenericInternet/InternetGenericView.dart';
@@ -78,7 +79,15 @@ class CategoryServiceView extends StatelessWidget {
         default:
           return TvView(service: services, serviceCategoryId: serviceCatUid,);
       }
-    } else {
+    }else if (serviceCatUid == "insurance") {
+        serviceConstants = CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
+        switch (serviceConstants) {
+          case CategoryServiceConstants.citizen_life_insurance:
+            return InsuranceGenericView(service: services);
+          default:
+            return defaultView();
+        }
+      } else {
       try {
         serviceConstants = CategoryServiceConstants.values.byName(services.uniqueIdentifier!);
         } catch (e) {

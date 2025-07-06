@@ -133,5 +133,6 @@ enum CategoryServiceConstants {
   KUKL,
   cgnet_topup,
   fifa_worldcup_nettv,
-  fifa_worldcup_dishhome
+  fifa_worldcup_dishhome,
+  citizen_life_insurance
 }

@@ -8,8 +8,8 @@ class UatCreds {
 
   //chandragiri data
   // static String baseUrl = "http://172.16.56.67:8080/";
-  // static String baseUrl = "http://172.16.55.154:8080/";//sachin local
-  static String baseUrl = "http://103.198.9.222:8080/";
+  static String baseUrl = "http://172.16.55.70:8080/";//sachin local
+  // static String baseUrl = "http://103.198.9.222:8080/";
 
   // static String baseUrl = "https://103.198.9.222:8080/";
   static String clientId = "JGUPGKBN2M";
@@ -59,6 +59,8 @@ class ApiConstants {
   static String govRevenuePayment = "api/governmentpayment/pay";
   static String govTrafficDetails = "api/governmentpayment/trafficFineDetail";
   static String getInternetPackage = "api/internetpackages";
+  static String getInsurancePolicy = "api/insurance/policy";
+  static String insurancePay = "api/insurance/pay";
   static String getCgNetCustomerDetails = "api/cg_net/customer_details";
   static String payInternetBill = "api/internetpay";
   static String cgNetPayment = "api/cg_net/paymet";
