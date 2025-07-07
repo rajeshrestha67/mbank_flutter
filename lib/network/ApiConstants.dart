@@ -8,7 +8,7 @@ class UatCreds {
 
   //chandragiri data
   // static String baseUrl = "http://172.16.56.67:8080/";
-  static String baseUrl = "http://172.16.55.70:8080/";//sachin local
+  static String baseUrl = "http://172.16.55.161:8080/";//sachin local
   // static String baseUrl = "http://103.198.9.222:8080/";
 
   // static String baseUrl = "https://103.198.9.222:8080/";

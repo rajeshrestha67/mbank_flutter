@@ -99,7 +99,8 @@ class TransactionSuccessView extends StatelessWidget {
                 const SizedBox(height: halfMargin),
                 TextButton(
                   onPressed: () {
-                    Utils().goToDashboard(context);
+                    // Utils().goToDashboard(context);
+                    Navigator.of(context).popUntil((route) => route.isFirst);
                   },
                   child: const Text('Go to Dashboard'),
                 ),

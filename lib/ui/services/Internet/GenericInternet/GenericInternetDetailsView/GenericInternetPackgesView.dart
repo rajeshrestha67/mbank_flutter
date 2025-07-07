@@ -3,6 +3,7 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/GenericInternet/GenericInternetDetailsView/GenericInternetPackgesItemView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/model/InternetGenericPackages/InternetGenericPackages.dart';
@@ -29,7 +30,7 @@ class _GenericInternetPackgesViewState extends State<GenericInternetPackgesView>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScaffoldWrapper(
       body: SafeArea(
         child: Stack(
           children: [
@@ -46,7 +47,7 @@ class _GenericInternetPackgesViewState extends State<GenericInternetPackgesView>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         searchWidget(),
-                        locationList(),
+                        packageList(),
                       ],
                     ),
                   ),
@@ -65,7 +66,7 @@ class _GenericInternetPackgesViewState extends State<GenericInternetPackgesView>
       child: TextField(
           controller: searchTextController,
           onChanged: (value) {
-            filterLocationList(value);
+            filterPackageList(value);
           },
           decoration: InputDecoration(
             filled: true,
@@ -89,7 +90,7 @@ class _GenericInternetPackgesViewState extends State<GenericInternetPackgesView>
     );
   }
 
-  Widget locationList() {
+  Widget packageList() {
     return (internetGenericPackages.isNotEmpty)
         ? Expanded(
       child: ListView.builder(
@@ -108,7 +109,7 @@ class _GenericInternetPackgesViewState extends State<GenericInternetPackgesView>
         : const NoDataFoundView();
   }
 
-  void filterLocationList(String query) {
+  void filterPackageList(String query) {
     setState(() {
       if (query.isEmpty) {
         internetGenericPackages = widget.internetGenericPackages;

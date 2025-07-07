@@ -16,11 +16,14 @@ import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/Cus
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/MobileTopUpRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/exceptions/AppException.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/support/utils/managers/ImageManager.dart';
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmDataView.dart';
 import 'package:mbank_app_flutter/ui/custom/CustomEditTextField/AppTextField.dart';
@@ -67,7 +70,8 @@ class _MobileTopUpViewState extends State<MobileTopUpView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScaffoldWrapper(
+      backgroundColor: context.backgroundColor,
         body: SafeArea(
       child: MultiRepositoryProvider(
         providers: [
@@ -99,7 +103,7 @@ class TopupPage extends StatefulWidget {
 
 class _TopupPageState extends State<TopupPage> {
   late CategoryDetails categoryDetails;
-  late Services service;
+  Services? service;
   RecentTransactionDetails? recentTransactionDetails;
 
   List<Services> serviceDetailList = [];
@@ -128,6 +132,8 @@ class _TopupPageState extends State<TopupPage> {
 
   late AppLocalizations localization;
   CashbackApiResponse? cashbackApiResponse;
+
+  String? iconFromRecent ;
 
   @override
   void initState() {
@@ -165,18 +171,16 @@ class _TopupPageState extends State<TopupPage> {
                  * Top up payment success
                  */
                 if (state is TopUpPaymentSuccessState) {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    TopUpResponse responseData = state.data;
-                    String message = responseData.message ?? "";
-                    String transId = responseData.transactionIdentifier ?? "";
-                    Map<String, String> data = {localization.service: "${categoryDetails.name}", localization.transactionId: transId};
-
-                    return TransactionSuccessView(
-                      data: data,
-                      transactionId: transId,
-                      message: message,
-                    );
-                  }));
+                  TopUpResponse responseData = state.data;
+                  String message = responseData.message ?? "";
+                  String transId = responseData.transactionIdentifier ?? "";
+                  Map<String, String> data = {localization.service: service?.service ?? "", localization.transactionId:
+            transId};
+                  navigateToPage(context, TransactionSuccessView(
+                    data: data,
+                    transactionId: transId,
+                    message: message,
+                  ));
                 }
                 break;
 
@@ -258,7 +262,7 @@ class _TopupPageState extends State<TopupPage> {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(15)),
-          color: Theme.of(context).colorScheme.onPrimaryContainer,
+          color: context.surfaceColor,
         ),
         child: Form(
           key: formKey,
@@ -281,7 +285,7 @@ class _TopupPageState extends State<TopupPage> {
     return Padding(
       padding: const EdgeInsets.all(10.0),
       child: Container(
-        color: Theme.of(context).colorScheme.secondary,
+        color: context.surfaceColor,
         child: AccountSpinnerView(
           onAccountSelected: (AccountDetail accountDetails) {
             //setState(() {
@@ -389,8 +393,8 @@ class _TopupPageState extends State<TopupPage> {
       isEnabled: true,
       onChanged: (value) {
         CashbackPojo cashbackPojo = CashbackPojo(
-          serviceId: service.id.toString(),
-          service: service.serviceCategoryName!,
+          serviceId: (service?.id ?? "").toString(),
+          service: service?.serviceCategoryName ?? "",
           amount: double.tryParse(amountController.text.toString())!,
         );
 
@@ -443,8 +447,7 @@ class _TopupPageState extends State<TopupPage> {
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Text(
-                serviceName,
+              child: Text((service?.service ?? "").toString(),
                 style: const TextStyle(
                     // color: Palette.primaryColor,
                     fontSize: 12,
@@ -483,7 +486,7 @@ class _TopupPageState extends State<TopupPage> {
           onPressed: () {
             if (validateInputFields()) {
               Map<String, String> data = {
-                localization.service: "${service.service}",
+                localization.service: "${service?.service}",
                 localization.accountNo: selectedAccount.accountNumber!,
                 localization.mobileNumber: mobileNumberTextController.text,
                 localization.amount: "${localization.currency} ${amountController.text}",
@@ -589,17 +592,7 @@ class _TopupPageState extends State<TopupPage> {
 
   void proceedToTopUpPayment(bool confirmed) {
     if (confirmed) {
-      /*Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) =>
-                PaymentAuthenticationView(mPin: mPinAuthenticated)),
-      );*/
-
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => PaymentAuthenticationView(mPinResult: mPinAuthenticated)),
-      );
+      navigateToPage(context, PaymentAuthenticationView(mPinResult: mPinAuthenticated));
     }
   }
 
@@ -677,6 +670,11 @@ class _TopupPageState extends State<TopupPage> {
       showAmountView = true;
       mobileNumberTextController.text = item.serviceTo.toString();
       amountController.text = item.amount.toString();
+      final trimmedBaseUrl = AppConstants.baseUrl.endsWith('/')
+          ? AppConstants.baseUrl.substring(0, AppConstants.baseUrl.length - 1)
+          : AppConstants.baseUrl;
+      serviceIcon = trimmedBaseUrl + (item.iconUrl ?? '');
+      print(serviceIcon);
     });
   }
 }

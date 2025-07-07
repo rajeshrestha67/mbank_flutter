@@ -6,6 +6,7 @@ import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeState.dart';
+import 'package:mbank_app_flutter/ui/dashboard/quickPayment/viewAllQuickPayment/ViewAllQuickPayment.dart';
 import 'package:mbank_app_flutter/ui/services/Remittance/RemittanceServiceProviderView/RemittanceDetailsReceiveView.dart';
 import 'package:mbank_app_flutter/ui/services/airlines/AirlinesView.dart';
 import 'package:mbank_app_flutter/ui/services/categoryServices/CategoryServiceView.dart';
@@ -26,6 +27,9 @@ class QuickPayment extends StatefulWidget {
 }
 
 class _QuickPaymentState extends State<QuickPayment> {
+
+  List<CategoryDetails>? categoryLists;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -54,7 +58,9 @@ class _QuickPaymentState extends State<QuickPayment> {
                 ),
                 const Spacer(),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    navigateToPage(context, ViewAllQuickPayment(categoryDetails: categoryLists ?? [],));
+                  },
                   child: Text(context.localizations.viewAll),
                 ),
               ],
@@ -64,6 +70,7 @@ class _QuickPaymentState extends State<QuickPayment> {
             builder: (context, state) {
               if (state.status == GlobalApiStatus.completed) {
                 if (state is CategorySuccessState) {
+                  categoryLists = state.data;
                   return loadCategories(state.data);
                 } else {
                   return const SizedBox.shrink();
