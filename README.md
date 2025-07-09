@@ -66,3 +66,18 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 late AppLocalizations localizations;
 localizations = AppLocalizations.of(context)!;
+
+/////////////////////////////////////////////////////////////////////////////
+# flutter_flavorizr file setup workaround
+    flutter pub run flutter_flavorizr // if not create flavorizr.yaml file the run this 
+    flutter pub run flutter_flavorizr flavorizr.yaml // if we create flavorizr.yaml then run this
+
+# To add flavor in Edit Configuration
+    1. Click on edit configuration
+    2. Click on plus icon and add flutter
+    3. Now set Name :- AppName
+    4. Dart entrypoint: /Users/bikeshthakur/Desktop/untitled_folder_4/lib/core/configFiles/main_apple.dart
+    5. Additional run args: --flavor Apple --dart-define=FLAVOR=Apple
+    6. Then click on store as project file
+    7. then apply and ok and select sechme and run.
+    

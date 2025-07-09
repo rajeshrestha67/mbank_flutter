@@ -1,0 +1,33 @@
+flavors:
+  Chandragiri:
+    app:
+      name: "Chandragiri Smart mBank"
+      icon: "assets/chandragiri/ic_launcher.png"
+    android:
+      applicationId: "com.chandragiri.FlutterDev"
+    ios:
+      bundleId: "com.chandragiri.FlutterDev"
+  PokharaRoyal:
+    app:
+      name: "Pokhara Royal mBank"
+      icon: "assets/pokharaRoyal/ic_launcher.png"
+    android:
+      applicationId: "com.pokharaRoyal.FlutterDev"
+    ios:
+      bundleId: "com.pokharaRoyal.FlutterDev"
+
+instructions:
+#  - android:androidManifest
+#  - android:buildGradle
+#  - android:icons
+#  - ios:podfile
+#  - ios:xcconfig
+#  - ios:buildTargets
+#  - ios:schema
+#  - ios:icons
+  - flutter:flavors
+#  - flutter:targets
+#  - flutter:main
+#  - flutter:app
+#  - flutter:pages
+

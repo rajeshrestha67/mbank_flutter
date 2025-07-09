@@ -89,8 +89,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
-  flutter_launcher_icons: ^0.14.3
+  flutter_flavorizr: ^2.2.1
+#  flutter_launcher_icons: ^0.14.3
   floor_generator: ^1.4.2
   build_runner: ^2.4.6
   json_serializable: ^6.1.4
