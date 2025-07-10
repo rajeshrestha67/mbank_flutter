@@ -16,7 +16,7 @@ flavors:
     ios:
       bundleId: "com.pokharaRoyal.FlutterDev"
 
-instructions:
+#instructions:
 #  - android:androidManifest
 #  - android:buildGradle
 #  - android:icons
@@ -25,7 +25,7 @@ instructions:
 #  - ios:buildTargets
 #  - ios:schema
 #  - ios:icons
-  - flutter:flavors
+#  - flutter:flavors
 #  - flutter:targets
 #  - flutter:main
 #  - flutter:app

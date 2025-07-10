@@ -37,8 +37,8 @@ import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentEvent.da
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentState.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/repository/QrPaymentRepository.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/response/QPayMerchantDetailResponse.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:qr_code_scanner/qr_code_scanner.dart';
 
 import 'package:encrypt/encrypt.dart' as encrypt;
 
@@ -89,7 +89,7 @@ class QrScanner extends StatefulWidget {
 class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
   final String TAG = "QrScannerView";
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
-  QRViewController? controller;
+  MobileScannerController? controller;
   String? qrCodeResult = '';
 
   late AppLocalizations localizations;
@@ -124,7 +124,7 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
     }
   }
 
-  void onPermissionSet(BuildContext context, QRViewController ctrl, bool p) {
+  void onPermissionSet(BuildContext context, MobileScannerController ctrl, bool p) {
     if (!p) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('No Camera Permission')),
@@ -246,7 +246,7 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
   Widget openQrCameraView() {
     return Stack(
       children: [
-        qrScannerView(),
+        // qrScannerView(),
         Align(
           alignment: Alignment.topCenter,
           child: Column(
@@ -320,19 +320,19 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
     );
   }
 
-  Widget qrScannerView() {
-    return QRView(
-      key: qrKey,
-      onQRViewCreated: onQRViewCreated,
-      overlay: QrScannerOverlayShape(
-        borderColor: Colors.white,
-        cutOutSize: MediaQuery.of(context).size.width * 0.7,
-        borderRadius: 1,
-        borderWidth: 3,
-        borderLength: 30,
-      ),
-    );
-  }
+  // Widget qrScannerView() {
+  //   return QRView(
+  //     key: qrKey,
+  //     onQRViewCreated: onQRViewCreated,
+  //     overlay: QrScannerOverlayShape(
+  //       borderColor: Colors.white,
+  //       cutOutSize: MediaQuery.of(context).size.width * 0.7,
+  //       borderRadius: 1,
+  //       borderWidth: 3,
+  //       borderLength: 30,
+  //     ),
+  //   );
+  // }
 
   backButton() {
     return Align(
@@ -357,51 +357,51 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
   void reassemble() {
     super.reassemble();
     if (Platform.isAndroid && controller != null) {
-      controller!.pauseCamera();
-      controller!.resumeCamera();
+      controller!.pause();
+      controller!.start();
     }
   }
 
-  void onQRViewCreated(QRViewController controller) {
-    this.controller = controller;
-    controller.scannedDataStream.listen((scanData) {
-      if (isScanning) return;
-      isScanning = true;
-
-      setState(() {
-        qrCodeResult = scanData.code;
-      });
-
-      controller.pauseCamera();
-      AppLog.i(TAG, "Qr Data: $qrCodeResult");
-
-      if (qrCodeResult != null) {
-        String? decryptedData = decrypt(qrCodeResult!, AppConstants.clientId);
-        AppLog.i(TAG, "decrypted data: $decryptedData");
-        if (decryptedData != null) {
-          Map<String, dynamic> jsonMap = jsonDecode(decryptedData);
-          QrPayload qrPayload = QrPayload.fromJson(jsonMap);
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (_) => QrPaymentView(
-                      qrPayload: qrPayload,
-                      isEteller: true,
-                    )),
-          ).then((_) {
-            isScanning = false;
-            controller.resumeCamera();
-          });
-        } else {
-          if (qrCodeResult != null) {
-            if (context.mounted) {
-              context.read<QrPaymentBloc>().add(QrPaymentDetailsFetchEvent(qrCodeResult!));
-            }
-          }
-        }
-      }
-    });
-  }
+  // void onQRViewCreated(MobileScannerController controller) {
+  //   this.controller = controller;
+  //   controller.scannedDataStream.listen((scanData) {
+  //     if (isScanning) return;
+  //     isScanning = true;
+  //
+  //     setState(() {
+  //       qrCodeResult = scanData.code;
+  //     });
+  //
+  //     controller.pause();
+  //     AppLog.i(TAG, "Qr Data: $qrCodeResult");
+  //
+  //     if (qrCodeResult != null) {
+  //       String? decryptedData = decrypt(qrCodeResult!, AppConstants.clientId);
+  //       AppLog.i(TAG, "decrypted data: $decryptedData");
+  //       if (decryptedData != null) {
+  //         Map<String, dynamic> jsonMap = jsonDecode(decryptedData);
+  //         QrPayload qrPayload = QrPayload.fromJson(jsonMap);
+  //         Navigator.push(
+  //           context,
+  //           MaterialPageRoute(
+  //               builder: (_) => QrPaymentView(
+  //                     qrPayload: qrPayload,
+  //                     isEteller: true,
+  //                   )),
+  //         ).then((_) {
+  //           isScanning = false;
+  //           controller.start();
+  //         });
+  //       } else {
+  //         if (qrCodeResult != null) {
+  //           if (context.mounted) {
+  //             context.read<QrPaymentBloc>().add(QrPaymentDetailsFetchEvent(qrCodeResult!));
+  //           }
+  //         }
+  //       }
+  //     }
+  //   });
+  // }
 
   void _pickImageFromGallery() async {
     final imagePicker = ImagePicker();
