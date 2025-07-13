@@ -10,7 +10,7 @@ import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackBloc.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/bloc/CashbackEvent.dart';
 import 'package:mbank_app_flutter/ui/widgets/cashback/repository/CashbackRepository.dart';
 
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 import '../../../network/base/GlobalApiResponseState.dart';
 

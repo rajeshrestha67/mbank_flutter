@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-export 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
+export 'package:mbank_app_flutter/l10n/app_localizations.dart';
+
 
 extension BuildContextExtensions on BuildContext{
   AppLocalizations get localizations => AppLocalizations.of(this)!;

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:flutter_native_contact_picker/model/contact.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 class ContactPickerService {
   final FlutterNativeContactPicker _contactPicker = FlutterNativeContactPicker();

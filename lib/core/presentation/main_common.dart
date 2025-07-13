@@ -7,7 +7,7 @@ import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/RouteContants.dart';
 import 'package:mbank_app_flutter/support/RouteGenerator.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/theme/themeBloc/theme_bloc.dart';
 import 'package:mbank_app_flutter/theme/themeData.dart';

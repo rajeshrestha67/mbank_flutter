@@ -7,7 +7,7 @@ import 'package:mbank_app_flutter/ui/custom/appToolbar/AppToolbar.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/statementInfo/fullStatement/FullStatementView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/statementInfo/miniStatement/MiniStatement.dart';
 
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 class StatementInfoView extends StatefulWidget {
   const StatementInfoView({Key? key}) : super(key: key);

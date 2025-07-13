@@ -11,7 +11,7 @@ import 'package:mbank_app_flutter/ui/dashboard/bank/BankView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/more/MoreView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/recent/RecentView.dart';
 
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 import '../qrScan/QrScannerView.dart';
 import 'bank/model/BankingDetailsPojo.dart';
 import 'home/HomeView.dart';

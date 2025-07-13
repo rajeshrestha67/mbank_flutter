@@ -11,7 +11,7 @@ import 'package:mbank_app_flutter/ui/recentTransaction/bloc/RecentTransactionBlo
 import 'package:mbank_app_flutter/ui/recentTransaction/bloc/RecentTransactionEvent.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/bloc/RecentTransactionState.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/repository/RecentTransactionRepository.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 class RecentTransactionView extends StatefulWidget {
   final RecentTransactionPojo recentTransactionPojo;

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/support/utils/SharedPreferenceManager.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadFund/ChooseNLoadOptionView/ChooseNLoadOptionModel.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadFund/ChooseNLoadOptionView/widget/nLoadOptionsListItem.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadFund/LoadFundView/LoadFundViews/LoadFundView.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 class ChooseNLoadOptionView extends StatefulWidget {
   const ChooseNLoadOptionView({super.key});

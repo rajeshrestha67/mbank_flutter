@@ -25,7 +25,7 @@ import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthentication
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/response/QPayMerchantDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 class LoadWalletInputView extends StatefulWidget {
   final LoadWalletResponseDetails loadWalletResponseDetails;

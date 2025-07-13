@@ -11,7 +11,7 @@ import 'package:mbank_app_flutter/support/utils/Utils.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/ui/Login/authentication/BiometricAuthenticator.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 class PaymentAuthenticationView extends StatefulWidget {
   final Function(String) mPinResult;

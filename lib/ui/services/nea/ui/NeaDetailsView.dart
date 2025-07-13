@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/CategoryResponse.dart';
@@ -32,7 +31,7 @@ import 'package:mbank_app_flutter/ui/services/nea/ui/widget/NeaBillDetailsItemVi
 import 'package:mbank_app_flutter/ui/services/nea/ui/widget/NeaDetailsItemView.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 import '../../../../configs/Dimens.dart';
 

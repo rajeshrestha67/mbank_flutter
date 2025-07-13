@@ -5,7 +5,7 @@ import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
 import '../../../../configs/Dimens.dart';
 import '../../../../configs/Strings.dart';
 import '../../../../network/apiResponse/customerDetailResponse/AccountDetail.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 class UserAccountItem extends StatelessWidget {
   final AccountDetail accountDetail;

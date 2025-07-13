@@ -1,18 +1,36 @@
-import 'package:http_interceptor/http/interceptor_contract.dart';
-import 'package:http_interceptor/models/request_data.dart';
-import 'package:http_interceptor/models/response_data.dart';
+import 'dart:async';
+import 'package:http_interceptor/http_interceptor.dart';
+
 
 class RequestInterceptor implements InterceptorContract {
   @override
-  Future<RequestData> interceptRequest({required RequestData data}) async {
+  Future<BaseRequest> interceptRequest({required BaseRequest request}) async {
     try {
-      data.headers["Content-Type"] = "application/json";
+      if (request is Request) {
+        // For regular Requests
+        request.headers["Content-Type"] = "application/json";
+      } else if (request is MultipartRequest) {
+        // Handle MultipartRequest if needed
+        request.headers["Content-Type"] = "multipart/form-data";
+      }
     } catch (e) {
       print(e);
     }
-    return data;
+    return request;
   }
 
   @override
-  Future<ResponseData> interceptResponse({required ResponseData data}) async => data;
+  Future<BaseResponse> interceptResponse({required BaseResponse response}) async => response;
+
+  @override
+  Future<bool> shouldInterceptRequest() async {
+    // Return true to intercept all requests
+    return true;
+  }
+
+  @override
+  Future<bool> shouldInterceptResponse() async {
+    // Return true to intercept all responses
+    return true;
+  }
 }

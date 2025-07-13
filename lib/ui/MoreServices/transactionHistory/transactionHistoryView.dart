@@ -24,7 +24,7 @@ import 'package:mbank_app_flutter/ui/fileViewer/FileViewer.dart';
 import 'package:mbank_app_flutter/ui/widgets/CustomFormField.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/buildRowDetail.dart';
 import '../../../../support/utils/SharedPreferenceManager.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 class TransactionHistoryView extends StatelessWidget {
   const TransactionHistoryView({super.key});

@@ -10,7 +10,7 @@ import 'package:mbank_app_flutter/ui/BankingServices/loan/LoanView.dart';
 import 'package:mbank_app_flutter/ui/dashboard/bank/model/BankingDetailsPojo.dart';
 import 'package:mbank_app_flutter/ui/MoreServices/profileDetails/ProfileDetailsView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/statementInfo/StatementView.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
 import '../../../configs/Dimens.dart';
 import '../../../configs/Palette.dart';

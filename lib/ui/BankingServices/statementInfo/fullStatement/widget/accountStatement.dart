@@ -4,7 +4,7 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FullStatementResponse.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 import 'package:mbank_app_flutter/network/apiResponse/FullStatementResponseDetails.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/repository/FullStatementRepository.dart';
@@ -15,7 +15,6 @@ import 'package:mbank_app_flutter/ui/BankingServices/statementInfo/fullStatement
 import 'package:mbank_app_flutter/ui/BankingServices/statementInfo/fullStatement/bloc/fullStatement_state.dart';
 import 'package:mbank_app_flutter/ui/widgets/reusableWidget/NoDataFoundView.dart';
 import '../bloc/fullStatement_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AccountStatement extends StatelessWidget {
   final String selectedAccount;

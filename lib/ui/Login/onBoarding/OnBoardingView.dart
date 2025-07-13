@@ -7,7 +7,7 @@ import 'package:mbank_app_flutter/ui/Login/onBoarding/OnBoardingInstance.dart';
 import 'package:mbank_app_flutter/ui/Login/onBoarding/pojo/OnBoardingData.dart';
 import 'package:mbank_app_flutter/ui/custom/customButton/CustomButton.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 
 class OnBoardingView extends StatefulWidget {
   const OnBoardingView({Key? key}) : super(key: key);
