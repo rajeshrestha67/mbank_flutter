@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.mbank.app.mbank_app_flutter.app-mergeChandragiriDebugResources-70:/values-watch-v20/values-watch-v20.xml",
+            "map": [
+                {
+                    "source": "/Users/bikeshthakur/.gradle/caches/transforms-3/f5fef3376394cb0f9f60120791be7b24/transformed/appcompat-1.6.1/res/values-watch-v20/values-watch-v20.xml",
+                    "from": {
+                        "startLines": "2,5,8",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,214,385",
+                        "endLines": "4,7,10",
+                        "endColumns": "12,12,12",
+                        "endOffsets": "209,380,553"
+                    }
+                }
+            ]
+        }
+    ]
+}

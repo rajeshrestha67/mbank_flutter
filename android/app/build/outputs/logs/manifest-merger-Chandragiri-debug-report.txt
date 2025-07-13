@@ -1,0 +1,794 @@
+-- Merging decision tree log ---
+application
+INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:10:3-26:17
+INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml
+MERGED from [androidx.camera:camera-core:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/65c27b5682e98e1530e71415ea7c7377/transformed/jetified-camera-core-1.4.2/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-core:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/65c27b5682e98e1530e71415ea7c7377/transformed/jetified-camera-core-1.4.2/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-camera2:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/765cb5fa232af748cc7a664dea409c77/transformed/jetified-camera-camera2-1.4.2/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-camera2:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/765cb5fa232af748cc7a664dea409c77/transformed/jetified-camera-camera2-1.4.2/AndroidManifest.xml:23:5-34:19
+MERGED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:13:5-46:19
+MERGED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:13:5-46:19
+MERGED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:8:5-32:19
+MERGED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:8:5-32:19
+MERGED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-33:19
+MERGED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-33:19
+MERGED from [:url_launcher_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.16/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-12:19
+MERGED from [:url_launcher_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.16/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-12:19
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/7b6eec0089f8a9ddbf8ef6629207000a/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/7b6eec0089f8a9ddbf8ef6629207000a/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:8:5-24:19
+MERGED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:8:5-24:19
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:36:5-42:19
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:36:5-42:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /Users/bikeshthakur/.gradle/caches/transforms-3/5f2f93f75824725e6db1b25e92c5a6a4/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /Users/bikeshthakur/.gradle/caches/transforms-3/5f2f93f75824725e6db1b25e92c5a6a4/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ef535fe7b2afea4700a551425d3b1304/transformed/jetified-play-services-tasks-18.2.0/AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ef535fe7b2afea4700a551425d3b1304/transformed/jetified-play-services-tasks-18.2.0/AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /Users/bikeshthakur/.gradle/caches/transforms-3/bf351569057a5b34ed1729ea939c2399/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:5:5-7:19
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /Users/bikeshthakur/.gradle/caches/transforms-3/bf351569057a5b34ed1729ea939c2399/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:5:5-7:19
+MERGED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c52cf2b4526d47a883576ec484d74d9a/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c52cf2b4526d47a883576ec484d74d9a/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/67db2ca7a63d8e8e5efa02a200f2bc9c/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/67db2ca7a63d8e8e5efa02a200f2bc9c/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/1cc1c50c49e41e18d7508c75be2ca2ec/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/1cc1c50c49e41e18d7508c75be2ca2ec/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.maps.android:android-maps-utils:3.6.0] /Users/bikeshthakur/.gradle/caches/transforms-3/b2a8df6d7e445bd63f141bad52f27c15/transformed/jetified-android-maps-utils-3.6.0/AndroidManifest.xml:7:5-11:19
+MERGED from [com.google.maps.android:android-maps-utils:3.6.0] /Users/bikeshthakur/.gradle/caches/transforms-3/b2a8df6d7e445bd63f141bad52f27c15/transformed/jetified-android-maps-utils-3.6.0/AndroidManifest.xml:7:5-11:19
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /Users/bikeshthakur/.gradle/caches/transforms-3/9eaf7703670304fc00302670ba392127/transformed/jetified-image-1.0.0-beta1/AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /Users/bikeshthakur/.gradle/caches/transforms-3/9eaf7703670304fc00302670ba392127/transformed/jetified-image-1.0.0-beta1/AndroidManifest.xml:7:5-20
+	android:extractNativeLibs
+		INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+	android:name
+		INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml
+manifest
+ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:1:1-28:12
+MERGED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:1:1-28:12
+INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml:1:1-7:12
+INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml:1:1-7:12
+INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml:1:1-7:12
+MERGED from [:flutter_native_contact_picker] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_native_contact_picker-0.0.10/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
+MERGED from [:mobile_scanner] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/mobile_scanner-7.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-13:12
+MERGED from [:shared_preferences_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/shared_preferences_android-2.4.10/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.camera:camera-core:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/65c27b5682e98e1530e71415ea7c7377/transformed/jetified-camera-core-1.4.2/AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.camera:camera-camera2:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/765cb5fa232af748cc7a664dea409c77/transformed/jetified-camera-camera2-1.4.2/AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.camera:camera-lifecycle:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/f978491716dc8306fd6a9e4891056224/transformed/jetified-camera-lifecycle-1.4.2/AndroidManifest.xml:2:1-7:12
+MERGED from [:connectivity_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/connectivity_plus-4.0.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-9:12
+MERGED from [:easy_pdf_viewer] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/easy_pdf_viewer-1.0.8/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
+MERGED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-48:12
+MERGED from [:google_maps_flutter_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/google_maps_flutter_android-2.16.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
+MERGED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-34:12
+MERGED from [:local_auth_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/local_auth_android-1.0.49/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-9:12
+MERGED from [:flutter_plugin_android_lifecycle] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_plugin_android_lifecycle-2.0.28/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
+MERGED from [:fluttertoast] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/fluttertoast-8.2.12/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
+MERGED from [:image_cropper] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_cropper-9.1.0/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
+MERGED from [:path_provider_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/path_provider_android-2.2.17/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
+MERGED from [:permission_handler_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/permission_handler_android-13.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
+MERGED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-35:12
+MERGED from [:sqflite_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/sqflite_android-2.4.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
+MERGED from [:url_launcher_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.16/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-14:12
+MERGED from [com.github.yalantis:ucrop:2.2.10] /Users/bikeshthakur/.gradle/caches/transforms-3/159e5b7ac461d26006f9c3ed5b47f438/transformed/jetified-ucrop-2.2.10/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.preference:preference:1.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/da14aecbc37d4bca0bf89bac55b06bdc/transformed/preference-1.2.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.biometric:biometric:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/76ff061eb1510d3cd17f7c9615276dc4/transformed/biometric-1.1.0/AndroidManifest.xml:17:1-29:12
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /Users/bikeshthakur/.gradle/caches/transforms-3/f45c2c3d0cb1cf493352c3b99e94597d/transformed/jetified-appcompat-resources-1.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.mlkit:barcode-scanning:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/50cb361f2a491ca036ffbe3d8c7aff01/transformed/jetified-barcode-scanning-17.3.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/d5b65506388cd51c7112fe4ca2d1f76f/transformed/jetified-barcode-scanning-common-17.0.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.mlkit:vision-common:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/7b6eec0089f8a9ddbf8ef6629207000a/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:2:1-26:12
+MERGED from [androidx.appcompat:appcompat:1.6.1] /Users/bikeshthakur/.gradle/caches/transforms-3/f5fef3376394cb0f9f60120791be7b24/transformed/appcompat-1.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.webkit:webkit:1.12.0] /Users/bikeshthakur/.gradle/caches/transforms-3/d2725ad2185742725313e1ce54fb7703/transformed/webkit-1.12.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.browser:browser:1.8.0] /Users/bikeshthakur/.gradle/caches/transforms-3/90f727906d2d84918e0e62f1261b27e7/transformed/browser-1.8.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.recyclerview:recyclerview:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/abd7a1eb4a4278085f26cdd08cde775e/transformed/recyclerview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/00b10da0919a602a5cc1f232b252c841/transformed/legacy-support-core-ui-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ad4d8fe63e98f3dc6c755eef0ee81cb0/transformed/swiperefreshlayout-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:17:1-44:12
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /Users/bikeshthakur/.gradle/caches/transforms-3/5f2f93f75824725e6db1b25e92c5a6a4/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/b73e961e761e2704986556fdc9742d1b/transformed/jetified-vision-interfaces-16.3.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ef535fe7b2afea4700a551425d3b1304/transformed/jetified-play-services-tasks-18.2.0/AndroidManifest.xml:2:1-5:12
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /Users/bikeshthakur/.gradle/caches/transforms-3/bf351569057a5b34ed1729ea939c2399/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.fragment:fragment-ktx:1.7.1] /Users/bikeshthakur/.gradle/caches/transforms-3/35bc83d5efcd65f12e3df217f38d67be/transformed/jetified-fragment-ktx-1.7.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.fragment:fragment:1.7.1] /Users/bikeshthakur/.gradle/caches/transforms-3/250c416eac692905c7a1c499e2c5de47/transformed/fragment-1.7.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.9.3] /Users/bikeshthakur/.gradle/caches/transforms-3/d8d8f5ee24d115a753181b0bae36cea6/transformed/jetified-activity-ktx-1.9.3/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity:1.9.3] /Users/bikeshthakur/.gradle/caches/transforms-3/5242d82e43e0abefb1a72f1a90666c22/transformed/jetified-activity-1.9.3/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/3534a194c45aff48237ef1fae9f1399e/transformed/slidingpanelayout-1.2.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.window:window-java:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/16f017d3653de38b6082c5b793fe561b/transformed/jetified-window-java-1.2.0/AndroidManifest.xml:17:1-21:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/e59b2296e97c879980b9fd844292887e/transformed/drawerlayout-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/a4dc547a0ae74c05199018d01b45eeb2/transformed/jetified-emoji2-views-helper-1.2.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.transition:transition:1.4.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ba4044f2f0f8ff6fd9a09267b7583e19/transformed/transition-1.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/dd606e4c05f8d067b02f96916a9ddde8/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/45a5cc8cf1cbaf325e9447108caa7220/transformed/loader-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/29d010c6202284d82386877a92481e0f/transformed/jetified-lifecycle-livedata-core-ktx-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8d1f2d069e2fff6e8cf6f6e286beaf58/transformed/lifecycle-livedata-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/84e22bc7545dd3ee057a8d2759e072db/transformed/jetified-lifecycle-viewmodel-ktx-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/6cdd26e374b730f8de493e50263e3790/transformed/jetified-lifecycle-runtime-ktx-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/3fc06c78eb49770413d68b6d820d101b/transformed/lifecycle-viewmodel-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/783ce1cb5403d0095171d1b18a742949/transformed/lifecycle-livedata-core-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c40f41e81084f7e07591af95c8e03c8a/transformed/jetified-lifecycle-viewmodel-savedstate-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core-ktx:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ea58031a2c6aea59bf6c2d4a1b2536c7/transformed/jetified-core-ktx-1.13.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/cc86a5279d0d2731b4929f3619283682/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/84b9569178ba504a407816e322f2fd5a/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/175a0efc81529c3c7661f742a9491860/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ec8d50e9957fe6af8ff8d41b15df5146/transformed/coordinatorlayout-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/04866f913a17f57d59af3e378e72efe1/transformed/customview-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/6f11a57c671b30a8ddcbcdef36aac578/transformed/asynclayoutinflater-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/14c959e2a4a181250c77b4dbd3c27518/transformed/lifecycle-runtime-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c52cf2b4526d47a883576ec484d74d9a/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/57704fcfa42f6feb346f5a9e2a797b86/transformed/jetified-savedstate-ktx-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/8a4ac95fd9a45d3e6e37cc2ff3739c0e/transformed/jetified-savedstate-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore-core-android:1.1.3] /Users/bikeshthakur/.gradle/caches/transforms-3/6394bb38076732a7383e7ba263309122/transformed/jetified-datastore-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.3] /Users/bikeshthakur/.gradle/caches/transforms-3/d50fab03edd20bc750f17aee03997561/transformed/jetified-datastore-preferences-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore-android:1.1.3] /Users/bikeshthakur/.gradle/caches/transforms-3/5090b447b13bf9992e1fcfdb64b7bc6c/transformed/jetified-datastore-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.exifinterface:exifinterface:1.3.7] /Users/bikeshthakur/.gradle/caches/transforms-3/d49bccd6cc52c073cf1db14cf59b169e/transformed/exifinterface-1.3.7/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.tracing:tracing-ktx:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/1a6005d64165a6ca067e117df3dcafa4/transformed/jetified-tracing-ktx-1.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/67db2ca7a63d8e8e5efa02a200f2bc9c/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a16e5b17f9f1c09dd56432cb91a972f/transformed/jetified-tracing-1.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/1cc1c50c49e41e18d7508c75be2ca2ec/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/db9f3231ced13b63f7411c8b0886a2d7/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/e5779604c15e79ba7ab1ef7ed98e5543/transformed/cursoradapter-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8682466cdfa71747904bf1c2fbd50c8a/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:15:1-38:12
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:15:1-41:12
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/8d22e8a50e8538e9bb19c52116ef440b/transformed/jetified-transport-api-2.2.1/AndroidManifest.xml:15:1-22:12
+MERGED from [com.google.firebase:firebase-components:16.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/50da2164246532136ea89f4b9c4dafd4/transformed/jetified-firebase-components-16.1.0/AndroidManifest.xml:15:1-23:12
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/de756d1d71701f4e346945173b7f61d7/transformed/jetified-firebase-encoders-json-17.1.0/AndroidManifest.xml:15:1-23:12
+MERGED from [androidx.window.extensions.core:core:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ac57a8d4863211c8b38555e182ceb9f5/transformed/jetified-core-1.0.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/2ee20d652d047ded2e777abf49731135/transformed/documentfile-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/82c63f0694f6bd4d8f7cf54577ac891d/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/2835c5e43abb6b5aa7956ee5d13ca55b/transformed/print-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /Users/bikeshthakur/.gradle/caches/transforms-3/45f349da3ab1d0920784508e6195cc7c/transformed/jetified-annotation-experimental-1.4.1/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.maps.android:android-maps-utils:3.6.0] /Users/bikeshthakur/.gradle/caches/transforms-3/b2a8df6d7e445bd63f141bad52f27c15/transformed/jetified-android-maps-utils-3.6.0/AndroidManifest.xml:2:1-13:12
+MERGED from [com.getkeepsafe.relinker:relinker:1.4.5] /Users/bikeshthakur/.gradle/caches/transforms-3/737a95d5379d15894ad779aeef9c728d/transformed/jetified-relinker-1.4.5/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /Users/bikeshthakur/.gradle/caches/transforms-3/9eaf7703670304fc00302670ba392127/transformed/jetified-image-1.0.0-beta1/AndroidManifest.xml:2:1-9:12
+	package
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:1:70-111
+		INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml
+	android:versionName
+		INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml
+	xmlns:android
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:1:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:2:3-64
+MERGED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:2:3-64
+MERGED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:2:3-64
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:24:5-67
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:24:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:26:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:26:5-67
+	android:name
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:2:20-62
+uses-permission#android.permission.USE_BIOMETRIC
+ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:3:3-69
+MERGED from [:local_auth_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/local_auth_android-1.0.49/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-72
+MERGED from [:local_auth_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/local_auth_android-1.0.49/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-72
+MERGED from [androidx.biometric:biometric:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/76ff061eb1510d3cd17f7c9615276dc4/transformed/biometric-1.1.0/AndroidManifest.xml:24:5-72
+MERGED from [androidx.biometric:biometric:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/76ff061eb1510d3cd17f7c9615276dc4/transformed/biometric-1.1.0/AndroidManifest.xml:24:5-72
+	android:name
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:3:20-67
+uses-permission#android.permission.USE_FINGERPRINT
+ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:4:3-71
+MERGED from [androidx.biometric:biometric:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/76ff061eb1510d3cd17f7c9615276dc4/transformed/biometric-1.1.0/AndroidManifest.xml:27:5-74
+MERGED from [androidx.biometric:biometric:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/76ff061eb1510d3cd17f7c9615276dc4/transformed/biometric-1.1.0/AndroidManifest.xml:27:5-74
+	android:name
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:4:20-69
+uses-permission#android.permission.CAMERA
+ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:5:3-62
+MERGED from [:mobile_scanner] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/mobile_scanner-7.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-65
+MERGED from [:mobile_scanner] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/mobile_scanner-7.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-65
+	android:name
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:5:20-60
+uses-permission#android.permission.CALL_PHONE
+ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:6:3-66
+	android:name
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:6:20-64
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:7:3-76
+MERGED from [:connectivity_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/connectivity_plus-4.0.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-79
+MERGED from [:connectivity_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/connectivity_plus-4.0.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-79
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:23:5-79
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:23:5-79
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:22:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:22:5-79
+	android:name
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:7:20-74
+uses-permission#android.permission.READ_CONTACTS
+ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:8:3-69
+	android:name
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:8:20-67
+meta-data#com.google.android.geo.API_KEY
+ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:27:3-103
+	android:value
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:27:60-101
+	android:name
+		ADDED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/main/AndroidManifest.xml:27:14-59
+uses-sdk
+INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml
+INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml
+MERGED from [:flutter_native_contact_picker] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_native_contact_picker-0.0.10/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:flutter_native_contact_picker] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_native_contact_picker-0.0.10/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:mobile_scanner] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/mobile_scanner-7.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:mobile_scanner] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/mobile_scanner-7.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:shared_preferences_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/shared_preferences_android-2.4.10/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:shared_preferences_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/shared_preferences_android-2.4.10/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-core:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/65c27b5682e98e1530e71415ea7c7377/transformed/jetified-camera-core-1.4.2/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-core:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/65c27b5682e98e1530e71415ea7c7377/transformed/jetified-camera-core-1.4.2/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-camera2:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/765cb5fa232af748cc7a664dea409c77/transformed/jetified-camera-camera2-1.4.2/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-camera2:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/765cb5fa232af748cc7a664dea409c77/transformed/jetified-camera-camera2-1.4.2/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-lifecycle:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/f978491716dc8306fd6a9e4891056224/transformed/jetified-camera-lifecycle-1.4.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-lifecycle:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/f978491716dc8306fd6a9e4891056224/transformed/jetified-camera-lifecycle-1.4.2/AndroidManifest.xml:5:5-44
+MERGED from [:connectivity_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/connectivity_plus-4.0.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:connectivity_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/connectivity_plus-4.0.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:easy_pdf_viewer] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/easy_pdf_viewer-1.0.8/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:easy_pdf_viewer] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/easy_pdf_viewer-1.0.8/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:google_maps_flutter_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/google_maps_flutter_android-2.16.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:google_maps_flutter_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/google_maps_flutter_android-2.16.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:6:5-44
+MERGED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:6:5-44
+MERGED from [:local_auth_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/local_auth_android-1.0.49/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:local_auth_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/local_auth_android-1.0.49/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:flutter_plugin_android_lifecycle] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_plugin_android_lifecycle-2.0.28/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:flutter_plugin_android_lifecycle] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_plugin_android_lifecycle-2.0.28/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:fluttertoast] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/fluttertoast-8.2.12/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:fluttertoast] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/fluttertoast-8.2.12/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:image_cropper] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_cropper-9.1.0/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:image_cropper] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_cropper-9.1.0/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:path_provider_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/path_provider_android-2.2.17/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:path_provider_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/path_provider_android-2.2.17/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:permission_handler_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/permission_handler_android-13.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:permission_handler_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/permission_handler_android-13.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:sqflite_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/sqflite_android-2.4.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:sqflite_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/sqflite_android-2.4.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:url_launcher_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.16/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [:url_launcher_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.16/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:5:5-44
+MERGED from [com.github.yalantis:ucrop:2.2.10] /Users/bikeshthakur/.gradle/caches/transforms-3/159e5b7ac461d26006f9c3ed5b47f438/transformed/jetified-ucrop-2.2.10/AndroidManifest.xml:5:5-44
+MERGED from [com.github.yalantis:ucrop:2.2.10] /Users/bikeshthakur/.gradle/caches/transforms-3/159e5b7ac461d26006f9c3ed5b47f438/transformed/jetified-ucrop-2.2.10/AndroidManifest.xml:5:5-44
+MERGED from [androidx.preference:preference:1.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/da14aecbc37d4bca0bf89bac55b06bdc/transformed/preference-1.2.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.preference:preference:1.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/da14aecbc37d4bca0bf89bac55b06bdc/transformed/preference-1.2.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.biometric:biometric:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/76ff061eb1510d3cd17f7c9615276dc4/transformed/biometric-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.biometric:biometric:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/76ff061eb1510d3cd17f7c9615276dc4/transformed/biometric-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /Users/bikeshthakur/.gradle/caches/transforms-3/f45c2c3d0cb1cf493352c3b99e94597d/transformed/jetified-appcompat-resources-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /Users/bikeshthakur/.gradle/caches/transforms-3/f45c2c3d0cb1cf493352c3b99e94597d/transformed/jetified-appcompat-resources-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [com.google.mlkit:barcode-scanning:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/50cb361f2a491ca036ffbe3d8c7aff01/transformed/jetified-barcode-scanning-17.3.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:barcode-scanning:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/50cb361f2a491ca036ffbe3d8c7aff01/transformed/jetified-barcode-scanning-17.3.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:6:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/d5b65506388cd51c7112fe4ca2d1f76f/transformed/jetified-barcode-scanning-common-17.0.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/d5b65506388cd51c7112fe4ca2d1f76f/transformed/jetified-barcode-scanning-common-17.0.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:vision-common:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/7b6eec0089f8a9ddbf8ef6629207000a/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:vision-common:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/7b6eec0089f8a9ddbf8ef6629207000a/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:6:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] /Users/bikeshthakur/.gradle/caches/transforms-3/f5fef3376394cb0f9f60120791be7b24/transformed/appcompat-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] /Users/bikeshthakur/.gradle/caches/transforms-3/f5fef3376394cb0f9f60120791be7b24/transformed/appcompat-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.webkit:webkit:1.12.0] /Users/bikeshthakur/.gradle/caches/transforms-3/d2725ad2185742725313e1ce54fb7703/transformed/webkit-1.12.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.webkit:webkit:1.12.0] /Users/bikeshthakur/.gradle/caches/transforms-3/d2725ad2185742725313e1ce54fb7703/transformed/webkit-1.12.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.browser:browser:1.8.0] /Users/bikeshthakur/.gradle/caches/transforms-3/90f727906d2d84918e0e62f1261b27e7/transformed/browser-1.8.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.browser:browser:1.8.0] /Users/bikeshthakur/.gradle/caches/transforms-3/90f727906d2d84918e0e62f1261b27e7/transformed/browser-1.8.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/abd7a1eb4a4278085f26cdd08cde775e/transformed/recyclerview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/abd7a1eb4a4278085f26cdd08cde775e/transformed/recyclerview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/00b10da0919a602a5cc1f232b252c841/transformed/legacy-support-core-ui-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/00b10da0919a602a5cc1f232b252c841/transformed/legacy-support-core-ui-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ad4d8fe63e98f3dc6c755eef0ee81cb0/transformed/swiperefreshlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ad4d8fe63e98f3dc6c755eef0ee81cb0/transformed/swiperefreshlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /Users/bikeshthakur/.gradle/caches/transforms-3/5f2f93f75824725e6db1b25e92c5a6a4/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /Users/bikeshthakur/.gradle/caches/transforms-3/5f2f93f75824725e6db1b25e92c5a6a4/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/b73e961e761e2704986556fdc9742d1b/transformed/jetified-vision-interfaces-16.3.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/b73e961e761e2704986556fdc9742d1b/transformed/jetified-vision-interfaces-16.3.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ef535fe7b2afea4700a551425d3b1304/transformed/jetified-play-services-tasks-18.2.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ef535fe7b2afea4700a551425d3b1304/transformed/jetified-play-services-tasks-18.2.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /Users/bikeshthakur/.gradle/caches/transforms-3/bf351569057a5b34ed1729ea939c2399/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /Users/bikeshthakur/.gradle/caches/transforms-3/bf351569057a5b34ed1729ea939c2399/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:3:5-44
+MERGED from [androidx.fragment:fragment-ktx:1.7.1] /Users/bikeshthakur/.gradle/caches/transforms-3/35bc83d5efcd65f12e3df217f38d67be/transformed/jetified-fragment-ktx-1.7.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.fragment:fragment-ktx:1.7.1] /Users/bikeshthakur/.gradle/caches/transforms-3/35bc83d5efcd65f12e3df217f38d67be/transformed/jetified-fragment-ktx-1.7.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.fragment:fragment:1.7.1] /Users/bikeshthakur/.gradle/caches/transforms-3/250c416eac692905c7a1c499e2c5de47/transformed/fragment-1.7.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.fragment:fragment:1.7.1] /Users/bikeshthakur/.gradle/caches/transforms-3/250c416eac692905c7a1c499e2c5de47/transformed/fragment-1.7.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.9.3] /Users/bikeshthakur/.gradle/caches/transforms-3/d8d8f5ee24d115a753181b0bae36cea6/transformed/jetified-activity-ktx-1.9.3/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.9.3] /Users/bikeshthakur/.gradle/caches/transforms-3/d8d8f5ee24d115a753181b0bae36cea6/transformed/jetified-activity-ktx-1.9.3/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity:1.9.3] /Users/bikeshthakur/.gradle/caches/transforms-3/5242d82e43e0abefb1a72f1a90666c22/transformed/jetified-activity-1.9.3/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.9.3] /Users/bikeshthakur/.gradle/caches/transforms-3/5242d82e43e0abefb1a72f1a90666c22/transformed/jetified-activity-1.9.3/AndroidManifest.xml:20:5-44
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/3534a194c45aff48237ef1fae9f1399e/transformed/slidingpanelayout-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/3534a194c45aff48237ef1fae9f1399e/transformed/slidingpanelayout-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.window:window-java:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/16f017d3653de38b6082c5b793fe561b/transformed/jetified-window-java-1.2.0/AndroidManifest.xml:19:5-44
+MERGED from [androidx.window:window-java:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/16f017d3653de38b6082c5b793fe561b/transformed/jetified-window-java-1.2.0/AndroidManifest.xml:19:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/e59b2296e97c879980b9fd844292887e/transformed/drawerlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/e59b2296e97c879980b9fd844292887e/transformed/drawerlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/a4dc547a0ae74c05199018d01b45eeb2/transformed/jetified-emoji2-views-helper-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/a4dc547a0ae74c05199018d01b45eeb2/transformed/jetified-emoji2-views-helper-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.transition:transition:1.4.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ba4044f2f0f8ff6fd9a09267b7583e19/transformed/transition-1.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.4.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ba4044f2f0f8ff6fd9a09267b7583e19/transformed/transition-1.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/dd606e4c05f8d067b02f96916a9ddde8/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/dd606e4c05f8d067b02f96916a9ddde8/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/45a5cc8cf1cbaf325e9447108caa7220/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/45a5cc8cf1cbaf325e9447108caa7220/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/29d010c6202284d82386877a92481e0f/transformed/jetified-lifecycle-livedata-core-ktx-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/29d010c6202284d82386877a92481e0f/transformed/jetified-lifecycle-livedata-core-ktx-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8d1f2d069e2fff6e8cf6f6e286beaf58/transformed/lifecycle-livedata-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8d1f2d069e2fff6e8cf6f6e286beaf58/transformed/lifecycle-livedata-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/84e22bc7545dd3ee057a8d2759e072db/transformed/jetified-lifecycle-viewmodel-ktx-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/84e22bc7545dd3ee057a8d2759e072db/transformed/jetified-lifecycle-viewmodel-ktx-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/6cdd26e374b730f8de493e50263e3790/transformed/jetified-lifecycle-runtime-ktx-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/6cdd26e374b730f8de493e50263e3790/transformed/jetified-lifecycle-runtime-ktx-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/3fc06c78eb49770413d68b6d820d101b/transformed/lifecycle-viewmodel-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/3fc06c78eb49770413d68b6d820d101b/transformed/lifecycle-viewmodel-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/783ce1cb5403d0095171d1b18a742949/transformed/lifecycle-livedata-core-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/783ce1cb5403d0095171d1b18a742949/transformed/lifecycle-livedata-core-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c40f41e81084f7e07591af95c8e03c8a/transformed/jetified-lifecycle-viewmodel-savedstate-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c40f41e81084f7e07591af95c8e03c8a/transformed/jetified-lifecycle-viewmodel-savedstate-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core-ktx:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ea58031a2c6aea59bf6c2d4a1b2536c7/transformed/jetified-core-ktx-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ea58031a2c6aea59bf6c2d4a1b2536c7/transformed/jetified-core-ktx-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/cc86a5279d0d2731b4929f3619283682/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/cc86a5279d0d2731b4929f3619283682/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/84b9569178ba504a407816e322f2fd5a/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/84b9569178ba504a407816e322f2fd5a/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/175a0efc81529c3c7661f742a9491860/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/175a0efc81529c3c7661f742a9491860/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ec8d50e9957fe6af8ff8d41b15df5146/transformed/coordinatorlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ec8d50e9957fe6af8ff8d41b15df5146/transformed/coordinatorlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/04866f913a17f57d59af3e378e72efe1/transformed/customview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/04866f913a17f57d59af3e378e72efe1/transformed/customview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/6f11a57c671b30a8ddcbcdef36aac578/transformed/asynclayoutinflater-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/6f11a57c671b30a8ddcbcdef36aac578/transformed/asynclayoutinflater-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/14c959e2a4a181250c77b4dbd3c27518/transformed/lifecycle-runtime-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/14c959e2a4a181250c77b4dbd3c27518/transformed/lifecycle-runtime-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c52cf2b4526d47a883576ec484d74d9a/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c52cf2b4526d47a883576ec484d74d9a/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/57704fcfa42f6feb346f5a9e2a797b86/transformed/jetified-savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/57704fcfa42f6feb346f5a9e2a797b86/transformed/jetified-savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/8a4ac95fd9a45d3e6e37cc2ff3739c0e/transformed/jetified-savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/8a4ac95fd9a45d3e6e37cc2ff3739c0e/transformed/jetified-savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.1.3] /Users/bikeshthakur/.gradle/caches/transforms-3/6394bb38076732a7383e7ba263309122/transformed/jetified-datastore-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.1.3] /Users/bikeshthakur/.gradle/caches/transforms-3/6394bb38076732a7383e7ba263309122/transformed/jetified-datastore-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.3] /Users/bikeshthakur/.gradle/caches/transforms-3/d50fab03edd20bc750f17aee03997561/transformed/jetified-datastore-preferences-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.3] /Users/bikeshthakur/.gradle/caches/transforms-3/d50fab03edd20bc750f17aee03997561/transformed/jetified-datastore-preferences-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-android:1.1.3] /Users/bikeshthakur/.gradle/caches/transforms-3/5090b447b13bf9992e1fcfdb64b7bc6c/transformed/jetified-datastore-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-android:1.1.3] /Users/bikeshthakur/.gradle/caches/transforms-3/5090b447b13bf9992e1fcfdb64b7bc6c/transformed/jetified-datastore-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.3.7] /Users/bikeshthakur/.gradle/caches/transforms-3/d49bccd6cc52c073cf1db14cf59b169e/transformed/exifinterface-1.3.7/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.7] /Users/bikeshthakur/.gradle/caches/transforms-3/d49bccd6cc52c073cf1db14cf59b169e/transformed/exifinterface-1.3.7/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing-ktx:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/1a6005d64165a6ca067e117df3dcafa4/transformed/jetified-tracing-ktx-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing-ktx:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/1a6005d64165a6ca067e117df3dcafa4/transformed/jetified-tracing-ktx-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/67db2ca7a63d8e8e5efa02a200f2bc9c/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/67db2ca7a63d8e8e5efa02a200f2bc9c/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a16e5b17f9f1c09dd56432cb91a972f/transformed/jetified-tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a16e5b17f9f1c09dd56432cb91a972f/transformed/jetified-tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/1cc1c50c49e41e18d7508c75be2ca2ec/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/1cc1c50c49e41e18d7508c75be2ca2ec/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/db9f3231ced13b63f7411c8b0886a2d7/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/db9f3231ced13b63f7411c8b0886a2d7/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/e5779604c15e79ba7ab1ef7ed98e5543/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/e5779604c15e79ba7ab1ef7ed98e5543/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8682466cdfa71747904bf1c2fbd50c8a/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8682466cdfa71747904bf1c2fbd50c8a/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/8d22e8a50e8538e9bb19c52116ef440b/transformed/jetified-transport-api-2.2.1/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] /Users/bikeshthakur/.gradle/caches/transforms-3/8d22e8a50e8538e9bb19c52116ef440b/transformed/jetified-transport-api-2.2.1/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.firebase:firebase-components:16.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/50da2164246532136ea89f4b9c4dafd4/transformed/jetified-firebase-components-16.1.0/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-components:16.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/50da2164246532136ea89f4b9c4dafd4/transformed/jetified-firebase-components-16.1.0/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/de756d1d71701f4e346945173b7f61d7/transformed/jetified-firebase-encoders-json-17.1.0/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] /Users/bikeshthakur/.gradle/caches/transforms-3/de756d1d71701f4e346945173b7f61d7/transformed/jetified-firebase-encoders-json-17.1.0/AndroidManifest.xml:19:5-21:41
+MERGED from [androidx.window.extensions.core:core:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ac57a8d4863211c8b38555e182ceb9f5/transformed/jetified-core-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.window.extensions.core:core:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/ac57a8d4863211c8b38555e182ceb9f5/transformed/jetified-core-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/2ee20d652d047ded2e777abf49731135/transformed/documentfile-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/2ee20d652d047ded2e777abf49731135/transformed/documentfile-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/82c63f0694f6bd4d8f7cf54577ac891d/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/82c63f0694f6bd4d8f7cf54577ac891d/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/2835c5e43abb6b5aa7956ee5d13ca55b/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /Users/bikeshthakur/.gradle/caches/transforms-3/2835c5e43abb6b5aa7956ee5d13ca55b/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /Users/bikeshthakur/.gradle/caches/transforms-3/45f349da3ab1d0920784508e6195cc7c/transformed/jetified-annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /Users/bikeshthakur/.gradle/caches/transforms-3/45f349da3ab1d0920784508e6195cc7c/transformed/jetified-annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [com.google.maps.android:android-maps-utils:3.6.0] /Users/bikeshthakur/.gradle/caches/transforms-3/b2a8df6d7e445bd63f141bad52f27c15/transformed/jetified-android-maps-utils-3.6.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.maps.android:android-maps-utils:3.6.0] /Users/bikeshthakur/.gradle/caches/transforms-3/b2a8df6d7e445bd63f141bad52f27c15/transformed/jetified-android-maps-utils-3.6.0/AndroidManifest.xml:5:5-44
+MERGED from [com.getkeepsafe.relinker:relinker:1.4.5] /Users/bikeshthakur/.gradle/caches/transforms-3/737a95d5379d15894ad779aeef9c728d/transformed/jetified-relinker-1.4.5/AndroidManifest.xml:5:5-43
+MERGED from [com.getkeepsafe.relinker:relinker:1.4.5] /Users/bikeshthakur/.gradle/caches/transforms-3/737a95d5379d15894ad779aeef9c728d/transformed/jetified-relinker-1.4.5/AndroidManifest.xml:5:5-43
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /Users/bikeshthakur/.gradle/caches/transforms-3/9eaf7703670304fc00302670ba392127/transformed/jetified-image-1.0.0-beta1/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /Users/bikeshthakur/.gradle/caches/transforms-3/9eaf7703670304fc00302670ba392127/transformed/jetified-image-1.0.0-beta1/AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/src/debug/AndroidManifest.xml
+uses-feature#android.hardware.camera
+ADDED from [:mobile_scanner] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/mobile_scanner-7.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:9:5-11:36
+	android:required
+		ADDED from [:mobile_scanner] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/mobile_scanner-7.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:11:9-33
+	android:name
+		ADDED from [:mobile_scanner] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/mobile_scanner-7.0.1/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:10:9-47
+service#androidx.camera.core.impl.MetadataHolderService
+ADDED from [androidx.camera:camera-core:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/65c27b5682e98e1530e71415ea7c7377/transformed/jetified-camera-core-1.4.2/AndroidManifest.xml:29:9-33:78
+MERGED from [androidx.camera:camera-camera2:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/765cb5fa232af748cc7a664dea409c77/transformed/jetified-camera-camera2-1.4.2/AndroidManifest.xml:24:9-33:19
+MERGED from [androidx.camera:camera-camera2:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/765cb5fa232af748cc7a664dea409c77/transformed/jetified-camera-camera2-1.4.2/AndroidManifest.xml:24:9-33:19
+	android:enabled
+		ADDED from [androidx.camera:camera-core:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/65c27b5682e98e1530e71415ea7c7377/transformed/jetified-camera-core-1.4.2/AndroidManifest.xml:31:13-36
+	android:exported
+		ADDED from [androidx.camera:camera-core:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/65c27b5682e98e1530e71415ea7c7377/transformed/jetified-camera-core-1.4.2/AndroidManifest.xml:32:13-37
+	tools:ignore
+		ADDED from [androidx.camera:camera-core:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/65c27b5682e98e1530e71415ea7c7377/transformed/jetified-camera-core-1.4.2/AndroidManifest.xml:33:13-75
+	android:name
+		ADDED from [androidx.camera:camera-core:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/65c27b5682e98e1530e71415ea7c7377/transformed/jetified-camera-core-1.4.2/AndroidManifest.xml:30:13-75
+meta-data#androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER
+ADDED from [androidx.camera:camera-camera2:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/765cb5fa232af748cc7a664dea409c77/transformed/jetified-camera-camera2-1.4.2/AndroidManifest.xml:30:13-32:89
+	android:value
+		ADDED from [androidx.camera:camera-camera2:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/765cb5fa232af748cc7a664dea409c77/transformed/jetified-camera-camera2-1.4.2/AndroidManifest.xml:32:17-86
+	android:name
+		ADDED from [androidx.camera:camera-camera2:1.4.2] /Users/bikeshthakur/.gradle/caches/transforms-3/765cb5fa232af748cc7a664dea409c77/transformed/jetified-camera-camera2-1.4.2/AndroidManifest.xml:31:17-103
+queries
+ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-11:15
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:30:5-34:15
+MERGED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:30:5-34:15
+intent#action:name:android.support.customtabs.action.CustomTabsService
+ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:8:9-10:18
+action#android.support.customtabs.action.CustomTabsService
+ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:9:13-90
+	android:name
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:9:21-87
+activity#com.pichillilorenzo.flutter_inappwebview_android.in_app_browser.InAppBrowserActivity
+ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:14:9-18:47
+	android:exported
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:17:13-37
+	android:configChanges
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:16:13-137
+	android:theme
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:18:13-44
+	android:name
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:15:13-112
+activity#com.pichillilorenzo.flutter_inappwebview_android.chrome_custom_tabs.ChromeCustomTabsActivity
+ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:19:9-22:55
+	android:exported
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:21:13-37
+	android:theme
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:22:13-52
+	android:name
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:20:13-120
+activity#com.pichillilorenzo.flutter_inappwebview_android.chrome_custom_tabs.TrustedWebActivity
+ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:23:9-26:55
+	android:exported
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:25:13-37
+	android:theme
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:26:13-52
+	android:name
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:24:13-114
+activity#com.pichillilorenzo.flutter_inappwebview_android.chrome_custom_tabs.ChromeCustomTabsActivitySingleInstance
+ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:27:9-31:55
+	android:launchMode
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:30:13-48
+	android:exported
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:29:13-37
+	android:theme
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:31:13-52
+	android:name
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:28:13-134
+activity#com.pichillilorenzo.flutter_inappwebview_android.chrome_custom_tabs.TrustedWebActivitySingleInstance
+ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:32:9-36:55
+	android:launchMode
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:35:13-48
+	android:exported
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:34:13-37
+	android:theme
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:36:13-52
+	android:name
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:33:13-128
+receiver#com.pichillilorenzo.flutter_inappwebview_android.chrome_custom_tabs.ActionBroadcastReceiver
+ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:38:9-41:40
+	android:enabled
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:40:13-35
+	android:exported
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:41:13-37
+	android:name
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:39:13-119
+meta-data#io.flutter.embedded_views_preview
+ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:43:9-45:36
+	android:value
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:45:13-33
+	android:name
+		ADDED from [:flutter_inappwebview_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-1.1.3/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:44:13-61
+provider#io.flutter.plugins.imagepicker.ImagePickerFileProvider
+ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:9:9-17:20
+	android:grantUriPermissions
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:13:13-47
+	android:authorities
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:11:13-74
+	android:exported
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:12:13-37
+	android:name
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:10:13-82
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:14:13-16:75
+	android:resource
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:16:17-72
+	android:name
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:15:17-67
+service#com.google.android.gms.metadata.ModuleDependencies
+ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:19:9-31:19
+	android:enabled
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:21:13-36
+	android:exported
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:22:13-37
+	tools:ignore
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:23:13-40
+	android:name
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:20:13-78
+intent-filter#action:name:com.google.android.gms.metadata.MODULE_DEPENDENCIES
+ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:24:13-26:29
+action#com.google.android.gms.metadata.MODULE_DEPENDENCIES
+ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:25:17-94
+	android:name
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:25:25-91
+meta-data#photopicker_activity:0:required
+ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:28:13-30:36
+	android:value
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:30:17-33
+	android:name
+		ADDED from [:image_picker_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+23/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:29:17-63
+provider#dev.fluttercommunity.plus.share.ShareFileProvider
+ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:13:9-21:20
+	android:grantUriPermissions
+		ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:17:13-47
+	android:authorities
+		ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:15:13-74
+	android:exported
+		ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:16:13-37
+	android:name
+		ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:14:13-77
+receiver#dev.fluttercommunity.plus.share.SharePlusPendingIntent
+ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:26:9-32:20
+	android:exported
+		ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:28:13-37
+	android:name
+		ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:27:13-82
+intent-filter#action:name:EXTRA_CHOSEN_COMPONENT
+ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:29:13-31:29
+action#EXTRA_CHOSEN_COMPONENT
+ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:30:17-65
+	android:name
+		ADDED from [:share_plus] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/share_plus-7.2.2/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:30:25-62
+activity#io.flutter.plugins.urllauncher.WebViewActivity
+ADDED from [:url_launcher_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.16/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:8:9-11:74
+	android:exported
+		ADDED from [:url_launcher_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.16/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:10:13-37
+	android:theme
+		ADDED from [:url_launcher_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.16/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:11:13-71
+	android:name
+		ADDED from [:url_launcher_android] /Users/bikeshthakur/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.16/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:9:13-74
+service#com.google.mlkit.common.internal.MlKitComponentDiscoveryService
+ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/7b6eec0089f8a9ddbf8ef6629207000a/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/7b6eec0089f8a9ddbf8ef6629207000a/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:15:9-23:19
+MERGED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:15:9-23:19
+	android:exported
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:11:13-37
+	tools:targetApi
+		ADDED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:19:13-32
+	android:directBootAware
+		ADDED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:17:13-43
+	android:name
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:10:13-91
+meta-data#com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar
+ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/ae9fdf61038d8bf9d951d7debd4a6b00/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:13:17-120
+meta-data#com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar
+ADDED from [com.google.mlkit:vision-common:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/7b6eec0089f8a9ddbf8ef6629207000a/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.mlkit:vision-common:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/7b6eec0089f8a9ddbf8ef6629207000a/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.mlkit:vision-common:17.3.0] /Users/bikeshthakur/.gradle/caches/transforms-3/7b6eec0089f8a9ddbf8ef6629207000a/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:13:17-124
+provider#com.google.mlkit.common.internal.MlKitInitProvider
+ADDED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:9:9-13:38
+	android:authorities
+		ADDED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:11:13-69
+	android:exported
+		ADDED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:12:13-37
+	android:initOrder
+		ADDED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:13:13-35
+	android:name
+		ADDED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:10:13-78
+meta-data#com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar
+ADDED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:20:13-22:85
+	android:value
+		ADDED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:22:17-82
+	android:name
+		ADDED from [com.google.mlkit:common:18.11.0] /Users/bikeshthakur/.gradle/caches/transforms-3/229e5cf547ca8210c7e88fe73f45e6dd/transformed/jetified-common-18.11.0/AndroidManifest.xml:21:17-120
+uses-feature#0x00020000
+ADDED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:26:5-28:35
+	android:glEsVersion
+		ADDED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:27:9-41
+	android:required
+		ADDED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:28:9-32
+package#com.google.android.apps.maps
+ADDED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:33:9-64
+	android:name
+		ADDED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:33:18-61
+uses-library#org.apache.http.legacy
+ADDED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:39:9-41:40
+	android:required
+		ADDED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:41:13-37
+	android:name
+		ADDED from [com.google.android.gms:play-services-maps:18.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c312b1596888230328158ebee03ac0f7/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:40:13-50
+activity#com.google.android.gms.common.api.GoogleApiActivity
+ADDED from [com.google.android.gms:play-services-base:18.5.0] /Users/bikeshthakur/.gradle/caches/transforms-3/5f2f93f75824725e6db1b25e92c5a6a4/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+	android:exported
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /Users/bikeshthakur/.gradle/caches/transforms-3/5f2f93f75824725e6db1b25e92c5a6a4/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+	android:theme
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /Users/bikeshthakur/.gradle/caches/transforms-3/5f2f93f75824725e6db1b25e92c5a6a4/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+	android:name
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /Users/bikeshthakur/.gradle/caches/transforms-3/5f2f93f75824725e6db1b25e92c5a6a4/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+meta-data#com.google.android.gms.version
+ADDED from [com.google.android.gms:play-services-basement:18.4.0] /Users/bikeshthakur/.gradle/caches/transforms-3/bf351569057a5b34ed1729ea939c2399/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+MERGED from [com.google.maps.android:android-maps-utils:3.6.0] /Users/bikeshthakur/.gradle/caches/transforms-3/b2a8df6d7e445bd63f141bad52f27c15/transformed/jetified-android-maps-utils-3.6.0/AndroidManifest.xml:8:9-10:69
+MERGED from [com.google.maps.android:android-maps-utils:3.6.0] /Users/bikeshthakur/.gradle/caches/transforms-3/b2a8df6d7e445bd63f141bad52f27c15/transformed/jetified-android-maps-utils-3.6.0/AndroidManifest.xml:8:9-10:69
+	android:value
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] /Users/bikeshthakur/.gradle/caches/transforms-3/bf351569057a5b34ed1729ea939c2399/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+	android:name
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] /Users/bikeshthakur/.gradle/caches/transforms-3/bf351569057a5b34ed1729ea939c2399/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+uses-library#androidx.window.extensions
+ADDED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:23:9-25:40
+	android:required
+		ADDED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:25:13-37
+	android:name
+		ADDED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:24:13-54
+uses-library#androidx.window.sidecar
+ADDED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:26:9-28:40
+	android:required
+		ADDED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:28:13-37
+	android:name
+		ADDED from [androidx.window:window:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/4a6514d1bbe738271a8194a72aa6b829/transformed/jetified-window-1.2.0/AndroidManifest.xml:27:13-51
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c52cf2b4526d47a883576ec484d74d9a/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c52cf2b4526d47a883576ec484d74d9a/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/67db2ca7a63d8e8e5efa02a200f2bc9c/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/bikeshthakur/.gradle/caches/transforms-3/67db2ca7a63d8e8e5efa02a200f2bc9c/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/bikeshthakur/.gradle/caches/transforms-3/8e01b68136d8abaa751de1423c713ded/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:30:17-75
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+permission#com.chandragiri.FlutterDev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+uses-permission#com.chandragiri.FlutterDev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.13.1] /Users/bikeshthakur/.gradle/caches/transforms-3/9da96f7dfbb42bc022a6c81dea4d0741/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c52cf2b4526d47a883576ec484d74d9a/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c52cf2b4526d47a883576ec484d74d9a/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] /Users/bikeshthakur/.gradle/caches/transforms-3/c52cf2b4526d47a883576ec484d74d9a/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/bikeshthakur/.gradle/caches/transforms-3/625cec713a1ed9ae3c1153bb963d7cf1/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+service#com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:36:9-38:40
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:36:9-38:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
+meta-data#backend:com.google.android.datatransport.cct.CctBackendFactory
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
+	android:value
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/bikeshthakur/.gradle/caches/transforms-3/a47bd8d7294b17506d05648a36869f3f/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
+service#com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:26:9-30:19
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:28:13-37
+	android:permission
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:29:13-69
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:27:13-117
+receiver#com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:32:9-34:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:34:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /Users/bikeshthakur/.gradle/caches/transforms-3/f3ebdf4b45fe62a62d67502b44066968/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:33:13-132

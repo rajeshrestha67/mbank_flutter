@@ -1,0 +1,54 @@
+[
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-Chandragiri-73:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-Chandragiri-73:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/mipmap-xxxhdpi_img_coop_logo.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-main-76:/mipmap-xxxhdpi/img_coop_logo.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-Chandragiri-73:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/mipmap-xhdpi_img_coop_logo.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-main-76:/mipmap-xhdpi/img_coop_logo.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/mipmap-hdpi_img_coop_logo.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-main-76:/mipmap-hdpi/img_coop_logo.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-Chandragiri-73:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/drawable_launch_background.xml.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-Chandragiri-73:/drawable/launch_background.xml"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-Chandragiri-73:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/mipmap-xxhdpi_img_coop_logo.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-main-76:/mipmap-xxhdpi/img_coop_logo.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/drawable_img_coop_logo.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-main-76:/drawable/img_coop_logo.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/mipmap-mdpi_img_coop_logo.png.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-main-76:/mipmap-mdpi/img_coop_logo.png"
+    },
+    {
+        "merged": "com.mbank.app.mbank_app_flutter.app-ChandragiriDebug-72:/drawable_img_splash.jpg.flat",
+        "source": "com.mbank.app.mbank_app_flutter.app-Chandragiri-73:/drawable/img_splash.jpg"
+    }
+]

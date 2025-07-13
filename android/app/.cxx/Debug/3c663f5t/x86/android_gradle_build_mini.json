@@ -1,0 +1,20 @@
+{
+  "buildFiles": [
+    "/Users/bikeshthakur/MyFiles/Flutter/FlutterSDK/flutter/packages/flutter_tools/gradle/src/main/groovy/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/Users/bikeshthakur/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/.cxx/Debug/3c663f5t/x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/Users/bikeshthakur/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/Users/bikeshthakur/MyFiles/iOS_Projects/mBankFlutter/flutterv6/android/app/.cxx/Debug/3c663f5t/x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {}
+}
