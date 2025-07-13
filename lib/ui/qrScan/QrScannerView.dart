@@ -89,7 +89,7 @@ class QrScanner extends StatefulWidget {
 class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
   final String TAG = "QrScannerView";
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
-  MobileScannerController? controller;
+  final MobileScannerController controller = MobileScannerController();
   String? qrCodeResult = '';
 
   late AppLocalizations localizations;
@@ -246,7 +246,7 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
   Widget openQrCameraView() {
     return Stack(
       children: [
-        // qrScannerView(),
+        qrScannerView(),
         Align(
           alignment: Alignment.topCenter,
           child: Column(
@@ -320,19 +320,31 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
     );
   }
 
-  // Widget qrScannerView() {
-  //   return QRView(
-  //     key: qrKey,
-  //     onQRViewCreated: onQRViewCreated,
-  //     overlay: QrScannerOverlayShape(
-  //       borderColor: Colors.white,
-  //       cutOutSize: MediaQuery.of(context).size.width * 0.7,
-  //       borderRadius: 1,
-  //       borderWidth: 3,
-  //       borderLength: 30,
-  //     ),
-  //   );
-  // }
+  Widget qrScannerView() {
+    return Stack(
+      children: [
+        MobileScanner(
+          controller: controller,
+          fit: BoxFit.cover,
+          onDetect: onQRDetect,
+        ),
+        buildQrOverlay(), // Custom overlay
+      ],
+    );
+  }
+  Widget buildQrOverlay() {
+    return Align(
+      alignment: Alignment.center,
+      child: Container(
+        width: MediaQuery.of(context).size.width * 0.6,
+        height: MediaQuery.of(context).size.width * 0.6,
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.white, width: 3),
+          borderRadius: BorderRadius.circular(1),
+        ),
+      ),
+    );
+  }
 
   backButton() {
     return Align(
@@ -356,52 +368,63 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
   @override
   void reassemble() {
     super.reassemble();
-    if (Platform.isAndroid && controller != null) {
-      controller!.pause();
-      controller!.start();
+    if (Platform.isAndroid) {
+      controller.pause();
+      controller.start();
     }
   }
 
-  // void onQRViewCreated(MobileScannerController controller) {
-  //   this.controller = controller;
-  //   controller.scannedDataStream.listen((scanData) {
-  //     if (isScanning) return;
-  //     isScanning = true;
-  //
-  //     setState(() {
-  //       qrCodeResult = scanData.code;
-  //     });
-  //
-  //     controller.pause();
-  //     AppLog.i(TAG, "Qr Data: $qrCodeResult");
-  //
-  //     if (qrCodeResult != null) {
-  //       String? decryptedData = decrypt(qrCodeResult!, AppConstants.clientId);
-  //       AppLog.i(TAG, "decrypted data: $decryptedData");
-  //       if (decryptedData != null) {
-  //         Map<String, dynamic> jsonMap = jsonDecode(decryptedData);
-  //         QrPayload qrPayload = QrPayload.fromJson(jsonMap);
-  //         Navigator.push(
-  //           context,
-  //           MaterialPageRoute(
-  //               builder: (_) => QrPaymentView(
-  //                     qrPayload: qrPayload,
-  //                     isEteller: true,
-  //                   )),
-  //         ).then((_) {
-  //           isScanning = false;
-  //           controller.start();
-  //         });
-  //       } else {
-  //         if (qrCodeResult != null) {
-  //           if (context.mounted) {
-  //             context.read<QrPaymentBloc>().add(QrPaymentDetailsFetchEvent(qrCodeResult!));
-  //           }
-  //         }
-  //       }
-  //     }
-  //   });
-  // }
+  void onQRDetect(BarcodeCapture capture) async {
+    if (isScanning) return;
+
+    final barcode = capture.barcodes.first;
+    final String? code = barcode.rawValue;
+
+    if (code == null) return;
+
+    isScanning = true;
+
+    setState(() {
+      qrCodeResult = code;
+    });
+
+    controller.stop();
+    AppLog.i(TAG, "QR Data: $qrCodeResult");
+
+    String? decryptedData = decrypt(qrCodeResult!, AppConstants.clientId);
+    AppLog.i(TAG, "Decrypted data: $decryptedData");
+
+    if (decryptedData != null) {
+      try {
+        Map<String, dynamic> jsonMap = jsonDecode(decryptedData);
+        QrPayload qrPayload = QrPayload.fromJson(jsonMap);
+
+        if (context.mounted) {
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => QrPaymentView(
+                qrPayload: qrPayload,
+                isEteller: true,
+              ),
+            ),
+          ).then((_) {
+            isScanning = false;
+            controller.start();
+          });
+        }
+      } catch (e) {
+        AppLog.e(TAG, "JSON parsing error: $e");
+      }
+    } else {
+      if (context.mounted) {
+        context.read<QrPaymentBloc>().add(QrPaymentDetailsFetchEvent(qrCodeResult!));
+      }
+    }
+    isScanning = false;
+    controller.start();
+  }
+
 
   void _pickImageFromGallery() async {
     final imagePicker = ImagePicker();
@@ -457,6 +480,7 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
 
   void handleResponse(QPayMerchantDetailResponse response) {
     if (response.qPayMerchantDetails != null) {
+      controller.stop();
       QPayMerchantDetails qPayMerchantDetails = response.qPayMerchantDetails!;
       if (qPayMerchantDetails.bankTransfer != null && qPayMerchantDetails.bankTransfer!) {
         navigateToPage(context, InterBankTransfer(qPayMerchantDetails: qPayMerchantDetails));
