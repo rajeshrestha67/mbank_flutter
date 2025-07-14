@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
+import 'package:mbank_app_flutter/support/utils/RouteObserverHelper.dart';
 import '../flavor/FlavorConfig.dart';
 import 'package:mbank_app_flutter/l10n/localizatoinBloc/localization_bloc.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
@@ -49,8 +50,8 @@ class MyApp extends StatelessWidget {
                 supportedLocales: AppLocalizations.supportedLocales,
                 locale: localeState,
                 key: ValueKey(localeState),
+                navigatorObservers: [RouteObserverHelper.observer],
               );
-
             },
           );
         },

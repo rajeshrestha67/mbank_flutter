@@ -137,50 +137,51 @@ class DialogManager {
     ));
   }
 
-  static void showErrorDialog({
+  static Future<void> showErrorDialog({
     String title = "Error",
-    String description = "Some thing went wrong",
-  }) {
-    Get.dialog(Dialog(
-      child: Padding(
-        padding: const EdgeInsets.all(padding),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(
-              "assets/icons/ic_error.png",
-              height: 50,
-              width: 50,
-              color: Palette.errorColor,
-            ),
-            const SizedBox(
-              height: margin,
-            ),
-            Text(
-              title ?? '',
-              style: Get.textTheme.headlineSmall,
-            ),
-            const SizedBox(
-              height: margin,
-            ),
-            Text(
-              description ?? '',
-              style: Get.textTheme.bodyMedium,
-            ),
-            TextButton(
-              onPressed: () {
-                /* if(Get.isDialogOpen) {
-                  Get.back();
-                }*/
-                Get.back();
-              },
-              child: const Text("ok"),
-            )
-          ],
+    String description = "Something went wrong",
+    VoidCallback? onDismiss,
+  }) async {
+    await Get.dialog(
+      Dialog(
+        child: Padding(
+          padding: const EdgeInsets.all(padding),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(
+                "assets/icons/ic_error.png",
+                height: 50,
+                width: 50,
+                color: Palette.errorColor,
+              ),
+              const SizedBox(height: margin),
+              Text(
+                title,
+                style: Get.textTheme.headlineSmall,
+              ),
+              const SizedBox(height: margin),
+              Text(
+                description,
+                style: Get.textTheme.bodyMedium,
+              ),
+              TextButton(
+                onPressed: () {
+                  Get.back(); // Close dialog
+                },
+                child: const Text("OK"),
+              ),
+            ],
+          ),
         ),
       ),
-    ));
+    );
+
+    if (onDismiss != null) {
+      onDismiss();
+    }
   }
+
 
   static void showInfoDialogWithAction({
     String title = "Title",

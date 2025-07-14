@@ -27,6 +27,7 @@ flavors:
 #  - ios:icons
 #  - flutter:flavors
 #  - flutter:targets
+
 #  - flutter:main
 #  - flutter:app
 #  - flutter:pages

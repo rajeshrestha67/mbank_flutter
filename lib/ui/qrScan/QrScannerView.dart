@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image/image.dart' as img;
 import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
@@ -17,7 +18,9 @@ import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
 import 'package:mbank_app_flutter/support/decoration/TextStyleManager.dart';
+import 'package:mbank_app_flutter/support/utils/RouteObserverHelper.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
+import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
@@ -41,6 +44,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:zxing2/qrcode.dart';
 
 class QrScannerView extends StatefulWidget {
   const QrScannerView({Key? key}) : super(key: key);
@@ -86,7 +90,7 @@ class QrScanner extends StatefulWidget {
   State<QrScanner> createState() => _QrScannerState();
 }
 
-class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
+class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, RouteAware{
   final String TAG = "QrScannerView";
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
   final MobileScannerController controller = MobileScannerController();
@@ -105,11 +109,22 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
     checkCameraPermission();
     WidgetsBinding.instance.addObserver(this);
   }
-
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    RouteObserverHelper.subscribe(this, context);
+  }
+  @override
+  void didPopNext() {
+    // Called when only coming BACK to this screen
+    isScanning = false;
+    controller.start();
+  }
   @override
   void dispose() {
-    controller?.dispose();
+    controller.dispose();
     WidgetsBinding.instance.removeObserver(this);
+    RouteObserverHelper.unsubscribe(this);
     super.dispose();
   }
   @override
@@ -208,7 +223,13 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
             } else {
               LoadingDialog.hide(context);
               if (state.exception != null) {
-                ErrorHandler.handleError(state.exception!); // Handle error properly
+                ErrorHandler.handleError(
+                  state.exception!,
+                  onDismiss: () {
+                    isScanning = false;
+                    controller.start();
+                  },
+                );
               }
             }
           },
@@ -230,7 +251,15 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
                   break;
                 }
               }
-            } else if (state.status == GlobalApiStatus.error) {}
+            } else if (state.status == GlobalApiStatus.error) {
+              ErrorHandler.handleError(
+                state.exception!,
+                onDismiss: () {
+                  isScanning = false;
+                  controller.start();
+                },
+              );
+            }
           },
         ),
       ],
@@ -374,21 +403,21 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
     }
   }
 
-  void onQRDetect(BarcodeCapture capture) async {
-    if (isScanning) return;
-
+  void onQRDetect(BarcodeCapture capture) {
     final barcode = capture.barcodes.first;
     final String? code = barcode.rawValue;
+    if (code != null) {
+      handleQRCode(code);
+    }
+  }
 
-    if (code == null) return;
+
+  void handleQRCode(String code) async {
+    if (isScanning) return;
 
     isScanning = true;
+    qrCodeResult = code;
 
-    setState(() {
-      qrCodeResult = code;
-    });
-
-    controller.stop();
     AppLog.i(TAG, "QR Data: $qrCodeResult");
 
     String? decryptedData = decrypt(qrCodeResult!, AppConstants.clientId);
@@ -396,6 +425,8 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
 
     if (decryptedData != null) {
       try {
+        controller.stop();
+
         Map<String, dynamic> jsonMap = jsonDecode(decryptedData);
         QrPayload qrPayload = QrPayload.fromJson(jsonMap);
 
@@ -408,32 +439,66 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
                 isEteller: true,
               ),
             ),
-          ).then((_) {
-            isScanning = false;
-            controller.start();
-          });
+          );
         }
       } catch (e) {
         AppLog.e(TAG, "JSON parsing error: $e");
+        isScanning = false;
+        controller.start();
       }
     } else {
       if (context.mounted) {
-        context.read<QrPaymentBloc>().add(QrPaymentDetailsFetchEvent(qrCodeResult!));
+        controller.stop();
+        AppLog.i(TAG, "StoppedHere::");
+        context.read<QrPaymentBloc>().add(
+          QrPaymentDetailsFetchEvent(qrCodeResult!),
+        );
       }
     }
-    isScanning = false;
-    controller.start();
   }
 
 
   void _pickImageFromGallery() async {
-    final imagePicker = ImagePicker();
-    final pickedFile = await imagePicker.pickImage(source: ImageSource.gallery);
-    if (pickedFile != null) {
-      qrCodeResult = pickedFile.path;
-      // Use the imagePath to process the selected image
-      // For example, you can decode the QR code from the image
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile == null) return;
+
+    // LoadingDialog.show(context, key: UniqueKey());
+    try {
+      // Decode image into pixels
+      final bytes = await pickedFile.readAsBytes();
+      final image = img.decodeImage(bytes);
+
+      if (image == null) {
+        DialogManager.showErrorDialog(description: "Failed to decode image.");
+        return;
+      }
+
+      // Convert to luminance for QR decoding
+      final luminanceSource = RGBLuminanceSource(
+        image.width,
+        image.height,
+        image.getBytes(order: img.ChannelOrder.abgr).buffer.asInt32List(),
+      );
+
+      final binaryBitmap = BinaryBitmap(HybridBinarizer(luminanceSource));
+      final reader = QRCodeReader();
+
+      final result = reader.decode(binaryBitmap);
+
+      if (result.text.isNotEmpty) {
+        handleQRCode(result.text);
+      } else {
+        DialogManager.showErrorDialog(description: "No QR code found in image.");
+      }
+    } catch (e) {
+      DialogManager.showErrorDialog(description: "Failed to decode QR code.");
+      print("QR decode error: $e");
     }
+    // finally {
+    //   LoadingDialog.hide(context);
+    // }
   }
 
   Widget loadQrFromGallery() {
@@ -480,7 +545,6 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver {
 
   void handleResponse(QPayMerchantDetailResponse response) {
     if (response.qPayMerchantDetails != null) {
-      controller.stop();
       QPayMerchantDetails qPayMerchantDetails = response.qPayMerchantDetails!;
       if (qPayMerchantDetails.bankTransfer != null && qPayMerchantDetails.bankTransfer!) {
         navigateToPage(context, InterBankTransfer(qPayMerchantDetails: qPayMerchantDetails));
