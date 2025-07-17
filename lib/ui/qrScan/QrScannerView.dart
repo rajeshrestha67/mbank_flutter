@@ -24,6 +24,7 @@ import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/BuildContextExtensions.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletInputView/LoadWalletInputView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/Model/LoadWalletResponse.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServiceView/Model/LoadWalletResponseDetails.dart';
@@ -34,6 +35,7 @@ import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/BankTransferVi
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/fundTransfer/FundTransferView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/InterBankTransfer.dart';
 import 'package:mbank_app_flutter/ui/qrScan/pojo/QrPayload.dart';
+import 'package:mbank_app_flutter/ui/qrScan/pojo/QrScanPojo.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/QrPaymentView.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentBloc.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentEvent.dart';
@@ -56,7 +58,7 @@ class QrScannerView extends StatefulWidget {
 class _QrScannerViewState extends State<QrScannerView> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScaffoldWrapper(
       backgroundColor: context.backgroundColor,
       body: SafeArea(
         child: MultiRepositoryProvider(
@@ -102,6 +104,7 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
   bool hasPermission = false;
 
   QPayMerchantDetails? qPayMerchantDetails;
+  QrPayload? qrPayload;
 
   @override
   void initState() {
@@ -428,16 +431,21 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
         controller.stop();
 
         Map<String, dynamic> jsonMap = jsonDecode(decryptedData);
-        QrPayload qrPayload = QrPayload.fromJson(jsonMap);
-
+        setState(() {
+          qrPayload = QrPayload.fromJson(jsonMap);
+        });
         if (context.mounted) {
+          QrScanPojo pojo = QrScanPojo(
+            email: qrPayload?.email,
+            code: qrPayload?.code,
+            mobileNumber: qrPayload?.mobileNumber,
+            name: qrPayload?.name,
+            isEteller: true,
+          );
           await Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => QrPaymentView(
-                qrPayload: qrPayload,
-                isEteller: true,
-              ),
+              builder: (_) => QrPaymentView(qrScanPojo: pojo,),
             ),
           );
         }
@@ -553,7 +561,15 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
       } else if (qPayMerchantDetails.loadWallet != null && qPayMerchantDetails.loadWallet!) {
         context.read<LoadWalletViewBloc>().add(FetchLoadWalletEvent());
       } else {
-        Toastutils.showToast("service: " + "Fone Pay");
+        QrScanPojo pojo = QrScanPojo(
+          email: qrPayload?.email,
+          code: qrCodeResult,
+          mobileNumber: response.qPayMerchantDetails?.merchantId,
+          name: response.qPayMerchantDetails?.merchantName ?? "",
+          isEteller: false,
+        );
+        navigateToPage(context, QrPaymentView(qrScanPojo: pojo,));
+        // Toastutils.showToast("service: " + "Fone Pay");
       }
     }
   }

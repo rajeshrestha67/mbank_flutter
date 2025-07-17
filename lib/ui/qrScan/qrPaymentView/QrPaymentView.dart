@@ -30,20 +30,21 @@ import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/cust
 import 'package:mbank_app_flutter/ui/dashboard/home/bloc/customerDetailBloc/repository/CustomerDetailsRepository.dart';
 import 'package:mbank_app_flutter/ui/paymentAuthentication/PaymentAuthenticationView.dart';
 import 'package:mbank_app_flutter/ui/qrScan/pojo/QrPayload.dart';
+import 'package:mbank_app_flutter/ui/qrScan/pojo/QrScanPojo.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentBloc.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentEvent.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentState.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/repository/QrPaymentRepository.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/QrEtellerPaymentPojo.dart';
+import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/response/QPayMerchantDetailResponse.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/response/QrEtellerPaymentResponse.dart';
 import 'package:mbank_app_flutter/ui/transactionSuccessView/TransactionSuccessView.dart';
 import 'package:mbank_app_flutter/ui/widgets/accounts/AccountSpinnerView.dart';
 
 class QrPaymentView extends StatefulWidget {
-  final QrPayload qrPayload;
-  bool isEteller;
+  final QrScanPojo qrScanPojo;
 
-  QrPaymentView({Key? key, required this.qrPayload, required this.isEteller}) : super(key: key);
+  QrPaymentView({Key? key,  required this.qrScanPojo}) : super(key: key);
 
   @override
   State<QrPaymentView> createState() => _QRScanSuccessViewState();
@@ -64,7 +65,7 @@ class _QRScanSuccessViewState extends State<QrPaymentView> {
               BlocProvider<QrPaymentBloc>(create: (context) => QrPaymentBloc(repository: context.read<QrPaymentRepository>())),
               BlocProvider<CustomerDetailBloc>(create: (context) => CustomerDetailBloc(repository: context.read<CustomerDetailsRepository>())),
             ],
-            child: QrPayment(qrPayload: widget.qrPayload, isEteller: widget.isEteller),
+            child: QrPayment(qrScanPojo: widget.qrScanPojo),
           ),
         ),
       ),
@@ -74,11 +75,9 @@ class _QRScanSuccessViewState extends State<QrPaymentView> {
 
 class QrPayment extends StatefulWidget {
   final String TAG = "QrPayment";
-  final QrPayload qrPayload;
+  final QrScanPojo qrScanPojo;
 
-  bool isEteller;
-
-  QrPayment({Key? key, required this.qrPayload, required this.isEteller}) : super(key: key);
+  QrPayment({Key? key, required this.qrScanPojo}) : super(key: key);
 
   @override
   State<QrPayment> createState() => _QrPaymentState();
@@ -208,18 +207,18 @@ class _QrPaymentState extends State<QrPayment> {
                       const SizedBox(height: 20),
                       Center(
                           child: Text(
-                        widget.qrPayload.name ?? "",
+                        widget.qrScanPojo.name ?? "",
                         style: semiMediumTextStyle(Palette.textColor, true),
                       )),
                       const SizedBox(height: halfPadding),
                       Center(
                           child: Text(
-                        widget.qrPayload.mobileNumber ?? "",
+                        widget.qrScanPojo.mobileNumber ?? "",
                         style: regularTextStyle(Palette.textColor, true),
                       )),
                       Center(
                           child: Text(
-                        widget.qrPayload.email ?? "",
+                        widget.qrScanPojo.email ?? "",
                         style: regularTextStyle(Palette.textColor, true),
                       )),
                       const SizedBox(height: 20),
@@ -287,15 +286,18 @@ class _QrPaymentState extends State<QrPayment> {
   }
 
   void showConfirmView() {
-    Map<String, String> data = {"From Account": selectedAccount.accountNumber ?? "", "Receiver's Name": widget.qrPayload.name, localizations.mobileNumber: widget.qrPayload.mobileNumber, localizations.email: widget.qrPayload.email, localizations.amount: "${localizations.currency} ${amountController.text.toString()}", localizations.remarks: remarksController.text.toString()};
-    Toastutils.showToast("isEteller: ${widget.isEteller}");
+    Map<String, String> data = {"From Account": selectedAccount.accountNumber ?? "", "Receiver's Name": widget.qrScanPojo.name ?? ""
+      , localizations.mobileNumber: widget.qrScanPojo.mobileNumber ?? "", localizations.email: widget.qrScanPojo.email ?? "",
+      localizations
+          .amount: "${localizations.currency} ${amountController.text.toString()}", localizations.remarks: remarksController.text.toString()};
+    Toastutils.showToast("isEteller: ${widget.qrScanPojo.isEteller}");
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return ConfirmView(
         key: const ObjectKey("Confirm data"),
         title: "Confirmation",
         message: "",
         data: data,
-        confirmed: (widget.isEteller) ? proceedToOtpVerification : proceedToAuthorization,
+        confirmed: (widget.qrScanPojo.isEteller ?? false) ? proceedToOtpVerification : proceedToAuthorization,
       );
     }));
   }
@@ -329,7 +331,7 @@ class _QrPaymentState extends State<QrPayment> {
 
   void mPinAuthenticated(String mPin) {
     QrEtellerPaymentPojo qrETellerPaymentPojo = QrEtellerPaymentPojo(
-      widget.qrPayload.code,
+      widget.qrScanPojo.code ?? "",
       selectedAccount.accountNumber ?? "",
       amountController.text.toString(),
       remarksController.text.toString(),

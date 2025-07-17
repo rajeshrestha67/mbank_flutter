@@ -57,7 +57,7 @@ class QPayMerchantDetails {
   String? merchantCity;
   bool? webRequest = false;
   String? merchantName;
-  bool? fonepay = false;
+  String? fonepay;
   String? merchantId;
   bool? nqr = false;
   String? currencyCode;
@@ -84,7 +84,7 @@ class QPayMerchantDetails {
     this.merchantCity,
     this.webRequest = false,
     this.merchantName,
-    this.fonepay = false,
+    this.fonepay,
     this.merchantId,
     this.nqr = false,
     this.currencyCode,
