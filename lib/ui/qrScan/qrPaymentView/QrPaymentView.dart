@@ -7,6 +7,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
+import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OtpRequestResponse/OtpRequestResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/CustomerDetails.dart';
@@ -18,6 +19,7 @@ import 'package:mbank_app_flutter/support/utils/AssetsManager.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
 import 'package:mbank_app_flutter/support/utils/extensions/AppLog.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/model/OtpRequestPojo.dart';
 import 'package:mbank_app_flutter/ui/Login/authentication/otpVerificationView/OtpVerificationView.dart';
 import 'package:mbank_app_flutter/ui/confirmDialog/ConfirmView.dart';
@@ -53,7 +55,7 @@ class QrPaymentView extends StatefulWidget {
 class _QRScanSuccessViewState extends State<QrPaymentView> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScaffoldWrapper(
       body: SafeArea(
         child: MultiRepositoryProvider(
           providers: [
@@ -117,13 +119,23 @@ class _QrPaymentState extends State<QrPayment> {
               LoadingDialog.show(context, key: UniqueKey());
             } else if (state.status == GlobalApiStatus.completed) {
               LoadingDialog.hide(context);
-              if (state is QrPaymentApiSuccessState) {
-                //handle success case
+              if (state is QrETellerApiSuccessState<QrEtellerPaymentResponse>) {
+                final response = state.data;
+                if (response != null) {
+                  String message = response.message ?? "";
+                  String transId = response.details?.transactionIdentifier.toString() ?? "";
+                  navigateToTransactionSuccessView(message,transId);
+                }
               }
-
-              /**
-               * otp check success state
-               */
+              if (state is QrPaymentApiSuccessState<DefaultResponse>) {
+                final response = state.data;
+                if (response != null) {
+                  String message = response.message ?? "";
+                  String transId = response.transactionIdentifier ?? "";
+                  navigateToTransactionSuccessView(message,transId);
+                }
+              }
+              // otp check success state
               if (state is QPayCheckOtpSuccessState) {
                 OtpRequestResponse otpCheckResponse = state.data;
                 if (otpCheckResponse.detail?.otpRequired == true) {
@@ -209,6 +221,7 @@ class _QrPaymentState extends State<QrPayment> {
                           child: Text(
                         widget.qrScanPojo.name ?? "",
                         style: semiMediumTextStyle(Palette.textColor, true),
+                            textAlign: TextAlign.center,
                       )),
                       const SizedBox(height: halfPadding),
                       Center(
@@ -274,6 +287,12 @@ class _QrPaymentState extends State<QrPayment> {
       },
     );
   }
+  bool validateData() {
+    if (!formKey.currentState!.validate()) {
+      return false;
+    }
+    return true;
+  }
 
   Widget proceedBtn() {
     return AppButton(
@@ -285,19 +304,35 @@ class _QrPaymentState extends State<QrPayment> {
         });
   }
 
+  void navigateToVerificationView() async {
+    final otp = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => OtpVerificationView(onOtpVerified: (otp) {
+          this.otp = otp;
+        }),
+      ),
+    );
+    if (otp != null) {
+      proceedToAuthorization(true);
+    }
+  }
   void showConfirmView() {
-    Map<String, String> data = {"From Account": selectedAccount.accountNumber ?? "", "Receiver's Name": widget.qrScanPojo.name ?? ""
-      , localizations.mobileNumber: widget.qrScanPojo.mobileNumber ?? "", localizations.email: widget.qrScanPojo.email ?? "",
-      localizations
-          .amount: "${localizations.currency} ${amountController.text.toString()}", localizations.remarks: remarksController.text.toString()};
-    Toastutils.showToast("isEteller: ${widget.qrScanPojo.isEteller}");
+    Map<String, String> data = {
+      "From Account": selectedAccount.accountNumber ?? "",
+      "Receiver's Name": widget.qrScanPojo.name ?? "",
+      (widget.qrScanPojo.isEteller ?? false) ? localizations.mobileNumber : "Merchant Id": widget.qrScanPojo.mobileNumber ?? "",
+      if (widget.qrScanPojo.isEteller ?? false) localizations.email: widget.qrScanPojo.email ?? "",
+      localizations.amount: "${localizations.currency} ${amountController.text.toString()}",
+      localizations.remarks: remarksController.text.toString(),
+    };
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return ConfirmView(
         key: const ObjectKey("Confirm data"),
         title: "Confirmation",
         message: "",
         data: data,
-        confirmed: (widget.qrScanPojo.isEteller ?? false) ? proceedToOtpVerification : proceedToAuthorization,
+        confirmed: (widget.qrScanPojo.isEteller ?? false) ? proceedToOtpVerification : proceedQrPaymentToAuthorization,
       );
     }));
   }
@@ -308,7 +343,6 @@ class _QrPaymentState extends State<QrPayment> {
       AppLog.i(widget.TAG, "detail: ${jsonEncode(customerDetails)}");
       AppLog.i(widget.TAG, "data: ${customerDetails?.isEtellerEnabled}");
       var isEtellerEnabled = customerDetails?.isEtellerEnabled ?? "N";
-      Toastutils.showToast("isEteller enabled: $isEtellerEnabled");
 
       if (customerDetails != null && isEtellerEnabled.toUpperCase() == "Y") {
         //check otp validation
@@ -331,56 +365,50 @@ class _QrPaymentState extends State<QrPayment> {
 
   void mPinAuthenticated(String mPin) {
     QrEtellerPaymentPojo qrETellerPaymentPojo = QrEtellerPaymentPojo(
-      widget.qrScanPojo.code ?? "",
-      selectedAccount.accountNumber ?? "",
-      amountController.text.toString(),
-      remarksController.text.toString(),
-      otp ?? "",
+      accountNumber: selectedAccount.accountNumber ?? "",
+      remarks: remarksController.text.toString(),
+      amount: amountController.text.toString(),
+      merchantCode: widget.qrScanPojo.code ?? "",
+      otp: otp ?? "",
     );
     context.read<QrPaymentBloc>().add(QrETellerPaymentEvent(mPin, qrETellerPaymentPojo));
   }
+  void proceedQrPaymentToAuthorization(bool confirmed) {
+    if (confirmed) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => PaymentAuthenticationView(mPinResult: qrPaymentMPinAuthenticated)),
+      );
+    }
+  }
 
-  void navigateToVerificationView() async {
-    final otp = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => OtpVerificationView(onOtpVerified: (otp) {
-          this.otp = otp;
-        }),
-      ),
+  void qrPaymentMPinAuthenticated(String mPin) {
+    QrEtellerPaymentPojo qrETellerPaymentPojo = QrEtellerPaymentPojo(
+      accountNumber: selectedAccount.accountNumber ?? "",
+      remarks: remarksController.text.toString(),
+      amount: amountController.text.toString(),
+      merchantCode: widget.qrScanPojo.code ?? "",
     );
-    if (otp != null) {
-      proceedToAuthorization(true);
-    }
+    context.read<QrPaymentBloc>().add(qPayMerchantPaymentEvent(mPin, qrETellerPaymentPojo));
   }
 
-  bool validateData() {
-    /**
-     * this validates all text form fields
-     */
-    if (!formKey.currentState!.validate()) {
-      return false;
-    }
-    return true;
-  }
-
-  navigateToTransactionSuccessView(QrEtellerPaymentResponse responseData) {
-    // Navigator.push(context, MaterialPageRoute(builder: (context) {
-    //   String message = responseData.message ?? "";
-    //   String transId = responseData.details?.transactionIdentifier.toString() ?? "";
-    //   Map<String, String> data = {
-    //     localizations.transactionIdentifier: transId,
-    //     'Service Name': "Qr Payment",
-    //     'Service To': widget.qrPayload.name,
-    //     localizations.amount:
-    //         "${localizations.currency} ${amountController.text.toString()}",
-    //     'Remarks': remarksController.text.toString()
-    //   };
-    //   return TransactionSuccessView(
-    //     data: data,
-    //     transactionId: transId,
-    //     message: message,
-    //   );
-    // }));
+  navigateToTransactionSuccessView(String msgs, String transactionIdentifier) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      String message = msgs;
+      String transId = transactionIdentifier;
+      Map<String, String> data = {
+        localizations.transactionIdentifier: transId,
+        'Service Name': "Qr Payment",
+        'Service To': widget.qrScanPojo.name ?? "",
+        localizations.amount:
+        "${localizations.currency} ${amountController.text.toString()}",
+        'Remarks': remarksController.text.toString()
+      };
+      return TransactionSuccessView(
+        data: data,
+        transactionId: transId,
+        message: message,
+      );
+    }));
   }
 }

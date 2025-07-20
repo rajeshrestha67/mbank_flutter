@@ -1,4 +1,5 @@
 import 'package:mbank_app_flutter/network/ApiConstants.dart';
+import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OtpRequestResponse/OtpRequestResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
@@ -33,6 +34,14 @@ class QrPaymentRepository {
     try {
       final response = await networkService.post(ApiConstants.qPayPaymentMerchantDetails, params, null, bodyParams);
       return ApiResult.success(data: QPayMerchantDetailResponse.fromJson(response));
+    } on AppException catch (exception) {
+      return ApiResult.failure(error: exception);
+    }
+  }
+  Future<ApiResult<DefaultResponse>> qPayMerchantPayment(dynamic params, dynamic bodyParams) async {
+    try {
+      final response = await networkService.post(ApiConstants.qPayPayment, params, null, bodyParams);
+      return ApiResult.success(data: DefaultResponse.fromJson(response));
     } on AppException catch (exception) {
       return ApiResult.failure(error: exception);
     }

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/OtpRequestResponse/OtpRequestResponse.dart';
 import 'package:mbank_app_flutter/network/base/ApiResult.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
@@ -17,6 +18,7 @@ class QrPaymentBloc extends Bloc<QrPaymentEvent, GlobalApiResponseState> {
     on<QrETellerPaymentEvent>(qrETellerPayment);
     on<QrPaymentDetailsFetchEvent>(fetchQPayMerchantDetails);
     on<CheckOtpRequiredEvent>(checkOtpRequired);
+    on<qPayMerchantPaymentEvent>(qPayMerchantPayment);
   }
 
   qrETellerPayment(QrETellerPaymentEvent event, Emitter<GlobalApiResponseState> emitter) async {
@@ -24,19 +26,41 @@ class QrPaymentBloc extends Bloc<QrPaymentEvent, GlobalApiResponseState> {
 
     var params = {
       'mPin': event.mPin,
+      'otp': event.qrETellerPaymentPojo.otp
     };
     var bodyParams = {
       'merchantCode': event.qrETellerPaymentPojo.merchantCode,
       'accountNumber': event.qrETellerPaymentPojo.accountNumber,
       'amount': event.qrETellerPaymentPojo.amount,
       'remarks': event.qrETellerPaymentPojo.remarks,
-      'otp': event.qrETellerPaymentPojo.otp
     };
 
     try {
       ApiResult<QrEtellerPaymentResponse> apiResult = await repository.qrETellerPayment(params, bodyParams);
       apiResult.when(success: (QrEtellerPaymentResponse qrETellerPaymentResponse) async {
-        emitter(QrPaymentApiSuccessState<QrEtellerPaymentResponse>(data: qrETellerPaymentResponse));
+        emitter(QrETellerApiSuccessState<QrEtellerPaymentResponse>(data: qrETellerPaymentResponse));
+      }, failure: (AppException ex) async {
+        emitter(ApiErrorState(exception: ex));
+      });
+    } on AppException catch (e) {
+      emitter(ApiErrorState(exception: e));
+    }
+  }
+  qPayMerchantPayment(qPayMerchantPaymentEvent event, Emitter<GlobalApiResponseState> emitter) async {
+    emitter(const ApiLoadingState());
+
+    var params = {
+      'mPin': event.mPin,
+      'pay_load': event.qrETellerPaymentPojo.merchantCode,
+      'account_number': event.qrETellerPaymentPojo.accountNumber,
+      'amount': event.qrETellerPaymentPojo.amount,
+      'remarks': event.qrETellerPaymentPojo.remarks,
+    };
+
+    try {
+      ApiResult<DefaultResponse> apiResult = await repository.qPayMerchantPayment(params, null);
+      apiResult.when(success: (DefaultResponse response) async {
+        emitter(QrPaymentApiSuccessState<DefaultResponse>(data: response));
       }, failure: (AppException ex) async {
         emitter(ApiErrorState(exception: ex));
       });

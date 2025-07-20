@@ -8,8 +8,10 @@ import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/network/apiResponse/DefaultResponse/DefaultResponse.dart';
 import 'package:mbank_app_flutter/network/apiResponse/customerDetailResponse/AccountDetail.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletInputView/Repository/LoadWalletInputViewRepository'
     '.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletInputView/bloc/LoadWalletInputViewBloc.dart';
@@ -30,7 +32,6 @@ import 'package:mbank_app_flutter/l10n/app_localizations.dart';
 class LoadWalletInputView extends StatefulWidget {
   final LoadWalletResponseDetails loadWalletResponseDetails;
   QPayMerchantDetails? qPayMerchantDetails;
-
   LoadWalletInputView({Key? key, required this.loadWalletResponseDetails, this.qPayMerchantDetails}) : super(key: key);
 
   @override
@@ -48,7 +49,7 @@ class _LoadWalletInputViewState extends State<LoadWalletInputView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScaffoldWrapper(
       body: SafeArea(
         child: MultiRepositoryProvider(
             providers: [
@@ -103,6 +104,7 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
 
   late LoadWalletResponseDetails loadWalletDetails;
   late DefaultResponse validationResponse;
+  String? qrScanUserName;
 
   @override
   void initState() {
@@ -110,6 +112,7 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
     loadWalletDetails = widget.loadWalletDetails;
     if (widget.qPayMerchantDetails != null && widget.qPayMerchantDetails?.walletId != null) {
       walletNumberController.text = widget.qPayMerchantDetails?.walletId ?? "";
+      qrScanUserName = widget.qPayMerchantDetails?.name ?? "";
     }
   }
 
@@ -131,16 +134,7 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
           } else if (state is PaymentApiSuccessState<DefaultResponse>) {
             final responseData = state.data;
             if (responseData != null) {
-              Navigator.push(context, MaterialPageRoute(builder: (context) {
-                String message = responseData.message ?? "";
-                String transId = responseData.details_TransactionIdentifier ?? "";
-                Map<String, String> data = {'Transaction Id': transId, 'Service Name': "${loadWalletDetails.name}", 'Service To': walletNumberController.text.toString(), 'Amount': amountController.text.toString(), 'Remarks': remarksController.text.toString()};
-                return TransactionSuccessView(
-                  data: data,
-                  transactionId: transId,
-                  message: message,
-                );
-              }));
+              navigateToTransactionSuccessView(responseData);
             }
           }
         } else {
@@ -217,7 +211,17 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
   }
 
   void showConfirmView(DefaultResponse validationResponse) {
-    Map<String, String> data = {"Service Name": loadWalletDetails.name ?? "", "Account Number": selectedAccount.accountNumber ?? "", "Amount": "${localizations.currency} ${amountController.text.toString()}", if (validationResponse.detail_CustomerName != null && validationResponse.detail_CustomerName!.isNotEmpty) "Customer Name": validationResponse.detail_CustomerName ?? "", "Customer Id": walletNumberController.text.toString(), "Remarks": remarksController.text.toString()};
+    final String userName = (validationResponse.detail_CustomerName != null &&
+        validationResponse.detail_CustomerName!.isNotEmpty)
+        ? validationResponse.detail_CustomerName!
+        : (qrScanUserName ?? "");
+    Map<String, String> data = {
+      "Service Name": loadWalletDetails.name ?? "",
+      "Account Number": selectedAccount.accountNumber ?? "",
+      "Amount": "${localizations.currency} ${amountController.text.toString()}",
+      if (userName != "") "Customer Name": userName,
+      "Customer Id": walletNumberController.text.toString(),
+      "Remarks": remarksController.text.toString()};
 
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return ConfirmView(
@@ -345,5 +349,25 @@ class _LoadWalletSetupViewState extends State<LoadWalletSetupView> {
         return null;
       },
     );
+  }
+  navigateToTransactionSuccessView(DefaultResponse response) {
+    final String userName = (validationResponse.detail_CustomerName != null &&
+        validationResponse.detail_CustomerName!.isNotEmpty)
+        ? validationResponse.detail_CustomerName!
+        : (qrScanUserName ?? "");
+    String message = response.message ?? "";
+    String transId = response.details_TransactionIdentifier ?? "";
+    Map<String, String> data = {'Transaction Id': transId,
+      'Service Name': "${loadWalletDetails.name}",
+      'Service To': walletNumberController.text.toString(),
+      if (userName != "") "Customer Name": userName,
+      'Amount':  "${localizations.npr} ${amountController.text.toString()}",
+      'Remarks': remarksController.text.toString(),
+    };
+    navigateToPage(context, TransactionSuccessView(
+      data: data,
+      transactionId: transId,
+      message: message,
+    ));
   }
 }

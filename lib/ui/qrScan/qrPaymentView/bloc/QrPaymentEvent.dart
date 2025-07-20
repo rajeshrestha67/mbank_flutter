@@ -17,6 +17,15 @@ class QrETellerPaymentEvent extends QrPaymentEvent {
   @override
   List<Object?> get props => [mPin, qrETellerPaymentPojo];
 }
+class qPayMerchantPaymentEvent extends QrPaymentEvent {
+  final String mPin;
+  final QrEtellerPaymentPojo qrETellerPaymentPojo;
+
+  const qPayMerchantPaymentEvent(this.mPin, this.qrETellerPaymentPojo);
+
+  @override
+  List<Object?> get props => [mPin, qrETellerPaymentPojo];
+}
 
 class QrPaymentDetailsFetchEvent extends QrPaymentEvent {
   String qrPayload;

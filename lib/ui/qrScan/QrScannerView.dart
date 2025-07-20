@@ -43,10 +43,9 @@ import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/QrPaymentState.da
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/bloc/repository/QrPaymentRepository.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/model/response/QPayMerchantDetailResponse.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:mobile_scanner/mobile_scanner.dart' as mobile_scanner;
 import 'package:permission_handler/permission_handler.dart';
-
 import 'package:encrypt/encrypt.dart' as encrypt;
-import 'package:zxing2/qrcode.dart';
 
 class QrScannerView extends StatefulWidget {
   const QrScannerView({Key? key}) : super(key: key);
@@ -243,17 +242,29 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
             } else if (state.status == GlobalApiStatus.completed) {
               final loadWalletResponse = state.data as LoadWalletResponse;
               List<LoadWalletResponseDetails> walletList = loadWalletResponse.details ?? [];
-              for (var wallet in walletList) {
-                if (wallet.name?.toLowerCase() == qPayMerchantDetails?.walletType?.toLowerCase()) {
-                  navigateToPage(
-                      context,
-                      LoadWalletInputView(
-                        loadWalletResponseDetails: wallet,
-                        qPayMerchantDetails: qPayMerchantDetails,
-                      ));
-                  break;
-                }
+              LoadWalletResponseDetails? matchedWallet;
+              try {
+                matchedWallet = walletList.firstWhere(
+                      (wallet) =>
+                  wallet.name?.toLowerCase() == qPayMerchantDetails?.walletType?.toLowerCase(),
+                );
+              } catch (_) {
+                Fluttertoast.showToast(msg: "Service not available !!");
+                isScanning = false;
+                controller.start();
+                matchedWallet = null;
               }
+              if (matchedWallet != null) {
+                navigateToPage(
+                  context,
+                  LoadWalletInputView(
+                    loadWalletResponseDetails: matchedWallet,
+                    qPayMerchantDetails: qPayMerchantDetails,
+
+                  ),
+                );
+              }
+
             } else if (state.status == GlobalApiStatus.error) {
               ErrorHandler.handleError(
                 state.exception!,
@@ -465,48 +476,37 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
     }
   }
 
-
   void _pickImageFromGallery() async {
-    final picker = ImagePicker();
-    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-
-    if (pickedFile == null) return;
-
-    // LoadingDialog.show(context, key: UniqueKey());
     try {
-      // Decode image into pixels
-      final bytes = await pickedFile.readAsBytes();
-      final image = img.decodeImage(bytes);
+      // Pick image and get its file path
+      final pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
+      if (pickedFile == null) return;
 
-      if (image == null) {
-        DialogManager.showErrorDialog(description: "Failed to decode image.");
+      final file = File(pickedFile.path);
+      if (!await file.exists()) {
+        DialogManager.showErrorDialog(description: "Image file not found");
         return;
       }
 
-      // Convert to luminance for QR decoding
-      final luminanceSource = RGBLuminanceSource(
-        image.width,
-        image.height,
-        image.getBytes(order: img.ChannelOrder.abgr).buffer.asInt32List(),
+      // Initialize scanner
+      final controller = mobile_scanner.MobileScannerController(
+        formats: [mobile_scanner.BarcodeFormat.qrCode],
       );
 
-      final binaryBitmap = BinaryBitmap(HybridBinarizer(luminanceSource));
-      final reader = QRCodeReader();
+      // Analyze using file path
+      final capture = await controller.analyzeImage(file.path);
+      await controller.dispose();
 
-      final result = reader.decode(binaryBitmap);
-
-      if (result.text.isNotEmpty) {
-        handleQRCode(result.text);
+      // Process results
+      if (capture != null && capture.barcodes.isNotEmpty) {
+        handleQRCode(capture.barcodes.first.rawValue ?? '');
       } else {
-        DialogManager.showErrorDialog(description: "No QR code found in image.");
+        DialogManager.showErrorDialog(description: "No QR code detected");
       }
     } catch (e) {
-      DialogManager.showErrorDialog(description: "Failed to decode QR code.");
-      print("QR decode error: $e");
+      DialogManager.showErrorDialog(description: "Error scanning QR code: ${e.toString()}");
+      debugPrint("QR Scan Error: $e");
     }
-    // finally {
-    //   LoadingDialog.hide(context);
-    // }
   }
 
   Widget loadQrFromGallery() {
@@ -569,7 +569,6 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
           isEteller: false,
         );
         navigateToPage(context, QrPaymentView(qrScanPojo: pojo,));
-        // Toastutils.showToast("service: " + "Fone Pay");
       }
     }
   }

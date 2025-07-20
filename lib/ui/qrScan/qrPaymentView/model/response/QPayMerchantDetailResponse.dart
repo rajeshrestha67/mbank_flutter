@@ -113,7 +113,7 @@ class QPayMerchantDetails {
     merchantCity = json['merchant_city'];
     webRequest = json['webRequest'] ?? false;
     merchantName = json['merchant_name'];
-    fonepay = json['fonepay'] ?? false;
+    fonepay = json['fonepay'];
     merchantId = json['merchant_id'];
     nqr = json['nqr'] = false;
     currencyCode = json['currency_code'];

@@ -1,15 +1,15 @@
 class QrEtellerPaymentPojo {
-  final String merchantCode;
-  final String accountNumber;
-  final String amount;
-  final String remarks;
-  String otp;
+  String? merchantCode;
+  String? accountNumber;
+  String? amount;
+  String? remarks;
+  String? otp;
 
-  QrEtellerPaymentPojo(
+  QrEtellerPaymentPojo({
     this.merchantCode,
     this.accountNumber,
     this.amount,
     this.remarks,
     this.otp,
-  );
+  });
 }

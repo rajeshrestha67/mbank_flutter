@@ -6,6 +6,12 @@ class QrPaymentApiSuccessState<T> extends GlobalApiResponseState<T> {
     String message = '',
   }) : super(status: GlobalApiStatus.completed, message: message, data: data);
 }
+class QrETellerApiSuccessState<T> extends GlobalApiResponseState<T> {
+  QrETellerApiSuccessState({
+    T? data,
+    String message = '',
+  }) : super(status: GlobalApiStatus.completed, message: message, data: data);
+}
 
 
 class QPayDetailFetchApiSuccessState<T> extends GlobalApiResponseState<T> {
