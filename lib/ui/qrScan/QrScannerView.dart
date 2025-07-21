@@ -13,7 +13,9 @@ import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/configs/Palette.dart';
 import 'package:mbank_app_flutter/configs/Strings.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
+import 'package:mbank_app_flutter/network/apiResponse/BankingServiceResponse.dart';
 import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
+import 'package:mbank_app_flutter/network/repository/HomeRepository.dart';
 import 'package:mbank_app_flutter/support/ConfigConstants/AppConstants.dart';
 import 'package:mbank_app_flutter/support/NavigationService.dart';
 import 'package:mbank_app_flutter/support/decoration/Styles.dart';
@@ -34,6 +36,10 @@ import 'package:mbank_app_flutter/ui/BankingServices/LoadWallet/LoadWalletServic
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/BankTransferView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/fundTransfer/FundTransferView.dart';
 import 'package:mbank_app_flutter/ui/BankingServices/bankTransfer/interBankTransfer/InterBankTransfer.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeBloc.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeEvent.dart';
+import 'package:mbank_app_flutter/ui/dashboard/home/bloc/HomeState.dart';
+import 'package:mbank_app_flutter/ui/qrScan/QrScannerImagesItemView.dart';
 import 'package:mbank_app_flutter/ui/qrScan/pojo/QrPayload.dart';
 import 'package:mbank_app_flutter/ui/qrScan/pojo/QrScanPojo.dart';
 import 'package:mbank_app_flutter/ui/qrScan/qrPaymentView/QrPaymentView.dart';
@@ -64,6 +70,7 @@ class _QrScannerViewState extends State<QrScannerView> {
           providers: [
             RepositoryProvider<QrPaymentRepository>(create: (context) => QrPaymentRepository()),
             RepositoryProvider<LoadWalletRespository>(create: (context) => LoadWalletRespository()),
+            RepositoryProvider<HomeRepository>(create: (context) => HomeRepository()),
           ],
           child: MultiBlocProvider(
             providers: [
@@ -73,8 +80,14 @@ class _QrScannerViewState extends State<QrScannerView> {
                 ),
               ),
               BlocProvider<LoadWalletViewBloc>(
-                create: (context) => LoadWalletViewBloc(loadWalletRespository: context.read<LoadWalletRespository>()),
+                create: (context) => LoadWalletViewBloc(
+                    loadWalletRespository: context.read<LoadWalletRespository>(),
+                ),
               ),
+              BlocProvider<HomeBloc>(
+                  create: (context) => HomeBloc(
+                    homeRepository: context.read<HomeRepository>(),
+                  )..add(FetchBankingService())),
             ],
             child: const QrScanner(),
           ),
@@ -92,6 +105,7 @@ class QrScanner extends StatefulWidget {
 }
 
 class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, RouteAware{
+  List<BankingServiceDetails> bankingServiceList = [];
   final String TAG = "QrScannerView";
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
   final MobileScannerController controller = MobileScannerController();
@@ -211,6 +225,32 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
     localizations = AppLocalizations.of(context)!;
     return MultiBlocListener(
       listeners: [
+        BlocListener<HomeBloc, GlobalApiResponseState>(
+          listener: (context, state) {
+            if (state.status == GlobalApiStatus.loading) {
+              LoadingDialog.show(context, key: UniqueKey());
+            } else if (state.status == GlobalApiStatus.completed) {
+              LoadingDialog.hide(context);
+              if (state is BankingServiceSuccessState) {
+                if (state.data is List<BankingServiceDetails>) {
+                  setState(() {
+                    var data = state.data as List<BankingServiceDetails>;
+                    bankingServiceList = data
+                        .where((bankingService) => bankingService.type == "qrIcon")
+                        .where((bankingService) => bankingService.status == "Active")
+                        .toList();
+                  });
+                }
+              }
+            } else {
+              LoadingDialog.hide(context);
+              if (state.exception != null) {
+                isScanning = false;
+                controller.start();
+              }
+            }
+          },
+        ),
         BlocListener<QrPaymentBloc, GlobalApiResponseState>(
           listener: (context, state) {
             if (state.status == GlobalApiStatus.loading) {
@@ -324,11 +364,12 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
                   style: TextStyle(color: Palette.white, fontSize: 16, fontFamily: Strings.fontFamily, fontWeight: FontWeight.normal),
                 ),
                 const SizedBox(height: 20),
-                Image.asset(
-                  'assets/images/img_coop_logo.png',
-                  height: 60,
-                  width: 60,
-                ),
+                loadQrImageList(),
+                // Image.asset(
+                //   'assets/images/img_coop_logo.png',
+                //   height: 60,
+                //   width: 60,
+                // ),
                 const SizedBox(height: 10),
                 Container(
                   width: 180,
@@ -362,7 +403,28 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
       ],
     );
   }
+  Widget loadQrImageList() {
+    if (bankingServiceList.isEmpty) return const SizedBox.shrink();
 
+    return Center(
+      child: SizedBox(
+        height: 60,
+        // width: 100,
+        child: GridView.builder(
+          scrollDirection: Axis.horizontal,
+          itemCount: bankingServiceList.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 1,
+            mainAxisSpacing: 1,
+            childAspectRatio: 0.5,// / 3,
+          ),
+          itemBuilder: (BuildContext context, int index) {
+            return QrScannerImagesItemView(bankingServiceDetails: bankingServiceList[index]);
+          },
+        ),
+      ),
+    );
+  }
   Widget qrScannerView() {
     return Stack(
       children: [
@@ -379,10 +441,10 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
     return Align(
       alignment: Alignment.center,
       child: Container(
-        width: MediaQuery.of(context).size.width * 0.6,
-        height: MediaQuery.of(context).size.width * 0.6,
+        width: MediaQuery.of(context).size.width * 0.55,
+        height: MediaQuery.of(context).size.width * 0.55,
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.white, width: 3),
+          border: Border.all(color: Colors.white, width: 2),
           borderRadius: BorderRadius.circular(1),
         ),
       ),
