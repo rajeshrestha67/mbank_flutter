@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mbank_app_flutter/configs/Dimens.dart';
 import 'package:mbank_app_flutter/network/ErrorHandler.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/DialogManager.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/custom/appToolbar/CurvedToolbar.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/GenericSearchListItem.dart';
 import 'package:mbank_app_flutter/ui/services/GenericSearchListView/bloc/GenericSearchListBloc.dart';
@@ -30,7 +31,7 @@ class _GenericSearchListViewState<T> extends State<GenericSearchListView<T>> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScaffoldWrapper(
       key: widget.scaffoldKey,
       body: SafeArea(
         child: Stack(
@@ -62,6 +63,7 @@ class _GenericSearchListViewState<T> extends State<GenericSearchListView<T>> {
         } else if (state.status == GenericApiStatus.error) {
           if (state.exception != null) {
             print('Error: ${state.exception}');
+            // ErrorHandler.handleError(state.exception!);
             DialogManager.showErrorDialog(description: "Something went wrong, please contact administrator");
           }
         }

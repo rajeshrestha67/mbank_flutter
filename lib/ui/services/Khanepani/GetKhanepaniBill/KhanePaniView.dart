@@ -7,6 +7,7 @@ import 'package:mbank_app_flutter/network/base/GlobalApiResponseState.dart';
 import 'package:mbank_app_flutter/network/base/NetworkService.dart';
 import 'package:mbank_app_flutter/support/utils/ToastUtils.dart';
 import 'package:mbank_app_flutter/support/utils/dialogs/LoadingDialog.dart';
+import 'package:mbank_app_flutter/support/utils/extensions/widget_extensions/ScaffoldWrapper.dart';
 import 'package:mbank_app_flutter/ui/custom/spinner/AppSpinner.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionPojo.dart';
 import 'package:mbank_app_flutter/ui/recentTransaction/RecentTransactionView.dart';
@@ -41,7 +42,7 @@ class KhanePaniView extends StatefulWidget {
 class _KhanePaniViewState extends State<KhanePaniView> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScaffoldWrapper(
       body: SafeArea(
         child: MultiRepositoryProvider(
             providers: [

@@ -365,11 +365,6 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
                 ),
                 const SizedBox(height: 20),
                 loadQrImageList(),
-                // Image.asset(
-                //   'assets/images/img_coop_logo.png',
-                //   height: 60,
-                //   width: 60,
-                // ),
                 const SizedBox(height: 10),
                 Container(
                   width: 180,
@@ -405,23 +400,21 @@ class _QrScannerState extends State<QrScanner> with WidgetsBindingObserver, Rout
   }
   Widget loadQrImageList() {
     if (bankingServiceList.isEmpty) return const SizedBox.shrink();
-
-    return Center(
-      child: SizedBox(
-        height: 60,
-        // width: 100,
-        child: GridView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: bankingServiceList.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 1,
-            mainAxisSpacing: 1,
-            childAspectRatio: 0.5,// / 3,
-          ),
-          itemBuilder: (BuildContext context, int index) {
-            return QrScannerImagesItemView(bankingServiceDetails: bankingServiceList[index]);
-          },
+    return SizedBox(
+      height: 60,
+      // width: 100,
+      child: GridView.builder(
+        shrinkWrap: true,
+        scrollDirection: Axis.horizontal,
+        itemCount: bankingServiceList.length,
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 1,
+          mainAxisSpacing: 1,
+          childAspectRatio: 0.5,
         ),
+        itemBuilder: (BuildContext context, int index) {
+          return QrScannerImagesItemView(bankingServiceDetails: bankingServiceList[index]);
+        },
       ),
     );
   }

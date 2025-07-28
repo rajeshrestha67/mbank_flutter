@@ -14,6 +14,7 @@ import 'package:mbank_app_flutter/ui/services/Internet/InternetDefaultTopUpView/
 import 'package:mbank_app_flutter/ui/services/Internet/InternetGeneralView/InternetGeneralView.dart';
 import 'package:mbank_app_flutter/ui/services/Internet/InternetTopUp/InternetTopUpView.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/KhanePaniView.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/KUKL/KuklInquiryView.dart';
 import 'package:mbank_app_flutter/ui/services/Landline/LandlineTopUpView.dart';
 import 'package:mbank_app_flutter/ui/services/TV/TvView.dart';
 import 'package:mbank_app_flutter/ui/services/dataPack/DataPackPagkagesView.dart';
@@ -266,10 +267,8 @@ class CategoryServiceView extends StatelessWidget {
         return BusSewaView(
           services: services,
         );
-
       case CategoryServiceConstants.KUKL:
-        //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), KuklFragment.getInstance(serviceDetail)).commit();
-        return defaultView();
+        return KuklInquiryView(services: services,);
       case CategoryServiceConstants.watermark_payment:
         //getSupportFragmentManager().beginTransaction().replace(frameTopUpContainer.getId(), WatermarkPaymentFragment.getInstance(serviceDetail)).commit();
         return defaultView();

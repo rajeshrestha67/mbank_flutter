@@ -7,6 +7,7 @@ import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/m
 import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/model/TrafficDistrict/TrafficDistrictDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/KUKL/model/KuklCounter/KuklCounterDetails.dart';
 import 'package:mbank_app_flutter/ui/services/ReuseModels/GetDistrictModel/DistrictDetails.dart';
 import 'package:mbank_app_flutter/ui/services/nea/model/NeaCountersResponse.dart';
 
@@ -38,6 +39,9 @@ class GenericSearchListItem<T> extends StatelessWidget {
     }else if (item is TrafficDistrictDetails){
       final details = item as TrafficDistrictDetails;
       return displayView(details.display ?? '');
+    }else if (item is KuklCounterDetails){
+      final details = item as KuklCounterDetails;
+      return displayView(details.name ?? '');
     }
     else {
       return const SizedBox.shrink(); // Handle unknown types

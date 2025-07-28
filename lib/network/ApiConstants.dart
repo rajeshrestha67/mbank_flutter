@@ -8,8 +8,8 @@ class UatCreds {
 
   //chandragiri data
   // static String baseUrl = "http://172.16.56.67:8080/";
-  // static String baseUrl = "http://172.16.55.161:8080/";//sachin local
-  static String baseUrl = "http://103.198.9.222:8080/";
+  static String baseUrl = "http://172.16.55.197:8080/";//sachin local
+  // static String baseUrl = "http://103.198.9.222:8080/";
 
   // static String baseUrl = "https://103.198.9.222:8080/";
   static String clientId = "JGUPGKBN2M";
@@ -17,7 +17,7 @@ class UatCreds {
 }
 
 class ApiConstants {
-  static const bool isProductionMode = false;
+  static const bool isProductionMode = true;
   static String grantType = "grant_type";
   static String bannerImage = "get/bannerimage";
   static String footerImage = "get/footerimages";
@@ -100,6 +100,9 @@ class ApiConstants {
   static String getServiceCharge = "api/services/charge/get";
   static String getKhanepaniBill = "api/getkhanepanibill";
   static String getKhanepaniCounter = "get/khanepanicounters";
+  static String kuklInquiry = "api/kukl/inquiry";
+  static String kuklCounter = "api/kukl/counters";
+  static String kuklPayment = "api/kukl/pay";
   static String khanepaniPayment = "api/khanepanipay";
   static String brokerPayment = "api/broker/payment";
   static String getBrokerList = "api/broker/list";

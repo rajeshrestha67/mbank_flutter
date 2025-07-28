@@ -18,3 +18,4 @@ class TrafficDistrictListFetchEvent extends GenericSearchListEvent{
   final provinceId;
   TrafficDistrictListFetchEvent({required this.provinceId});
 }
+class KuklCounterFetchEvent extends GenericSearchListEvent{}

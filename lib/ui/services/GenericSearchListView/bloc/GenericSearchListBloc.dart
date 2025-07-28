@@ -9,6 +9,7 @@ import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/m
 import 'package:mbank_app_flutter/ui/services/GovernmentPayment/trafficPayment/model/TrafficDistrict/TrafficDistrictDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectCounterMode/KhanepaniGetCounterResponseDetails.dart';
 import 'package:mbank_app_flutter/ui/services/Khanepani/GetKhanepaniBill/Model/SelectMonthModel/SelectMonthModel.dart';
+import 'package:mbank_app_flutter/ui/services/Khanepani/KUKL/model/KuklCounter/KuklCounterDetails.dart';
 import 'package:mbank_app_flutter/ui/services/ReuseModels/GetDistrictModel/DistrictDetails.dart';
 import 'package:mbank_app_flutter/ui/services/nea/model/NeaCountersResponse.dart';
 // Updated import
@@ -26,6 +27,7 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
     on<DistrictListFetchEvent>(fetchDistrictList);
     on<GovernmentProvinceListFetchEvent>(fetchGovernmentProvinceList);
     on<TrafficDistrictListFetchEvent>(fetchTrafficDistrictList);
+    on<KuklCounterFetchEvent>(fetchKuklCounterList);
   }
   List<T> filterItems(List<T> items, String searchText) {
     return items.where((item) {
@@ -43,6 +45,8 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
         return (item.name?.toLowerCase() ?? '').contains(searchText.toLowerCase());
       }else if (item is TrafficDistrictDetails){
         return (item.display?.toLowerCase() ?? '').contains(searchText.toLowerCase());
+      }else if (item is KuklCounterDetails){
+        return (item.name?.toLowerCase() ?? '').contains(searchText.toLowerCase());
       }
       return false;
     }).toList();
@@ -150,6 +154,19 @@ class GenericSearchListBloc<T> extends Bloc<GenericSearchListEvent, GenericApiRe
       };
       try {
         _allItems = await repository.fetchList(ApiConstants.getTrafficDistrict,params);
+        emit(GenericListSuccessState<T>(data: _allItems));
+      } catch (e) {
+        emit(GenericApiResponse<List<T>>.error(exception: e is AppException ? e : AppException("")));
+      }
+    }
+  }
+  // Kukl Counter List
+  Future<void> fetchKuklCounterList(GenericSearchListEvent  event, Emitter<GenericApiResponse<List<T>>> emit) async {
+    if(event is KuklCounterFetchEvent){
+      emit(GenericApiResponse<List<T>>.loading());
+
+      try {
+        _allItems = await repository.fetchList(ApiConstants.kuklCounter,null);
         emit(GenericListSuccessState<T>(data: _allItems));
       } catch (e) {
         emit(GenericApiResponse<List<T>>.error(exception: e is AppException ? e : AppException("")));
