@@ -50,7 +50,13 @@ class _BankingServiceViewState extends State<BankingServiceView> {
             }
             setState(() {
               if (state.data != null) {
-                bankingServiceList = state.data;
+                var data = state.data as List<BankingServiceDetails>;
+                bankingServiceList = data
+                    .where((bankingServices) => bankingServices.status == "Active")
+                    .where((bankingServices) => bankingServices.type == "dashboard")
+                    .where((bankingServices) => bankingServices.uniqueIdentifier != "remittance")
+                    .toList();
+                bankingServiceList.sort((a,b) => (a.appOrder ?? 0).compareTo((b.appOrder ?? 0)));
               }
             });
           }
@@ -83,15 +89,18 @@ class _BankingServiceViewState extends State<BankingServiceView> {
             height: 80,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                // itemCount: activeService.length,
-                itemCount: bankingServiceList.length,
-                itemBuilder: (BuildContext context, int index) => GestureDetector(
-                  child: BankingServiceItemView(bankingServiceDetail: bankingServiceList[index]),
-                  onTap: () {
-                    handleBankServiceNavigation(bankingServiceList[index]);
-                  },
+              child: Center(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  // itemCount: activeService.length,
+                  itemCount: bankingServiceList.length,
+                  itemBuilder: (BuildContext context, int index) => GestureDetector(
+                    child: BankingServiceItemView(bankingServiceDetail: bankingServiceList[index]),
+                    onTap: () {
+                      handleBankServiceNavigation(bankingServiceList[index]);
+                    },
+                  ),
                 ),
               ),
             ),

@@ -176,11 +176,7 @@ class _KuklPaymentViewsState extends State<KuklPaymentViews> {
   Widget amountView() {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white, // Card background color
-        // border: Border.all(
-        //   width: 1,
-        //   color: Colors.black, // Optional: border
-        // ),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(8), // Optional: rounded corners
         boxShadow: [
           BoxShadow(

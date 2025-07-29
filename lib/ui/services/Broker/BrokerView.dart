@@ -44,6 +44,7 @@ class _BrokerViewState extends State<BrokerView> {
   @override
   Widget build(BuildContext context) {
     return ScaffoldWrapper(
+      backgroundColor: context.backgroundColor,
       body: SafeArea(
         child: MultiRepositoryProvider(
             providers: [
@@ -154,6 +155,7 @@ class _BrokerViewsState extends State<BrokerViews> {
               child: Column(
                 children: [
                   Card(
+                    color: context.surfaceColor,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
                     child: Padding(
                       padding: const EdgeInsets.all(padding),

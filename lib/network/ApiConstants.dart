@@ -105,6 +105,7 @@ class ApiConstants {
   static String kuklPayment = "api/kukl/pay";
   static String khanepaniPayment = "api/khanepanipay";
   static String brokerPayment = "api/broker/payment";
+  static String changeMpin = "api/changepin";
   static String getBrokerList = "api/broker/list";
   static String getBrokerCharge = "api/broker/charge";
   static String getBusSewaRoutes = "api/busSewa/getRoutes";

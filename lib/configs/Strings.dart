@@ -135,14 +135,22 @@ class Strings {
   static const String fingerPrint = "Fingerprint";
   static const String faceId = "Face Id";
   static const String fingerPrintEnable = "Enable Fingerprint";
+  static const String faceIdEnable = "Enable Face Id";
   static const String fingerPrintSetUp = "Fingerprint Setup";
+  static const String faceIdSetUp = "Face Id Setup";
   static const String fingerPrintTouchDescription =
       "Touch your fingerprint sensor to proceed";
+  static const String faceIdTouchDescription =
+      "Touch your Face Id sensor to proceed";
   static const String remindInNextLogin = "Remind on next login";
   static const String fingerPrintEnableForLogin =
       "Enable fingerprint for login";
+  static const String faceIdEnableForLogin =
+      "Enable face id for login";
   static const String fingerPrintEnableForPayment =
       "Enable fingerprint for Payment";
+  static const String faceIdEnableForPayment =
+      "Enable face id for Payment";
   static const String pinLock = "PIN Lock";
   static const String lockSetUpFingerprintDescription =
       "Now use your fingerprint scanner for quick and easy access of mBank app and its services";
