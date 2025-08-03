@@ -55,6 +55,7 @@ android {
         versionName = flutterVersionName
     }
 
+    val storeTarget = project.findProperty("storeTarget") as String? ?: "microBanking"
     signingConfigs {
         create("iCloud") {
             keyAlias = keystoreProperties.getProperty("keyAlias_iCloud")
@@ -81,8 +82,14 @@ android {
     buildTypes {
         getByName("release") {
             // signingConfig = signingConfigs.getByName("microBanking")
-            // isShrinkResources = true
-            // isMinifyEnabled = false
+            signingConfig = when (storeTarget) {
+                "iCloud" -> signingConfigs.getByName("icloud")
+                "hamrotech" -> signingConfigs.getByName("hamrotech")
+                else -> signingConfigs.getByName("microbanking") // default
+            }
+             isShrinkResources = true
+             isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         getByName("debug") {
             signingConfig = signingConfigs.getByName("debug")
