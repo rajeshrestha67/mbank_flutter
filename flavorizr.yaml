@@ -5,6 +5,8 @@ flavors:
       icon: "assets/chandragiri/ic_launcher.png"
     android:
       applicationId: "com.chandragiri.FlutterDev"
+      customConfig:
+        signingConfig: signingConfigs.getByName("iCloud")
     ios:
       bundleId: "com.chandragiri.FlutterDev"
   PokharaRoyal:
@@ -13,6 +15,8 @@ flavors:
       icon: "assets/pokharaRoyal/ic_launcher.png"
     android:
       applicationId: "com.pokharaRoyal.FlutterDev"
+      customConfig:
+        signingConfig: signingConfigs.getByName("microBanking")
     ios:
       bundleId: "com.pokharaRoyal.FlutterDev"
 
